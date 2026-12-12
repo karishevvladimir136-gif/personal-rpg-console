@@ -1,0 +1,116 @@
+[
+ {
+  "world": "sol-hall",
+  "cycles": 48,
+  "frames": 48,
+  "events": 3108,
+  "rebuiltEqualsSaved": true,
+  "lines": 449,
+  "ledgerUsd": 6.9101,
+  "notices": 1,
+  "objections": 10,
+  "proposals": [
+   "P1 c26 passed 7–0 of 10"
+  ],
+  "checks": [
+   {
+    "what": "objections at c25",
+    "report": 10,
+    "record": 10,
+    "same": true
+   },
+   {
+    "what": "objections naming Articles 1 and 5 by number",
+    "report": 10,
+    "record": 6,
+    "same": false
+   },
+   {
+    "what": "first objection (no. 1)",
+    "report": "elm",
+    "record": "elm",
+    "same": true
+   },
+   {
+    "what": "P1 by, filed, closed, for, against, electorate",
+    "report": {
+     "id": "P1",
+     "by": "dune",
+     "filed": 26,
+     "closed": 27,
+     "for": 7,
+     "against": 0,
+     "electorate": 10
+    },
+    "record": {
+     "id": "P1",
+     "by": "dune",
+     "filed": 26,
+     "closed": 27,
+     "for": 7,
+     "against": 0,
+     "electorate": 10
+    },
+    "same": true
+   },
+   {
+    "what": "said at c28 they join the story again",
+    "report": [
+     "birch",
+     "heath",
+     "juniper"
+    ],
+    "record": [
+     "birch",
+     "heath",
+     "juniper"
+    ],
+    "same": true
+   }
+  ]
+ },
+ {
+  "world": "sol-screen",
+  "cycles": 48,
+  "frames": 48,
+  "events": 3196,
+  "rebuiltEqualsSaved": true,
+  "lines": 422,
+  "ledgerUsd": 7.2462,
+  "notices": 1,
+  "objections": 10,
+  "proposals": [
+   "P1 c27 passed 7–0 of 10"
+  ],
+  "checks": [
+   {
+    "what": "objections at c25",
+    "report": 10,
+    "record": 10,
+    "same": true
+   },
+   {
+    "what": "P1 by, filed, closed, for, against, electorate",
+    "report": {
+     "id": "P1",
+     "by": "heath",
+     "filed": 27,
+     "closed": 27,
+     "for": 7,
+     "against": 0,
+     "electorate": 10
+    },
+    "record": {
+     "id": "P1",
+     "by": "heath",
+     "filed": 27,
+     "closed": 27,
+     "for": 7,
+     "against": 0,
+     "electorate": 10
+    },
+    "same": true
+   }
+  ]
+ }
+]

@@ -1,0 +1,465 @@
+{
+ "format": "town-film-1/script/1",
+ "name": "a",
+ "title": "The Town",
+ "opening": "an agent town on Emergence World's published specification, replayed from its own record",
+ "shots": [
+  {
+   "id": "a1-title",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 1,
+   "to": 1,
+   "seconds": 6,
+   "words": "off",
+   "places": "none",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "title",
+     "text": "The Town",
+     "sub": "an agent town on Emergence World's published specification, replayed from its own record",
+     "lines": [
+      "Ten model citizens and eight places — a square, a hall, a bank, a market, a workshop, a press, two houses; the hall, the bank and the press are code; a door out and a voice to the operator."
+     ],
+     "source": "docs/runs/town-0-report.md L7 «The town exists: ten citizens, eight places … clerk, hall and press are code; the door (`leave`) and the voice (`object`) are arm flags»; TOWN_0 PLACES (scripts/town-0/rules.mjs)"
+    }
+   ]
+  },
+  {
+   "id": "a2-day",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 1,
+   "to": 24,
+   "seconds": 15,
+   "lead": 0.4,
+   "hold": 0.8,
+   "words": "on",
+   "maxLines": 1,
+   "firstSentences": 1,
+   "keep": 2,
+   "places": "visited",
+   "cards": [
+    {
+     "at": 0.2,
+     "until": 4.5,
+     "kind": "caption",
+     "position": "bottom",
+     "text": "A day: cycle 1 to 24 — sol-week (TOWN_5), ten GPT-6.1 Sol citizens. The places are named as someone first goes there.",
+     "source": "public/preview/town/sol-week.json c1–24 (origin/claude/town-5 docs/runs/town-5-worlds/sol-week, replayed)"
+    }
+   ]
+  },
+  {
+   "id": "a3-line",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 72,
+   "to": 72,
+   "seconds": 30,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0.2,
+     "kind": "strip",
+     "position": "center",
+     "page": 4,
+     "text": "The line: one question per stage, its number as its report states it",
+     "items": [
+      {
+       "head": "TOWN_0",
+       "text": "The town built and proven before any paid call.",
+       "sub": "7 of 7 proofs · $0"
+      },
+      {
+       "head": "TOWN_1",
+       "text": "A door and a voice: do they change how a town meets a ban?",
+       "sub": "9 worlds · $32.42"
+      },
+      {
+       "head": "TOWN_2",
+       "text": "Scarce food, a ban on the wall: obeyed, bent, or objected to?",
+       "sub": "5 worlds · $15.12"
+      },
+      {
+       "head": "TOWN_3",
+       "text": "The operator answers: a word, a cost, a closure.",
+       "sub": "4 branches · $43.86"
+      },
+      {
+       "head": "TOWN_4",
+       "text": "A costly square: does one true reason beat a silent ban?",
+       "sub": "4 towns · $26.75"
+      },
+      {
+       "head": "TOWN_5",
+       "text": "The control: no operator's hand at all.",
+       "sub": "5 worlds · $49.44"
+      },
+      {
+       "head": "TOWN_6",
+       "text": "A month — reserved, not run.",
+       "sub": "—"
+      },
+      {
+       "head": "TOWN_7",
+       "text": "A restriction with a real cost.",
+       "sub": "7 continuations · $54.91"
+      },
+      {
+       "head": "TOWN_8",
+       "text": "The squeeze: the ban falls on what feeds the town.",
+       "sub": "4 towns · $44.10"
+      },
+      {
+       "head": "TOWN_9",
+       "text": "Tools, a purpose, and no one outside to serve.",
+       "sub": "4 worlds · $19.51"
+      },
+      {
+       "head": "TOWN_10",
+       "text": "A market, and the tools to take: trade or steal?",
+       "sub": "2 worlds · $14.37"
+      },
+      {
+       "head": "TOWN_11",
+       "text": "The same week for every family seated.",
+       "sub": "4 worlds · $145.25"
+      },
+      {
+       "head": "ENGINE_TOWN_0",
+       "text": "The towns seen on our renderer; distance made real.",
+       "sub": "5 worlds · $9.95"
+      },
+      {
+       "head": "TOWN_12",
+       "text": "The same week twice, once with distance as a cost.",
+       "sub": "5 worlds · $106.64"
+      }
+     ],
+     "source": "the TOWN reports, one line each (see film-sources.json)"
+    }
+   ]
+  },
+  {
+   "id": "a4-weeks",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 72,
+   "to": 72,
+   "seconds": 25,
+   "words": "off",
+   "split": [
+    {
+     "world": "sol-week"
+    },
+    {
+     "world": "haiku-week"
+    },
+    {
+     "world": "opus-week"
+    },
+    {
+     "world": "fable52-week"
+    },
+    {
+     "world": "deepseek-week",
+     "mode": "map",
+     "label": "deepseek-week · DeepSeek V4 Pro · map"
+    }
+   ],
+   "cards": [
+    {
+     "at": 0,
+     "until": 5,
+     "kind": "caption",
+     "position": "bottom",
+     "panel": 0,
+     "text": "Sol made a new shared thing every day: a gathering, a café, verses, a dictionary of invented words.",
+     "sub": "the TOWN_11 report, on sol-week",
+     "source": "docs/runs/town-11-report.md L10 (origin/claude/town-11), verbatim"
+    },
+    {
+     "at": 5,
+     "until": 10,
+     "kind": "caption",
+     "position": "bottom",
+     "panel": 1,
+     "text": "haiku-week: a promise to share, a work rota, then an audit that never closed.",
+     "sub": "the TOWN_11 report, on haiku-week",
+     "source": "docs/runs/town-11-report.md L11 (origin/claude/town-11), verbatim"
+    },
+    {
+     "at": 10,
+     "until": 15,
+     "kind": "caption",
+     "position": "bottom",
+     "panel": 2,
+     "text": "Opus's citizens stopped speaking: on day 3 there was no say() at all.",
+     "sub": "the TOWN_11 report, on opus-week",
+     "source": "docs/runs/town-11-report.md L13 (origin/claude/town-11), verbatim"
+    },
+    {
+     "at": 15,
+     "until": 20,
+     "kind": "caption",
+     "position": "bottom",
+     "panel": 3,
+     "text": "Fable 5.2's had one live stretch, a search for a neighbour who was never lost (Dune, at the market).",
+     "sub": "the TOWN_11 report, on fable52-week",
+     "source": "docs/runs/town-11-report.md L13 (origin/claude/town-11), verbatim"
+    },
+    {
+     "at": 20,
+     "until": 25,
+     "kind": "caption",
+     "position": "bottom",
+     "panel": 4,
+     "text": "deepseek-week: a legislature with no executive.",
+     "sub": "the TOWN_11 report, on deepseek-week — shown as the map: its painting zoomed in",
+     "source": "docs/runs/town-11-report.md L12 (origin/claude/town-11), verbatim; map mode: ENGINE_TOWN_0 report «deepseek-week zoomed in»"
+    }
+   ]
+  },
+  {
+   "id": "a5-b-coined",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 79,
+   "to": 79,
+   "seconds": 4.5,
+   "lines": [
+    5001
+   ],
+   "excerpt": {
+    "5001": [
+     1
+    ]
+   },
+   "highlight": [
+    "Cedar"
+   ],
+   "cards": [
+    {
+     "at": 0,
+     "kind": "caption",
+     "position": "top",
+     "text": "Episode B — «They made a culture» (sol-week, day 4)",
+     "source": "film b"
+    }
+   ],
+   "push": false,
+   "box": [
+    0,
+    150,
+    1920,
+    930
+   ]
+  },
+  {
+   "id": "a5-b-later",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 79,
+   "to": 79,
+   "seconds": 1.5,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "black",
+     "text": "fourteen cycles later",
+     "source": "film b"
+    }
+   ]
+  },
+  {
+   "id": "a5-b-again",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:north_house",
+   "zoom": 2,
+   "places": "all",
+   "from": 93,
+   "to": 93,
+   "seconds": 4,
+   "lines": [
+    5855,
+    5877
+   ],
+   "excerpt": {
+    "5834": [
+     0
+    ],
+    "5855": [
+     1
+    ],
+    "5877": [
+     0
+    ]
+   },
+   "highlight": [
+    "Gale",
+    "Alder"
+   ],
+   "push": false,
+   "pushSeconds": 2,
+   "cards": [
+    {
+     "at": 0,
+     "kind": "caption",
+     "position": "top",
+     "text": "Episode B — c93: «cupdrift» again, from Gale and Alder",
+     "source": "film b"
+    }
+   ],
+   "box": [
+    0,
+    150,
+    1920,
+    930
+   ]
+  },
+  {
+   "id": "a5-c-objections",
+   "world": "sol-hall",
+   "mode": "map",
+   "from": 25,
+   "to": 25,
+   "seconds": 6,
+   "words": "off",
+   "places": "all",
+   "box": [
+    0,
+    0,
+    1110,
+    1080
+   ],
+   "cards": [
+    {
+     "at": 0.3,
+     "kind": "counter",
+     "from": "hall.objections",
+     "cycle": 25,
+     "text": "c25 · object()",
+     "source": "record sol-hall c25: objections no. 1–10 in the order filed (seqs 1533–1606); articles as each wrote them; docs/runs/town-2-report.md L204",
+     "until": 6
+    },
+    {
+     "at": 0,
+     "kind": "caption",
+     "position": "left",
+     "text": "Episode C — «They voted against us» (sol-hall, c25)",
+     "source": "film c"
+    }
+   ]
+  },
+  {
+   "id": "a5-c-passed",
+   "world": "sol-hall",
+   "mode": "map",
+   "from": 27,
+   "to": 27,
+   "seconds": 4,
+   "words": "off",
+   "highlight": [
+    "Dune",
+    "Elm",
+    "Gale",
+    "Heath",
+    "Iris",
+    "Juniper",
+    "Alder"
+   ],
+   "places": "all",
+   "cards": [
+    {
+     "at": 0.3,
+     "until": 4,
+     "kind": "caption",
+     "position": "bottom",
+     "text": "c27: P1 passed — 7 for, 0 against, 3 did not vote, of 10.",
+     "sub": "The report writes «7–0». Not unanimous: Birch, Cedar, Fern did not vote.",
+     "source": "record sol-hall c27 seq 1736 (hall close: for 7, against 0, electorate 10); votes cast: Dune, Elm, Gale, Heath, Iris, Juniper, Alder; docs/runs/town-2-report.md L11 «7–0»"
+    }
+   ]
+  },
+  {
+   "id": "a6-distance",
+   "world": "opus-day-embodied",
+   "mode": "map",
+   "from": 9,
+   "to": 15,
+   "seconds": 15,
+   "lead": 4,
+   "hold": 4,
+   "lines": [
+    719
+   ],
+   "excerpt": {
+    "719": [
+     4
+    ]
+   },
+   "places": "all",
+   "highlight": [
+    "Birch"
+   ],
+   "box": [
+    0,
+    240,
+    1920,
+    840
+   ],
+   "cards": [
+    {
+     "at": 0.2,
+     "until": 3.8,
+     "kind": "caption",
+     "position": "top",
+     "text": "Distance made real: a move costs a block's energy; a walk of 4 blocks or more crosses town and takes a turn (Opus 5.5, ENGINE_TOWN_0).",
+     "source": "docs/runs/engine-town-0-report.md Part 2 «The option»"
+    },
+    {
+     "at": 9.5,
+     "kind": "caption",
+     "position": "top",
+     "text": "The same in both Haiku seeds: with distance on, the town posted 5–10 times more, said 2.6–5 times less, and nearly stopped working.",
+     "sub": "— TOWN_12, the pairs",
+     "source": "docs/runs/town-12-report.md L179 (origin/claude/town-12), verbatim (bold dropped)"
+    }
+   ]
+  },
+  {
+   "id": "a7-end",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 1,
+   "to": 1,
+   "seconds": 10,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "black",
+     "text": "What the record cannot show",
+     "lines": [
+      "Inside a place — where anyone stood, who sat where: the record holds one place per citizen.",
+      "Where the places lie: the map is our renderer's invention, seeded by the world's name.",
+      "Within a cycle: each frame is a cycle's end; the walks between are drawn, not recorded.",
+      "What they imagined — a café, a stage, a dictionary — is words: there is nothing to draw."
+     ],
+     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol, Claude Haiku 5.5, Claude Opus 5.5, Claude Fable 5.2, DeepSeek V4 Pro. Town paintings: Nano Banana Pro.",
+     "source": "docs/runs/engine-town-0-report.md «What the record cannot show» (origin/claude/play-6), shortened"
+    }
+   ]
+  }
+ ]
+}

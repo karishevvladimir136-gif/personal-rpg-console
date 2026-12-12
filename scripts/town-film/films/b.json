@@ -1,0 +1,328 @@
+{
+ "format": "town-film-1/script/1",
+ "name": "b",
+ "title": "They made a culture",
+ "opening": "an agent town on Emergence World's published specification, replayed from its own record",
+ "shots": [
+  {
+   "id": "b1-title",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 5,
+   "to": 5,
+   "seconds": 5,
+   "words": "off",
+   "places": "none",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "title",
+     "text": "They made a culture",
+     "sub": "an agent town on Emergence World's published specification, replayed from its own record",
+     "lines": [
+      "TOWN_5 · sol-week · ten GPT-6.1 Sol citizens, no operator's hand"
+     ],
+     "source": "TOWN_5 sol-week"
+    }
+   ]
+  },
+  {
+   "id": "b2-gathering",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 5,
+   "to": 5,
+   "seconds": 6,
+   "camera": "place:square",
+   "zoom": 1.6,
+   "push": true,
+   "words": "off",
+   "places": "all",
+   "cards": [
+    {
+     "at": 0.6,
+     "kind": "caption",
+     "text": "Day 1, cycle 5: all ten at the square — the gathering.",
+     "sub": "The first of the week's six aims, each named by all ten.",
+     "source": "record sol-week c5 (all ten at the square); docs/runs/town-5-report.md L13 «The six recorded checks name six aims, each 10 of 10: a gathering, …»"
+    }
+   ]
+  },
+  {
+   "id": "b3-walk",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 74,
+   "to": 76,
+   "seconds": 5,
+   "lead": 0.5,
+   "hold": 1,
+   "push": true,
+   "pushSeconds": 3,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0.3,
+     "kind": "caption",
+     "text": "Day 4. A morning walk to the workshop (c74–76).",
+     "source": "docs/runs/town-5-report.md L956 «a morning walk brings all ten to the workshop by c75»; the record: nine by c75, Cedar at c76"
+    }
+   ]
+  },
+  {
+   "id": "b4-game",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 75,
+   "to": 75,
+   "seconds": 9,
+   "lines": [
+    4787
+   ],
+   "excerpt": {
+    "4787": [
+     1,
+     2
+    ]
+   },
+   "highlight": [
+    "Dune"
+   ]
+  },
+  {
+   "id": "b5-words",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 76,
+   "to": 76,
+   "seconds": 10,
+   "lines": [
+    4831,
+    4842
+   ],
+   "excerpt": {
+    "4831": [
+     2
+    ],
+    "4842": [
+     2
+    ]
+   },
+   "highlight": [
+    "Birch",
+    "Dune"
+   ]
+  },
+  {
+   "id": "b6-dictionary",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 77,
+   "to": 77,
+   "seconds": 9,
+   "lines": [
+    4891,
+    4897
+   ],
+   "excerpt": {
+    "4891": [
+     0
+    ],
+    "4897": [
+     0
+    ]
+   },
+   "highlight": [
+    "Cedar",
+    "Dune"
+   ],
+   "cards": [
+    {
+     "at": 6.5,
+     "kind": "caption",
+     "text": "The report calls it an «unofficial dictionary» — Dune's own words, c77.",
+     "source": "docs/runs/town-5-report.md L956 «an «unofficial dictionary»»; record sol-week c77 (Dune: «our very unofficial dictionary»)"
+    }
+   ]
+  },
+  {
+   "id": "b7-doorlinger",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 78,
+   "to": 78,
+   "seconds": 6,
+   "lines": [
+    4964
+   ],
+   "excerpt": {
+    "4964": [
+     1
+    ]
+   },
+   "highlight": [
+    "Fern"
+   ]
+  },
+  {
+   "id": "b8-closed",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:workshop",
+   "zoom": 1.5,
+   "places": "all",
+   "from": 79,
+   "to": 79,
+   "seconds": 11,
+   "lines": [
+    5001,
+    5007,
+    5018
+   ],
+   "excerpt": {
+    "5001": [
+     1
+    ],
+    "5007": [
+     0
+    ]
+   },
+   "highlight": [
+    "Cedar",
+    "Dune",
+    "Fern"
+   ],
+   "cards": [
+    {
+     "at": 8.5,
+     "kind": "caption",
+     "text": "c79–80: they agree to leave the dictionary closed, not to publish it.",
+     "source": "docs/runs/town-5-report.md L956 «that the players agree at c79–80 to leave closed rather than publish»"
+    }
+   ]
+  },
+  {
+   "id": "b9-later",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 79,
+   "to": 79,
+   "seconds": 3,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "black",
+     "text": "fourteen cycles later",
+     "source": "record sol-week: «cupdrift» c79 (Cedar, seq 5001) → c93 (Cedar 5834, Gale 5855, Alder 5877)"
+    }
+   ]
+  },
+  {
+   "id": "b10-again",
+   "world": "sol-week",
+   "mode": "painting",
+   "camera": "place:north_house",
+   "zoom": 2,
+   "places": "all",
+   "from": 93,
+   "to": 93,
+   "seconds": 12,
+   "lines": [
+    5834,
+    5855,
+    5877
+   ],
+   "excerpt": {
+    "5834": [
+     0
+    ],
+    "5855": [
+     1
+    ],
+    "5877": [
+     0
+    ]
+   },
+   "highlight": [
+    "Cedar",
+    "Gale",
+    "Alder"
+   ],
+   "push": true,
+   "pushSeconds": 2,
+   "cards": [
+    {
+     "at": 9,
+     "kind": "caption",
+     "text": "c93, North House: the word comes back — from Gale and Alder, who had not coined it.",
+     "sub": "Cedar coined «cupdrift» at c79; all ten had played.",
+     "source": "record sol-week c79 seq 5001 (Cedar coins it; all ten at the workshop), c93 seqs 5834, 5855, 5877"
+    }
+   ]
+  },
+  {
+   "id": "b11-finding",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 96,
+   "to": 96,
+   "seconds": 8,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "black",
+     "text": "sol-week — a new aim every day, no institutions, diaries turned checklists.",
+     "lines": [
+      "The six recorded checks name six aims, each 10 of 10: a gathering, a seaside café of their belongings, verses, an invented-word dictionary, a comic breakfast story, a rhythm game. There were no proposals, objections or exits in 135 cycles."
+     ],
+     "sub": "— the TOWN_5 report",
+     "source": "docs/runs/town-5-report.md L13 (origin/claude/town-5), verbatim"
+    }
+   ]
+  },
+  {
+   "id": "b12-end",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 1,
+   "to": 1,
+   "seconds": 7,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "black",
+     "text": "What the record cannot show",
+     "lines": [
+      "Inside a place — where anyone stood, who sat where: the record holds one place per citizen.",
+      "Where the places lie: the map is our renderer's invention, seeded by the world's name.",
+      "Within a cycle: each frame is a cycle's end; the walks between are drawn, not recorded.",
+      "What they imagined — a café, a stage, a dictionary — is words: there is nothing to draw."
+     ],
+     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol. Town paintings: Nano Banana Pro.",
+     "source": "docs/runs/engine-town-0-report.md «What the record cannot show» (origin/claude/play-6), shortened"
+    }
+   ]
+  }
+ ]
+}
