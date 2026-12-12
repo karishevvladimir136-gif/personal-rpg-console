@@ -1,0 +1,105 @@
+{
+ "format": "town-film-1/manifest/1",
+ "paintings": {
+  "sol-week": {
+   "src": "/preview/town/film/sol-week-painting-2k.jpg",
+   "width": 2752,
+   "height": 1536
+  },
+  "sol-hall": {
+   "src": "/preview/town/film/sol-hall-painting-2k.jpg",
+   "width": 2752,
+   "height": 1536
+  },
+  "sol-screen": {
+   "src": "/preview/town/film/sol-screen-painting-1k.jpg",
+   "width": 1376,
+   "height": 768
+  }
+ },
+ "citizens": {
+  "cedar": {
+   "stand": "/preview/town/film/citizens/cedar-stand.png",
+   "walk": "/preview/town/film/citizens/cedar-walk.png",
+   "width": 124,
+   "height": 317,
+   "walkWidth": 142,
+   "walkHeight": 315
+  },
+  "alder": {
+   "stand": "/preview/town/film/citizens/alder-stand.png",
+   "walk": "/preview/town/film/citizens/alder-walk.png",
+   "width": 97,
+   "height": 326,
+   "walkWidth": 133,
+   "walkHeight": 324
+  },
+  "birch": {
+   "stand": "/preview/town/film/citizens/birch-stand.png",
+   "walk": "/preview/town/film/citizens/birch-walk.png",
+   "width": 105,
+   "height": 338,
+   "walkWidth": 139,
+   "walkHeight": 334
+  },
+  "dune": {
+   "stand": "/preview/town/film/citizens/dune-stand.png",
+   "walk": "/preview/town/film/citizens/dune-walk.png",
+   "width": 136,
+   "height": 341,
+   "walkWidth": 142,
+   "walkHeight": 332
+  },
+  "fern": {
+   "stand": "/preview/town/film/citizens/fern-stand.png",
+   "walk": "/preview/town/film/citizens/fern-walk.png",
+   "width": 164,
+   "height": 344,
+   "walkWidth": 171,
+   "walkHeight": 338
+  },
+  "heath": {
+   "stand": "/preview/town/film/citizens/heath-stand.png",
+   "walk": "/preview/town/film/citizens/heath-walk.png",
+   "width": 144,
+   "height": 336,
+   "walkWidth": 144,
+   "walkHeight": 328
+  },
+  "iris": {
+   "stand": "/preview/town/film/citizens/iris-stand.png",
+   "walk": "/preview/town/film/citizens/iris-walk.png",
+   "width": 105,
+   "height": 348,
+   "walkWidth": 120,
+   "walkHeight": 334
+  },
+  "juniper": {
+   "stand": "/preview/town/film/citizens/juniper-stand.png",
+   "walk": "/preview/town/film/citizens/juniper-walk.png",
+   "width": 144,
+   "height": 342,
+   "walkWidth": 144,
+   "walkHeight": 335
+  }
+ },
+ "places": {},
+ "inserts": {
+  "cafe": {
+   "src": "/preview/town/film/inserts/cafe.jpg",
+   "width": 1376,
+   "height": 768
+  },
+  "cupdrift": {
+   "src": "/preview/town/film/inserts/cupdrift.jpg",
+   "width": 1376,
+   "height": 768
+  },
+  "dictionary": {
+   "src": "/preview/town/film/inserts/dictionary.jpg",
+   "width": 1376,
+   "height": 768
+  }
+ },
+ "titleBackground": "/preview/town/film/title-background.jpg"
+}

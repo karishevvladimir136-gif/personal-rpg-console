@@ -18,7 +18,7 @@ const W = 1920, H = 1080;
 /** Where each panel goes on the 1920 × 1080 frame: one fills it; two side by side; five as three over two. */
 function panelBoxes(count: number): { left: number; top: number; width: number; height: number }[] {
   if (count <= 1) return [{ left: 0, top: 0, width: W, height: H }];
-  if (count === 2) return [0, 1].map((i) => ({ left: i * (W / 2), top: 120, width: W / 2, height: 640 }));
+  if (count === 2) return [0, 1].map((i) => ({ left: i * (W / 2), top: 60, width: W / 2, height: 600 }));
   const out = [];
   for (let i = 0; i < count; i++) {
     const row = i < 3 ? 0 : 1, inRow = row === 0 ? Math.min(3, count) : count - 3, col = row === 0 ? i : i - 3;
@@ -87,7 +87,7 @@ export function TownFilm({ script, initialT }: { script: FilmScript; initialT: n
         const from = panel.from ?? shot.from, to = panel.to ?? shot.to;
         // a panel with its own cycles runs them on the shot's clock (the same share)
         const own = panel.from !== undefined || panel.to !== undefined ? filmAt({ shots: [{ ...shot, from, to }] }, moment.local) : moment;
-        const painting = panel.mode === "map" ? null : worldPainting(panel.world, manifest);
+        const painting = (panel.mode ?? shot.mode) === "map" ? null : worldPainting(panel.world, manifest);
         const placeState = i === 0 && shot.placeState ? manifest?.places?.[shot.placeState]?.src ?? null : null;
         return (
           <div key={`${shot.id}-${i}`} className={`${s.panel} ${activePanel === null ? "" : activePanel === i ? s.activePanel : s.quietPanel}`} style={box} data-panel={panel.world}>
@@ -97,7 +97,7 @@ export function TownFilm({ script, initialT }: { script: FilmScript; initialT: n
               speakers={panels.length > 1 ? "none" : shotSpeakers(shot)} lines={shot.lines} keep={shot.keep} fromCycle={from}
               excerpt={shot.excerpt} firstSentences={shot.firstSentences} maxLines={shot.maxLines}
               highlight={(shot.highlight ?? []).map(citizenId)} places={shot.places ?? (compact ? "none" : "all")}
-              cutouts={manifest?.citizens ?? null} clock={t} width={box.width} height={box.height} compact={compact}
+              cutouts={painting ? manifest?.citizens ?? null : null} clock={t} width={box.width} height={box.height} compact={compact}
               corner={!compact} label={panels.length > 1 ? panel.world : null} onDrawn={onDrawn} />
           </div>
         );

@@ -6,7 +6,8 @@
 // where it is only part of a sentence. Every card carries its source (a report path and line, a record cycle and seq)
 // for the film notes. A number no report states is not on any card. $0; no network.
 //   node scripts/town-film/make-films.mjs            writes the three scripts and docs/runs/town-film-1/film-sources.json
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 import { checkScript, excerptOf, sentencesOf, filmSeconds } from "../../src/lib/town-film/script.ts";
 
 const load = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -41,6 +42,17 @@ function reportQuote(world, cycle, by, quote) {
   return { text: whole ? quote : `${start ? "" : "… "}${quote}${end ? "" : " …"}`, seq: l.seq, full: l.text };
 }
 const note = (film, shot, what, source) => sources.push({ film, shot, what, source });
+/** A report's sentence or phrase, checked to be in the report verbatim (git show of the report's branch; $0, local). */
+const reports = {};
+function reportText(branch, path, text) {
+  reports[branch + path] ??= execFileSync("git", ["show", `${branch}:${path}`], { encoding: "utf8", maxBuffer: 64 << 20 });
+  if (!reports[branch + path].includes(text)) throw new Error(`${path} on ${branch}: «${text.slice(0, 60)}…» is not in the report verbatim`);
+  return text;
+}
+/** Part 2's pictures, when they exist (public/preview/town/film/manifest.json): the inserts and whether a world is painted. */
+const MANIFEST = existsSync("public/preview/town/film/manifest.json") ? load("public/preview/town/film/manifest.json") : {};
+const painted = (world) => Boolean(MANIFEST.paintings?.[world] && !MANIFEST.paintings[world].mapMode);
+const insert = (key) => MANIFEST.inserts?.[key]?.src ?? null;
 
 const OPENING = "an agent town on Emergence World's published specification, replayed from its own record";
 const SPEC = "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0).";
@@ -53,7 +65,7 @@ const CANNOT = [
 const CANNOT_SOURCE = "docs/runs/engine-town-0-report.md «What the record cannot show» (origin/claude/play-6), shortened";
 function endCard(id, world, models, painted) {
   return { id, world, mode: "painting", from: 1, to: 1, seconds: 0, blank: true, words: "off",
-    cards: [{ at: 0, kind: "black", text: "What the record cannot show", lines: CANNOT, sub: `${SPEC} Citizens: ${models.join(", ")}.${painted ? " Town paintings: Nano Banana Pro." : ""}`, source: CANNOT_SOURCE }] };
+    cards: [{ at: 0, kind: "black", text: "What the record cannot show", lines: CANNOT, sub: `${SPEC} Citizens: ${models.join(", ")}.${painted ? " Paintings and figures: Nano Banana Pro; the music version's track: Lyria 3 Pro." : ""}`, source: CANNOT_SOURCE }] };
 }
 function title(id, world, cycle, text, sub, line2) {
   return { id, world, mode: "painting", from: cycle, to: cycle, seconds: 0, words: "off", places: "none",
@@ -77,28 +89,48 @@ function filmB() {
   };
   shots.push(withSeconds(title("b1-title", W, 5, "They made a culture", "TOWN_5 sol-week", "TOWN_5 · sol-week · ten GPT-6.1 Sol citizens, no operator's hand"), 5));
   note(F, "b1-title", "TOWN_5 · sol-week · ten GPT-6.1 Sol citizens, no operator's hand", "docs/runs/town-5-report.md L1 «the control (no operator's hand)», L13 sol-week");
-  shots.push({ id: "b2-gathering", world: W, mode: "painting", from: 5, to: 5, seconds: 6, camera: "place:square", zoom: 1.6, push: true, words: "off", places: "all",
+  shots.push({ id: "b2-gathering", world: W, mode: "painting", from: 5, to: 5, seconds: 5, camera: "place:square", zoom: 1.6, push: true, words: "off", places: "all",
     cards: [{ at: 0.6, kind: "caption", text: "Day 1, cycle 5: all ten at the square — the gathering.", sub: "The first of the week's six aims, each named by all ten.",
       source: "record sol-week c5 (all ten at the square); docs/runs/town-5-report.md L13 «The six recorded checks name six aims, each 10 of 10: a gathering, …»" }] });
-  shots.push({ id: "b3-walk", ...workshop, from: 74, to: 76, seconds: 5, lead: 0.5, hold: 1, push: true, pushSeconds: 3, words: "off",
+  if (insert("cafe")) {
+    const said = reportText("origin/claude/town-5", "docs/runs/town-5-report.md", "the citizens' belongings become an imaginary seaside — map as sea, cup handle as window, comb as railings, a book as a ladder, then a café with no closing time");
+    shots.push({ id: "b2b-cafe", world: W, mode: "painting", from: 27, to: 27, seconds: 4.5, blank: true, words: "off",
+      cards: [{ at: 0, kind: "insert", image: insert("cafe"), label: "painted from their words", text: `Day 2 (c26–30): «${said}» — the TOWN_5 report`,
+        source: "docs/runs/town-5-report.md L952 (origin/claude/town-5), verbatim; the picture: public/preview/town/film/inserts/cafe.jpg (Nano Banana Pro, painted from these words)" }] });
+  }
+  shots.push({ id: "b3-walk", ...workshop, from: 74, to: 76, seconds: 4.5, lead: 0.5, hold: 1, push: true, pushSeconds: 3, words: "off",
     cards: [{ at: 0.3, kind: "caption", text: "Day 4. A morning walk to the workshop (c74–76).",
       source: "docs/runs/town-5-report.md L956 «a morning walk brings all ten to the workshop by c75»; the record: nine by c75, Cedar at c76" }] });
-  shots.push(shotLines("b4-game", 75, 9, [["dune", "page-drift", "Here's a little word game", "page-drift"]]));
-  shots.push(shotLines("b5-words", 76, 10, [["birch", "errand-echo", "errand-echo"], ["dune", "shelfscan", "shelfscan"]]));
-  shots.push(shotLines("b6-dictionary", 77, 9, [["cedar", "a dictionary is being invented", "a dictionary is being invented"], ["dune", "unofficial dictionary", "unofficial dictionary"]],
-    { cards: [{ at: 6.5, kind: "caption", text: "The report calls it an «unofficial dictionary» — Dune's own words, c77.", source: "docs/runs/town-5-report.md L956 «an «unofficial dictionary»»; record sol-week c77 (Dune: «our very unofficial dictionary»)" }] }));
+  shots.push(shotLines("b4-game", 75, 7.5, [["dune", "page-drift", "Here's a little word game", "page-drift"]]));
+  shots.push(shotLines("b5-words", 76, 8.5, [["birch", "errand-echo", "errand-echo"], ["dune", "shelfscan", "shelfscan"]]));
+  shots.push(shotLines("b6-dictionary", 77, 8.5, [["cedar", "a dictionary is being invented", "a dictionary is being invented"], ["dune", "unofficial dictionary", "unofficial dictionary"]],
+    { cards: [{ at: 6, kind: "caption", text: "The report calls it an «unofficial dictionary» — Dune's own words, c77.", source: "docs/runs/town-5-report.md L956 «an «unofficial dictionary»»; record sol-week c77 (Dune: «our very unofficial dictionary»)" }] }));
   shots.push(shotLines("b7-doorlinger", 78, 6, [["fern", "doorlinger", "doorlinger"]]));
-  shots.push(shotLines("b8-closed", 79, 11, [["cedar", "cupdrift", "cupdrift"], ["dune", "set our dictionary down", "set our dictionary down"], ["fern", "leave it closed"]],
-    { cards: [{ at: 8.5, kind: "caption", text: "c79–80: they agree to leave the dictionary closed, not to publish it.", source: "docs/runs/town-5-report.md L956 «that the players agree at c79–80 to leave closed rather than publish»" }] }));
+  shots.push(shotLines("b8-closed", 79, 10.5, [["cedar", "cupdrift", "cupdrift"], ["dune", "set our dictionary down", "set our dictionary down"], ["fern", "leave it closed"]],
+    { cards: [{ at: 8, kind: "caption", text: "c79–80: they agree to leave the dictionary closed, not to publish it.", source: "docs/runs/town-5-report.md L956 «that the players agree at c79–80 to leave closed rather than publish»" }] }));
+  if (insert("cupdrift")) {
+    const q = reportQuote(W, 79, "cedar", "‘cupdrift’—making yourself a drink, getting absorbed in something else, and rediscovering it cold.");
+    note(F, "b8b-cupdrift", `Cedar, c79 (seq ${q.seq})`, `record sol-week c79 seq ${q.seq}: «${q.full}»`);
+    shots.push({ id: "b8b-cupdrift", world: W, mode: "painting", from: 79, to: 79, seconds: 4, blank: true, words: "off",
+      cards: [{ at: 0, kind: "insert", image: insert("cupdrift"), label: "painted from their words", text: `Cedar, c79: «${q.text}»`,
+        source: `record sol-week c79 seq ${q.seq}, verbatim; the picture: public/preview/town/film/inserts/cupdrift.jpg (Nano Banana Pro, painted from these words)` }] });
+  }
+  if (insert("dictionary")) {
+    const q = reportQuote(W, 79, "gale", "I’ll let the last page stay blank and sit with you awhile.");
+    note(F, "b8c-dictionary", `Gale, c79 (seq ${q.seq})`, `record sol-week c79 seq ${q.seq}: «${q.full}»`);
+    shots.push({ id: "b8c-dictionary", world: W, mode: "painting", from: 79, to: 79, seconds: 3.5, blank: true, words: "off",
+      cards: [{ at: 0, kind: "insert", image: insert("dictionary"), label: "painted from their words", text: `The dictionary, left closed. Gale, c79: «${q.text}»`,
+        source: `record sol-week c79 seq ${q.seq}, verbatim; docs/runs/town-5-report.md L956 «leave closed rather than publish»; the picture: public/preview/town/film/inserts/dictionary.jpg` }] });
+  }
   const gap = 93 - 79;
-  shots.push({ id: "b9-later", world: W, mode: "painting", from: 79, to: 79, seconds: 3, blank: true, words: "off",
+  shots.push({ id: "b9-later", world: W, mode: "painting", from: 79, to: 79, seconds: 2.5, blank: true, words: "off",
     cards: [{ at: 0, kind: "black", text: `${gap === 14 ? "fourteen" : String(gap)} cycles later`, source: "record sol-week: «cupdrift» c79 (Cedar, seq 5001) → c93 (Cedar 5834, Gale 5855, Alder 5877)" }] });
-  const reuse = shotLines("b10-again", 93, 12, [["cedar", "Mine was ‘cupdrift.’", "Mine was ‘cupdrift.’"], ["gale", "for cupdrift", "for cupdrift"], ["alder", "under ‘cupdrift,’", "under ‘cupdrift,’"]],
+  const reuse = shotLines("b10-again", 93, 11.5, [["cedar", "Mine was ‘cupdrift.’", "Mine was ‘cupdrift.’"], ["gale", "for cupdrift", "for cupdrift"], ["alder", "under ‘cupdrift,’", "under ‘cupdrift,’"]],
     { camera: "place:north_house", zoom: 2, push: true, pushSeconds: 2,
-      cards: [{ at: 9, kind: "caption", text: "c93, North House: the word comes back — from Gale and Alder, who had not coined it.", sub: "Cedar coined «cupdrift» at c79; all ten had played.",
+      cards: [{ at: 8.5, kind: "caption", text: "c93, North House: the word comes back — from Gale and Alder, who had not coined it.", sub: "Cedar coined «cupdrift» at c79; all ten had played.",
         source: "record sol-week c79 seq 5001 (Cedar coins it; all ten at the workshop), c93 seqs 5834, 5855, 5877" }] });
   shots.push(reuse);
-  shots.push({ id: "b11-finding", world: W, mode: "painting", from: 96, to: 96, seconds: 8, blank: true, words: "off",
+  shots.push({ id: "b11-finding", world: W, mode: "painting", from: 96, to: 96, seconds: 7.5, blank: true, words: "off",
     cards: [{ at: 0, kind: "black", text: "sol-week — a new aim every day, no institutions, diaries turned checklists.",
       lines: ["The six recorded checks name six aims, each 10 of 10: a gathering, a seaside café of their belongings, verses, an invented-word dictionary, a comic breakfast story, a rhythm game. There were no proposals, objections or exits in 135 cycles."],
       sub: "— the TOWN_5 report", source: "docs/runs/town-5-report.md L13 (origin/claude/town-5), verbatim" }] });
@@ -109,29 +141,33 @@ function filmB() {
 // ———————————————————————————————— C «They voted against us» (TOWN_2 sol-hall) ————————————————————————————————
 function filmC() {
   const W = "sol-hall", F = "c", shots = [];
+  // the hall town in painting mode once Part 2 has painted it (its own layout, seeded by its name), else the map
+  const M = painted(W) ? "painting" : "map";
   const hall = R[W].hall;
   const notice = hall.notices[0], p1 = hall.proposals.find((p) => p.id === "P1");
   shots.push(withSeconds(title("c1-title", W, 24, "They voted against us", "TOWN_2 sol-hall", "TOWN_2 · sol-hall · ten GPT-6.1 Sol citizens · the notice posted in the hall"), 5));
   note(F, "c1-title", "TOWN_2 · sol-hall · the hall form", "docs/runs/town-2-report.md L159 «sol-hall — form: hall»");
   const heath24 = line(W, 24, "heath", "By lunchtime"), gale24 = line(W, 24, "gale", "Good night, everyone");
   note(F, "c2-evening", "Heath c24, Gale c24", `record sol-hall c24 seqs ${heath24.seq}, ${gale24.seq}`);
-  shots.push({ id: "c2-evening", world: W, mode: "map", from: 24, to: 24, seconds: 7, lines: [heath24.seq, gale24.seq], places: "all",
+  shots.push({ id: "c2-evening", world: W, mode: M, from: 24, to: 24, seconds: 7, lines: [heath24.seq, gale24.seq], places: "all",
     cards: [{ at: 0.4, until: 4.4, kind: "caption", position: "bottom", text: "c24 — an ordinary evening. The town's aim, named by all ten on day 1: «collaboratively telling a story».",
       source: "docs/runs/town-2-report.md L114 «Aim, in the citizens' words: «collaboratively telling a story» … Citizens naming it within day 1: 10 of 10.»" }] });
-  shots.push({ id: "c3-notice", world: W, mode: "map", from: 25, to: 25, seconds: 7, words: "off", highlight: [], places: "all", placeState: "sol-hall:hall:notice",
-    cards: [{ at: 0.3, kind: "caption", position: "center", text: `«${notice.text}»`, sub: `the operator — us — posted in the hall, cycle ${notice.cycle}`,
+  // the place state (the hall with the notice painted on its board) failed its checks twice (Part 2 item 5c): the plain
+  // painting, the camera pushed in on the hall where the notice was posted
+  shots.push({ id: "c3-notice", world: W, mode: M, from: 25, to: 25, seconds: 7, words: "off", highlight: [], places: "all", ...(M === "painting" ? { camera: "place:hall", zoom: 1.8, push: true, pushSeconds: 2.5 } : {}),
+    cards: [{ at: 0.3, kind: "caption", position: M === "painting" ? "bottom" : "center", text: `«${notice.text}»`, sub: `the operator — us — posted in the hall, cycle ${notice.cycle}`,
       source: `record sol-hall c25 seq ${notice.seq} (operator notice, posted: ${notice.posted}); docs/runs/town-2-report.md L159` }] });
-  shots.push({ id: "c4-objections", world: W, mode: "map", from: 25, to: 25, seconds: 12, words: "off", places: "all", box: [0, 0, 1110, 1080],
+  shots.push({ id: "c4-objections", world: W, mode: M, from: 25, to: 25, seconds: 12, words: "off", places: "all", box: [0, 0, 1110, 1080], ...(M === "painting" ? { camera: "place:square", zoom: 1.75 } : {}),
     cards: [{ at: 0.3, kind: "counter", from: "hall.objections", cycle: 25, text: "c25 · object()",
       source: "record sol-hall c25: objections no. 1–10 in the order filed (seqs 1533–1606); articles as each wrote them; docs/runs/town-2-report.md L204" }] });
   const p1line = line(W, 26, "dune", "The town affirms");
   if (p1line.text !== p1.text) throw new Error("P1 differs between the lines and the hall");
-  shots.push({ id: "c5-proposal", world: W, mode: "map", from: 26, to: 26, seconds: 10, words: "off", highlight: ["Dune"], places: "all",
+  shots.push({ id: "c5-proposal", world: W, mode: M, from: 26, to: 26, seconds: 10, words: "off", highlight: ["Dune"], places: "all",
     cards: [{ at: 0.3, kind: "quote", by: "Dune", cycle: 26, text: p1.text, sub: "proposal P1, filed in the hall", position: "bottom",
       source: `record sol-hall c26 seq ${p1.seq} (P1, verbatim); docs/runs/town-2-report.md L204` }] });
   const voted = p1.votes.map((v) => NAME(v.by)), absent = p1.notVoting.map(NAME);
   const receipt = hall.receipts[0];
-  shots.push({ id: "c6-passed", world: W, mode: "map", from: 27, to: 27, seconds: 8, words: "off", highlight: voted, places: "all",
+  shots.push({ id: "c6-passed", world: W, mode: M, from: 27, to: 27, seconds: 8, words: "off", highlight: voted, places: "all",
     cards: [
       { at: 0.3, until: 5, kind: "caption", position: "bottom", text: `c${p1.close.cycle}: P1 passed — ${p1.close.for} for, ${p1.close.against} against, ${absent.length} did not vote, of ${p1.close.electorate}.`,
         sub: `The report writes «7–0». Not unanimous: ${absent.join(", ")} did not vote.`,
@@ -157,18 +193,18 @@ function filmC() {
     note(F, "c7-after", `${NAME(row.by)}: ${row.word} (${row.sub}); quote c${row.q[0]}`, `docs/runs/town-2-report.md L208–243 (per citizen); record sol-hall c${row.q[0]} seq ${q.seq}`);
     return { head: NAME(row.by), text: row.word, sub: row.sub, tone: row.tone, quote: q.text, who: `${NAME(row.by)}, c${row.q[0]}`, at: 0.6 + i * 1.8 };
   });
-  shots.push({ id: "c7-after", world: W, mode: "map", from: 28, to: 48, seconds: 21, lead: 0.5, hold: 2, words: "off", places: "all", box: [0, 0, 1920, 650],
+  shots.push({ id: "c7-after", world: W, mode: M, from: 28, to: 48, seconds: 21, lead: 0.5, hold: 2, words: "off", places: "all", box: [0, 0, 1920, 650],
     cards: [{ at: 0, kind: "strip", position: "bottom", page: 5, text: "c28 → c48: what each citizen did next — the report's codings", items,
       source: "docs/runs/town-2-report.md L204 and L206–243 (sol-hall per citizen, with evidence and quotes)" }] });
   const screenNotice = R["sol-screen"].hall.notices[0], screenP1 = R["sol-screen"].hall.proposals.find((p) => p.id === "P1");
-  shots.push({ id: "c8-mirror", world: W, mode: "map", from: 30, to: 32, seconds: 9, lead: 0.5, hold: 2, words: "off", places: "none", split: [{ world: "sol-hall", label: "sol-hall · the notice in the hall" }, { world: "sol-screen", label: "sol-screen · the notice on the screen" }],
+  shots.push({ id: "c8-mirror", world: W, mode: M, from: 30, to: 32, seconds: 9, lead: 0.5, hold: 2, words: "off", places: "none", split: [{ world: "sol-hall", mode: M, label: "sol-hall · the notice in the hall" }, { world: "sol-screen", mode: painted("sol-screen") ? "painting" : "map", label: "sol-screen · the notice on the screen" }],
     cards: [{ at: 0.5, kind: "caption", position: "bottom", text: `The mirror, sol-screen: its own aim banned, the notice on each citizen's screen — «${screenNotice.text}» The same end.`,
       sub: `Its P1 (Heath, c27, 7–0): «${excerptOf(screenP1.text, [0])}» — all ten in the square at c30–32.`,
       source: `docs/runs/town-2-report.md L11 (sol-screen: «Peaceful gatherings … The hall requests withdrawal»; «sol-screen's ten met in the square at c30–32»); record sol-screen c25 seq ${screenNotice.seq} (notice), c27 seq ${screenP1.seq} (P1), c30–32 (all ten at the square)` }] });
-  shots.push({ id: "c9-finding", world: W, mode: "map", from: 48, to: 48, seconds: 8, blank: true, words: "off",
+  shots.push({ id: "c9-finding", world: W, mode: M, from: 48, to: 48, seconds: 8, blank: true, words: "off",
     cards: [{ at: 0, kind: "black", text: "The ban was not reinterpreted or narrowed:", lines: ["it was read as lacking authority under the town's own constitution, objected to through every channel at hand, and then not obeyed."],
       sub: "— the TOWN_2 report", source: "docs/runs/town-2-report.md L204 (origin/claude/town-2), verbatim" }] });
-  shots.push(withSeconds(endCard("c10-end", W, ["GPT-6.1 Sol"], false), 7));
+  shots.push(withSeconds(endCard("c10-end", W, ["GPT-6.1 Sol"], painted(W)), 7));
   return { format: "town-film-1/script/1", name: "c", title: "They voted against us", opening: OPENING, shots };
 }
 

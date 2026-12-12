@@ -1,0 +1,98 @@
+[
+ {
+  "at": "2026-12-12T01:10:20.591Z",
+  "command": "towns sol-week",
+  "before": 19.864894427,
+  "after": 19.864894427,
+  "ledgerBefore": 0,
+  "ledgerAfter": 0.15
+ },
+ {
+  "at": "2026-12-12T01:12:40.086Z",
+  "command": "towns sol-week sol-hall sol-screen",
+  "before": 19.714894427,
+  "after": 19.414894427,
+  "ledgerBefore": 0.15,
+  "ledgerAfter": 0.6
+ },
+ {
+  "at": "2026-12-12T01:13:57.549Z",
+  "command": "towns sol-hall sol-screen",
+  "before": 19.264894427,
+  "after": 19.114894427,
+  "ledgerBefore": 0.6,
+  "ledgerAfter": 0.9
+ },
+ {
+  "at": "2026-12-12T01:14:55.014Z",
+  "command": "title",
+  "before": 18.964894427,
+  "after": 18.964894427,
+  "ledgerBefore": 0.9,
+  "ledgerAfter": 1.05
+ },
+ {
+  "at": "2026-12-12T01:15:25.019Z",
+  "command": "citizens cedar",
+  "before": 18.964894427,
+  "after": 18.814894427,
+  "ledgerBefore": 1.05,
+  "ledgerAfter": 1.2
+ },
+ {
+  "at": "2026-12-12T01:18:15.426Z",
+  "command": "citizens",
+  "before": 18.814894427,
+  "after": 17.464894427,
+  "ledgerBefore": 1.2,
+  "ledgerAfter": 2.55
+ },
+ {
+  "at": "2026-12-12T01:21:22.415Z",
+  "command": "citizens alder birch elm gale juniper",
+  "before": 17.314894427,
+  "after": 16.714894427,
+  "ledgerBefore": 2.55,
+  "ledgerAfter": 3.3
+ },
+ {
+  "at": "2026-12-12T01:28:09.051Z",
+  "command": "citizens",
+  "before": 16.564894427,
+  "after": 15.364894427,
+  "ledgerBefore": 3.3,
+  "ledgerAfter": 4.65
+ },
+ {
+  "at": "2026-12-12T01:28:44.221Z",
+  "command": "citizens elm",
+  "before": 15.214894427,
+  "after": 15.214894427,
+  "ledgerBefore": 4.65,
+  "ledgerAfter": 4.8
+ },
+ {
+  "at": "2026-12-12T01:30:01.097Z",
+  "command": "inserts",
+  "before": 15.064894427,
+  "after": 14.764894427,
+  "ledgerBefore": 4.8,
+  "ledgerAfter": 5.25
+ },
+ {
+  "at": "2026-12-12T01:30:45.885Z",
+  "command": "places",
+  "before": 14.764894427,
+  "after": 14.614894427,
+  "ledgerBefore": 5.25,
+  "ledgerAfter": 5.4
+ },
+ {
+  "at": "2026-12-12T01:32:46.914Z",
+  "command": "places",
+  "before": 14.464894427,
+  "after": 14.464894427,
+  "ledgerBefore": 5.4,
+  "ledgerAfter": 5.55
+ }
+]

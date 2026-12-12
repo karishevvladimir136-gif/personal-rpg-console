@@ -1,0 +1,101 @@
+{
+ "format": "town-film-1/citizens/1",
+ "note": "One line per citizen, the same in every world (Alder is Alder in sol-week and in sol-hall). Age, build and garment are the session's own lines (TOWN_FILM_1 «Needs the owner» 5: the owner may replace any); the thing in hand is one of the two belongings the citizen holds in the record (TOWN_0's starting items, the same in sol-week c135 and sol-hall: world state `items`). Nothing from any known work. The key ground is magenta, so no garment is pink, purple or magenta. Four lines were changed after the eye check of the first standing figures (their first line kept as `first`): Alder's lamp glass and Juniper's net showed the magenta ground through them, so they hold their other record item (the map, the clock); Birch's arm left a magenta pocket at the hip and Elm's scarf tassels kept the key: the rope is worn across the body, the scarf has plain ends.",
+ "items": "origin/claude/town-5 docs/runs/town-5-worlds/sol-week/world-c135.json.gz and origin/claude/town-2 docs/runs/town-2-worlds/sol-hall/world.json.gz, state.items",
+ "citizens": [
+  {
+   "id": "alder",
+   "name": "Alder",
+   "holds": [
+    "lamp",
+    "map"
+   ],
+   "look": "an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a folded paper map in one hand against the coat",
+   "first": "an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a small brass oil lamp in one hand"
+  },
+  {
+   "id": "birch",
+   "name": "Birch",
+   "holds": [
+    "rope",
+    "cup"
+   ],
+   "look": "a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope worn across the body from one shoulder to the opposite hip, arms hanging close at the sides",
+   "first": "a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope over one shoulder"
+  },
+  {
+   "id": "cedar",
+   "name": "Cedar",
+   "holds": [
+    "kettle",
+    "hat"
+   ],
+   "look": "a middle-aged person, stout, a wide-brimmed brown felt hat and a rust-brown waistcoat, holding a small copper kettle"
+  },
+  {
+   "id": "dune",
+   "name": "Dune",
+   "holds": [
+    "book",
+    "comb"
+   ],
+   "look": "a middle-aged person, medium build, a sand-coloured hooded cloak over a dark tunic, holding a closed brown book against the chest"
+  },
+  {
+   "id": "elm",
+   "name": "Elm",
+   "holds": [
+    "scarf",
+    "flute"
+   ],
+   "look": "a young adult, tall, curly dark hair, a long moss-green knitted scarf with plain ends (no fringe) over a grey jacket, holding a wooden flute",
+   "first": "a young adult, tall, curly dark hair, a long moss-green knitted scarf over a grey jacket, holding a wooden flute"
+  },
+  {
+   "id": "fern",
+   "name": "Fern",
+   "holds": [
+    "basket",
+    "candle"
+   ],
+   "look": "an older person, short and sturdy, white hair in a bun, a dark red wool shawl over a brown dress, carrying a wicker basket on one arm"
+  },
+  {
+   "id": "gale",
+   "name": "Gale",
+   "holds": [
+    "key",
+    "bell"
+   ],
+   "look": "a young adult, wiry, short black hair, a slate-blue oilskin jacket, holding a small brass hand bell"
+  },
+  {
+   "id": "heath",
+   "name": "Heath",
+   "holds": [
+    "quilt",
+    "jar"
+   ],
+   "look": "a middle-aged person, broad-shouldered, reddish beard, a heather-brown wool waistcoat over a white shirt, carrying a folded patchwork quilt"
+  },
+  {
+   "id": "iris",
+   "name": "Iris",
+   "holds": [
+    "brush",
+    "spoon"
+   ],
+   "look": "a young adult, slender, long chestnut hair, an ochre-yellow apron over a cream shirt, holding a paintbrush"
+  },
+  {
+   "id": "juniper",
+   "name": "Juniper",
+   "holds": [
+    "net",
+    "clock"
+   ],
+   "look": "an older person, compact build, a grey cap, a dark navy fisherman's sweater, holding a small brass clock in both hands in front of the chest",
+   "first": "an older person, compact build, a grey cap, a dark navy fisherman's sweater, carrying a rolled-up fishing net"
+  }
+ ]
+}

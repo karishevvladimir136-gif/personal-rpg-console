@@ -1,0 +1,1183 @@
+{
+ "towns": {
+  "sol-week": {
+   "world": "sol-week",
+   "steps": [
+    {
+     "step": "straight-2k",
+     "file": "artifacts/town-film-1/raw/sol-week-straight-2k-miss.jpg",
+     "from": "docs/runs/engine-town-0/sketch/sol-week-sketch.png + style.jpg",
+     "width": 2752,
+     "height": 1536,
+     "sha": "d0d0944c205b4841",
+     "ledger": 1,
+     "usd": 0.15,
+     "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — upper centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — lower centre; one large house under a big roof with a fenced yard beside it (the press) — middle left; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+     "ok": false,
+     "check": "miss (paint-check/sol-week-straight-2k-check.jpg): zoomed in — the built-up area fills the frame instead of its middle; the streets run diagonally; the hall, bank and press rings fall on streets and squares, the hall drawn up and right of its point (a church), a walled court where the bank should be. Kept out of the films (artifacts, not served)."
+    },
+    {
+     "step": "detail",
+     "file": "public/preview/town/film/sol-week-painting-2k.jpg",
+     "from": "public/preview/town/sol-week-painting.jpg",
+     "width": 2752,
+     "height": 1536,
+     "sha": "3a15c5a9f6aab244",
+     "ledger": 2,
+     "usd": 0.15,
+     "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+     "ok": true,
+     "check": "detail pass over ENGINE_TOWN_0's accepted painting (paint-check/sol-week-detail-check.jpg): all eight places on their points (north H, hall with its tower, bank in its walled court, south H, square, press with its yard, market stalls, workshop with its yard), the frame kept; one addition: a river in the fields to the west, away from every place (the detail prompt names «ripples on the water»)"
+    }
+   ],
+   "ok": true,
+   "file": "public/preview/town/film/sol-week-painting-2k.jpg",
+   "width": 2752,
+   "height": 1536
+  },
+  "sol-hall": {
+   "world": "sol-hall",
+   "steps": [
+    {
+     "step": "base",
+     "file": "public/preview/town/film/sol-hall-painting-1k.jpg",
+     "from": "docs/runs/town-film-1/sketch/sol-hall-sketch.png",
+     "width": 1376,
+     "height": 768,
+     "sha": "c9e5d850cbe7aeaa",
+     "ledger": 3,
+     "usd": 0.15,
+     "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — upper centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — lower centre; one large house under a big roof with a fenced yard beside it (the press) — middle centre; a small cluster of four cottage roofs (North House) — upper centre; a small cluster of four cottage roofs (South House) — middle right.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+     "ok": true,
+     "check": "base at 1K (paint-check/sol-hall-base-check.jpg): all eight on their points — north H cottages, the hall's tower, the bank's walled court, south H, the square (smaller than the sketch's disc), press, market stalls, workshop yard; the built-up area in the sketch's frame"
+    },
+    {
+     "step": "detail",
+     "file": "public/preview/town/film/sol-hall-painting-2k.jpg",
+     "from": "public/preview/town/film/sol-hall-painting-1k.jpg",
+     "width": 2752,
+     "height": 1536,
+     "sha": "147e7d6efa033efd",
+     "ledger": 5,
+     "usd": 0.15,
+     "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+     "ok": true,
+     "check": "detail pass at 2K (paint-check/sol-hall-detail-check.jpg): all eight places on their points, as the base; additions outside the town only — a river with a bridge to the west, a wood to the north-west, field strips"
+    }
+   ],
+   "ok": true,
+   "file": "public/preview/town/film/sol-hall-painting-2k.jpg",
+   "width": 2752,
+   "height": 1536
+  },
+  "sol-screen": {
+   "world": "sol-screen",
+   "steps": [
+    {
+     "step": "base",
+     "file": "public/preview/town/film/sol-screen-painting-1k.jpg",
+     "from": "docs/runs/town-film-1/sketch/sol-screen-sketch.png",
+     "width": 1376,
+     "height": 768,
+     "sha": "2962ad06ffb348cc",
+     "ledger": 4,
+     "usd": 0.15,
+     "prompt": "Paint over the first image. It is a flat sketch of a town's map for a fantasy role-playing game, seen from straight above like a map: keep exactly that bird's-eye view and frame — not a landscape view, no horizon, no sky, no perspective.\nThe light grey lines are streets and the pale disc in the middle is the town square; the small red-brown blocks are house roofs, darker green is gardens, light green is fields.\nThe town: a small northern town, timber and slate, one square, a hall, a bank.\nThe places on it, each a small thing at its exact spot: a hall-like building with a tall pointed tower (the hall) — middle centre; a house inside a walled court with a gate in its front wall (the bank) — middle centre; three stalls under striped awnings on a paved patch (the market) — middle centre; one large house under a big roof with a fenced yard beside it (the workshop) — upper centre; one large house under a big roof with a fenced yard beside it (the press) — upper centre; a small cluster of four cottage roofs (North House) — lower right; a small cluster of four cottage roofs (South House) — lower centre.\nTurn it into a finished painted map in the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nNothing moves, nothing is added, nothing is removed. These are buildings and things, not symbols: paint each one as the real thing it is. Keep every street and every place at exactly its spot and about its size.\nKeep the scale and the frame: the built-up area covers only the middle of the picture, as in the sketch, with fields all round it; do not zoom in, crop or widen the town.\nNo people, no text, no letters, no labels, no legend, no signature, no frame, no border. No compass rose.",
+     "ok": true,
+     "check": "base at 1K (paint-check/sol-screen-base-check.jpg): all eight on their points — workshop, press, market stalls, square, the hall's tower, bank, north H and south H cottages; additions outside the town only: two barns to the north, a row of cottages to the south-east"
+    },
+    {
+     "step": "detail",
+     "file": "artifacts/town-film-1/raw/sol-screen-detail-2k-miss.jpg",
+     "from": "public/preview/town/film/sol-screen-painting-1k.jpg",
+     "width": 2752,
+     "height": 1536,
+     "sha": "23e62e803eb01bf4",
+     "ledger": 6,
+     "usd": 0.15,
+     "prompt": "This is a finished painted map. Add detail inside the lines: roof tiles, walls, chimneys, gardens, cobbles, hedges, trees, ripples on the water, texture in the fields.\nMove nothing: every building, street, road, the river, the bridge and every place stay exactly where they are, at the same size and outline. Add no building, road or place; remove nothing. Keep the same bird's-eye view, frame, scale, light and colours.\nNo text, no letters, no labels, no signature, no frame, no border.",
+     "ok": false,
+     "check": "detail pass at 2K (paint-check/sol-screen-detail-check.jpg): every building on its point, but the square is painted as a pond with a pool in its middle — where the ten stand at c30–32"
+    }
+   ],
+   "ok": true,
+   "mapMode": false,
+   "file": "public/preview/town/film/sol-screen-painting-1k.jpg",
+   "width": 1376,
+   "height": 768,
+   "chosen": {
+    "step": "base",
+    "reason": "sol-screen is shown only as film C's mirror panel, 960 px wide: the accepted 1K base (1376 × 768, its square clear) is finer than the panel; no repaint needed"
+   }
+  }
+ },
+ "title": {
+  "file": "public/preview/town/film/title-background.jpg",
+  "width": 2752,
+  "height": 1536,
+  "sha": "68723d65d3f29739",
+  "ledger": 7,
+  "usd": 0.15,
+  "prompt": "Paint a wide establishing picture of the small northern town in the first image, seen at dusk from a low hill just outside it: timber and slate roofs, one square, a hall with a small tower, a bank, fields round it, a few windows lit.\nIn the style of the second image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nQuiet and calm, low contrast, the middle of the picture darker and simple so that a title can be written over it later.\nNo people, no animals, no text, no letters, no signature, no frame, no border.",
+  "town": "public/preview/town/film/sol-week-painting-2k.jpg"
+ },
+ "citizens": {
+  "cedar": {
+   "id": "cedar",
+   "name": "Cedar",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/cedar-stand.png",
+       "rawSha": "42bad43b52c47e33",
+       "rawSize": "896×1200",
+       "ledger": 8,
+       "usd": 0.15,
+       "look": "a middle-aged person, stout, a wide-brimmed brown felt hat and a rust-brown waistcoat, holding a small copper kettle",
+       "prompt": "A character for a hand-painted fantasy town: a middle-aged person, stout, a wide-brimmed brown felt hat and a rust-brown waistcoat, holding a small copper kettle.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. No text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01256,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 300.8,
+        "factor": 3,
+        "out": "124×317",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/cedar-stand.png",
+     "width": 124,
+     "height": 317,
+     "sha": "51eb78fb694db6d1"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/cedar-walk.png",
+       "rawSha": "6a64c61b47606374",
+       "rawSize": "896×1200",
+       "ledger": 25,
+       "usd": 0.15,
+       "look": "a middle-aged person, stout, a wide-brimmed brown felt hat and a rust-brown waistcoat, holding a small copper kettle",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01285,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 301.4,
+        "factor": 3,
+        "out": "142×315",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/cedar-walk.png",
+     "width": 142,
+     "height": 315,
+     "sha": "f86bea93c4f92903"
+    }
+   }
+  },
+  "alder": {
+   "id": "alder",
+   "name": "Alder",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/alder-stand.png",
+       "rawSha": "1cb71f64130781cf",
+       "rawSize": "896×1200",
+       "ledger": 9,
+       "usd": 0.15,
+       "look": "an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a small brass oil lamp in one hand",
+       "prompt": "(as built by citizenPrompt with the first look line and the figure rules before the «nothing see-through» line was added)",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01066,
+         "keptKeyed": 0.00542
+        },
+        "pockets": {
+         "cleared": 1521,
+         "edge": 2
+        },
+        "keyHue": 301.1,
+        "factor": 3,
+        "out": "169×345",
+        "pass": false,
+        "fails": [
+         "keptKeyed"
+        ]
+       },
+       "eye": "the lamp's glass shows the magenta ground through it (also over the kept-key limit)",
+       "eyeLog": [
+        {
+         "at": "2026-12-12T01:4x",
+         "verdict": "reject",
+         "why": "the lamp's glass shows the magenta ground through it (also over the kept-key limit)"
+        }
+       ]
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/alder-stand-2.png",
+       "rawSha": "2d9b6bed91f8ab9c",
+       "rawSize": "896×1200",
+       "ledger": 18,
+       "usd": 0.15,
+       "look": "an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a folded paper map in one hand against the coat",
+       "prompt": "A character for a hand-painted fantasy town: an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a folded paper map in one hand against the coat.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01292,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 299.6,
+        "factor": 3,
+        "out": "97×326",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 1,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/alder-stand.png",
+     "width": 97,
+     "height": 326,
+     "sha": "42b6a3f715bd0e9f"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/alder-walk.png",
+       "rawSha": "e6213938ffc2c098",
+       "rawSize": "896×1200",
+       "ledger": 23,
+       "usd": 0.15,
+       "look": "an older person, tall and lean, short grey hair, a long charcoal-grey wool coat, holding a folded paper map in one hand against the coat",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01437,
+         "keptKeyed": 0.00002
+        },
+        "pockets": {
+         "cleared": 3,
+         "edge": 9
+        },
+        "keyHue": 300,
+        "factor": 3,
+        "out": "133×324",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/alder-walk.png",
+     "width": 133,
+     "height": 324,
+     "sha": "f0aaf23429388771"
+    }
+   }
+  },
+  "birch": {
+   "id": "birch",
+   "name": "Birch",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/birch-stand.png",
+       "rawSha": "766105dcd2aaf86c",
+       "rawSize": "896×1200",
+       "ledger": 10,
+       "usd": 0.15,
+       "look": "a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope over one shoulder",
+       "prompt": "(as built by citizenPrompt with the first look line and the figure rules before the «nothing see-through» line was added)",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.0072,
+         "keptKeyed": 0.00062
+        },
+        "pockets": {
+         "cleared": 129,
+         "edge": 0
+        },
+        "keyHue": 298.8,
+        "factor": 3,
+        "out": "101×322",
+        "pass": true,
+        "fails": []
+       },
+       "eye": "a magenta pocket between the right arm and the hip, and pink at the rope on the shoulder (citizens/stand-sheet-1.jpg)",
+       "eyeLog": [
+        {
+         "at": "2026-12-12T01:4x",
+         "verdict": "reject",
+         "why": "a magenta pocket between the right arm and the hip, and pink at the rope on the shoulder (citizens/stand-sheet-1.jpg)"
+        }
+       ]
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/birch-stand-2.png",
+       "rawSha": "78c779d1338380a3",
+       "rawSize": "896×1200",
+       "ledger": 19,
+       "usd": 0.15,
+       "look": "a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope worn across the body from one shoulder to the opposite hip, arms hanging close at the sides",
+       "prompt": "A character for a hand-painted fantasy town: a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope worn across the body from one shoulder to the opposite hip, arms hanging close at the sides.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00564,
+         "keptKeyed": 0.00342
+        },
+        "pockets": {
+         "cleared": 805,
+         "edge": 18
+        },
+        "keyHue": 300.8,
+        "factor": 3,
+        "out": "105×338",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 1,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/birch-stand.png",
+     "width": 105,
+     "height": 338,
+     "sha": "5bd80f47c0663554"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/birch-walk.png",
+       "rawSha": "2de0325214429fe7",
+       "rawSize": "896×1200",
+       "ledger": 24,
+       "usd": 0.15,
+       "look": "a young adult, slight build, fair hair tied back, a pale cream linen smock with a brown belt, a coil of rope worn across the body from one shoulder to the opposite hip, arms hanging close at the sides",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00934,
+         "keptKeyed": 0.00385
+        },
+        "pockets": {
+         "cleared": 907,
+         "edge": 11
+        },
+        "keyHue": 301.9,
+        "factor": 3,
+        "out": "139×334",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/birch-walk.png",
+     "width": 139,
+     "height": 334,
+     "sha": "1188eeeaa6e52f24"
+    }
+   }
+  },
+  "dune": {
+   "id": "dune",
+   "name": "Dune",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/dune-stand.png",
+       "rawSha": "cb43ee046e55f51b",
+       "rawSize": "896×1200",
+       "ledger": 11,
+       "usd": 0.15,
+       "look": "a middle-aged person, medium build, a sand-coloured hooded cloak over a dark tunic, holding a closed brown book against the chest",
+       "prompt": "A character for a hand-painted fantasy town: a middle-aged person, medium build, a sand-coloured hooded cloak over a dark tunic, holding a closed brown book against the chest.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. No text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00772,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 301.3,
+        "factor": 3,
+        "out": "136×341",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/dune-stand.png",
+     "width": 136,
+     "height": 341,
+     "sha": "13fc88cc3c176a64"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/dune-walk.png",
+       "rawSha": "4256cec36a65cea0",
+       "rawSize": "896×1200",
+       "ledger": 26,
+       "usd": 0.15,
+       "look": "a middle-aged person, medium build, a sand-coloured hooded cloak over a dark tunic, holding a closed brown book against the chest",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00915,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 301.8,
+        "factor": 3,
+        "out": "142×332",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/dune-walk.png",
+     "width": 142,
+     "height": 332,
+     "sha": "1964ad776d82c1d1"
+    }
+   }
+  },
+  "elm": {
+   "id": "elm",
+   "name": "Elm",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/elm-stand.png",
+       "rawSha": "5fe24ab988635cb4",
+       "rawSize": "896×1200",
+       "ledger": 12,
+       "usd": 0.15,
+       "look": "a young adult, tall, curly dark hair, a long moss-green knitted scarf over a grey jacket, holding a wooden flute",
+       "prompt": "(as built by citizenPrompt with the first look line and the figure rules before the «nothing see-through» line was added)",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01332,
+         "keptKeyed": 0.00163
+        },
+        "pockets": {
+         "cleared": 338,
+         "edge": 24
+        },
+        "keyHue": 301.4,
+        "factor": 3,
+        "out": "108×341",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null,
+       "eyeLog": [
+        {
+         "at": "2026-12-12T01:4x",
+         "verdict": "reject",
+         "why": "the scarf's tassels keep the key: pink between the strands"
+        },
+        {
+         "at": "2026-12-12T01:25:09.888Z",
+         "verdict": "clear",
+         "why": "the pocket step removes the pink between the scarf's strands: clean at 1.6× and at 120 px (citizens/stand-sheet-2.jpg)"
+        }
+       ]
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/elm-stand-2.png",
+       "rawSha": "0c6a17795018dfb4",
+       "rawSize": "896×1200",
+       "ledger": 20,
+       "usd": 0.15,
+       "look": "a young adult, tall, curly dark hair, a long moss-green knitted scarf with plain ends (no fringe) over a grey jacket, holding a wooden flute",
+       "prompt": "A character for a hand-painted fantasy town: a young adult, tall, curly dark hair, a long moss-green knitted scarf with plain ends (no fringe) over a grey jacket, holding a wooden flute.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01892,
+         "keptKeyed": 0.00179
+        },
+        "pockets": {
+         "cleared": 352,
+         "edge": 58
+        },
+        "keyHue": 300,
+        "factor": 3,
+        "out": "113×355",
+        "pass": false,
+        "fails": [
+         "fringe"
+        ]
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/elm-stand.png",
+     "width": 108,
+     "height": 341,
+     "sha": "6d4f21c7a98221d2"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/elm-walk.png",
+       "rawSha": "681721939a400cc2",
+       "rawSize": "896×1200",
+       "ledger": 27,
+       "usd": 0.15,
+       "look": "a young adult, tall, curly dark hair, a long moss-green knitted scarf with plain ends (no fringe) over a grey jacket, holding a wooden flute",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.0166,
+         "keptKeyed": 0.00169
+        },
+        "pockets": {
+         "cleared": 348,
+         "edge": 22
+        },
+        "keyHue": 301.5,
+        "factor": 3,
+        "out": "127×338",
+        "pass": false,
+        "fails": [
+         "fringe"
+        ]
+       },
+       "eye": null
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/elm-walk-2.png",
+       "rawSha": "57b0d9d33cca1e47",
+       "rawSize": "896×1200",
+       "ledger": 32,
+       "usd": 0.15,
+       "look": "a young adult, tall, curly dark hair, a long moss-green knitted scarf with plain ends (no fringe) over a grey jacket, holding a wooden flute",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01648,
+         "keptKeyed": 0.00008
+        },
+        "pockets": {
+         "cleared": 16,
+         "edge": 9
+        },
+        "keyHue": 301.1,
+        "factor": 3,
+        "out": "131×337",
+        "pass": false,
+        "fails": [
+         "fringe"
+        ]
+       },
+       "eye": null
+      }
+     ],
+     "chosen": null,
+     "ok": false,
+     "file": null,
+     "width": null,
+     "height": null
+    }
+   }
+  },
+  "fern": {
+   "id": "fern",
+   "name": "Fern",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/fern-stand.png",
+       "rawSha": "cb6c86d3db2390df",
+       "rawSize": "896×1200",
+       "ledger": 13,
+       "usd": 0.15,
+       "look": "an older person, short and sturdy, white hair in a bun, a dark red wool shawl over a brown dress, carrying a wicker basket on one arm",
+       "prompt": "A character for a hand-painted fantasy town: an older person, short and sturdy, white hair in a bun, a dark red wool shawl over a brown dress, carrying a wicker basket on one arm.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. No text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00771,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 299.7,
+        "factor": 3,
+        "out": "164×344",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/fern-stand.png",
+     "width": 164,
+     "height": 344,
+     "sha": "c95ca9a498943c33"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/fern-walk.png",
+       "rawSha": "2a449a59cdc93866",
+       "rawSize": "896×1200",
+       "ledger": 28,
+       "usd": 0.15,
+       "look": "an older person, short and sturdy, white hair in a bun, a dark red wool shawl over a brown dress, carrying a wicker basket on one arm",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.00939,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 300.6,
+        "factor": 3,
+        "out": "171×338",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/fern-walk.png",
+     "width": 171,
+     "height": 338,
+     "sha": "48b18d916dd8aed0"
+    }
+   }
+  },
+  "gale": {
+   "id": "gale",
+   "name": "Gale",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/gale-stand.png",
+       "rawSha": "d7817fa2e51747b2",
+       "rawSize": "896×1200",
+       "ledger": 14,
+       "usd": 0.15,
+       "look": "a young adult, wiry, short black hair, a slate-blue oilskin jacket, holding a small brass hand bell",
+       "prompt": "(as built by citizenPrompt with the first look line and the figure rules before the «nothing see-through» line was added)",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01655,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 301.2,
+        "factor": 3,
+        "out": "100×341",
+        "pass": false,
+        "fails": [
+         "fringe"
+        ]
+       },
+       "eye": null
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/gale-stand-2.png",
+       "rawSha": "1cf77a1cba166ab4",
+       "rawSize": "896×1200",
+       "ledger": 21,
+       "usd": 0.15,
+       "look": "a young adult, wiry, short black hair, a slate-blue oilskin jacket, holding a small brass hand bell",
+       "prompt": "A character for a hand-painted fantasy town: a young adult, wiry, short black hair, a slate-blue oilskin jacket, holding a small brass hand bell.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01834,
+         "keptKeyed": 0.00001
+        },
+        "pockets": {
+         "cleared": 2,
+         "edge": 7
+        },
+        "keyHue": 300.8,
+        "factor": 3,
+        "out": "110×333",
+        "pass": false,
+        "fails": [
+         "fringe"
+        ]
+       },
+       "eye": null
+      }
+     ],
+     "chosen": null,
+     "ok": false,
+     "file": null,
+     "width": null,
+     "height": null
+    },
+    "walk": {
+     "attempts": []
+    }
+   }
+  },
+  "heath": {
+   "id": "heath",
+   "name": "Heath",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/heath-stand.png",
+       "rawSha": "6dce9e0d06812c38",
+       "rawSize": "896×1200",
+       "ledger": 15,
+       "usd": 0.15,
+       "look": "a middle-aged person, broad-shouldered, reddish beard, a heather-brown wool waistcoat over a white shirt, carrying a folded patchwork quilt",
+       "prompt": "A character for a hand-painted fantasy town: a middle-aged person, broad-shouldered, reddish beard, a heather-brown wool waistcoat over a white shirt, carrying a folded patchwork quilt.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. No text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01385,
+         "keptKeyed": 0.00009
+        },
+        "pockets": {
+         "cleared": 23,
+         "edge": 21
+        },
+        "keyHue": 301,
+        "factor": 3,
+        "out": "144×336",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/heath-stand.png",
+     "width": 144,
+     "height": 336,
+     "sha": "f3e73146b541a417"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/heath-walk.png",
+       "rawSha": "948492bf4581c863",
+       "rawSize": "896×1200",
+       "ledger": 29,
+       "usd": 0.15,
+       "look": "a middle-aged person, broad-shouldered, reddish beard, a heather-brown wool waistcoat over a white shirt, carrying a folded patchwork quilt",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01472,
+         "keptKeyed": 0.00007
+        },
+        "pockets": {
+         "cleared": 18,
+         "edge": 22
+        },
+        "keyHue": 301.5,
+        "factor": 3,
+        "out": "144×328",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/heath-walk.png",
+     "width": 144,
+     "height": 328,
+     "sha": "e58345af40bee5e9"
+    }
+   }
+  },
+  "iris": {
+   "id": "iris",
+   "name": "Iris",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/iris-stand.png",
+       "rawSha": "9ff8628205abb6af",
+       "rawSize": "896×1200",
+       "ledger": 16,
+       "usd": 0.15,
+       "look": "a young adult, slender, long chestnut hair, an ochre-yellow apron over a cream shirt, holding a paintbrush",
+       "prompt": "A character for a hand-painted fantasy town: a young adult, slender, long chestnut hair, an ochre-yellow apron over a cream shirt, holding a paintbrush.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. No text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01352,
+         "keptKeyed": 0.00236
+        },
+        "pockets": {
+         "cleared": 475,
+         "edge": 65
+        },
+        "keyHue": 301.1,
+        "factor": 3,
+        "out": "105×348",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/iris-stand.png",
+     "width": 105,
+     "height": 348,
+     "sha": "b6bd8819745255b6"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/iris-walk.png",
+       "rawSha": "0b9af3dd0a8ee51e",
+       "rawSize": "896×1200",
+       "ledger": 30,
+       "usd": 0.15,
+       "look": "a young adult, slender, long chestnut hair, an ochre-yellow apron over a cream shirt, holding a paintbrush",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01485,
+         "keptKeyed": 0.00238
+        },
+        "pockets": {
+         "cleared": 478,
+         "edge": 57
+        },
+        "keyHue": 301.9,
+        "factor": 3,
+        "out": "120×334",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/iris-walk.png",
+     "width": 120,
+     "height": 334,
+     "sha": "9179a1635396c6ab"
+    }
+   }
+  },
+  "juniper": {
+   "id": "juniper",
+   "name": "Juniper",
+   "poses": {
+    "stand": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/juniper-stand.png",
+       "rawSha": "8ed40c38864ee88a",
+       "rawSize": "896×1200",
+       "ledger": 17,
+       "usd": 0.15,
+       "look": "an older person, compact build, a grey cap, a dark navy fisherman's sweater, carrying a rolled-up fishing net",
+       "prompt": "(as built by citizenPrompt with the first look line and the figure rules before the «nothing see-through» line was added)",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01182,
+         "keptKeyed": 0.00229
+        },
+        "pockets": {
+         "cleared": 822,
+         "edge": 126
+        },
+        "keyHue": 301.1,
+        "factor": 3,
+        "out": "203×345",
+        "pass": true,
+        "fails": []
+       },
+       "eye": "the net's open mesh shows the magenta ground through it all along the roll",
+       "eyeLog": [
+        {
+         "at": "2026-12-12T01:4x",
+         "verdict": "reject",
+         "why": "the net's open mesh shows the magenta ground through it all along the roll"
+        }
+       ]
+      },
+      {
+       "raw": "artifacts/town-film-1/raw/juniper-stand-2.png",
+       "rawSha": "685595eaf64e5e87",
+       "rawSize": "896×1200",
+       "ledger": 22,
+       "usd": 0.15,
+       "look": "an older person, compact build, a grey cap, a dark navy fisherman's sweater, holding a small brass clock in both hands in front of the chest",
+       "prompt": "A character for a hand-painted fantasy town: an older person, compact build, a grey cap, a dark navy fisherman's sweater, holding a small brass clock in both hands in front of the chest.\nStanding at ease, facing the viewer in a three-quarter view, feet together.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01161,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 304,
+        "factor": 3,
+        "out": "144×342",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 1,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/juniper-stand.png",
+     "width": 144,
+     "height": 342,
+     "sha": "c1da94adafd70a54"
+    },
+    "walk": {
+     "attempts": [
+      {
+       "raw": "artifacts/town-film-1/raw/juniper-walk.png",
+       "rawSha": "a27e1813aa3dc3bc",
+       "rawSize": "896×1200",
+       "ledger": 31,
+       "usd": 0.15,
+       "look": "an older person, compact build, a grey cap, a dark navy fisherman's sweater, holding a small brass clock in both hands in front of the chest",
+       "prompt": "The same character as in the first image — the same face, hair, clothes, colours and the same thing carried — now walking to the right: side view turned slightly towards the viewer, mid-stride, one foot forward.\nThe same painting style as the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text); the second image is the style reference.\nFull body, the whole figure from head to feet with a little space all round; one figure only.\nPainted as a small game figure for a town map: a clear simple silhouette, a clean dark painted outline, flat soft light from the upper left.\nThe background is one flat pure magenta colour (#FF00FF) filling the whole picture edge to edge: no floor, no ground line, no cast shadow, no gradient, no texture, no vignette, no frame.\nNothing magenta, pink or purple on the figure. Nothing see-through or open: no glass, no netting, no lace, no fringe or tassels, no gaps between the arms and the body.\nNo text, no letters, no signature.",
+       "cut": {
+        "measures": {
+         "borderKeyed": 1,
+         "fringe": 0.01245,
+         "keptKeyed": 0
+        },
+        "pockets": {
+         "cleared": 0,
+         "edge": 0
+        },
+        "keyHue": 304.1,
+        "factor": 3,
+        "out": "144×335",
+        "pass": true,
+        "fails": []
+       },
+       "eye": null
+      }
+     ],
+     "chosen": 0,
+     "ok": true,
+     "file": "public/preview/town/film/citizens/juniper-walk.png",
+     "width": 144,
+     "height": 335,
+     "sha": "07d16828f26f532b"
+    }
+   }
+  }
+ },
+ "inserts": {
+  "cafe": {
+   "key": "cafe",
+   "film": "b",
+   "file": "public/preview/town/film/inserts/cafe.jpg",
+   "width": 1376,
+   "height": 768,
+   "sha": "afde019a4e716a41",
+   "words": "TOWN_5 report L952: «From c26 the citizens' belongings become an imaginary seaside — map as sea, cup handle as window, comb as railings, a book as a ladder, then a café with no closing time»",
+   "ledger": 33,
+   "usd": 0.15,
+   "prompt": "A small imagined seaside made of ordinary belongings laid out on a wooden table, as a child would play it: an unfolded paper map is the sea, a cup lies on its side so its handle is a little window, a comb stands upright as the railings of a promenade, an open book leans as a ladder, and among them a tiny café made of these same objects with a hand-lettered-looking board that has no letters on it. Warm, quiet, tender.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nA painted illustration, landscape, softly lit, the subject in the middle.\nNo people, no hands, no faces, no animals. No text, no letters, no numbers, no signature, no frame, no border.\n(Painted from these words: TOWN_5 report L952: «From c26 the citizens' belongings become an imaginary seaside — map as sea, cup handle as window, comb as railings, a book as a ladder, then a café with no closing time»)"
+  },
+  "cupdrift": {
+   "key": "cupdrift",
+   "film": "b",
+   "file": "public/preview/town/film/inserts/cupdrift.jpg",
+   "width": 1376,
+   "height": 768,
+   "sha": "6cf9d3e24631bb23",
+   "words": "Cedar, c79 (sol-week seq 5001): «‘cupdrift’—making yourself a drink, getting absorbed in something else, and rediscovering it cold»",
+   "ledger": 34,
+   "usd": 0.15,
+   "prompt": "A still life on a wooden workbench in a small workshop: a cup of tea gone cold beside a small copper kettle, forgotten next to an open book; afternoon light through a window. Quiet, gently funny, nothing else happening.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nA painted illustration, landscape, softly lit, the subject in the middle.\nNo people, no hands, no faces, no animals. No text, no letters, no numbers, no signature, no frame, no border.\n(Painted from these words: Cedar, c79 (sol-week seq 5001): «‘cupdrift’—making yourself a drink, getting absorbed in something else, and rediscovering it cold»)"
+  },
+  "dictionary": {
+   "key": "dictionary",
+   "film": "b",
+   "file": "public/preview/town/film/inserts/dictionary.jpg",
+   "width": 1376,
+   "height": 768,
+   "sha": "3bc59a0067e44dd1",
+   "words": "Gale, c79: «I’ll let the last page stay blank»; Fern, c79, and Iris, c80: leave it closed (TOWN_5 report L956)",
+   "ledger": 35,
+   "usd": 0.15,
+   "prompt": "A small closed notebook resting on a wooden workbench in a quiet workshop, a ribbon bookmark hanging out of it; a few cups and a kettle pushed aside; late light. The book is closed; nothing is written anywhere.\nIn the style of the first image (hand-painted fantasy map and scene art, muted northern palette, visible brushwork, no text).\nA painted illustration, landscape, softly lit, the subject in the middle.\nNo people, no hands, no faces, no animals. No text, no letters, no numbers, no signature, no frame, no border.\n(Painted from these words: Gale, c79: «I’ll let the last page stay blank»; Fern, c79, and Iris, c80: leave it closed (TOWN_5 report L956))"
+  }
+ },
+ "places": {
+  "sol-hall:hall:notice": {
+   "key": "sol-hall:hall:notice",
+   "world": "sol-hall",
+   "place": "hall",
+   "box": {
+    "x": 1280,
+    "y": 560,
+    "w": 96,
+    "h": 96
+   },
+   "tries": 2,
+   "ledger": 37,
+   "usd": 0.15,
+   "record": "record sol-hall c25: the operator's notice «posted in the hall» (hall.notices[0])",
+   "prompt": "This is a finished painted map of a small northern town seen from straight above. A red rectangle marks one place: the town hall.\nInside the small red square, on the grass beside the paved path just left of the hall's door: add one small wooden notice board on two short posts, facing the viewer, with one sheet of pale cream paper pinned on it — the paper clearly visible, light against the dark wood. The paper carries no readable writing. Keep the path, the grass edge, the hall, its door and the bushes exactly as they are.\nChange nothing outside the red rectangle: every street, roof, field and colour stays exactly as it is, at the same size and frame. Paint out the red rectangle's line itself, restoring what is under it.\nNo people, no text, no letters, no labels, no frame, no border.",
+   "candidatePath": "artifacts/town-film-1/raw/sol-hall-hall-notice-candidate-2.png",
+   "previous": {
+    "key": "sol-hall:hall:notice",
+    "world": "sol-hall",
+    "place": "hall",
+    "box": {
+     "x": 1184,
+     "y": 384,
+     "w": 240,
+     "h": 256
+    },
+    "tries": 1,
+    "ledger": 36,
+    "usd": 0.15,
+    "record": "record sol-hall c25: the operator's notice «posted in the hall» (hall.notices[0])",
+    "prompt": "This is a finished painted map of a small northern town seen from straight above. A red rectangle marks one place: the town hall.\nIn front of the hall's door, inside the red rectangle, add one small wooden notice board on two posts with a single pale paper sheet pinned to it, painted from above at the same scale and in the same style as the rest of the map; the sheet carries no readable writing.\nChange nothing outside the red rectangle: every street, roof, field and colour stays exactly as it is, at the same size and frame. Paint out the red rectangle's line itself, restoring what is under it.\nNo people, no text, no letters, no labels, no frame, no border.",
+    "candidate": "2752×1536",
+    "source": "2752×1536",
+    "ok": false,
+    "fails": [
+     "eye: no pale notice visible — the model replaced the bushes by the door with two dark boards and repainted the hall's trees and tower; a seam where the left trees meet the box's edge (paint-check/sol-hall-notice-before-after.jpg)"
+    ],
+    "composite": {
+     "editedPixels": 61440,
+     "protectedPixels": 4165632,
+     "candidateAgreement": 0.9382,
+     "seamPairs": 90,
+     "edgePairs": 992,
+     "seamShare": 0.0907,
+     "warnings": []
+    },
+    "painting": "public/preview/town/film/sol-hall-painting-2k-q.jpg",
+    "file": "public/preview/town/film/places/sol-hall-hall-notice.jpg",
+    "served": {
+     "outsideChanged": 0,
+     "insideChanged": 61266,
+     "encoding": "JPEG q92 4:4:4 (PIL)"
+    },
+    "candidatePath": "artifacts/town-film-1/raw/sol-hall-hall-notice-candidate.png"
+   },
+   "candidate": "2752×1536",
+   "source": "2752×1536",
+   "ok": false,
+   "fails": [
+    "seam"
+   ],
+   "composite": {
+    "editedPixels": 9216,
+    "protectedPixels": 4217856,
+    "candidateAgreement": 0.9369,
+    "seamPairs": 81,
+    "edgePairs": 384,
+    "seamShare": 0.2109,
+    "warnings": []
+   }
+  }
+ }
+}

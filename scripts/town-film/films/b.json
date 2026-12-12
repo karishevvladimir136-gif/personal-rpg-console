@@ -32,7 +32,7 @@
    "mode": "painting",
    "from": 5,
    "to": 5,
-   "seconds": 6,
+   "seconds": 5,
    "camera": "place:square",
    "zoom": 1.6,
    "push": true,
@@ -49,6 +49,26 @@
    ]
   },
   {
+   "id": "b2b-cafe",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 27,
+   "to": 27,
+   "seconds": 4.5,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "insert",
+     "image": "/preview/town/film/inserts/cafe.jpg",
+     "label": "painted from their words",
+     "text": "Day 2 (c26–30): «the citizens' belongings become an imaginary seaside — map as sea, cup handle as window, comb as railings, a book as a ladder, then a café with no closing time» — the TOWN_5 report",
+     "source": "docs/runs/town-5-report.md L952 (origin/claude/town-5), verbatim; the picture: public/preview/town/film/inserts/cafe.jpg (Nano Banana Pro, painted from these words)"
+    }
+   ]
+  },
+  {
    "id": "b3-walk",
    "world": "sol-week",
    "mode": "painting",
@@ -57,7 +77,7 @@
    "places": "all",
    "from": 74,
    "to": 76,
-   "seconds": 5,
+   "seconds": 4.5,
    "lead": 0.5,
    "hold": 1,
    "push": true,
@@ -81,7 +101,7 @@
    "places": "all",
    "from": 75,
    "to": 75,
-   "seconds": 9,
+   "seconds": 7.5,
    "lines": [
     4787
    ],
@@ -104,7 +124,7 @@
    "places": "all",
    "from": 76,
    "to": 76,
-   "seconds": 10,
+   "seconds": 8.5,
    "lines": [
     4831,
     4842
@@ -131,7 +151,7 @@
    "places": "all",
    "from": 77,
    "to": 77,
-   "seconds": 9,
+   "seconds": 8.5,
    "lines": [
     4891,
     4897
@@ -150,7 +170,7 @@
    ],
    "cards": [
     {
-     "at": 6.5,
+     "at": 6,
      "kind": "caption",
      "text": "The report calls it an «unofficial dictionary» — Dune's own words, c77.",
      "source": "docs/runs/town-5-report.md L956 «an «unofficial dictionary»»; record sol-week c77 (Dune: «our very unofficial dictionary»)"
@@ -188,7 +208,7 @@
    "places": "all",
    "from": 79,
    "to": 79,
-   "seconds": 11,
+   "seconds": 10.5,
    "lines": [
     5001,
     5007,
@@ -209,10 +229,50 @@
    ],
    "cards": [
     {
-     "at": 8.5,
+     "at": 8,
      "kind": "caption",
      "text": "c79–80: they agree to leave the dictionary closed, not to publish it.",
      "source": "docs/runs/town-5-report.md L956 «that the players agree at c79–80 to leave closed rather than publish»"
+    }
+   ]
+  },
+  {
+   "id": "b8b-cupdrift",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 79,
+   "to": 79,
+   "seconds": 4,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "insert",
+     "image": "/preview/town/film/inserts/cupdrift.jpg",
+     "label": "painted from their words",
+     "text": "Cedar, c79: «… ‘cupdrift’—making yourself a drink, getting absorbed in something else, and rediscovering it cold.»",
+     "source": "record sol-week c79 seq 5001, verbatim; the picture: public/preview/town/film/inserts/cupdrift.jpg (Nano Banana Pro, painted from these words)"
+    }
+   ]
+  },
+  {
+   "id": "b8c-dictionary",
+   "world": "sol-week",
+   "mode": "painting",
+   "from": 79,
+   "to": 79,
+   "seconds": 3.5,
+   "blank": true,
+   "words": "off",
+   "cards": [
+    {
+     "at": 0,
+     "kind": "insert",
+     "image": "/preview/town/film/inserts/dictionary.jpg",
+     "label": "painted from their words",
+     "text": "The dictionary, left closed. Gale, c79: «I’ll let the last page stay blank and sit with you awhile.»",
+     "source": "record sol-week c79 seq 5024, verbatim; docs/runs/town-5-report.md L956 «leave closed rather than publish»; the picture: public/preview/town/film/inserts/dictionary.jpg"
     }
    ]
   },
@@ -222,7 +282,7 @@
    "mode": "painting",
    "from": 79,
    "to": 79,
-   "seconds": 3,
+   "seconds": 2.5,
    "blank": true,
    "words": "off",
    "cards": [
@@ -243,7 +303,7 @@
    "places": "all",
    "from": 93,
    "to": 93,
-   "seconds": 12,
+   "seconds": 11.5,
    "lines": [
     5834,
     5855,
@@ -269,7 +329,7 @@
    "pushSeconds": 2,
    "cards": [
     {
-     "at": 9,
+     "at": 8.5,
      "kind": "caption",
      "text": "c93, North House: the word comes back — from Gale and Alder, who had not coined it.",
      "sub": "Cedar coined «cupdrift» at c79; all ten had played.",
@@ -283,7 +343,7 @@
    "mode": "painting",
    "from": 96,
    "to": 96,
-   "seconds": 8,
+   "seconds": 7.5,
    "blank": true,
    "words": "off",
    "cards": [
@@ -319,7 +379,7 @@
       "Within a cycle: each frame is a cycle's end; the walks between are drawn, not recorded.",
       "What they imagined — a café, a stage, a dictionary — is words: there is nothing to draw."
      ],
-     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol. Town paintings: Nano Banana Pro.",
+     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol. Paintings and figures: Nano Banana Pro; the music version's track: Lyria 3 Pro.",
      "source": "docs/runs/engine-town-0-report.md «What the record cannot show» (origin/claude/play-6), shortened"
     }
    ]

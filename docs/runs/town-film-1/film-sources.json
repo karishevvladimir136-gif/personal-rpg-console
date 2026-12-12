@@ -61,6 +61,18 @@
  },
  {
   "film": "b",
+  "shot": "b8b-cupdrift",
+  "what": "Cedar, c79 (seq 5001)",
+  "source": "record sol-week c79 seq 5001: «‘Quietkeep’ is a good reminder that our dictionary needn't fill every silence. One last offering from my kettle: ‘cupdrift’—making yourself a drink, getting absorbed in something else, and rediscovering it cold.»"
+ },
+ {
+  "film": "b",
+  "shot": "b8c-dictionary",
+  "what": "Gale, c79 (seq 5024)",
+  "source": "record sol-week c79 seq 5024: «Thank you, everyone. I’ve enjoyed our dictionary too. I’ll let the last page stay blank and sit with you awhile.»"
+ },
+ {
+  "film": "b",
   "shot": "b10-again",
   "what": "Cedar, c93 (seq 5834)",
   "source": "record sol-week c93 seq 5834: «Mine was ‘cupdrift.’ A forgotten cold drink feels less like a small failure when someone else laughs and says theirs is cold too. Though I suspect my kettle would prefer we chose another way to find company.»"
@@ -355,6 +367,12 @@
  },
  {
   "film": "b",
+  "shot": "b2b-cafe",
+  "what": "insert: Day 2 (c26–30): «the citizens' belongings become an imaginary seaside — map as s",
+  "source": "docs/runs/town-5-report.md L952 (origin/claude/town-5), verbatim; the picture: public/preview/town/film/inserts/cafe.jpg (Nano Banana Pro, painted from these words)"
+ },
+ {
+  "film": "b",
   "shot": "b3-walk",
   "what": "caption: Day 4. A morning walk to the workshop (c74–76).",
   "source": "docs/runs/town-5-report.md L956 «a morning walk brings all ten to the workshop by c75»; the record: nine by c75, Cedar at c76"
@@ -370,6 +388,18 @@
   "shot": "b8-closed",
   "what": "caption: c79–80: they agree to leave the dictionary closed, not to publish it.",
   "source": "docs/runs/town-5-report.md L956 «that the players agree at c79–80 to leave closed rather than publish»"
+ },
+ {
+  "film": "b",
+  "shot": "b8b-cupdrift",
+  "what": "insert: Cedar, c79: «… ‘cupdrift’—making yourself a drink, getting absorbed in something",
+  "source": "record sol-week c79 seq 5001, verbatim; the picture: public/preview/town/film/inserts/cupdrift.jpg (Nano Banana Pro, painted from these words)"
+ },
+ {
+  "film": "b",
+  "shot": "b8c-dictionary",
+  "what": "insert: The dictionary, left closed. Gale, c79: «I’ll let the last page stay blank and s",
+  "source": "record sol-week c79 seq 5024, verbatim; docs/runs/town-5-report.md L956 «leave closed rather than publish»; the picture: public/preview/town/film/inserts/dictionary.jpg"
  },
  {
   "film": "b",

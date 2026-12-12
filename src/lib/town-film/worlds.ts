@@ -23,8 +23,9 @@ export type FilmManifest = {
   format: "town-film-1/manifest/1";
   /** A painting per world that replaces the default (the 2K repaint, TOWN_2's own); `aspect` = width / height. */
   paintings?: Record<string, { src: string; width: number; height: number; mapMode?: boolean }>;
-  /** The painted cut-outs: per citizen id, the two poses (the walk mirrored by flip), their pixel size, the foot point. */
-  citizens?: Record<string, { stand: string; walk: string; width: number; height: number }>;
+  /** The painted cut-outs: per citizen id, the two poses (the walk mirrored by flip), each pose's pixel size; the foot point
+   * is the picture's bottom middle (the clear margin is trimmed). */
+  citizens?: Record<string, { stand: string; walk: string; width: number; height: number; walkWidth?: number; walkHeight?: number }>;
   /** Place states (protected inserts): the world's painting with one place changed, by key («sol-hall:hall:notice»). */
   places?: Record<string, { src: string; width: number; height: number }>;
   /** Illustrations of the imagined, by key. */

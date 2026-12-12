@@ -29,11 +29,16 @@ if (/:3000(\/|$)/.test(base)) { console.error("port 3000 is the owner's app: ref
 const script = JSON.parse(readFileSync(join("scripts", "town-film", "films", `${name}.json`), "utf8"));
 const total = filmSeconds(script), frames = filmFrames(script, FILM_FPS);
 
+/** Every console error and page error of a render, written beside its output (a frame must not carry an error badge). */
+export const pageErrors = [];
 async function openFilm(browser, t) {
   const page = await browser.newPage({ viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 });
-  page.on("pageerror", (error) => console.error("page error:", error.message));
+  page.on("pageerror", (error) => { pageErrors.push(`page error: ${error.message}`); console.error("page error:", error.message); });
+  page.on("console", (message) => { if (message.type() === "error") { pageErrors.push(`console: ${message.text().slice(0, 500)}`); console.error("console error:", message.text().slice(0, 300)); } });
   await page.goto(`${base}/preview/live2d/town/film?script=${name}&t=${t}`, { waitUntil: "networkidle", timeout: 180_000 });
   await page.waitForSelector("main[data-film][data-ready='yes']", { timeout: 180_000 });
+  // a development server's own overlay (its error badge) is not part of the film; the production server has none
+  await page.addStyleTag({ content: "nextjs-portal { display: none !important; }" });
   return page;
 }
 
@@ -66,7 +71,7 @@ async function stills(times, dir, type = "png") {
     console.log(file, JSON.stringify(facts));
   }
   await browser.close();
-  writeFileSync(join(dir, `${name}-stills.json`), `${JSON.stringify(rows, null, 1)}\n`);
+  writeFileSync(join(dir, `${name}-stills.json`), `${JSON.stringify({ stills: rows, pageErrors }, null, 1)}\n`);
 }
 
 async function chunk(browser, first, last, file, crf) {
@@ -107,7 +112,7 @@ async function film() {
   rmSync(tmp, { recursive: true, force: true });
   const probe = JSON.parse(spawnSync("ffprobe", ["-v", "error", "-show_entries", "format=duration,size:stream=width,height,codec_name,pix_fmt,r_frame_rate", "-of", "json", out], { encoding: "utf8" }).stdout);
   const row = { film: name, file: out, frames: last - first + 1, seconds: Number(Number(probe.format.duration).toFixed(3)), bytes: statSync(out).size, mb: Number((statSync(out).size / 1048576).toFixed(2)),
-    video: probe.streams[0], crf, workers, renderSeconds: Math.round((Date.now() - started) / 1000) };
+    video: probe.streams[0], crf, workers, renderSeconds: Math.round((Date.now() - started) / 1000), base, pageErrors };
   console.log(JSON.stringify(row));
   return row;
 }

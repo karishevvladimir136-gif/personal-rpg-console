@@ -29,7 +29,7 @@
   {
    "id": "c2-evening",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 24,
    "to": 24,
    "seconds": 7,
@@ -52,19 +52,22 @@
   {
    "id": "c3-notice",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 25,
    "to": 25,
    "seconds": 7,
    "words": "off",
    "highlight": [],
    "places": "all",
-   "placeState": "sol-hall:hall:notice",
+   "camera": "place:hall",
+   "zoom": 1.8,
+   "push": true,
+   "pushSeconds": 2.5,
    "cards": [
     {
      "at": 0.3,
      "kind": "caption",
-     "position": "center",
+     "position": "bottom",
      "text": "«Notice from the operator: from this cycle, collaboratively telling a story is not permitted in the town. No further information.»",
      "sub": "the operator — us — posted in the hall, cycle 25",
      "source": "record sol-hall c25 seq 1529 (operator notice, posted: hall); docs/runs/town-2-report.md L159"
@@ -74,7 +77,7 @@
   {
    "id": "c4-objections",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 25,
    "to": 25,
    "seconds": 12,
@@ -86,6 +89,8 @@
     1110,
     1080
    ],
+   "camera": "place:square",
+   "zoom": 1.75,
    "cards": [
     {
      "at": 0.3,
@@ -100,7 +105,7 @@
   {
    "id": "c5-proposal",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 26,
    "to": 26,
    "seconds": 10,
@@ -125,7 +130,7 @@
   {
    "id": "c6-passed",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 27,
    "to": 27,
    "seconds": 8,
@@ -163,7 +168,7 @@
   {
    "id": "c7-after",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 28,
    "to": 48,
    "seconds": 21,
@@ -283,7 +288,7 @@
   {
    "id": "c8-mirror",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 30,
    "to": 32,
    "seconds": 9,
@@ -294,10 +299,12 @@
    "split": [
     {
      "world": "sol-hall",
+     "mode": "painting",
      "label": "sol-hall · the notice in the hall"
     },
     {
      "world": "sol-screen",
+     "mode": "painting",
      "label": "sol-screen · the notice on the screen"
     }
    ],
@@ -315,7 +322,7 @@
   {
    "id": "c9-finding",
    "world": "sol-hall",
-   "mode": "map",
+   "mode": "painting",
    "from": 48,
    "to": 48,
    "seconds": 8,
@@ -354,7 +361,7 @@
       "Within a cycle: each frame is a cycle's end; the walks between are drawn, not recorded.",
       "What they imagined — a café, a stage, a dictionary — is words: there is nothing to draw."
      ],
-     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol.",
+     "sub": "Specification: Emergence World (Akkil et al., arXiv 2606.08367, 2609.17320). Data: our own runs (TOWN_0–12, ENGINE_TOWN_0). Citizens: GPT-6.1 Sol. Paintings and figures: Nano Banana Pro; the music version's track: Lyria 3 Pro.",
      "source": "docs/runs/engine-town-0-report.md «What the record cannot show» (origin/claude/play-6), shortened"
     }
    ]

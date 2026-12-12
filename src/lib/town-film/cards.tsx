@@ -45,7 +45,7 @@ function Card({ card, shot, local, alpha, objections, titleBackground, index }: 
   }
   if (card.kind === "title") {
     return (
-      <div className={s.titleCard} style={{ ...style, ...(titleBackground ? { backgroundImage: `linear-gradient(#0b0907b0, #0b0907d8), url(${titleBackground})` } : {}) }} {...tag}>
+      <div className={s.titleCard} style={{ ...style, ...(titleBackground ? { backgroundImage: `radial-gradient(ellipse at center, #0b0907c8 0%, #0b090788 70%, #0b090760 100%), url(${titleBackground})` } : {}) }} {...tag}>
         <div className={s.title}>{card.text}</div>
         {card.sub && <div className={s.titleSub}>{card.sub}</div>}
         {card.lines?.map((line, i) => <div key={i} className={s.titleLine}>{line}</div>)}

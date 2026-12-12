@@ -14,6 +14,7 @@ import { townLight, townRegionState, townView, type TownLine, type TownReplay } 
 import { CAMERA_FULL, cameraBetween, filmWalkMs, townCameraRect, walkAlongStreets, type TownCamera } from "@/lib/town-view/camera";
 import type { FilmManifest } from "./worlds";
 import { excerptOf } from "./script";
+import { cutoutStand, placePlates } from "./arrange";
 import s from "./film.module.css";
 
 export type FrameCamera = { kind: "full" } | { kind: "place"; id: string; zoom: number } | { kind: "citizen"; id: string; zoom: number };
@@ -57,17 +58,29 @@ export function TownFrame(props: TownFrameProps) {
 
   // the figures where the walk has them: from where each stood at the end of the cycle before, along the streets
   const walkMs = filmWalkMs(secondsPerCycle), elapsed = progress * secondsPerCycle * 1000;
+  // with cut-outs, the figures at a place stand in rows in front of it (cutoutStand); a ring keeps the page's own place
+  const rowsOf = (v: typeof view | null) => {
+    const out = new Map<string, { x: number; y: number }>();
+    if (!v || !props.cutouts) return out;
+    const groups = new Map<string, string[]>();
+    for (const f of v.figures) if (f.state === "here" && f.at !== "street") groups.set(f.at, [...(groups.get(f.at) ?? []), f.id]);
+    for (const [at, ids] of groups) { const p = spot(at); if (p) ids.forEach((id, i) => out.set(id, cutoutStand(p, i, ids.length, at === "square"))); }
+    return out;
+  };
+  const rowsNow = rowsOf(view), rowsBefore = rowsOf(before);
+  const occupied = new Set(view.figures.filter((f) => rowsNow.has(f.id)).map((f) => f.at));
   const figures = view.figures.map((fig) => {
     const old = before?.figures.find((row) => row.id === fig.id) ?? null;
-    const from = old ? { x: old.x, y: old.y, spot: old.at === "street" ? null : spot(old.at) } : { x: 0.5, y: 0.5, spot: spot("square") };
-    const to = { x: fig.x, y: fig.y, spot: fig.at === "street" ? null : spot(fig.at) };
-    const at = progress >= 1 ? { x: fig.x, y: fig.y, walking: false, share: 1 } : walkAlongStreets(from, to, elapsed, walkMs);
+    const oldAt = old ? rowsBefore.get(old.id) ?? old : null, nowAt = rowsNow.get(fig.id) ?? fig;
+    const from = old && oldAt ? { x: oldAt.x, y: oldAt.y, spot: old.at === "street" ? null : spot(old.at) } : { x: 0.5, y: 0.5, spot: spot("square") };
+    const to = { x: nowAt.x, y: nowAt.y, spot: fig.at === "street" ? null : spot(fig.at) };
+    const at = progress >= 1 ? { x: to.x, y: to.y, walking: false, share: 1 } : walkAlongStreets(from, to, elapsed, walkMs);
     return { fig, x: at.x, y: at.y, walking: at.walking, facing: to.x < from.x ? -1 : 1, walkSeconds: elapsed / 1000 };
   });
 
   // the camera: full, a place, or a citizen followed; pushed in from full when asked
   let target: TownCamera = CAMERA_FULL;
-  if (camera.kind === "place") { const p = spot(camera.id); if (p) target = { x: p.x, y: p.y - 0.02, zoom: camera.zoom }; }
+  if (camera.kind === "place") { const p = spot(camera.id); if (p) target = { x: p.x, y: p.y - (props.cutouts ? 0 : 0.02), zoom: camera.zoom }; }
   if (camera.kind === "citizen") { const f = figures.find((row) => row.fig.id === camera.id); if (f) target = { x: f.x, y: f.y - 0.03, zoom: camera.zoom }; }
   const cam = props.push ? cameraBetween(CAMERA_FULL, target, props.push.share) : target;
   const aspect = showPainting ? painting!.aspect ?? 16 / 9 : 320 / 192;
@@ -168,12 +181,22 @@ export function TownFrame(props: TownFrameProps) {
       if (!f) continue;
       const r = node.getBoundingClientRect(), p = css(f.x, f.y);
       const edgeX = node.dataset.side === "left" ? r.right - origin.left : r.left - origin.left;
-      next.push({ key: node.dataset.bubble!, d: `M ${p.left} ${p.top - ringSize / 2} L ${edgeX} ${r.top - origin.top + 26}` });
+      const head = props.cutouts?.[id] && f.fig.state !== "left" ? cutHeight * 0.88 : ringSize / 2;
+      next.push({ key: node.dataset.bubble!, d: `M ${p.left} ${p.top - head} L ${edgeX} ${r.top - origin.top + 26}` });
     }
     const key = `${leaderKey}:${drop.left}:${drop.right}`;
     if (placed.key !== key || JSON.stringify(next) !== JSON.stringify(placed.leaders)) queueMicrotask(() => setPlaced({ key, leaders: next }));
   }, [leaderKey, drop.left, drop.right]); // eslint-disable-line react-hooks/exhaustive-deps -- once per placement
   const leaders = placed.key === `${leaderKey}:${drop.left}:${drop.right}` ? placed.leaders : [];
+
+  // the name plates, placed so none covers another (placePlates); the place names then go under the plates drawn there
+  const plates = compact ? [] : placePlates(figures.map(({ fig, x, y, walking }) => {
+    const cut = Boolean(props.cutouts?.[fig.id]) && fig.state !== "left";
+    const lit = highlight.includes(fig.id) || speaking.has(fig.id);
+    if (cut ? !(lit || !dim) : !lit) return null;
+    const at = css(x, y);
+    return { id: fig.id, at: fig.at, walking, name: fig.name, left: at.left, top: at.top + (cut ? 6 : ringSize / 2 + 2), lit, y };
+  }));
 
   return (
     <div ref={stage} className={`${s.frame} ${compact ? s.compact : ""}`} style={{ width, height }} data-world={world} data-cycle={k} data-mode={showPainting ? "painting" : "map"} data-drawn={showPainting ? "painting" : drawn ?? ""}
@@ -189,9 +212,14 @@ export function TownFrame(props: TownFrameProps) {
         // a name the frame's edge would cut is left off (the camera has moved past it)
         if (at.top < placeFont * 1.2 || at.top > height - placeFont * 2.2 || at.left < 90 || at.left > width - 90) return null;
         const fresh = props.places === "visited" && visits[place.id] === k && place.id !== "square";
+        // where cut-outs stand in rows, the name goes under the lowest of them (their feet, or a name plate drawn there)
+        const crowd = occupied.has(place.id) ? Math.max(
+          ...figures.filter((f) => f.fig.at === place.id && !f.walking).map((f) => css(f.x, f.y).top + 8),
+          ...plates.filter((p) => p.at === place.id && !p.walking).map((p) => p.top + 30)) + 2 : null;
+        if (crowd !== null && crowd > height - placeFont * 2.2) return null;
         return (
           <div key={place.id} className={`${s.place} ${fresh ? s.fresh : ""}`} data-place={place.id}
-            style={{ left: at.left, top: at.top + (place.id === "square" ? -0.5 : 1.0) * placeFont, fontSize: placeFont, opacity: fresh ? Math.min(1, progress / 0.4) : 1 }}>
+            style={{ left: at.left, top: crowd ?? at.top + (place.id === "square" ? -0.5 : 1.0) * placeFont, fontSize: placeFont, opacity: fresh ? Math.min(1, progress / 0.4) : 1 }}>
             {TOWN_PLACES[place.id as TownPlaceId]}
           </div>
         );
@@ -202,14 +230,15 @@ export function TownFrame(props: TownFrameProps) {
         const cut = props.cutouts?.[fig.id];
         const faded = dim && !highlight.includes(fig.id) && !speaking.has(fig.id);
         if (cut && fig.state !== "left") {
-          const pose = walking && Math.floor(walkSeconds) % 2 === 0 ? cut.walk : cut.stand;
-          const h = cutHeight, w = (h * cut.width) / cut.height;
+          const stepping = walking && Math.floor(walkSeconds) % 2 === 0;
+          const pose = stepping ? cut.walk : cut.stand;
+          const h = cutHeight, w = stepping ? (h * (cut.walkWidth ?? cut.width)) / (cut.walkHeight ?? cut.height) : (h * cut.width) / cut.height;
           return (
-            <div key={fig.id} className={`${s.cutout} ${faded ? s.faded : ""}`} style={{ left: at.left, top: at.top, zIndex: 10 + Math.round(y * 1000) }} data-figure={fig.id} data-at={fig.at}>
+            // a speaking or highlighted figure steps in front of the row before it
+            <div key={fig.id} className={`${s.cutout} ${faded ? s.cutFaded : ""}`} style={{ left: at.left, top: at.top, zIndex: lit && dim ? 1020 + Math.round(y * 300) : 10 + Math.round(y * 1000) }} data-figure={fig.id} data-at={fig.at}>
               <span className={s.shadow} style={{ width: w * 0.7, height: h * 0.09 }} />
               {/* eslint-disable-next-line @next/next/no-img-element -- a painted cut-out, a static preview file */}
               <img src={pose} alt="" style={{ width: w, height: h, transform: facing < 0 ? "scaleX(-1)" : undefined }} />
-              {(lit || !dim) && !compact && <span className={s.plate}>{fig.name}</span>}
             </div>
           );
         }
@@ -223,10 +252,13 @@ export function TownFrame(props: TownFrameProps) {
                 strokeDasharray={`${(c * Math.max(0, Math.min(100, fig.energy))) / 100} ${c}`} transform={`rotate(-90 ${ringSize / 2} ${ringSize / 2})`} />}
             </svg>
             <span className={s.initials} style={{ fontSize: Math.max(9, ringSize * 0.36) }}>{fig.initials}</span>
-            {lit && !compact && <span className={s.plate} style={{ top: ringSize + 2 }}>{fig.name}</span>}
           </div>
         );
       })}
+      {/* the name plates, above every figure (a figure in front never hides the name of one behind it), placed so none
+          covers another: the speakers' and the highlighted first, then front to back; a plate that would overlap one
+          already placed tries one step lower, else it is left off (the words and the captions name them) */}
+      {plates.map((plate) => <span key={`plate-${plate.id}`} className={`${s.plate} ${s.plateLayer}`} style={{ left: plate.left, top: plate.top }} data-plate={plate.id}>{plate.name}</span>)}
       {!compact && leaders.length > 0 && (
         <svg className={s.leaders} width={width} height={height} aria-hidden>{leaders.map((row) => <path key={row.key} d={row.d} />)}</svg>
       )}

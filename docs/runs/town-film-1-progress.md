@@ -117,3 +117,69 @@ end card gets the «Town paintings» credit (`endCard(…, painted)`).
 - `node --test tests/town-film-1.test.mjs`; `PREVIEW_URL=http://127.0.0.1:3217 node --test tests/town-film-1-town-page.test.mjs`.
 Part 3 still owes: the renders, the music mux (`*-music.mp4`), `docs/runs/town-film-1/film-notes.md` (built from
 `film-sources.json`), the report, the full checks (typecheck, lint, the whole suite at `--test-concurrency=2`, build).
+
+## 2026-12-12 — the second session (Parts 2 and 3; times UTC from the clock)
+
+- **00:5x** Arrival. `claude/town-film-1` at 7d334938. **This session has the `APP_*` keys (by name: `APP_FAL_KEY` is
+  set) and reaches fal** (queue.fal.run, fal.ai answer; no proxy refusal). Node v24.22.3 (`/opt/node24`), pnpm install
+  clean, ffmpeg 6.1.1, Chromium as installed. Every process but the paid one runs with `APP_*` and `*_KEY` removed;
+  `.env.local` does not exist and is not written. Preview server: port 3217, keys removed.
+- **The sketches** of TOWN_2's two towns: the town page lists only ENGINE_TOWN_0's worlds and is not changed, so the film
+  route draws any film world bare (`?sketch=<world>`, `src/lib/town-film/sketch.tsx`, the same region renderer in sketch
+  mode). Proof it is the town page's own sketch: sol-week drawn this way is **pixel-identical** to ENGINE_TOWN_0's
+  `sol-week-sketch-320.png`. sol-hall and sol-screen → `docs/runs/town-film-1/sketch/`.
+- **01:05 The licence lines and prices, read on the fal pages today, before any call** (also in `scripts/town-film/paid.mjs`):
+  - `fal-ai/nano-banana-pro/edit` (https://fal.ai/models/fal-ai/nano-banana-pro/edit): «License: Commercial use permitted»;
+    «Watermarking: SynthID digital watermarking on all outputs»; «Your request will cost $0.15 per image. … 4K outputs will
+    be charged at double the standard rate.»; resolutions «1K, 2K, 4K».
+  - `fal-ai/lyria3/pro` (https://fal.ai/models/fal-ai/lyria3/pro): page badge «Commercial use»; «Your request will cost
+    $0.08 per audio.»
+- **The size**: the model's largest is 4K, but the app's door (`generateFalImage`) offers `resolution` 1K or 2K only, and
+  the stage names «the 2K painting» for the camera's 2.5× — so the paintings are 2K ($0.15, the standard rate).
+- **The citizens' looks** (`scripts/town-film/citizens.json`): age, build and garment are the session's lines; the thing in
+  hand is one of the two belongings each citizen holds in the record (TOWN_0's items, the same in sol-week and sol-hall:
+  Alder lamp/map, Birch rope/cup, Cedar kettle/hat, Dune book/comb, Elm scarf/flute, Fern basket/candle, Gale key/bell,
+  Heath quilt/jar, Iris brush/spoon, Juniper net/clock).
+- **Two place states not made, by the stage's own rules:** «the square with the gathering's fire» — the record has no
+  fire (no line in c1–135 names one; the c5 gathering «became an imaginary garden on Heath's quilt with Elm's flute»,
+  TOWN_5 report L950); «the workshop with the open dictionary» — the dictionary was words (item 5: the imagined is never
+  placed on the map as if it were there). Both stay as labelled inserts or not at all. The hall's notice is real (the
+  operator's notice «posted in the hall», sol-hall c25): that one is made.
+- **01:09–01:35 Part 2, the paid calls** (ledger `docs/runs/town-film-1-ledger.json`, 42 lines, **$5.87**; every call through
+  the app's doors — `generateFalImage`, `generateFalMusic` — keyed by name in its own process; no 402):
+  - **Towns ($1.05 of $1.20).** sol-week straight at 2K over the sketch **missed** (zoomed in, places moved: the hall, bank
+    and press rings on streets) → its one repaint is the app's own 2K **detail pass** (MAP_DETAIL_PROMPT) over
+    ENGINE_TOWN_0's accepted painting: all eight places held (a river added in the west fields). sol-hall and sol-screen:
+    ENGINE_TOWN_0's recipe at 1K over their sketches (both hold all eight places), then the detail pass: sol-hall's holds
+    (a river, a bridge, a wood added outside the town); **sol-screen's painted its square as a pond** → a miss; the films
+    show its accepted 1K base (it is only ever the 960-px mirror panel). Title background: the town at dusk.
+    Paint checks: `docs/runs/town-film-1/paint-check/`.
+  - **Citizens ($3.75 of $4.00).** `scripts/town-film/citizens.json`; standing from the style reference, walking from each
+    one's standing picture. The cut limits set before any call (`CUT_LIMITS`: border keyed ≥ 98 %, fringe ≤ 1.5 % of the
+    figure, kept key-colour ≤ 0.5 %, from MASK_COMPOSITE_1's Part 3 numbers). The first ten: two over a limit (Alder's
+    lamp glass, Gale's fringe) and four with **magenta pockets the numbers let through** (Juniper's net, Birch's elbow,
+    Elm's tassels, Iris's arm) — MASK_COMPOSITE_1's own named limit. Five repainted with changed looks (Alder holds the
+    map, Juniper the clock — their other record items; Birch's rope across the body; Elm's scarf without fringe). Then
+    **the pocket step** in our own cut (pictures.mjs cutFigure: cutByKey → keyMask's key-coloured pixels the flood left,
+    cleared with their edge → binarizeAlpha → fitInteger; equal to tokenEdge where there is no pocket, tested): every
+    pink pocket gone. **Gale** (fringe 1.65 %, 1.83 %) and **Elm's walk** (1.66 %, 1.65 %) failed twice → **Elm and Gale
+    are drawn as rings** (the rule as set). Found after: the fringe share by area is biased by build (Gale's per outline
+    pixel, 81 %, is below Heath's 88 %, which passed) — for the owner, not changed. Sheets: `docs/runs/town-film-1/citizens/`.
+  - **Inserts ($0.45).** The seaside café (TOWN_5 report L952), Cedar's cold cup (c79), the closed dictionary — no
+    people, no text; labelled «painted from their words» in film B.
+  - **The hall's notice ($0.30).** First box over the whole hall: numbers passed (agreement 0.938, seam 9.1 %) but **no
+    notice drawn**, trees and tower repainted — the eye failed it; the redo (a 96-px box by the door) **failed the seam
+    check (21 %)** → the plain painting, the notice in its caption. The serving rule found on the way: the painting and
+    a place state must be JPEG 4:4:4 (4:2:0's chroma smoothing changed 532 pixels outside the box; 4:4:4: 0).
+  - **Music ($0.32).** Lyria 3 Pro: a 130 s, b 97 s, c 96 s, all −18.3 LUFS. Film c's first prompt (it named the film's
+    title) was **refused by fal's content checker** after 26 s — counted as billed to be safe; the retry without the
+    title made it.
+- **01:35–02:2x Part 2's eye check** (every still of A, B, C opened; four rounds). Fixed: cut-outs stand in **rows in
+  front of a place** (`src/lib/town-film/arrange.ts`; ten round a point ran off the frame at North House, c93); name
+  plates in their own layer, placed so none covers another; place names under the crowd; leader lines to the head; a
+  speaker steps in front of its row; dimmed figures greyed, not see-through; rings, not cut-outs, on the pixel map (a6,
+  deepseek-week); the title background lighter; film C in painting mode (the hall's notice caption moved off the hall;
+  c4's box filled at 1.75×; the mirror's labels clear of its caption); film B's prologue 5 s, its three inserts, 96 s.
+  A dev-server error badge seen in some stills: the renderer now logs every page error and hides the dev overlay; the
+  films are rendered from a production build. Tests: `tests/town-film-1.test.mjs` **22 of 22**; the town page byte-equal
+  **1 of 1**; typecheck ✓.

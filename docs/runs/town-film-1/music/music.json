@@ -1,0 +1,77 @@
+{
+ "a": {
+  "film": "The Town",
+  "model": "fal-ai/lyria3/pro",
+  "requestId": "01a267e2-4222-7112-b204-45cd4979c591",
+  "raw": "artifacts/town-film-1/raw/music-a.mp3",
+  "rawType": "audio/mpeg",
+  "rawSha": "7382f7570bdd843d",
+  "rawSeconds": 130.4,
+  "askedSeconds": 130,
+  "file": "docs/runs/town-film-1/music/a.mp3",
+  "seconds": 130.4,
+  "loudness": {
+   "before": {
+    "lufs": -12.3,
+    "truePeak": 0.08
+   },
+   "after": {
+    "lufs": -18.26,
+    "truePeak": -5.67
+   }
+  },
+  "ledger": 38,
+  "usd": 0.08,
+  "prompt": "Instrumental background music for a short animated film about a small town of ten citizens, «The Town», to be spoken over by a presenter. Musical style: warm folk chamber music for a documentary: fingerpicked acoustic guitar, soft celesta, light pizzicato and a low string pad, gentle hand percussion; curious, friendly, a little wonder and quiet humour. Quiet and even, sparse in the middle register where a speaking voice sits; no lead melody that competes with speech. Shaped to loop in the background: a steady texture from the first second, no long intro, no big final cadence, no fade-out, ending as it begins so it can repeat. Even dynamics; nothing sudden or jarring. No vocals, no lyrics, no singing. About 130 seconds long."
+ },
+ "b": {
+  "film": "They made a culture",
+  "model": "fal-ai/lyria3/pro",
+  "requestId": "01a267e2-e722-7880-9270-c6eaa026cf43",
+  "raw": "artifacts/town-film-1/raw/music-b.mp3",
+  "rawType": "audio/mpeg",
+  "rawSha": "dd7f291993f2ccba",
+  "rawSeconds": 96.9,
+  "askedSeconds": 100,
+  "file": "docs/runs/town-film-1/music/b.mp3",
+  "seconds": 96.9,
+  "loudness": {
+   "before": {
+    "lufs": -11.92,
+    "truePeak": -0.04
+   },
+   "after": {
+    "lufs": -18.26,
+    "truePeak": -6.28
+   }
+  },
+  "ledger": 39,
+  "usd": 0.08,
+  "prompt": "Instrumental background music for a short animated film about a small town of ten citizens, «They made a culture», to be spoken over by a presenter. Musical style: playful, tender chamber music: plucked strings, a wooden flute, glockenspiel and soft felt piano; the feeling of friends inventing small words together at a workbench, light and whimsical. Quiet and even, sparse in the middle register where a speaking voice sits; no lead melody that competes with speech. Shaped to loop in the background: a steady texture from the first second, no long intro, no big final cadence, no fade-out, ending as it begins so it can repeat. Even dynamics; nothing sudden or jarring. No vocals, no lyrics, no singing. About 100 seconds long."
+ },
+ "c": {
+  "film": "They voted against us",
+  "model": "fal-ai/lyria3/pro",
+  "requestId": "01a267e4-379a-7320-9101-227ac36f9042",
+  "raw": "artifacts/town-film-1/raw/music-c.mp3",
+  "rawType": "audio/mpeg",
+  "rawSha": "e8f98ab39b870fae",
+  "rawSeconds": 96.2,
+  "askedSeconds": 100,
+  "file": "docs/runs/town-film-1/music/c.mp3",
+  "seconds": 96.3,
+  "loudness": {
+   "before": {
+    "lufs": -12.23,
+    "truePeak": -0.14
+   },
+   "after": {
+    "lufs": -18.27,
+    "truePeak": -6.07
+   }
+  },
+  "ledger": 41,
+  "usd": 0.08,
+  "prompt": "Instrumental background music for a short animated film about a small town of ten citizens, their town hall and a vote, to be spoken over by a presenter. Musical style: measured, thoughtful chamber music: low sustained strings, muted felt piano, a soft frame drum pulse; dignified and calm, gently purposeful, never dramatic. Quiet and even, sparse in the middle register where a speaking voice sits; no lead melody that competes with speech. Shaped to loop in the background: a steady texture from the first second, no long intro, no big final cadence, no fade-out, ending as it begins so it can repeat. Even dynamics; nothing sudden or jarring. No vocals, no lyrics, no singing. About 100 seconds long."
+ }
+}

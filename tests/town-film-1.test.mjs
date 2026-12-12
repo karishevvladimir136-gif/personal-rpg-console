@@ -12,6 +12,11 @@ import { checkScript, excerptOf, filmAt, filmFrames, filmSeconds, sentencesOf, s
 import { CAMERA_FULL, TOWN_CAMERA_MAX_ZOOM, cameraBetween, filmWalkMs, townCameraRect, walkAlongStreets } from "../src/lib/town-view/camera.ts";
 import { townViewLayout, spotOf } from "../src/lib/town-view/layout.ts";
 import { FILM_WORLDS, modelsOf, worldPainting } from "../src/lib/town-film/worlds.ts";
+import { cutoutStand, placePlates } from "../src/lib/town-film/arrange.ts";
+import { cutFigure, CUT_LIMITS, townPrompt } from "../scripts/town-film/pictures.mjs";
+import { tokenEdge } from "../src/lib/pictures/token-edge.ts";
+import { decodePng, encodePng } from "../src/lib/live2d/dungeon/server/png.ts";
+import { contentBox } from "../src/lib/pictures/composite.ts";
 
 const hasRef = (ref) => { try { execFileSync("git", ["rev-parse", "--verify", "--quiet", ref], { stdio: "ignore" }); return true; } catch { return false; } };
 const load = (p) => JSON.parse(readFileSync(p, "utf8"));
@@ -227,4 +232,119 @@ test("the films' worlds and pictures: every world served, the models named", () 
   assert.equal(worldPainting("sol-hall", null), null, "no painting yet: map mode");
   assert.deepEqual(worldPainting("sol-week", { format: "town-film-1/manifest/1", paintings: { "sol-week": { src: "/x.jpg", width: 2752, height: 1536 } } }), { src: "/x.jpg", aspect: 2752 / 1536 });
   assert.deepEqual(modelsOf(["sol-week", "sol-hall", "opus-week"]), ["GPT-6.1 Sol", "Claude Opus 5.5"]);
+});
+
+// ---- Part 2: the pictures, the cut, the arrangement, the music, the money ----
+
+/** A figure on a magenta ground: a brown body with a dark outline, and (pocket) a magenta hole enclosed by the body. */
+function fakeFigure(pocket) {
+  const w = 120, h = 200, data = new Uint8Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y * w + x) * 4, inBody = x >= 40 && x < 80 && y >= 30 && y < 180, edge = inBody && (x < 42 || x >= 78 || y < 32 || y >= 178);
+    const hole = pocket && x >= 52 && x < 68 && y >= 80 && y < 110;
+    const [r, g, b] = hole ? [255, 0, 255] : edge ? [30, 20, 10] : inBody ? [120, 80, 40] : [255, 0, 255];
+    data[i] = r; data[i + 1] = g; data[i + 2] = b; data[i + 3] = 255;
+  }
+  return encodePng({ width: w, height: h, data });
+}
+
+test("the cut: without a pocket it is tokenEdge's own output; an enclosed key pocket is cleared; the limits as set", () => {
+  const plain = fakeFigure(false), mine = cutFigure(plain), te = tokenEdge(plain, { px: 400 });
+  const a = decodePng(mine.png), b = decodePng(te.png), box = contentBox(b);
+  assert.equal(a.width, box.w);
+  assert.equal(a.height, box.h);
+  for (let y = 0; y < box.h; y++) for (let x = 0; x < box.w * 4; x++) assert.equal(a.data[y * a.width * 4 + x], b.data[((box.y + y) * b.width + box.x) * 4 + x]);
+  assert.equal(mine.ok, true);
+  const holed = cutFigure(fakeFigure(true));
+  assert.ok(holed.report.pockets.cleared >= 16 * 30, "the pocket's pixels cleared");
+  const img = decodePng(holed.png);
+  let magenta = 0;
+  for (let i = 0; i < img.data.length; i += 4) if (img.data[i + 3] && img.data[i] > 200 && img.data[i + 1] < 60 && img.data[i + 2] > 200) magenta++;
+  assert.equal(magenta, 0, "no key colour left on the figure");
+  assert.deepEqual(CUT_LIMITS, { borderKeyed: 0.98, fringe: 0.015, keptKeyed: 0.005 });
+});
+
+test("cut-outs stand in rows in front of a place: one row up to four, two above; side by side, never on one point", () => {
+  const p = { x: 0.5, y: 0.2 };
+  for (const n of [1, 3, 4, 5, 10]) {
+    const pts = Array.from({ length: n }, (_, i) => cutoutStand(p, i, n, false));
+    assert.equal(new Set(pts.map((q) => `${q.x},${q.y}`)).size, n);
+    assert.equal(new Set(pts.map((q) => q.y)).size, n > 4 ? 2 : 1);
+    for (const q of pts) {
+      assert.ok(q.y >= p.y, "in front of (below) the point");
+      assert.ok(Math.abs(q.x - p.x) < 0.1);
+    }
+  }
+});
+
+test("name plates never cover one another: the lit first, the rest where they fit", () => {
+  const rows = ["Alder", "Birch", "Cedar", "Dune", "Fern", "Heath"].map((name, i) => ({ name, left: 500 + i * 40, top: 300, lit: i === 4, y: 0.5 }));
+  const out = placePlates(rows);
+  assert.ok(out.some((p) => p.name === "Fern"), "the lit one is placed");
+  const boxes = out.map((p) => ({ x0: p.left - (p.name.length * 11.5 + 24) / 2, x1: p.left + (p.name.length * 11.5 + 24) / 2, y0: p.top, y1: p.top + 30 }));
+  for (let i = 0; i < boxes.length; i++) for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    assert.ok(!(a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0), `${out[i].name} and ${out[j].name} overlap`);
+  }
+});
+
+test("the town prompt is ENGINE_TOWN_0's (its layout and look words)", () => {
+  const t = townPrompt("sol-hall");
+  assert.match(t, /^Paint over the first image\./);
+  assert.match(t, /The town: a small northern town, timber and slate, one square, a hall, a bank\./);
+  assert.match(t, /Nothing moves, nothing is added, nothing is removed\./);
+});
+
+const MANIFEST = "public/preview/town/film/manifest.json";
+/** A PNG's or a baseline/progressive JPEG's width and height from its header. */
+function pictureSize(path) {
+  const b = readFileSync(path);
+  if (b[0] === 0x89) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  for (let i = 2; i + 9 < b.length;) {
+    const marker = b[i + 1], len = b.readUInt16BE(i + 2);
+    if (marker >= 0xc0 && marker <= 0xc2) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+    i += 2 + len;
+  }
+  return null;
+}
+test("Part 2's pictures: every file the manifest names exists at its size, a NOTICE beside it; no failed place state", { skip: existsSync(MANIFEST) ? false : "no manifest yet" }, () => {
+  const m = load(MANIFEST), file = (src) => `public${src}`;
+  for (const [world, p] of Object.entries(m.paintings ?? {})) {
+    assert.ok(FILM_WORLDS[world]);
+    assert.deepEqual(pictureSize(file(p.src)), [p.width, p.height], world);
+  }
+  for (const [id, c] of Object.entries(m.citizens ?? {})) {
+    assert.deepEqual(pictureSize(file(c.stand)), [c.width, c.height], id);
+    assert.deepEqual(pictureSize(file(c.walk)), [c.walkWidth, c.walkHeight], `${id} walk`);
+  }
+  for (const [key, p] of Object.entries(m.inserts ?? {})) assert.deepEqual(pictureSize(file(p.src)), [p.width, p.height], key);
+  assert.deepEqual(m.places ?? {}, {}, "the hall's place state failed its checks twice: the plain painting");
+  assert.ok(existsSync(file(m.titleBackground)));
+  for (const dir of ["public/preview/town/film", "public/preview/town/film/citizens", "public/preview/town/film/inserts", "docs/runs/town-film-1/music"]) assert.ok(existsSync(`${dir}/NOTICE.md`), dir);
+  // the rule: a citizen is a cut-out only with both poses passing (the cut's limits and the eye); else the ring
+  const paint = load("docs/runs/town-film-1/paint.json");
+  for (const [id, row] of Object.entries(paint.citizens)) {
+    const both = row.poses.stand?.ok === true && row.poses.walk?.ok === true;
+    assert.equal(Boolean(m.citizens?.[id]), both, id);
+    for (const slot of Object.values(row.poses)) if (slot.ok) assert.equal(slot.attempts[slot.chosen].cut.pass, true, `${id}: the chosen attempt passes`);
+  }
+});
+
+test("the money: every paid call in the ledger, under the guard, each endpoint's licence line on its first call, no 402", { skip: existsSync("docs/runs/town-film-1-ledger.json") ? false : "no ledger yet" }, () => {
+  const rows = load("docs/runs/town-film-1-ledger.json");
+  const total = Math.round(rows.reduce((s, r) => s + r.usd, 0) * 1e6) / 1e6;
+  assert.ok(total <= 11, `$${total} under the $11 guard`);
+  assert.equal(rows.at(-1).total, total);
+  assert.ok(!rows.some((r) => r.status === 402));
+  for (const endpoint of new Set(rows.map((r) => r.endpoint))) assert.ok(rows.find((r) => r.endpoint === endpoint).licence, endpoint);
+  rows.forEach((r, i) => assert.equal(r.n, i + 1));
+});
+
+test("the music: three tracks at −18 LUFS within half a unit; no film title in a prompt", { skip: existsSync("docs/runs/town-film-1/music/music.json") ? false : "no music yet" }, () => {
+  const music = load("docs/runs/town-film-1/music/music.json");
+  for (const name of ["a", "b", "c"]) {
+    assert.ok(existsSync(music[name].file), name);
+    assert.ok(Math.abs(music[name].loudness.after.lufs + 18) <= 0.5, `${name}: ${music[name].loudness.after.lufs} LUFS`);
+    assert.ok(!/They voted against us/.test(music[name].prompt), "the content checker refused the prompt that named the film's title");
+  }
 });
