@@ -77,3 +77,43 @@ Stage `docs/stages/TOWN_FILM_1.md` (origin/claude/handoff c6388764). Branch `cla
 - **Part 1 done, $0.** Commit next. The served data of the TOWN_2 worlds is new files under `public/preview/town/film/`
   (the page must be able to fetch them; nothing existing in `public/preview/town` changed) — outside the stage's «owns»
   list by the letter, noted for the report.
+- **00:55 Pushed** `claude/town-film-1` 7daa3d02 (Part 1). **Stop, by the owner's choice:** Parts 2 and 3 continue in a
+  new cloud session in the `rpg-console` environment (this one, «vessan», has no `APP_*` keys and no fal host; both
+  paid doors are fal — `fal-ai/nano-banana-pro/edit` through `generateFalImage`, and the music door's default
+  `fal-ai/lyria3/pro`). **Spent: $0. No paid call was made. No ledger yet.**
+
+## Handoff to the next session (Parts 2 and 3)
+
+Start: `git fetch origin claude/town-film-1 claude/handoff && git checkout claude/town-film-1`; Node 24; `pnpm install`.
+Keys by name only in the paid script's own process (ENGINE_TOWN_0's `scripts/engine-town/keyed.mjs FAL_KEY=APP_FAL_KEY
+-- node …`); every other process with `APP_*` and `*_KEY` removed; `.env.local` not written. Ledger
+`docs/runs/town-film-1-ledger.json` (one line per paid call); ceiling $14, guard $11; 402 stops; each fal model's licence
+line quoted in the report before its first call; `NOTICE.md` beside every generated file.
+
+**Where the film mode already takes Part 2's pictures** — the manifest `public/preview/town/film/manifest.json`
+(type `FilmManifest`, `src/lib/town-film/worlds.ts`; without it the films use ENGINE_TOWN_0's paintings and the rings):
+- `paintings[world] = { src, width, height }` replaces a world's painting (the 2K sol-week repaint; sol-hall's and
+  sol-screen's own, their layout seeded by their names). `mapMode: true` = the second paint-check miss: shown in map
+  mode. The film fits the picture at its own aspect (16:9 fills the frame); the camera zooms it ≤ 2.5×.
+- `citizens[id] = { stand, walk, width, height }` — the painted cut-outs: drawn at 1/9 of the frame's height at full
+  camera, feet on the figure's point, mirrored when walking left, the walk pose for a second then the standing one, a soft
+  shadow, the name plate beneath for the lit ones. **To check by eye when they exist:** `standAt` spaces ten figures for
+  rings (≈ 16 art px apart); ten cut-outs 120 px tall at one place will overlap — the arrangement may need a row.
+- `places[key] = { src, width, height }` — the protected place states; a shot names one as `placeState`. Film C's c25
+  shot already names `sol-hall:hall:notice`. Film B's workshop with the open dictionary and the square's fire need keys
+  added to its shots in `scripts/town-film/make-films.mjs`.
+- `inserts[key]` + a card `{ kind: "insert", image, label: "painted from their words" }` — the illustrations of the
+  imagined (≤ 6), never on the map.
+- `titleBackground` — the title cards' background.
+When sol-hall has a painting, film C's shots go to painting mode (they are `mode: "map"` in `make-films.mjs` now) and its
+end card gets the «Town paintings» credit (`endCard(…, painted)`).
+
+**Commands** (the isolated preview server: `LIVE2D_ENGINE_PREVIEW=1 pnpm exec next dev -p 3217 -H 127.0.0.1` with every
+`APP_*`/`*_KEY` unset):
+- `node scripts/town-film/make-films.mjs` — the three scripts from the record (fails on any word not in it);
+- `node scripts/town-film/render.mjs <a|b|c> --stills --dir <folder>` — the eye check (open every still);
+- `node scripts/town-film/render.mjs <a|b|c> --workers 3` — the film → `docs/runs/town-film-1/<name>.mp4` (+ `renders.json`);
+  `--percent` for the second eye pass (0/25/50/75/100 %, JPEG);
+- `node --test tests/town-film-1.test.mjs`; `PREVIEW_URL=http://127.0.0.1:3217 node --test tests/town-film-1-town-page.test.mjs`.
+Part 3 still owes: the renders, the music mux (`*-music.mp4`), `docs/runs/town-film-1/film-notes.md` (built from
+`film-sources.json`), the report, the full checks (typecheck, lint, the whole suite at `--test-concurrency=2`, build).
