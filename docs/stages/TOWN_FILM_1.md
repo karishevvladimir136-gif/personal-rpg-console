@@ -11,11 +11,11 @@ Cloud session (`docs/CLOUD.md`, environment `rpg-console`, **Opus 5.5**, ultraco
 `docs/runs/town-film-1-report.md`; progress `-progress.md`; ledger `-ledger.json`. English, briefly. Nothing to `main`.
 **Owns only:** `scripts/town-film/*`, `src/lib/town-film/*`, a film route under `src/app/preview/live2d/town/film/`,
 `tests/town-film-1*`, `docs/runs/town-film-1/*`; the town page itself (`src/app/preview/live2d/town/page.tsx`,
-`src/lib/town-view/*`) may gain **options** (a camera, a highlight, a card layer) that leave `?set=town&world=` exactly as it
+`src/lib/town-view/*`) may gain **options** (a camera, a highlight, a card layer, painted cut-outs in place of the rings) that leave `?set=town&world=` exactly as it
 was; the town harness (`scripts/town-0/*`, `scripts/town-11/*`) is not touched; the DM is not touched. **Money:** no LLM
 call at all — the citizens' words come from the records, the cards' words from the reports; paid calls are **paintings on
 Nano Banana Pro** through the app's own `generateFalImage` door and **music on the app's own music door** (STAGE_MUSIC,
-Lyria 3 Pro by default) — **ceiling $8, guard $6**, 402 stops, keys by name from the environment, never printed; every
+Lyria 3 Pro by default) — **ceiling $14, guard $11**, 402 stops, keys by name from the environment, never printed; every
 process but the one that calls runs with `APP_*` and `*_KEY` removed; `.env.local` never written. Each fal model's licence
 line quoted in the report before its first call; `NOTICE.md` beside every generated file. No campaign record, no owner
 data, no human in any frame: the films show ten named model citizens and nothing else.
@@ -84,7 +84,7 @@ report's finding sentence verbatim.
    at c25; P1 at c26, passed at c27; who resumed at c28) are the check — if the adapter's numbers differ, the report's
    lines and the record are both quoted and the film follows the record.
 
-### Part 2 — the paintings and the music (≤ $4)
+### Part 2 — the paintings, the citizens, the inserts and the music (≤ $8)
 4. **Paintings**, the project's style reference and ENGINE_TOWN_0's look words, Nano Banana Pro edit at the largest size
    the model offers (its licence line and price quoted first): sol-week repainted at that size (the 1280 × 720 one is soft
    at 1080p), sol-hall and sol-screen (their own layouts — the layout is seeded by the world's name), one title-card
@@ -94,6 +94,23 @@ report's finding sentence verbatim.
    notice — are allowed as inserts (≤ 6, ≤ $0.90), each **labelled on screen «painted from their words»** and never
    placed on the town map as if it were there (ENGINE_TOWN_0: «there is nothing to draw: they are words» — so the film
    says so).
+5b. **The citizens painted — the heart of the look** (owner, 16:17: the mask tools we re-did from Pixel Studio in
+   MASK_COMPOSITE_1 can make this «божественно»). Today a figure on the town is the sheet's `people` form — a ring with
+   initials. For the films, each of the ten citizens becomes a **painted cut-out**: Nano Banana Pro paints the character
+   on a flat key-colour ground in the project's style (one short description per name, kept in
+   `scripts/town-film/citizens.json` and the same in every world — Alder is Alder in sol-week and in sol-hall), **two
+   poses** (standing, walking) and a mirrored walk by flip; the ground is removed with our own `cutByKey` →
+   `binarizeAlpha` → `fitInteger` (`src/lib/pictures/token-edge.ts`, `tokenEdge`), the cut report (keyed, fringe) in the
+   ledger; a token whose fringe or keyed share fails the report's own limits is repainted once, then shown as the ring.
+   The cut-outs stand on the 2K painting at a height that fits the painted doors (≈ 1/9 of the frame at full camera),
+   the walk tween swaps the poses at a step a second, a soft shadow ellipse under each; the name on a small plate
+   beneath, the words in the sheet's speech form beside. The ring-and-initials form stays as the fallback and as
+   `?set=town`'s own look. 10 × 2 at $0.15 = **$3.00, plus ≤ $1.00 of repaints.**
+5c. **Place states as protected inserts**: the hall with the operator's notice on its board (film C, c25), the workshop
+   with the open dictionary (film B), the square with the gathering's fire (film B's prologue) — each a Nano Banana Pro
+   edit of the town painting **inside a box mask over that place only**, passed through `compositeProtected`
+   (`src/lib/pictures/composite.ts`: outside the mask 0 bytes change, `candidateAgreement` ≥ 0.6, seam pairs ≤ 10 %, else
+   redo once, then the plain painting) — so the town never drifts between shots. ≤ 4 inserts, ≤ $0.60 with redos.
 6. **Music**: three instrumental tracks through the app's own music door (Lyria 3 Pro, the door's licence line quoted),
    one per film, loop-friendly, quiet (−18 LUFS after normalising, so a voice over it is heard) — ≤ $0.60. Muxed variants
    `*-music.mp4`; the silent film is the main file.
@@ -124,6 +141,8 @@ report's finding sentence verbatim.
 2. Music: made and muxed, but the **silent** file is the main one, for talking over. Default: both.
 3. Illustrations of the imagined things: **yes, labelled**. Say no and the films use the town only.
 4. Film C's mirror world (sol-screen): **ten seconds as a split**, cut if it clutters.
+5. The ten citizens' looks: the session writes one line each (age, build, one garment, one thing in hand — nothing from any
+   known work); the owner may replace any line before launch. Default: the session's lines.
 
 **Launch line (только он — для вставки):**
-Read `docs/stages/TOWN_FILM_1.md` on `origin/claude/handoff` and start: branch `claude/town-film-1` from `origin/claude/play-6`; Part 1 first, commit, then Parts 2 and 3; progress in `docs/runs/town-film-1-progress.md`; ceiling $8.
+Read `docs/stages/TOWN_FILM_1.md` on `origin/claude/handoff` and start: branch `claude/town-film-1` from `origin/claude/play-6`; Part 1 first, commit, then Parts 2 and 3; progress in `docs/runs/town-film-1-progress.md`; ceiling $14.
