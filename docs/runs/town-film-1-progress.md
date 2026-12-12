@@ -77,7 +77,7 @@ Stage `docs/stages/TOWN_FILM_1.md` (origin/claude/handoff c6388764). Branch `cla
 - **Part 1 done, $0.** Commit next. The served data of the TOWN_2 worlds is new files under `public/preview/town/film/`
   (the page must be able to fetch them; nothing existing in `public/preview/town` changed) — outside the stage's «owns»
   list by the letter, noted for the report.
-- **00:55 Pushed** `claude/town-film-1` 7daa3d02 (Part 1). **Stop, by the owner's choice:** Parts 2 and 3 continue in a
+- **00:53 Pushed** `claude/town-film-1` 7daa3d02 (Part 1). **Stop, by the owner's choice:** Parts 2 and 3 continue in a
   new cloud session in the `rpg-console` environment (this one, «vessan», has no `APP_*` keys and no fal host; both
   paid doors are fal — `fal-ai/nano-banana-pro/edit` through `generateFalImage`, and the music door's default
   `fal-ai/lyria3/pro`). **Spent: $0. No paid call was made. No ledger yet.**
