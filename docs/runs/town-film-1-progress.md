@@ -193,4 +193,4 @@ Part 3 still owes: the renders, the music mux (`*-music.mp4`), `docs/runs/town-f
   committed**, by the stage's rule; the folder is 52 MB; the mux line and the command are in `film-notes.md`.
 - **The notes** (`scripts/town-film/notes.mjs` → `docs/runs/town-film-1/film-notes.md`): per film, time → on screen → from;
   the colleague's questions. The report: `docs/runs/town-film-1-report.md`.
-- **Final checks** on the final code: typecheck 0, lint 0; the suite at `--test-concurrency=2` running.
+- **Final checks** on the final code: typecheck 0, lint 0, build 0; the suite at `--test-concurrency=2`: **3,819 tests — 3,790 pass, 0 fail, 29 skipped** (36 min). The stage spent **$5.87** of $14.

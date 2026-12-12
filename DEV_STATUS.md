@@ -22,6 +22,8 @@ page: `docs/runs/town-film-1/film-notes.md`.
 - **Part 2's pictures**, through the app's own doors: the towns at 2K, eight citizens as painted cut-outs (Elm and Gale
   are rings), three inserts painted from their words, three Lyria 3 Pro tracks. **$5.87 of $14**
   (`docs/runs/town-film-1-ledger.json`).
+- **Gates** on the final code: typecheck 0, lint 0, build 0; suite 3,819 tests — 3,790 pass, 0 fail, 29 skipped; the stage's
+  tests 22 of 22 and the town page byte-equal 1 of 1.
 - No migration. Not touched: the DM, FRAME, VIDEO, World Lab, the town harness.
 
 ## MERGE_ROUND_4 — play-6: the diet, the mask and the chaos run's fixes in one branch (`claude/play-6`) — 2026-12-11

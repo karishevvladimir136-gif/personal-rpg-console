@@ -24,8 +24,9 @@ Stage `docs/stages/TOWN_FILM_1.md` (origin/claude/handoff). Branch `claude/town-
   - three illustrations are «painted from their words»;
   - every citizen's line is verbatim, by name and cycle.
 - **Money: $5.87 of the $14 ceiling** (guard $11, Part 2's cap $8). Pictures $5.55, music $0.32. No 402.
-- **No LLM call, no owner data, no human in any frame.** `.env.local` was never written; every process except the paid
-  one ran with `APP_*` and `*_KEY` removed. The town page `?set=town&world=` is byte-equal to its baseline.
+- **No LLM call, no owner data, no real person in any frame**: the only figures are the ten named citizens, and the
+  inserts have no people at all. `.env.local` was never written; every process except the paid one ran with `APP_*` and
+  `*_KEY` removed. The town page `?set=town&world=` is byte-equal to its baseline.
 
 ## The films, shot by shot
 
@@ -189,7 +190,7 @@ report's own text on its branch (`git show`). Two places where the record and a 
 
 ## Checks
 
-On the final code: typecheck 0, lint 0, `pnpm build` 0. The suite (`node --test --test-concurrency=2 tests/*.test.mjs`): @SUITE. The stage's own tests: `tests/town-film-1.test.mjs` 22 of 22; `tests/town-film-1-town-page.test.mjs` 1 of 1 (the town page byte-equal to its baseline, PREVIEW_URL on the isolated server).
+On the final code: typecheck 0, lint 0, `pnpm build` 0. The suite (`node --test --test-concurrency=2 tests/*.test.mjs`): **3,819 tests — 3,790 pass, 0 fail, 29 skipped** (36 min; play-6 had 3,796 with 28 skipped: this stage adds 23 tests, one of them the town-page test, which is skipped without a PREVIEW_URL). The stage's own tests: `tests/town-film-1.test.mjs` 22 of 22; `tests/town-film-1-town-page.test.mjs` 1 of 1 (the town page byte-equal to its baseline, PREVIEW_URL on the isolated server).
 
 ## Needs the owner
 
