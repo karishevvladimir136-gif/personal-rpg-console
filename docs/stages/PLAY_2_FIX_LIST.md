@@ -1137,3 +1137,11 @@ he said them, the planner's reading under each; the next round is cut from this 
     off. The session switched it on and queued the batch by the server door: 14 pictures, ≈ $0.57, 22 of the daily cap
     of 60. For the round: a campaign copied or created outside the wizard inherits the source campaign's picture
     settings, or the wizard's defaults (autopilot on).
+- **flag 5 (18:55, the Journal page): «журнал тоже в правки — полэкрана свободно».** On 2560 px the page is two columns
+  (Quests at ≈ 690 px, the right column — Current goal, Heard of in Marrowgate, Leads — at ≈ 490 px) that together end
+  at ≈ 1550 px; the right 40 % of the screen is empty, while the Quests column holds one card and the right column
+  scrolls (seven «heard of» places, three leads and more below). Planner: the same disease as Story mode (flag 2) —
+  a fixed narrow layout on a wide screen. For the round: the journal takes the width — three columns on ≥ 1800 px
+  (Quests + Current goal · Heard of · Leads), the «heard of» list as a two-column grid of name + one line, leads as
+  cards in a row; a measure cap only on running text. One rule for every page: the content grid spans the viewport
+  minus the rail, the text measure is capped per block, never the page.
