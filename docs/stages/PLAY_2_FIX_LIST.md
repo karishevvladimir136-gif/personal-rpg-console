@@ -1207,3 +1207,10 @@ he said them, the planner's reading under each; the next round is cut from this 
   to the player («you have no spell for this; training only»), not about him; the outcome sentence stays in the turn's
   prose and leaves the card (ROLL_CHECK_1's rule needs the sentence on record, not on the card's face); «Void this
   roll» and «Replay» as small links at the foot. One component, $0, with flag 9.
+
+### N-close 1 (21:4x LA, written after the commit below) — the freeze ends after one evening, by the owner's word
+Owner, 21:43: «режим истории выглядит классно, но его нужно расширить… добавить анимации… карта — это просто надо
+переделать… где наш модуль World — нигде не вижу… давай просто сделаем играбельное»; he makes a plain dungeon campaign
+(the wizard, same world and heroes, a thing to find, foes) for the next evening. → `docs/stages/FIX_FROM_FLAGS_1.md`:
+seven Parts from flags 1–10 plus the World module on the Map page (WORLD_1's zoom lives behind the preview flag on
+synthetic records and never reached the Map page); from play-6; ceiling $6; MERGE_ROUND_5 → play-7 after it.
