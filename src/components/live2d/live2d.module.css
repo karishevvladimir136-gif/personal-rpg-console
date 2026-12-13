@@ -361,3 +361,15 @@
 @media (max-width: 640px) {
   .sceneFrame { width: 42%; right: 6px; bottom: 6px; }
 }
+/* FIX_FROM_FLAGS_1 Part 2 (flag 7): the town tier — the plan (the play screen's town renderer) with the town's view beside
+   it on a wide screen, under it on a narrow one; with no plan yet the view alone, no pins, and a line */
+.townTier { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; align-items: start; }
+@media (min-width: 1500px) { .townTier[data-vista="1"] { grid-template-columns: minmax(0, 3fr) minmax(280px, 1fr); } }
+.townTier .stageTall { aspect-ratio: 16 / 9; }
+.planStage { background: #0d0c0b; }
+.planGl { position: absolute; inset: 0; }
+.vista { margin: 0; display: grid; gap: 6px; }
+.vistaArt { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border: 1px solid var(--line); border-radius: 8px; }
+.vista figcaption { color: var(--muted); font-size: 14px; }
+.noPlan { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); margin: 0; padding: 6px 14px; border: 1px solid #6b553599; border-radius: 999px;
+  background: #14110ee6; color: #efe6d4; font-size: 14px; white-space: nowrap; }

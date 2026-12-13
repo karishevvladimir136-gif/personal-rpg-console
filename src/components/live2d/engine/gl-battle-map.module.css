@@ -2,7 +2,10 @@
 .wrap { position: relative; width: 100%; height: 100%; }
 .canvas { display: block; width: 100%; height: 100%; touch-action: manipulation; image-rendering: pixelated; }
 .overlay { position: absolute; inset: 0; pointer-events: none; }
-.label { position: absolute; white-space: nowrap; color: #f3ead8; text-shadow: 0 1px 0 #000, 0 0 3px #000; font-size: 13px; line-height: 1; }
+/* FIX_FROM_FLAGS_1 Part 2: a name is a plate (two words at most, plates.ts) — a dark card in its own placed box, the full
+   line on hover; never text laid across the cells */
+.label { position: absolute; box-sizing: border-box; padding: 0 4px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; color: #f3ead8;
+  text-shadow: 0 1px 0 #000; font-size: 13px; line-height: 1; border: 1px solid #6b553599; border-radius: 4px; background: #14110ed9; pointer-events: auto; cursor: help; }
 .initials { position: absolute; transform: translate(-50%, -54%); color: #f6efe0; font-weight: 700; text-shadow: 0 1px 0 #0009; line-height: 1; }
 .failed { position: absolute; inset: 0; display: grid; place-items: center; color: var(--muted); font-size: 14px; padding: 20px; text-align: center; }
 /* ENGINE_2D_1: a person's two-letter mark over a figure, the hover note of a hotspot. */
@@ -28,7 +31,14 @@
 .dart[data-count="0"] { background: transparent; border: 1px dashed #e7c47d88; }
 /* MERGE_PLAY_2 a5: quiet hotspots — a small warm dot at rest (the campaign accent at 60 %), a ring that pulses once for a
    thing the DM named; the keyboard's buttons sit over the hotspots, invisible, and let the pointer through to the canvas. */
-.dot { position: absolute; width: 4px; height: 4px; margin: -2px 0 0 -2px; border-radius: 50%; opacity: 0.6; box-shadow: 0 0 2px #000a; }
+/* FIX_FROM_FLAGS_1 Part 2 (flag 1a): a hotspot at rest is the thumbnail's pin — a small gold ring, sized with the
+   painting (--pin), not a 4-px dot; on a painting with more than eight it waits for the pointer over the picture */
+.dot { position: absolute; width: var(--pin, 12px); height: var(--pin, 12px); margin: calc(var(--pin, 12px) / -2) 0 0 calc(var(--pin, 12px) / -2); box-sizing: border-box;
+  border: 2px solid #f3d98f; border-radius: 50%; background: #c8a25acc; box-shadow: 0 0 0 1px #14110ecc; opacity: 0.95; transition: opacity 0.15s ease; }
+.dot[data-approx="1"] { background: transparent; border-style: dashed; border-color: #e7c983; }
+.overlay[data-crowded="1"] .dot { opacity: 0; }
+.wrap:hover .overlay[data-crowded="1"] .dot, .wrap:focus-within .overlay[data-crowded="1"] .dot { opacity: 0.95; }
+@media (prefers-reduced-motion: reduce) { .dot { transition: none; } }
 .pulse { position: absolute; width: 14px; height: 14px; margin: -7px 0 0 -7px; border: 2px solid; border-radius: 50%; opacity: 0; animation: hotspot-pulse 1.4s ease-out 1; }
 @keyframes hotspot-pulse { 0% { opacity: 0.9; transform: scale(0.4); } 100% { opacity: 0; transform: scale(3.2); } }
 @keyframes hotspot-pulse-still { 0% { opacity: 0.9; } 100% { opacity: 0; } }
@@ -77,3 +87,11 @@
 @keyframes sight-in { from { transform: scale(0.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .sight { animation: none; } }
 .wrap[data-reduced="1"] .sight { animation: none; }
+
+/* FIX_FROM_FLAGS_1 Part 2 (flag 1b): a person as a painted cut-out — standing on its point (left/top: the feet), a soft
+   shadow under the feet, the short name on a plate below; the ring with the face only where no cut-out is drawn */
+.cutout { position: absolute; display: block; transform: translate(-50%, -100%); pointer-events: auto; }
+.cutout img { display: block; height: 100%; width: auto; filter: drop-shadow(0 2px 3px #000a); }
+.cutoutShadow { position: absolute; left: 50%; bottom: -4px; width: 70%; height: 10px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #000a, #0000); }
+.cutoutPlate { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); padding: 1px 7px; border: 1px solid #6b553599; border-radius: 4px;
+  background: #14110ed9; color: #f3ead8; font-size: 12px; line-height: 16px; white-space: nowrap; }

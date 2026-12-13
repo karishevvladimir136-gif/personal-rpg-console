@@ -185,7 +185,7 @@ export default function GlScene({ state, variant, onReady, onDrawn, onIntent, on
         <div className={s.overlay} aria-hidden="true" data-hotspots={showAllHotspots ? "all" : quietFocus ? "none" : "dots"}>
           {!showAllHotspots && !quietFocus && picks.filter((row) => row.key !== active && row.key !== picked).map((row) => {
             const c = centre(row);
-            return <span key={row.key} className={s.dot} data-dot={row.key} style={{ left: c.x, top: c.y, background: accent }} />;
+            return <span key={row.key} className={s.dot} data-dot={row.key} style={{ left: c.x, top: c.y }} />;
           })}
           {pulsing.keys.map((key) => {
             const row = picks.find((item) => item.key === key);

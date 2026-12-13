@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { FIGURE_SHARE_OF_PICTURE } from "@/lib/pictures/figure-size";
+import { plateName } from "@/lib/map/plates";
 import type { EngineSceneState } from "@/lib/live2d/engine/scene-state";
 import type { PlaceToken } from "@/lib/live2d-gl/place-top-down";
 import { pickAt, placeToCss, rectView, VIEW_ONE } from "@/lib/live2d-gl/view";
@@ -68,14 +70,20 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
   const rect = useMemo(() => (size ? rectView(size.w, size.h, 1, aspect, panZoom.view) : null), [size, aspect, panZoom.view]);
   const byKey = useMemo(() => new Map(state.hotspots.map((row) => [row.key, row])), [state]);
   const ringR = rect ? RING_SHARE * rect.h + 3 : 0;
+  // FIX_FROM_FLAGS_1 Part 2 (flag 1a): the pins at rest as on the rail's thumbnail — rings 10–16 px with the painting's
+  // height (1.4 %), hidden until the pointer is over a painting that has more than eight of them
+  const pinPx = rect ? Math.round(Math.max(10, Math.min(16, rect.h * 0.014))) : 12;
+  const crowded = state.hotspots.filter((row) => row.kind !== "person").length > 8;
   const hitR = rect ? Math.max(22, 0.04 * rect.h) : 22;
   const picks = useMemo(() => (rect ? state.hotspots.map((row) => { const at = placeToCss(rect, row.x, row.y); return { key: row.key, left: at.left - hitR, top: at.top - hitR, width: 2 * hitR, height: 2 * hitR }; }) : []), [rect, state.hotspots, hitR]);
   const centre = (row: { left: number; top: number; width: number; height: number }) => ({ x: row.left + row.width / 2, y: row.top + row.height / 2 });
   const active = hover ?? focus ?? held;
   // the people: a disc standing at their point (its foot on the point), the initial or the portrait; the hero ringed gold
   const tokenPx = rect ? Math.max(26, Math.min(44, Math.round(rect.h * 0.055))) : 30;
+  const figurePx = rect ? Math.round(rect.h * FIGURE_SHARE_OF_PICTURE) : 80;
   const people = rect ? tokens.map((row) => { const at = placeToCss(rect, row.point.x, row.point.y); return { ...row, left: at.left - tokenPx / 2, top: at.top - tokenPx - 4, cx: at.left, cy: at.top }; }) : [];
-  const obstacles = [...people.map((row) => ({ key: `t-${row.ref}`, left: row.left, top: row.top, width: tokenPx, height: tokenPx + 4 })),
+  const obstacles = [...people.map((row) => (row.cutout ? { key: `t-${row.ref}`, left: row.cx - figurePx * 0.25, top: row.cy - figurePx, width: figurePx * 0.5, height: figurePx + 18 }
+    : { key: `t-${row.ref}`, left: row.left, top: row.top, width: tokenPx, height: tokenPx + 4 })),
     ...picks.map((row) => { const c = centre(row); return { key: row.key, left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR }; })];
   const labels = size && showAllHotspots ? placeLabels(picks.filter((row) => byKey.get(row.key)?.kind !== "person").map((row) => ({
     key: row.key, text: byKey.get(row.key)!.label, x: row.left + row.width / 2, y: row.top + row.height / 2, r: ringR,
@@ -148,12 +156,13 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
       )}
       </div>
       {rect && (
-        <div className={s.overlay} aria-hidden="true" data-hotspots={showAllHotspots ? "all" : quietFocus ? "none" : "dots"}>
+        <div className={s.overlay} aria-hidden="true" data-hotspots={showAllHotspots ? "all" : quietFocus ? "none" : "dots"}
+          data-crowded={crowded ? "1" : "0"} style={{ "--pin": `${pinPx}px` } as CSSProperties}>
           {picks.map((row) => {
             const c = centre(row);
             const approx = byKey.get(row.key)?.approximate ? "1" : "0";
             if (ringed(row.key)) return <span key={row.key} className={s.ring} data-ring={row.key} data-approx={approx} style={{ left: c.x - ringR, top: c.y - ringR, width: 2 * ringR, height: 2 * ringR, borderColor: accent, borderStyle: approx === "1" ? "dashed" : undefined }} />;
-            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} data-approx={approx} style={{ left: c.x, top: c.y, background: accent }} />;
+            return quietFocus ? null : <span key={row.key} className={s.dot} data-dot={row.key} data-approx={approx} style={{ left: c.x, top: c.y }} />;
           })}
           {pulsing.keys.map((key) => {
             const row = picks.find((item) => item.key === key);
@@ -161,7 +170,17 @@ export default function PaintedScene({ state, tokens, onReady, onDrawn, onIntent
             const c = centre(row);
             return <span key={`${pulsing.nonce}-${key}`} className={s.pulse} data-pulse={key} style={{ left: c.x, top: c.y, borderColor: accent }} />;
           })}
-          {people.map((row) => (
+          {people.map((row) => row.cutout ? (
+            // FIX_FROM_FLAGS_1 Part 2 (flag 1b): a cut-out stands on its point — about a ninth of the picture's height, as
+            // in the film — with a soft shadow at its feet and its name on a plate under them
+            <span key={row.ref} className={s.cutout} data-scene-token={row.ref} data-cutout="1" data-hero={row.hero ? "1" : "0"} title={row.name}
+              style={{ left: row.cx, top: row.cy, height: figurePx }}>
+              <span className={s.cutoutShadow} aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- the cut-out through the pictures' own door */}
+              <img src={row.cutout} alt="" draggable={false} />
+              <span className={s.cutoutPlate}>{plateName(row.name, state.language === "ru" ? "ru" : "en")}</span>
+            </span>
+          ) : (
             <span key={row.ref} className={s.disc} data-scene-token={row.ref} data-hero={row.hero ? "1" : "0"} title={row.name}
               style={{ left: row.left, top: row.top, width: tokenPx, height: tokenPx, fontSize: Math.round(tokenPx * 0.48),
                 borderColor: row.hero ? "#d9b45a" : TOKEN_COLOUR[row.side], background: row.portrait ? `center / cover no-repeat url(${JSON.stringify(row.portrait)})` : TOKEN_COLOUR[row.side] }}>

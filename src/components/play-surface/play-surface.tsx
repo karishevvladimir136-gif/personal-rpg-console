@@ -64,7 +64,8 @@ import { STORY_SPLIT_FROM, TurnLayoutProvider, useMinWidth } from "../turn-layou
 import { aspectRatio, PictureComposer, type ComposedPicture } from "../registry/picture-composer";
 import { useStyleLook } from "./use-style-look";
 import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
-import { activeStyle } from "@/lib/visual-frame/pictures";
+import { activeStyle, anchorFor } from "@/lib/visual-frame/pictures";
+import { foeKindOf } from "@/lib/visual-frame/foe-kinds";
 import { sideColorsOf } from "@/lib/visual-frame/palette";
 import s from "./play-surface.module.css";
 import { useDungeonPainting, useDungeonView } from "../live2d/dungeon/use-dungeon-view";
@@ -251,7 +252,17 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const portraitOf = useCallback((entityId: string) => portraitPictureOf(entityId)?.url ?? null, [portraitPictureOf]);
   const heroId = heroOf(data, play)?.id ?? null;
   const companionIds = useMemo(() => partyOf(data, play).filter((row) => row.present).map((row) => row.entity.id), [data, play]);
-  const presentPeople = useMemo(() => presentPeopleOf({ snapshot: data, heroId, companionIds, presentIds, portraitOf }), [data, heroId, companionIds, presentIds, portraitOf]);
+  // FIX_FROM_FLAGS_1 Part 2 (flag 1b): a person with a cut-out — their own token picture (a keyed figure the app cut), or
+  // for a stranger their kind's — stands as a painted figure on the painting and the maps; the ring with the face else
+  const cutoutOf = useCallback((entity: { id: string; name: string; kind: string }) => {
+    if (!pictures) return null;
+    const own = anchorFor(pictures.board, { kind: "entity", id: entity.id }, "token").picture;
+    const url = own ? pictures.tokenUrlFor(own) : null;
+    if (url) return url;
+    const kind = entity.kind === "npc" ? foeKindOf({ kind: null, name: entity.name }) : null;
+    return kind ? kindTokenOf(kind)?.url ?? null : null;
+  }, [pictures, kindTokenOf]);
+  const presentPeople = useMemo(() => presentPeopleOf({ snapshot: data, heroId, companionIds, presentIds, portraitOf, cutoutOf }), [data, heroId, companionIds, presentIds, portraitOf, cutoutOf]);
   // the place from above (the Map tab), and the same cells as points on the painting (the Scene tab's tokens)
   const topDown = useMemo(() => (scene ? placeTopDown({ scene: scene.sketch, present: presentPeople, language }) : null), [scene, presentPeople, language]);
   // MAPS_2 Part 3: the things in sight — the latest committed game turn's list, on the party's own place from above; a new
@@ -500,7 +511,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
       {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
       {view.kind === "place" && dungeon.here && <div className={s.gl}><DungeonMap levels={dungeon} onDraft={write} onReady={setReady} onDrawn={onDrawn} paintingUrl={dungeonPainting} /></div>}
-      {scene && topDown && view.kind === "place" && !dungeon.here && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story} things={placeThings} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      {scene && topDown && view.kind === "place" && !dungeon.here && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story} painting={scene.state.picture ?? null} things={placeThings} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
       {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} companions={companionDiscs} sideColor={sides?.party ?? null} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
       {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
       {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}

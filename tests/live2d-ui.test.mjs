@@ -97,10 +97,12 @@ test("the region shows the painted map, the party, the pins the marker mode allo
   assert.match(travel, /<path d="M [\d.]+ [\d.]+ Q/, "the route is drawn");
 });
 
-test("the town shows its districts over the place's illustration; an unvisited place has no scene; English copy renders", () => {
+test("the town shows its plan with its places, its illustration as the view beside it; an unvisited place has no scene; English copy renders", () => {
   const town = render({ level: "town", anchorId: LIVE2D_IDS.veresk });
-  assert.ok(town.includes("/preview/live2d/veresk.jpg"));
-  assert.deepEqual(pins(town), [LIVE2D_IDS.market, LIVE2D_IDS.wharf].sort());
+  // FIX_FROM_FLAGS_1 Part 2 (flag 7): the plan (drawn in the browser) and the picture as a vista — no pins on it
+  assert.ok(town.includes('data-tier="plan"'));
+  assert.ok(town.includes('data-testid="town-vista"') && town.includes("/preview/live2d/veresk.jpg"));
+  assert.deepEqual(pins(town), []);
   const unvisited = render({ level: "scene", anchorId: LIVE2D_IDS.lodge });
   assert.ok(unvisited.includes("Место ещё не посещали"));
   assert.equal(hotspots(unvisited).length, 0);

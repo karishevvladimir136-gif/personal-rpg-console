@@ -179,7 +179,10 @@ test("Д1 down by marker, up by crumb: «Карта» opens at the town with bre
   for (const crumb of ["Ардан", "Серый тракт", "Вереск"]) assert.ok(map.includes(`>${crumb}</button>`), crumb);
   assert.ok(map.includes('aria-current="true">Вереск</button>'), "«Карта» opens at the town the party stands in");
   assert.ok(map.includes(">Карта<") || map.includes("Карта"), "the plate says «Карта»");
-  assert.deepEqual(attr(map, "data-pin"), [LIVE2D_IDS.market, LIVE2D_IDS.wharf].sort(), "the town's places are its markers");
+  // FIX_FROM_FLAGS_1 Part 2 (flag 7): the town's places are the marks of its plan (the play screen's town renderer, drawn
+  // in the browser), not pins on its picture; the picture is the view beside the plan
+  assert.ok(map.includes('data-tier="plan"'), "the town tier is the plan");
+  assert.deepEqual(attr(map, "data-pin"), [], "no pins on a picture");
   assert.ok(!map.includes("Уровень карты") && !map.includes(">Окрестности<"), "no «Мир / Регион / Окрестности» tabs: breadcrumbs replace them");
   assert.ok(!map.includes("TOOLS"), "the owner's tools stay unmounted until «Ещё» opens");
   assert.ok(map.includes(">Ещё</summary>") && map.includes("Изменить размещение"));

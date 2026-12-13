@@ -1,5 +1,7 @@
 "use client";
 
+import dynamic from "next/dynamic";
+
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
 import { BookOpen } from "lucide-react";
@@ -21,6 +23,7 @@ import { pinnedPois, standsAtOf } from "@/lib/live2d/pins";
 import { usePaintingPins } from "../play-surface/use-painting-pins";
 import { newPlacesSince, regionDrawInput } from "@/lib/live2d/region";
 import { withCanonParents } from "@/lib/live2d/region-prep";
+import { regionStateOf } from "../play-surface/surface-states";
 import { regionMapMarkers, type MapMarker } from "@/lib/live2d/region-marks";
 import { MapMore, PlaceCard } from "./map-more";
 import { routePath, startTravel, travelMinutesOf, travelPoint, travelProgress, type Travel } from "@/lib/live2d/travel";
@@ -42,6 +45,10 @@ import { useWorldSheet, withWorldCrumb, WorldLevel } from "./world/world-level";
 // parent (the records', else the region prep's). «Карта» opens it at the deepest level with content, «2D» at the
 // current scene; down by marker, up by crumb; the scene (SceneLevel below) is the leaf. The old atlas's tools fold
 // under one «Ещё» on the map levels (map-more.tsx).
+
+// FIX_FROM_FLAGS_1 Part 2 (flag 7): the town tier's plan on the play screen's town renderer.
+const GlRegion = dynamic(() => import("./engine/gl-region"), { ssr: false });
+const ignoreReady = () => {};
 
 export type Live2dPreviewInput = {
   board: Live2dBoard;
@@ -159,6 +166,9 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   const crumbs = useMemo(() => withWorldCrumb(live2dCrumbs(tree, placements, focusId), world), [tree, placements, focusId, world]);
   const anchorId = level === "scene" ? focusId : crumbs.find((row) => row.level === level)?.anchorId ?? null;
   const view = useMemo(() => live2dView(tree, placements, level, anchorId, focusId), [tree, placements, level, anchorId, focusId]);
+  // FIX_FROM_FLAGS_1 Part 2 (flag 7): the town's plan, as the play surface draws a settlement (surface-states.ts)
+  const townPlan = useMemo(() => (level === "town" && view.anchorId ? regionStateOf({ tree, placements, board, scale: "town", anchorId: view.anchorId, language: c.language === "ru" ? "ru" : "en" }) : null),
+    [level, view.anchorId, tree, placements, board, c.language]);
   const tracked = useMemo(() => trackedPlaceIds(snapshot), [snapshot]);
   const language = c.language === "ru" ? "ru" : "en";
   const name = (locationId: string | null) => snapshot.locations.find((row) => row.id === locationId)?.name ?? "";
@@ -359,17 +369,40 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   } else if (level === "town" || level === "district") {
     const art = view.anchorId ? anchorUrl({ kind: "location", id: view.anchorId }, "location") : null;
     const shown = visiblePins(markers, view.pins, { currentId, destinationId: null, trackedIds: tracked });
+    // FIX_FROM_FLAGS_1 Part 2 (flag 7): the town tier is the town's plan — ENGINE_2D's town scale (streets, the known
+    // places inside it, a mark by each), the play screen's own renderer — as soon as one known place lies in the town;
+    // the town's illustration is a vista beside it, never a map with pins. With no place inside yet: the vista alone,
+    // no pins, and a line saying there is no plan yet. A place the DM put near the town hangs under the region (within.ts).
+    const planned = level === "town" && !!townPlan && townPlan.marks.some((row) => !row.way);
     body = (
       <>
-        <div className={`${s.stage} ${s.stageTall}`} aria-label={view.anchorName}>
-          {art && <Art src={art} />}
-          <div className={s.grain} aria-hidden="true" />
-          <span className={s.artLabel}>{art ? c("Иллюстрация места", "Illustration of the place") : c("Известные части · по записям", "Known parts · from the records")}</span>
-          <div className={s.layer}>
-            {shown.map((pin) => marker(pin, { isCurrent: pin.locationId === currentId, onOpen: () => openPin(pin) }))}
-            {currentId && shown.some((pin) => pin.locationId === currentId) && (() => { const pin = shown.find((row) => row.locationId === currentId)!; return <span className={s.party} style={{ left: pct(pin.x), top: pct(pin.y + 0.06) }} aria-hidden="true" />; })()}
+        {planned ? (
+          <div className={s.townTier} data-testid="town-tier" data-tier="plan" data-vista={art ? "1" : "0"}>
+            <div className={`${s.stage} ${s.stageTall} ${s.planStage}`} aria-label={c(`План: ${view.anchorName}`, `Plan of ${view.anchorName}`)} data-testid="town-plan">
+              <div className={s.planGl}><GlRegion state={townPlan!} fill onReady={ignoreReady} onDrawn={ignoreReady} onIntent={(message) => intent(message.text)} onOpen={(anchor) => go({ level: "town", focusId: anchor })} /></div>
+              <span className={s.artLabel}>{c("План города · по записям", "Town plan · from the records")}</span>
+            </div>
+            {art && (
+              <figure className={s.vista} data-testid="town-vista">
+                <Art src={art} className={s.vistaArt} />
+                <figcaption>{c(`${view.anchorName} — вид`, `${view.anchorName} — the view`)}</figcaption>
+              </figure>
+            )}
           </div>
-        </div>
+        ) : (
+          <div className={`${s.stage} ${s.stageTall}`} aria-label={view.anchorName} data-testid="town-tier" data-tier="vista">
+            {art && <Art src={art} />}
+            <div className={s.grain} aria-hidden="true" />
+            <span className={s.artLabel}>{art ? c("Вид места", "The view of the place") : c("Известные части · по записям", "Known parts · from the records")}</span>
+            {/* no pins on a picture: a picture is not a plan */}
+            {!art && (
+              <div className={s.layer}>
+                {shown.map((pin) => marker(pin, { isCurrent: pin.locationId === currentId, onOpen: () => openPin(pin) }))}
+              </div>
+            )}
+            {art && level === "town" && <p className={s.noPlan} data-testid="no-plan">{c(`Плана «${view.anchorName}» пока нет`, `No plan of ${view.anchorName} yet`)}</p>}
+          </div>
+        )}
         {card(shown)}
         <div className={s.strip}><b>{view.anchorName}</b>{!shown.length && <span>{c("Известных частей пока нет.", "No known parts yet.")}</span>}</div>
         <MapMore level={level} regionMap={null} names={names} marking={false} canMark={false} onMarking={setMarking} documentHref={null} tools={tools} />

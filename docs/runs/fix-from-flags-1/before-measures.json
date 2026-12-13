@@ -94,5 +94,53 @@
   "rail": null,
   "thumb": null,
   "composer": null
+ },
+ {
+  "file": "f7-map-2560-before.jpg",
+  "viewport": 2560,
+  "horizontalScroll": false,
+  "mainRight": 2532,
+  "contentRight": 2505,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f7-map-1920-before.jpg",
+  "viewport": 1920,
+  "horizontalScroll": false,
+  "mainRight": 1904,
+  "contentRight": 1877,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f7-map-1440-before.jpg",
+  "viewport": 1440,
+  "horizontalScroll": false,
+  "mainRight": 1424,
+  "contentRight": 1397,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f7-map-390-before.jpg",
+  "viewport": 390,
+  "horizontalScroll": false,
+  "mainRight": 374,
+  "contentRight": 351,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
  }
 ]

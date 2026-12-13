@@ -4,6 +4,7 @@
 // private notes, never the board, the client or the painter), the canon document's text, the painter's brief
 // built from the public text with the places listed by role, and the tree's parents the prep adds where the
 // records give none. A redraw changes the picture, never the geography: the brief always reads the stored prep.
+import { withWithin } from "../map/within.ts";
 import type { CampaignSnapshot, Location } from "../persistence/contracts.ts";
 import type { RegionMap, RegionPrep, RegionPrepPlace, RegionPrepRoute } from "./contracts.ts";
 import { parseRegionPrep } from "./contracts.ts";
@@ -306,6 +307,7 @@ export function canonParents(snapshot: CampaignSnapshot, maps: readonly Pick<Reg
  * Presentation only — the records themselves never change. */
 export function withCanonParents(snapshot: CampaignSnapshot, maps: readonly Pick<RegionMap, "prep">[]): CampaignSnapshot {
   const links = canonParents(snapshot, maps);
-  if (!links.size) return snapshot;
-  return { ...snapshot, locations: snapshot.locations.map((row) => (links.has(row.id) ? { ...row, detail: { ...row.detail, parentId: links.get(row.id) } } : row)) };
+  // FIX_FROM_FLAGS_1 Part 2 (flag 7): a place the DM's words put outside its town hangs one level up (within.ts)
+  if (!links.size) return withWithin(snapshot);
+  return withWithin({ ...snapshot, locations: snapshot.locations.map((row) => (links.has(row.id) ? { ...row, detail: { ...row.detail, parentId: links.get(row.id) } } : row)) });
 }

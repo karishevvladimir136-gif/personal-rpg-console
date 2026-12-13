@@ -20,11 +20,14 @@ import { themeOf } from "./themes.ts";
 export const PLACE_DISC_PX = 40;
 export const placeDiscPx = (compact: boolean) => (cell: number) => (compact ? Math.max(22, Math.min(PLACE_DISC_PX, cell * 1.1)) : PLACE_DISC_PX);
 
-export type PresentPerson = { entityId: string; name: string; side: "party" | "other"; hero: boolean; portrait: string | null };
+export type PresentPerson = { entityId: string; name: string; side: "party" | "other"; hero: boolean; portrait: string | null;
+  /** FIX_FROM_FLAGS_1 Part 2 (flag 1b): a cut-out of the person's painted figure (a keyed token, cut by the app), drawn
+   * standing on the painting and the maps; absent — the ring with the face, or the initials. */
+  cutout?: string | null };
 /** A token on the top-down: its cell on the grid, its point on the painting (0..1), who it is. */
 export type PlaceToken = {
   ref: string; entityId: string | null; name: string; initials: string; side: "party" | "other"; hero: boolean;
-  x: number; y: number; point: { x: number; y: number }; hotspot: string | null; portrait: string | null;
+  x: number; y: number; point: { x: number; y: number }; hotspot: string | null; portrait: string | null; cutout?: string | null;
   /** Where the token stands: `sheet` — the composition placed them (their hotspot or the thing they stand at); `free` —
    * present but not placed by the sheet: the nearest free floor cell. */
   placedBy: "sheet" | "free";
@@ -149,7 +152,7 @@ export function placeTopDown(input: { scene: EngineSceneState; present?: readonl
     const x = figure.x, y = rowOf(figure.y);
     taken.add(`${x},${y}`);
     tokens.push({ ref: entityId ?? figure.key, entityId, name: record?.name ?? figure.name, initials: initialsOf(record?.name ?? figure.name), side: record?.side ?? (figure.side === 0 ? "party" : "other"),
-      hero: record?.hero ?? false, x, y, point: pointOf(x, y, figure.hotspot), hotspot: figure.hotspot, portrait: record?.portrait ?? null, placedBy: "sheet" });
+      hero: record?.hero ?? false, x, y, point: pointOf(x, y, figure.hotspot), hotspot: figure.hotspot, portrait: record?.portrait ?? null, cutout: record?.cutout ?? null, placedBy: "sheet" });
   }
   // the present the sheet does not place: the nearest free floor cell — the party from the front middle, others from the back
   const free = (x: number, y: number) => x >= (walled ? 1 : 0) && x <= cols - 1 - (walled ? 1 : 0) && y >= 1 && y < rows && !taken.has(`${x},${y}`) && !gaps.has(`${x},${y}`);
@@ -172,7 +175,7 @@ export function placeTopDown(input: { scene: EngineSceneState; present?: readonl
     taken.add(`${spot.x},${spot.y}`);
     placed.add(person.entityId);
     tokens.push({ ref: person.entityId, entityId: person.entityId, name: person.name, initials: initialsOf(person.name), side: person.side, hero: person.hero,
-      x: spot.x, y: spot.y, point: pointOf(spot.x, spot.y, null), hotspot: null, portrait: person.portrait, placedBy: "free" });
+      x: spot.x, y: spot.y, point: pointOf(spot.x, spot.y, null), hotspot: null, portrait: person.portrait, cutout: person.cutout ?? null, placedBy: "free" });
   }
 
   // ---- the hotspots: a thing's cells, a person's cell, else the cell under its point ----
@@ -193,4 +196,15 @@ export function placeTopDown(input: { scene: EngineSceneState; present?: readonl
   const state = engineBattleState({ title: scene.title, round: 0, field, fighters: [], heroId: null, activeId: null, hp: () => null, language: input.language ?? scene.language, theme: battleTheme });
   const key = engineHash(JSON.stringify([state.key, tokens, hotspots.map((row) => [row.key, row.cells])]));
   return { state, tokens, hotspots, labels, backRows: back, key };
+}
+
+/** FIX_FROM_FLAGS_1 Part 2 (flag 6): the band of the place's painting that lies under the top-down grid. The painting was
+ * made over the sketch of this very composition (ENGINE_2D_3A/3C), whose 20 × 12 cells cover the picture evenly, and the
+ * grid's row r is the composition's row r + backRows − 1 (`placeTopDown`'s rowOf; `pointOf` reads the same cells): so the
+ * grid sits over the painting from that row's top edge down to the picture's foot, cell for cell. Fractions of the
+ * picture's height. */
+export function paintingBand(place: Pick<PlaceTopDown, "backRows" | "state">): { y0: number; y1: number } {
+  const sceneRows = place.state.grid.rows + place.backRows - 1;
+  const first = Math.max(0, place.backRows - 1);
+  return { y0: sceneRows > 0 ? first / sceneRows : 0, y1: 1 };
 }

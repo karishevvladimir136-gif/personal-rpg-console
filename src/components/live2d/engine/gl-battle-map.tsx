@@ -10,6 +10,7 @@ import { gridView } from "@/lib/live2d-gl/view";
 import { zoomButtonsBox } from "@/lib/live2d-gl/labels";
 import { linkFallbackNote } from "@/lib/live2d-gl/link-guard";
 import { placeFeatureLabels } from "@/lib/live2d-gl/battle-labels";
+import { plateName } from "@/lib/map/plates";
 import { blockBox, cellBlocks } from "@/lib/live2d-gl/battle-shapes";
 import { usePanZoom } from "./use-pan-zoom";
 import { ZoomControls } from "./zoom-controls";
@@ -31,7 +32,9 @@ export const RULER_PX = 18;
 
 /** VIEWS_1 Part 1: a person on the place's top-down — a disc on their cell (a portrait disc, or the initial in the side's
  * colour), drawn over the canvas so it follows the zoom; `walking` while TWO_HANDS_1's walk carries it cell by cell. */
-export type MapDisc = { ref: string; name: string; initials: string; side: "party" | "other" | "foe"; hero: boolean; x: number; y: number; portrait: string | null; walking?: boolean };
+export type MapDisc = { ref: string; name: string; initials: string; side: "party" | "other" | "foe"; hero: boolean; x: number; y: number; portrait: string | null; walking?: boolean;
+  /** FIX_FROM_FLAGS_1 Part 2 (flag 1b): the person's cut-out figure, standing on the cell (else the disc with the face). */
+  cutout?: string | null };
 /** VIEWS_1 Part 1: a hotspot of the place on the grid — the cells a click on it takes and the scene's own words for it. */
 export type MapHotspot = { key: string; label: string; intent: string; cells: readonly (readonly [number, number])[] };
 const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
@@ -263,8 +266,11 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   })();
   for (const row of thingBoxes) tokenBoxes.push({ key: `thing-${row.key}`, left: row.left, top: row.top, width: row.size, height: row.size }, { key: `thing-label-${row.key}`, ...row.label });
   const gridButtonBox = size ? { left: 0, top: size.h - 56, width: 56, height: 56 } : null;
+  // FIX_FROM_FLAGS_1 Part 2 (flag 8): a record's sentence is never written across the map — its plate is two words at most
+  // (plates.ts), the full line on hover (and in the place's list beside the map).
+  const fullOf = new Map(features.map((row) => [row.key, row.label]));
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
-    key: row.key, text: row.label,
+    key: row.key, text: plateName(row.label, state.language === "ru" ? "ru" : "en"),
     blocks: cellBlocks(row.cells).map((block) => { const box = blockBox(block), a = cellCentreCss(layout, box.x0, box.y0); return { left: a.left - a.size / 2, top: a.top - a.size / 2, width: (box.x1 - box.x0) * a.size, height: (box.y1 - box.y0) * a.size }; }),
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
@@ -323,7 +329,15 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
             </span>
           ))}
           {thingBoxes.map((row) => <span key={`label-${row.key}`} className={s.sightLabel} data-thing-label={row.key} style={{ left: row.label.left, top: row.label.top, width: row.label.width, height: row.label.height, lineHeight: `${row.label.height}px` }}>{row.text}</span>)}
-          {discBoxes.map((row) => (
+          {discBoxes.map((row) => row.cutout ? (
+            <span key={`disc-${row.ref}`} className={s.cutout} data-disc={row.ref} data-cutout="1" data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
+              style={{ left: row.left + row.size / 2, top: row.top + row.size * 0.85, height: Math.round(row.size * 1.9) }}>
+              <span className={s.cutoutShadow} aria-hidden="true" />
+              {/* eslint-disable-next-line @next/next/no-img-element -- the cut-out through the pictures' own door */}
+              <img src={row.cutout} alt="" draggable={false} />
+              {row.size >= 28 && <span className={s.cutoutPlate}>{plateName(row.name, state.language === "ru" ? "ru" : "en")}</span>}
+            </span>
+          ) : (
             <span key={`disc-${row.ref}`} className={s.disc} data-disc={row.ref} data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
               style={{ left: row.left, top: row.top, width: row.size, height: row.size, fontSize: Math.max(13, Math.round(row.size * 0.5)),
                 borderColor: row.hero ? "#d9b45a" : row.side === "party" || row.side === "foe" ? (state.sideColors ?? DEFAULT_SIDE_COLORS)[row.side] : DISC_COLOUR.other,
@@ -331,7 +345,8 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
               {!row.portrait && row.initials}
             </span>
           ))}
-          {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx, lineHeight: `${row.height}px` }}>{row.text}</span>)}
+          {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} data-full={fullOf.get(row.key) ?? row.text} title={fullOf.get(row.key) ?? row.text}
+            style={{ left: row.left, top: row.top, width: row.width, height: row.height, fontSize: row.fontPx, lineHeight: `${row.height - 2}px` }}>{row.text}</span>)}
           {darts && marks.map((row) => darts[row.id] ? (
             <span key={`dart-${row.id}`} className={s.dart} data-dart-of={row.id} data-lit={darts[row.id].lit ? "1" : "0"} data-count={darts[row.id].count}
               style={{ left: row.left + row.width + 2, top: row.top - 2 }}>{darts[row.id].count > 0 ? darts[row.id].count : ""}</span>) : null)}

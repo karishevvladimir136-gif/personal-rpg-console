@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { placeDiscPx, type PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
+import { paintingBand, placeDiscPx, type PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
+import { battleFieldKey, withBattlePainting, type BattlePainting } from "@/lib/live2d/engine/battle-state";
+import { plateName } from "@/lib/map/plates";
 import type { PlaceThing } from "@/lib/live2d-gl/sight-things";
 import { battleCellAt, battleWalkCells, startWalk, walkAt, type Walk } from "@/lib/live2d/engine/walk";
 import type { BattleHover, MapDisc, MapHotspot } from "./gl-battle-map";
@@ -55,12 +57,50 @@ function useDiscWalks(place: PlaceTopDown): MapDisc[] {
   return useMemo(() => place.tokens.map((row): MapDisc => {
     const walking = walks.find((item) => item.ref === row.ref);
     const cell = walking?.walk.cells ? battleCellAt(walking.walk.cells, walkAt(walking.walk, now, "arrived").share) : { x: row.x, y: row.y };
-    return { ref: row.ref, name: row.name, initials: row.initials, side: row.side, hero: row.hero, x: cell.x, y: cell.y, portrait: row.portrait, walking: !!walking && (cell.x !== row.x || cell.y !== row.y) };
+    return { ref: row.ref, name: row.name, initials: row.initials, side: row.side, hero: row.hero, x: cell.x, y: cell.y, portrait: row.portrait, cutout: row.cutout ?? null, walking: !!walking && (cell.x !== row.x || cell.y !== row.y) };
   }), [place.tokens, walks, now]);
 }
 
-export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null }: {
+/** FIX_FROM_FLAGS_1 Part 2 (flag 6): the place's painting under the grid — its floor band (paintingBand), cut to the grid's
+ * cells (64 px a cell), handed to the renderer as the field's painting: it replaces the tile board (the ground, the brick
+ * walls, the crate glyphs) once it loads; the grid stays as quiet lines, the names as plates, the people as tokens. */
+function usePaintingUnder(picture: { url: string; width: number; height: number } | null | undefined, place: PlaceTopDown): BattlePainting | null {
+  const [made, setMade] = useState<{ for: string; painting: BattlePainting } | null>(null);
+  const fieldKey = battleFieldKey(place.state);
+  const band = paintingBand(place);
+  const want = picture ? `${picture.url}|${fieldKey}|${band.y0.toFixed(4)}` : null;
+  useEffect(() => {
+    if (!picture || !want) return;
+    let alive = true, url: string | null = null;
+    const image = new Image();
+    image.crossOrigin = "anonymous";
+    image.onload = () => {
+      if (!alive) return;
+      const cols = place.state.grid.cols, rows = place.state.grid.rows, cell = 64;
+      const canvas = document.createElement("canvas");
+      canvas.width = cols * cell; canvas.height = rows * cell;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+      const sy = band.y0 * image.naturalHeight, sh = (band.y1 - band.y0) * image.naturalHeight;
+      ctx.drawImage(image, 0, sy, image.naturalWidth, sh, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        if (!alive || !blob) return;
+        url = URL.createObjectURL(blob);
+        setMade({ for: want, painting: { url, width: canvas.width, height: canvas.height, key: fieldKey } });
+      }, "image/png");
+    };
+    image.src = picture.url;
+    return () => { alive = false; if (url) URL.revokeObjectURL(url); };
+    // the band and the grid are read through `want` (the picture, the field and the band)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [want]);
+  return made && made.for === want ? made.painting : null;
+}
+
+export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null, painting = null }: {
   place: PlaceTopDown;
+  /** FIX_FROM_FLAGS_1 Part 2 (flag 6): the place's painting (the scene's), drawn under the grid when there is one. */
+  painting?: { url: string; width: number; height: number } | null;
   /** MAPS_2 Part 3: the latest turn's things in sight on their cells (sight-things.ts); they come and go with the turns. */
   things?: readonly PlaceThing[] | null;
   /** The Story rail's copy: smaller discs (placeDiscPx). */
@@ -75,15 +115,37 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
   const [hover, setHover] = useState<BattleHover | null>(null);
   const discs = useDiscWalks(place);
   const hotspots: MapHotspot[] = place.hotspots;
+  const under = usePaintingUnder(painting, place);
+  const state = useMemo(() => withBattlePainting(place.state, under), [place.state, under]);
+  // FIX_FROM_FLAGS_1 Part 2 (flag 8): every named thing of the place in a list beside the map — its plate's name and its
+  // full line (the map carries only the plates)
+  const [listOpen, setListOpen] = useState(false);
+  const named = useMemo(() => {
+    const rows = [...place.hotspots.map((row) => ({ key: row.key, text: row.label })), ...place.labels.map((row) => ({ key: row.key, text: row.text })),
+      ...place.state.features.filter((row) => row.label && row.kind !== "light").map((row) => ({ key: row.key, text: row.label }))];
+    const seen = new Set<string>();
+    return rows.filter((row) => { const id = row.text.trim().toLocaleLowerCase(); if (!id || seen.has(id)) return false; seen.add(id); return true; });
+  }, [place]);
   return (
     // one row (no initiative row above, no bar below): the grid takes the whole pane
-    <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}
+    <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-under={under ? "painting" : "board"} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}
       data-in-sight={JSON.stringify((things ?? []).map((row) => [row.name, row.kind, row.x, row.y]))}>
       <div className={s.stage}>
-        <GlBattleMap state={place.state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels} things={things}
+        <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels} things={things}
           onHotspot={(spot) => onIntent({ key: sceneKey, text: spot.intent })} />
         {hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
         {!place.tokens.length && <div className={s.splitNote} role="status">{ru ? "Здесь никого нет." : "Nobody here."}</div>}
+        {named.length > 0 && (
+          <div className={s.thingList} data-open={listOpen ? "1" : "0"} data-testid="place-things">
+            <button type="button" className={s.thingListToggle} aria-expanded={listOpen} onClick={() => setListOpen((open) => !open)}
+              title={ru ? "Всё названное здесь" : "Everything named here"}>{ru ? "Здесь" : "Here"} · {named.length}</button>
+            {listOpen && (
+              <ul>
+                {named.map((row) => <li key={row.key}><b>{plateName(row.text, ru ? "ru" : "en")}</b>{row.text.trim() !== plateName(row.text, ru ? "ru" : "en") && <span> — {row.text}</span>}</li>)}
+              </ul>
+            )}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -1,0 +1,113 @@
+[
+ {
+  "file": "f6-place-2d-before.jpg",
+  "plates": [
+   [
+    "Headframe",
+    "Headframe"
+   ],
+   [
+    "Spoil heap",
+    "Spoil heap"
+   ],
+   [
+    "Lamp shed",
+    "Lamp shed"
+   ],
+   [
+    "Ore cart",
+    "Ore cart"
+   ],
+   [
+    "Old fence",
+    "Old fence"
+   ],
+   [
+    "Mine mouth",
+    "Mine mouth"
+   ],
+   [
+    "Track to Greywater",
+    "Track to Greywater"
+   ]
+  ],
+  "overlaps": 0,
+  "under": null,
+  "look": "formula",
+  "longest": 3
+ },
+ {
+  "file": "f6-place-rail-before.jpg",
+  "plates": [
+   [
+    "Headframe",
+    "Headframe"
+   ],
+   [
+    "Spoil heap",
+    "Spoil heap"
+   ],
+   [
+    "Lamp shed",
+    "Lamp shed"
+   ],
+   [
+    "Ore cart",
+    "Ore cart"
+   ],
+   [
+    "Old fence",
+    "Old fence"
+   ],
+   [
+    "Mine mouth",
+    "Mine mouth"
+   ],
+   [
+    "Track to Greywater",
+    "Track to Greywater"
+   ]
+  ],
+  "overlaps": 0,
+  "under": null,
+  "look": "formula",
+  "longest": 3
+ },
+ {
+  "file": "f6-place-2d-board-before.jpg",
+  "plates": [
+   [
+    "Headframe",
+    "Headframe"
+   ],
+   [
+    "Spoil heap",
+    "Spoil heap"
+   ],
+   [
+    "Lamp shed",
+    "Lamp shed"
+   ],
+   [
+    "Ore cart",
+    "Ore cart"
+   ],
+   [
+    "Old fence",
+    "Old fence"
+   ],
+   [
+    "Mine mouth",
+    "Mine mouth"
+   ],
+   [
+    "Track to Greywater",
+    "Track to Greywater"
+   ]
+  ],
+  "overlaps": 0,
+  "under": null,
+  "look": "formula",
+  "longest": 3
+ }
+]

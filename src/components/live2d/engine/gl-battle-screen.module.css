@@ -22,3 +22,13 @@
 @media (max-width: 640px) { .frame { height: min(82vh, 640px); } }
 /* MERGE_PLAY_2B amendment 11: the split's line while the player picks targets on the grid. */
 .splitNote { position: absolute; left: 50%; bottom: 10px; transform: translateX(-50%); padding: 4px 12px; border: 1px solid #e7c47d88; border-radius: 999px; background: #14110ee6; color: #f3ead8; font-size: 13px; white-space: nowrap; pointer-events: none; }
+/* FIX_FROM_FLAGS_1 Part 2 (flag 8): the place's named things beside the map — a small «Here · N» button at the map's top
+   right; open, the list of each plate's name and its full line */
+.thingList { position: absolute; z-index: 6; top: 8px; right: 8px; max-width: min(320px, calc(100% - 16px)); display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+.thingListToggle { min-height: 28px; padding: 0 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110ee6; color: #efe6d4; font: inherit; font-size: 13px; cursor: pointer; }
+.thingListToggle:hover, .thingListToggle:focus-visible { border-color: var(--gold, #e7c47d); color: var(--gold, #e7c47d); }
+.thingList ul { margin: 0; padding: 8px 12px; max-height: 260px; overflow-y: auto; list-style: none; border: 1px solid #6b5535; border-radius: 8px; background: #14110ef2;
+  color: #e6dcc8; font-size: 13px; line-height: 1.45; box-shadow: 0 8px 22px #000a; }
+.thingList li + li { margin-top: 4px; }
+.thingList b { color: #f3ead8; font-weight: 600; }
+.thingList span { color: #cbbfa6; }

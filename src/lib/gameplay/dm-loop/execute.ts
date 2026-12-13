@@ -2,6 +2,7 @@
 // guards data integrity (ownership, quantities, balances, bounds, exact-once
 // rewards, fixed identities), never plausibility: the model is the DM.
 // A rejected call returns a reason the model can act on; the turn continues.
+import { withinFromWords, type Within } from "../../map/within.ts";
 import { HIDDEN_LAYER_KEY, ARCHIVE_INFIX, archiveKey, parseNoteValue, privateNotes, recallNotes, serializeNote } from "./private-notes.ts";
 import { ERRAND_OFFERED_KEY } from "./clock.ts";
 import { randomInt } from "node:crypto";
@@ -1219,14 +1220,21 @@ function placeLasting(value: unknown): string[] {
 }
 
 /** Polish group 9: the parent place and the whereabouts in words, for the map's own layout. */
-function placeWhereabouts(shadow: ShadowState, args: Args, selfId: string): { parentId?: string; whereabouts?: string } | null {
-  const out: { parentId?: string; whereabouts?: string } = {};
+function placeWhereabouts(shadow: ShadowState, args: Args, selfId: string): { parentId?: string; whereabouts?: string; within?: Within } | null {
+  const out: { parentId?: string; whereabouts?: string; within?: Within } = {};
   if (args.parentRef !== undefined) {
     const parent = shadow.resolve(args.parentRef, ["locations"], "parentRef");
     reject(parent.id !== selfId, "A place cannot lie in itself.");
     out.parentId = parent.id;
   }
-  if (args.whereabouts !== undefined && str(args.whereabouts)) out.whereabouts = str(args.whereabouts);
+  if (args.whereabouts !== undefined && str(args.whereabouts)) {
+    out.whereabouts = str(args.whereabouts);
+    // FIX_FROM_FLAGS_1 Part 2 (flag 7): inside its parent or only near it, from the DM's own words («near Marrowgate»)
+    const parentId = out.parentId ?? (shadow.location(selfId)?.detail as { parentId?: unknown } | undefined)?.parentId;
+    const parentName = typeof parentId === "string" ? shadow.location(parentId)?.name ?? null : null;
+    const within = withinFromWords(out.whereabouts, parentName);
+    if (within) out.within = within;
+  }
   return Object.keys(out).length ? out : null;
 }
 

@@ -272,7 +272,8 @@ test("a5: at rest a hotspot is a 4-px dot in the accent at 60 % (none while typi
   assert.match(scene, /onFocus=\{\(\) => setFocus\(row\.key\)\}/);
   assert.match(scene, /if \(hold\.current\?\.fired\) \{ hold\.current = null; return; \}/, "the release after a hold is no pick");
   const css = read("src/components/live2d/engine/gl-battle-map.module.css");
-  assert.match(css, /\.dot \{ position: absolute; width: 4px; height: 4px;[^}]*opacity: 0\.6;/);
+  // FIX_FROM_FLAGS_1 Part 2 (flag 1a) replaced the 4-px accent dot: at rest a hotspot is the thumbnail's small gold ring
+  assert.match(css, /\.dot \{ position: absolute; width: var\(--pin, 12px\); height: var\(--pin, 12px\);[^}]*border: 2px solid #f3d98f; border-radius: 50%;/);
   assert.match(css, /\.pulse \{[^}]*animation: hotspot-pulse 1\.4s ease-out 1;/, "one pulse");
   assert.match(css, /@media \(prefers-reduced-motion: reduce\) \{ \.pulse \{ animation-name: hotspot-pulse-still;/);
   assert.match(css, /\.key \{[^}]*pointer-events: none;/, "the pointer still reaches the canvas");

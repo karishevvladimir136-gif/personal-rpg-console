@@ -138,14 +138,17 @@ export function withoutPlaceThings(state: EngineRegionState, things: ReadonlyMap
 /** VIEWS_1 Part 1: who is present at the place, from the records — the hero, the companions present, the others the
  * turn names as present — each with their portrait when one is drawn. */
 export function presentPeopleOf(input: { snapshot: CampaignSnapshot; heroId: string | null; companionIds: readonly string[]; presentIds: readonly string[] | null;
-  portraitOf?: (entityId: string) => string | null }): PresentPerson[] {
+  portraitOf?: (entityId: string) => string | null;
+  /** FIX_FROM_FLAGS_1 Part 2 (flag 1b): the person's cut-out figure, when one is drawn (their own token, or their kind's). */
+  cutoutOf?: (entity: { id: string; name: string; kind: string }) => string | null }): PresentPerson[] {
   const { snapshot } = input;
   const ids = [...new Set([...(input.heroId ? [input.heroId] : []), ...input.companionIds, ...(input.presentIds ?? [])])];
   return ids.flatMap((id) => {
     const entity = snapshot.entities.find((row) => row.id === id && row.campaign_id === snapshot.campaign.id);
     if (!entity) return [];
     const party = entity.kind === "player" || entity.kind === "companion";
-    return [{ entityId: entity.id, name: entity.name, side: party ? "party" as const : "other" as const, hero: entity.id === input.heroId, portrait: input.portraitOf?.(entity.id) ?? null }];
+    return [{ entityId: entity.id, name: entity.name, side: party ? "party" as const : "other" as const, hero: entity.id === input.heroId, portrait: input.portraitOf?.(entity.id) ?? null,
+      cutout: input.cutoutOf?.(entity) ?? null }];
   });
 }
 /** a6: whether a map may be painted yet — it has places, and its region's prep (the kinds and routes the sketch draws)
