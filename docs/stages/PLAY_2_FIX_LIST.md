@@ -1195,3 +1195,15 @@ he said them, the planner's reading under each; the next round is cut from this 
   tumble 1.5–2 s and played on the card's **first view**, not only on arrival (an «unseen» mark on the turn); (c) the
   die itself clickable for the replay, «Replay presentation» as a smaller link; (d) sound hook for later. $0, one
   component (`src/components/dice/die-roll.tsx`).
+- **flag 10 (20:53, the same card opened): «странная карточка».** The settled card carries four things at once:
+  «A natural one  10» (the word for the 1 and the total 10 on one line — reads as «natural one ten»); the die with
+  «1 + 9 = 10» under it and again «Die: 1 · +9 Arcana · 1 + 9 = 10» beside it (the sum three times); the ruling's three
+  lines in monospace labels — Check «Arcana, normal: Detect Magic is not in your book, so you read the air by
+  training», Cost «a few breaths with your eyes shut…», Ceiling «a direction and a feeling, not what it is» — which is
+  the DM's own reasoning in the DM's words, put in front of the player; and «Outcome: You find nothing outside
+  yourself.» as a labelled line, where the outcome belongs to the prose. Planner: the card is the number and the
+  verdict — «Natural 1» as the word, «total 10 vs DC 10» once, the die once; the ruling's lines fold under a small
+  «how it was ruled» (closed by default; they exist for the owner's check, not for the player's eye) and are written
+  to the player («you have no spell for this; training only»), not about him; the outcome sentence stays in the turn's
+  prose and leaves the card (ROLL_CHECK_1's rule needs the sentence on record, not on the card's face); «Void this
+  roll» and «Replay» as small links at the foot. One component, $0, with flag 9.
