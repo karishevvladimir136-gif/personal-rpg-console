@@ -10,11 +10,12 @@ import { DEMO_ROLL_DURATION_MS } from "../src/lib/dice-preview.ts";
 
 const read = (path) => readFileSync(new URL(`../${path}`, import.meta.url), "utf8");
 
-test("the tumble lasts 600–900 ms, and the Story card's playback takes the same time", () => {
-  assert.ok(TUMBLE_MS >= 600 && TUMBLE_MS <= 900, `TUMBLE_MS ${TUMBLE_MS}`);
+// FIX_FROM_FLAGS_1 Part 3 (flag 9): the tumble is 1.5–2 s now (CHECK_TURN_1's 600–900 ms read as a twitch)
+test("the tumble lasts 1.5–2 s, and the Story card's playback takes the same time", () => {
+  assert.ok(TUMBLE_MS >= 1500 && TUMBLE_MS <= 2000, `TUMBLE_MS ${TUMBLE_MS}`);
   assert.equal(DEMO_ROLL_DURATION_MS, TUMBLE_MS);
   assert.ok(TUMBLE_STEP_MS > 0 && TUMBLE_STEP_MS < TUMBLE_MS / 5);
-  assert.match(read("src/components/dice/die-roll.module.css"), /animation: tumble 820ms/);
+  assert.match(read("src/components/dice/die-roll.module.css"), /animation: tumble 1700ms/);
 });
 
 test("a d100 is two d10s — tens and units; every other die is itself", () => {

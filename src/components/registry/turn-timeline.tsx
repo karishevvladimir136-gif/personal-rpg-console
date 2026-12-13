@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnerMode } from "@/lib/ui/owner-mode";
 import { useEffect, useState, type ReactNode } from "react";
 import { Dices } from "lucide-react";
 import type { PublicTurn, ResumeInput, VisibleCheck } from "@/lib/gameplay/contracts";
@@ -98,6 +99,7 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
   continueAction?: ReactNode;
 }) {
   const c = useCopy();
+  const ownerMode = useOwnerMode().on;
   // A failed or cancelled turn changed nothing: its provisional text and rolls are not shown.
   const told = turn.status === "failed" || turn.status === "cancelled" ? null : trace;
   const shown = shownStatus(turn, told, running);
@@ -149,9 +151,10 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
       </>
     ) : state === "voided" ? (
       <span className={t.rerollCount} role="note">{c("Отменён владельцем: этого броска не было (поправка в записи).", "Voided by the owner: this roll did not happen (a correction in the record).")}</span>
-    ) : canVoid && hero && voidable(turn, check) ? (
-      <button type="button" className={`text-link ${t.reroll}`} disabled={busy} onClick={() => onCommand("void", check.id)}>
-        {c("Отменить этот бросок (поправка владельца)", "Void this roll (owner's correction)")}
+    ) : canVoid && ownerMode && hero && voidable(turn, check) ? (
+      // FIX_FROM_FLAGS_1 Part 3 (flag 10): the owner's correction, a small link at the card's foot, in owner mode only
+      <button type="button" className={`text-link ${t.reroll}`} disabled={busy} onClick={() => onCommand("void", check.id)} data-testid="card-void">
+        {c("Отменить этот бросок", "Void this roll")}
       </button>
     ) : null;
     // FIX_PLAY_1 Part 1: the card's «Outcome:» line, its ruling, and — when the DM never told what came of it — the

@@ -1,8 +1,9 @@
 // CHECK_TURN_1 Part 2: the die's pure parts — a d100 read as two d10s, the faces shown while a die tumbles, the timing.
 // Client-safe and tested (tests/check-turn-1-dice.test.mjs).
 
-/** The tumble: 600–900 ms by the stage; the number changes every TUMBLE_STEP_MS while it lasts. */
-export const TUMBLE_MS = 820;
+/** The tumble: FIX_FROM_FLAGS_1 Part 3 (flag 9) — 1.5–2 s (was CHECK_TURN_1's 820 ms); the number changes every
+ * TUMBLE_STEP_MS while it lasts. */
+export const TUMBLE_MS = 1700;
 export const TUMBLE_STEP_MS = 70;
 
 export type RolledDie = { sides: number | null; value: number | null };

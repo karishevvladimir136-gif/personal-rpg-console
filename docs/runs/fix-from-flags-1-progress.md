@@ -84,3 +84,29 @@ Times are UTC, from the clock.
   `merge-play-2-gl` a5 (the dot), `fix-s3-accept-d` Д1 and `live2d-ui` (the town's pins on its picture). The focused run of 29
   files gave 231 tests: 228 pass, 3 fail (those three, now updated).
 - The sandbox app was restarted at 07:5x with `LIVE2D_ENGINE_PREVIEW=1` added (the same env otherwise: keys empty, stand-in DM).
+
+## Part 3 — the roll card (flags 9, 10) — done ($0)
+- **The settled card is the thing.** The die is a lit object: a radial-shaded body in the campaign's ink, a rim, a soft
+  highlight, the number larger and centred in the face; a 20 and a 1 are lit in their own colours. The word is
+  «Natural 1» / «Natural 20» (else Hit / Miss / Success / Failure). Under it, once: «total 10 vs DC 10» (an attack «vs AC»;
+  with no number, the difficulty in words). The bonus chips show once. «Die: 1», the «1 + 9 = 10» equation and the sum under
+  the die are gone: on the old card the sum was said twice in the panel; now never. The verdict band glows in its colour for
+  a 20 and a 1 for as long as the card is on screen, and the card's edge glows with it. With reduced motion the glow stays,
+  still.
+- **The tumble** is 1.7 s (was 820 ms) and plays on the card's **first view**. A card this device has not had on screen
+  tumbles the first time it is half in view, then is marked seen (`localStorage`, keyed by the check and its roll number: a
+  reroll is a new roll). This holds after a reload or a return from another page, not only on arrival. Reduced motion: it is
+  marked seen and stays settled. The die itself is the button (roll while waiting, replay after); «Replay presentation» is
+  a small link at the foot.
+- **The ruling** folds under «how it was ruled», closed, labelled to the player: «Your roll», «What it costs you», «The most
+  it can give». The DM's words inside are unchanged: they are the record's. **The outcome sentence** left the card's face;
+  it stays in the prose, and the record keeps it for ROLL_CHECK_1's refusal (the server side is untouched).
+- **«Void this roll»** is a small link at the foot, in **owner mode** only: a new switch on this device on the «For the
+  owner» page, off by default (`src/lib/ui/owner-mode.ts`).
+- `/preview/dice` has a «The settled card» panel: the owner's Arcana natural 1 (1 + 9 = 10 vs DC 10, the ruling), a natural
+  20, an ordinary failure. Shots: `f9-f10-card-before.jpg` / `-after.jpg`, plus `f9-card-tumbling-after.jpg` (mid-tumble).
+  Read off the page: before, words «A natural one» / «Critical!» and 2 equations per card; after, «Natural 1» / «Natural
+  20», 0 equations, the ruling a closed `<details>`, no outcome line.
+- **Tests:** `fix-from-flags-1-card` (4). Older pins updated to the new card: `check-turn-1-dice` (the 600–900 ms tumble),
+  `fix-play-1` (the «Outcome:» line), `fix-s3-accept-b` (the total beside the word; the outcome line). The focused run of 15
+  files gave 128 tests: 124 pass, 3 fail (those three, now updated), 1 skipped.

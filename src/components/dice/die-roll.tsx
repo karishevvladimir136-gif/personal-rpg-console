@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useState, type CSSProperties } from "react";
 import { dieGlyph, pointsAttr } from "../play-surface/dice-glyphs";
 import { expandDice, TUMBLE_MS, TUMBLE_STEP_MS, tumbleFace, type RolledDie } from "./die-model";
 import d from "./die-roll.module.css";
@@ -48,15 +48,33 @@ export type DieTone = "crit" | "fumble" | "damage" | "dropped" | null;
 
 /** One die: its shape, its edges, its number on the front face. A size with no shape is a plate. */
 function OneDie({ sides, label, size, index, tone }: { sides: number | null; label: string; size: number; index: number; tone: DieTone }) {
+  const gradientId = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const glyph = dieGlyph(sides);
   const style = { "--i": index, width: size, height: size } as CSSProperties;
   if (!glyph) return <span className={d.plate} data-tone={tone ?? undefined} style={{ ...style, fontSize: Math.max(13, Math.round(size * 0.42)) }}>{label}</span>;
-  const fontSize = Math.max((13 * 100) / size, glyph.label.size + 6 - (label.length > 1 ? 7 : 0));
+  // FIX_FROM_FLAGS_1 Part 3 (flag 9): the number large and centred in the front face
+  const fontSize = Math.max((13 * 100) / size, glyph.label.size * 1.3 + 8 - (label.length > 1 ? 8 : 0));
+  // FIX_FROM_FLAGS_1 Part 3 (flag 9): the die as a lit object — the body shaded from a light at the upper left (a radial
+  // gradient in the die's ink), a rim round its outline, a soft highlight; a natural 20 or 1 lit in its own colour
+  const lit = `${gradientId}-lit`, shine = `${gradientId}-shine`;
   return (
     <svg className={d.die} data-sides={sides === 100 ? 10 : glyph.sides} data-tone={tone ?? undefined} viewBox="0 0 100 100" style={style} aria-hidden="true">
-      <polygon className={d.body} points={pointsAttr(glyph.outline)} />
+      <defs>
+        <radialGradient id={lit} cx="34%" cy="26%" r="82%">
+          <stop offset="0%" style={{ stopColor: "var(--die-hi)" }} />
+          <stop offset="52%" style={{ stopColor: "var(--die-mid)" }} />
+          <stop offset="100%" style={{ stopColor: "var(--die-low)" }} />
+        </radialGradient>
+        <radialGradient id={shine} cx="36%" cy="24%" r="34%">
+          <stop offset="0%" stopColor="#fff8e6" stopOpacity="0.42" />
+          <stop offset="100%" stopColor="#fff8e6" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <polygon className={d.rim} points={pointsAttr(glyph.outline)} />
+      <polygon className={d.body} points={pointsAttr(glyph.outline)} fill={`url(#${lit})`} />
+      <polygon className={d.shine} points={pointsAttr(glyph.outline)} fill={`url(#${shine})`} />
       {glyph.facets.map((line, at) => <polyline key={at} className={d.edge} points={pointsAttr(line)} />)}
-      <text className={d.number} x={glyph.label.x} y={glyph.label.y} fontSize={fontSize} textAnchor="middle">{label}</text>
+      <text className={d.number} x={glyph.label.x} y={glyph.label.y - 0.35 * (glyph.label.size + 6)} fontSize={fontSize} textAnchor="middle" dominantBaseline="central">{label}</text>
     </svg>
   );
 }

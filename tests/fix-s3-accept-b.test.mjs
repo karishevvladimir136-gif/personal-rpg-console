@@ -353,10 +353,11 @@ test("Б4: a turn sent from the 2D route commits and renders — the hotspot fil
     assert.ok(html.includes('data-testid="scene-play"'));
     assert.ok(html.includes(words), "the owner's words");
     assert.ok(html.includes("Ворота пристани скрипят на ветру.") && html.includes("На засове свежая смола"), "the DM's narration");
-    assert.match(html, /<section class="gameplay-check moment-card success[^"]*" aria-label="Внимательность: следы у ворот">[\s\S]*?<strong class="moment-total">15<\/strong>/, "the hero's roll card, from the server's die");
+    // FIX_FROM_FLAGS_1 Part 3 (flag 10): the total said once, under the verdict's word — «итог 15 против СЛ 12»
+    assert.match(html, /<section class="gameplay-check moment-card success[^"]*" aria-label="Внимательность: следы у ворот"[^>]*>[\s\S]*?data-testid="card-against">итог <b>15<\/b>/, "the hero's roll card, from the server's die");
     assert.match(html, /<strong>Тобин<\/strong> · Внимательность: засов: кубик 9 → 9 против 10 — не вышло/, "the companion's chip with his die");
-    // FIX_PLAY_1 item 2: the card mirrors the first telling sentence as its «Outcome:» line; the order is the story's own.
-    assert.match(html, /data-testid="card-outcome"><b>Исход:<\/b> На засове свежая смола/, "the card's outcome line");
+    // FIX_FROM_FLAGS_1 Part 3 (flag 10): the outcome sentence is the prose's, no longer repeated on the card; the order is the story's own.
+    assert.ok(!html.includes('data-testid="card-outcome"'), "no «Outcome:» line on the card's face");
     const at = (needle) => (needle === "На засове" ? html.lastIndexOf(needle) : html.indexOf(needle));
     assert.ok(at(words) < at("Ворота пристани скрипят") && at("Ворота пристани скрипят") < at("gameplay-check") && at("gameplay-check") < at("<strong>Тобин") && at("<strong>Тобин") < at("На засове") && at("На засове") < at("<textarea"),
       "told in order — the words, the narration, the card, the chip, the rest — and the action box after the answer");

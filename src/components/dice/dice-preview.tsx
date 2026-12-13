@@ -112,6 +112,21 @@ export function DicePreview({ lang, accent }: { lang: "ru" | "en"; accent: strin
               addends: [{ source: "Dexterity", value: 3, kind: "sheet" }, { source: "Proficiency", value: 2, kind: "sheet" }], interactive: true }), damage: { formula: "1d8+3", dice: [6], modifier: 3, total: 9 } } as VisibleCheck} ready />
           </div>
         </Panel>
+        {/* FIX_FROM_FLAGS_1 Part 3 (flags 9, 10): the settled cards — the owner's natural 1 on Arcana at the pit bottom
+            (1 + 9 = 10 vs DC 10, the ruling folded), a natural 20, an ordinary failure. Each tumbles once on its first
+            view on this device; the die replays it. */}
+        <Panel title={c("Карточка после броска", "The settled card")} testid="dice-settled">
+          <div style={{ display: "grid", gap: 12, width: 540 }}>
+            <GameplayCheck check={check({ id: "settled-fumble", dice: [1], kept: 1, modifier: 9, total: 10, success: false, natural: "fumble", dc: 10, difficulty: "normal",
+              reason: ru ? "Магия: что-то не так в воздухе" : "Arcana: something wrong in the air", actorName: "Ysolde Marr", interactive: false,
+              addends: [{ source: "Arcana", value: 9, kind: "sheet" }] })} ready={false}
+              ruling={{ check: ru ? "Магия, обычная: заклинания «Обнаружение магии» у тебя нет — только выучка" : "Arcana, normal: you have no spell for this — training only",
+                cost: ru ? "несколько вдохов с закрытыми глазами" : "a few breaths with your eyes shut", ceiling: ru ? "направление и чувство, не что это" : "a direction and a feeling, not what it is" }} />
+            <GameplayCheck check={check({ id: "settled-crit", dc: 15, interactive: false })} ready={false} />
+            <GameplayCheck check={check({ id: "settled-fail", dice: [8], kept: 8, modifier: 2, total: 10, success: false, natural: null, dc: 12, difficulty: "normal", interactive: false,
+              reason: ru ? "История: бронзовая табличка у рынка" : "History: the bronze plate by the market door", actorName: "Ysolde Marr", addends: [{ source: "History", value: 2, kind: "sheet" }] })} ready={false} />
+          </div>
+        </Panel>
         <Panel title={c("Карточки у картины", "The cards at the picture")} testid="dice-surface">
           <div style={{ width: 300 }}><SurfaceCards key={throwN} cards={surface} accent={accent} /></div>
         </Panel>

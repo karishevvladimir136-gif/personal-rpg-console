@@ -1,5 +1,6 @@
 "use client";
 
+import { useOwnerMode } from "@/lib/ui/owner-mode";
 import { useEffect, useState, type ReactNode } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
@@ -142,9 +143,25 @@ export function RegistryOwner({ data, play, preview, editor }: { data: CampaignS
           ? c("Что стоил каждый ход и что ведущий получил на последнем — это в игре ничего не меняет. Ниже — редактор кампании для правки записей.",
             "What each turn cost and what the DM received on the last one — these change nothing in play. Below, the campaign editor for correcting the records.")
           : c("Что стоил каждый ход и что ведущий получил на последнем. В игре ничего не меняет.", "What each turn cost and what the DM received on the last one. Changes nothing in play.")} />
+      <OwnerModeSwitch />
       <Panel title={c("Цена ходов", "The price of turns")}><TurnCosts play={play} /></Panel>
       <Panel title={c("Что видит ведущий", "What the DM sees")}><DmViewPanel campaignId={data.campaign.id} preview={preview} /></Panel>
       {editor}
     </div>
+  );
+}
+
+/** FIX_FROM_FLAGS_1 Part 3 (flag 10): owner mode on this device — the owner's corrections on the play screen («Void this
+ * roll» at a roll card's foot). Off: the cards are the player's. */
+function OwnerModeSwitch() {
+  const c = useCopy();
+  const mode = useOwnerMode();
+  return (
+    <Panel title={c("Режим владельца", "Owner mode")}>
+      <label style={{ display: "flex", gap: 10, alignItems: "center" }}>
+        <input type="checkbox" checked={mode.on} onChange={(event) => mode.set(event.target.checked)} data-testid="owner-mode" />
+        <span>{c("Поправки владельца на карточках бросков («Отменить этот бросок»). На этом устройстве.", "The owner's corrections on the roll cards («Void this roll»). On this device.")}</span>
+      </label>
+    </Panel>
   );
 }

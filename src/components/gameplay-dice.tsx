@@ -47,41 +47,49 @@ function sourceLabel(source: string, label: (phrase: string) => string): string 
   return viaCapital !== capital ? viaCapital : label(source);
 }
 
+/** FIX_FROM_FLAGS_1 Part 3 (flag 10): the verdict is a word — «Natural 20» / «Natural 1» for the die's own extremes, else
+ * hit / miss / success / failure; the total is said once, in the line under it (`Against`), never beside the word. */
 function Verdict({ check }: { check: VisibleCheck }) {
   const { t } = useLanguage();
   const c = useCopy();
-  // CHECK_TURN_1: an attack's headline agrees with its band (HIT / MISS), not «Success».
-  const word = check.natural === "crit" ? t("Critical!") : check.natural === "fumble" ? t("A natural one")
+  const word = check.natural === "crit" ? c("Натуральная 20", "Natural 20") : check.natural === "fumble" ? c("Натуральная 1", "Natural 1")
     : check.kind === "attack" ? (check.success ? c("Попадание", "Hit") : c("Промах", "Miss")) : check.success ? t("Success") : t("Failure");
   return (
-    <div className={`moment-verdict ${check.success ? "success" : "failure"}`}>
+    <div className={`moment-verdict ${check.success ? "success" : "failure"}`} data-testid="card-word">
       <span className="moment-word">{word}</span>
-      <strong className="moment-total">{check.total}</strong>
     </div>
   );
 }
 
-/** The addends before the roll (what the hero brings), the die and the sum once it is revealed. */
-function Breakdown({ check, revealed }: { check: VisibleCheck; revealed: boolean }) {
+/** FIX_FROM_FLAGS_1 Part 3 (flag 10): «total 10 vs DC 10» — the sum said once on the card (an attack: «vs AC»; no number
+ * given: the difficulty in words). */
+function Against({ check }: { check: VisibleCheck }) {
+  const { t } = useLanguage();
+  const c = useCopy();
+  const words = check.difficulty ? t(difficultyLabels[check.difficulty]) : null;
+  const against = check.dc !== null && check.dc !== undefined
+    ? (check.kind === "attack" ? c(` против КД ${check.dc}`, ` vs AC ${check.dc}`) : c(` против СЛ ${check.dc}`, ` vs DC ${check.dc}`))
+    : words ? ` · ${words}` : "";
+  return (
+    <p className="moment-against" data-testid="card-against">
+      {c("итог", "total")} <b>{check.total}</b>{against}
+    </p>
+  );
+}
+
+/** The addends (what the hero brings) as chips, once — FIX_FROM_FLAGS_1 Part 3 (flag 10): no «Die: 1» line and no
+ * «1 + 9 = 10» equation beside them; the die shows its number, the line under the word says the total. */
+function Breakdown({ check }: { check: VisibleCheck }) {
   const c = useCopy();
   const addends = checkAddends(check, c("лист и снаряжение", "sheet and gear"), { formula: c("формула", "formula"), cap: c("предел бонусов", "bonus cap") });
-  const dice = check.advantage !== "normal"
-    ? c(`Два куба: ${check.dice.join(" и ")} — взят ${check.advantage === "advantage" ? "больший" : "меньший"}, ${check.kept}`,
-      `Two dice: ${check.dice.join(" and ")} — the ${check.advantage === "advantage" ? "higher" : "lower"} one counts, ${check.kept}`)
-    : c(`Куб: ${check.kept}`, `Die: ${check.kept}`);
+  if (!addends.length) return null;
   return (
     <div className="moment-breakdown">
-      {revealed && <p className={turnStyles.diceLine}>{dice}</p>}
-      {addends.length > 0 && (
-        <ul className={turnStyles.addends} aria-label={c("Что прибавляется к кубу", "What adds to the die")}>
-          {addends.map((addend, index) => (
-            <li key={index} className={turnStyles.addend}><b>{signed(addend.value)}</b><span className={turnStyles.addendSource}>{sourceLabel(addend.source, c.label)}</span></li>
-          ))}
-        </ul>
-      )}
-      {revealed && addends.length > 0 && (
-        <p className={turnStyles.equation}>{`${check.kept} ${addends.map((addend) => `${addend.value >= 0 ? "+" : "−"} ${Math.abs(addend.value)}`).join(" ")} = ${check.total}`}</p>
-      )}
+      <ul className={turnStyles.addends} aria-label={c("Что прибавляется к кубу", "What adds to the die")} data-testid="card-addends">
+        {addends.map((addend, index) => (
+          <li key={index} className={turnStyles.addend}><b>{signed(addend.value)}</b><span className={turnStyles.addendSource}>{sourceLabel(addend.source, c.label)}</span></li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -130,20 +138,23 @@ function DamageDice({ damage, rolling }: { damage: Damage; rolling: boolean }) {
 /** The answer cards that already fell on this page (CHECK_TURN_1): a re-render or the Story re-opened shows them settled. */
 const autoRolled = new Set<string>();
 
-export function GameplayCheck({ check, ready = check.interactive, footer = null, outcome = null, ruling = null, autoRoll = false }: {
+export function GameplayCheck({ check, ready = check.interactive, footer = null, ruling = null, autoRoll = false }: {
   check: VisibleCheck;
   /** CHECK_TURN_1: the player already pressed Roll on the asked check — the die falls at once, no second tap. */
   autoRoll?: boolean;
   /** The die waits for the player's tap (the turn waits for the player); a saved card shows its result. */
   ready?: boolean;
-  /** A small action under the card (the allowed reroll). */
+  /** Small actions at the card's foot (the allowed reroll, the withdrawal, the owner's void). */
   footer?: ReactNode;
-  /** FIX_PLAY_1 Part 1: the first sentence the DM told after the card — the card's «Outcome:» line. */
+  /** FIX_PLAY_1 Part 1: the first sentence the DM told after the card. FIX_FROM_FLAGS_1 Part 3 (flag 10): it stays in the
+   * turn's prose and leaves the card's face (ROLL_CHECK_1 reads it from the record); accepted and not shown. */
   outcome?: string | null;
-  /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling's three lines on the card — the check, its cost, its ceiling. */
+  /** FIX_PLAY_1 Part 2 (amendment 15-cont): a ruling's three lines — the check, its cost, its ceiling; FIX_FROM_FLAGS_1
+   * Part 3 (flag 10): folded under «how it was ruled», closed, labelled to the player. */
   ruling?: { check: string; cost: string; ceiling: string } | null;
 }) {
   const { t, language } = useLanguage();
+  const c = useCopy();
   const [phase, setPhase] = useState<PlaybackPhase>(ready ? "ready" : "revealed");
   // MERGE_PLAY_2B (amendment 9 continued): the card the player tapped flips to «✓ Rolled» once its die has fallen.
   const [tapped, setTapped] = useState(false);
@@ -169,18 +180,37 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null,
     if (!autoRoll || autoRolled.has(check.id)) return;
     const frame = window.requestAnimationFrame(() => {
       autoRolled.add(check.id);
+      markSeen(seenKey(check));
       playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, !ready);
     });
     return () => window.cancelAnimationFrame(frame);
-  }, [autoRoll, ready, check.id, check.rollNumber]);
+  }, [autoRoll, ready, check]);
+  // FIX_FROM_FLAGS_1 Part 3 (flag 9): the tumble plays on the card's first view — an unseen card (this device has not had it
+  // on screen yet) tumbles the first time it is on screen, whether its turn arrived now or was read back after a reload or
+  // from another page; then it is marked seen. Reduced motion: it is marked seen and stays settled.
+  const card = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const element = card.current;
+    const key = seenKey(check);
+    if (!element || ready || autoRoll || wasSeen(key) || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((entry) => entry.isIntersecting && entry.intersectionRatio >= 0.5)) return;
+      observer.disconnect();
+      markSeen(key);
+      playback.current?.play(window.matchMedia("(prefers-reduced-motion: reduce)").matches, true);
+    }, { threshold: [0.5] });
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [check, ready, autoRoll]);
   const revealed = phase === "revealed";
   const rolling = phase === "rolling";
   const keptAt = check.dice.indexOf(check.kept);
   const twoDice = check.advantage !== "normal" && check.dice.length > 1;
   const damage = (check as VisibleCheck & { damage?: Damage | null }).damage ?? null;
+  const tone = revealed ? check.natural ?? null : null;
   return (
-    <section className={`gameplay-check moment-card ${revealed ? (check.success ? "success" : "failure") : "pending"} ${revealed && check.natural ? check.natural : ""}`}
-      aria-label={momentTitle(check, t)}>
+    <section ref={card} className={`gameplay-check moment-card ${revealed ? (check.success ? "success" : "failure") : "pending"} ${revealed && check.natural ? check.natural : ""}`}
+      aria-label={momentTitle(check, t)} data-phase={phase} data-natural={revealed ? check.natural ?? "" : ""}>
       <div className="moment-head">
         <span className="eyebrow">{check.actorName} · {t(checkKindLabels[check.kind])}</span>
         <h4 className="moment-title">{momentTitle(check, t)}</h4>
@@ -188,49 +218,74 @@ export function GameplayCheck({ check, ready = check.interactive, footer = null,
       </div>
       <div className="moment-body">
         <span className="moment-die-col">
-          <button type="button" className="gameplay-die moment-die" disabled={phase !== "ready"}
-            onClick={() => reveal()} aria-label={t("Roll the die")}>
+          {/* FIX_FROM_FLAGS_1 Part 3 (flag 9): the die itself is the button — the roll while the card waits, the replay after */}
+          <button type="button" className="gameplay-die moment-die" disabled={rolling}
+            onClick={() => (phase === "ready" ? reveal() : reveal(true))}
+            aria-label={phase === "ready" ? t("Roll the die") : c("Показать бросок ещё раз", "Replay the roll")}
+            title={phase === "ready" ? t("Roll the die") : c("Показать бросок ещё раз", "Replay the roll")} data-testid="card-die">
             <DieRoll dice={(twoDice ? check.dice : [check.kept]).map((value) => ({ sides: 20, value: phase === "ready" ? null : value }))}
-              dropped={twoDice ? (keptAt === 0 ? 1 : 0) : null} rolling={rolling} tone={revealed ? check.natural ?? null : null} size={twoDice ? 92 : 104} />
+              dropped={twoDice ? (keptAt === 0 ? 1 : 0) : null} rolling={rolling} tone={tone} size={twoDice ? 96 : 116} />
           </button>
-          {revealed && <span className="moment-sum" data-testid="card-sum">{sumText([check.kept], check.modifier, check.total)}</span>}
         </span>
         <div className="moment-side">
           {revealed ? (
             <div role="status" aria-live="polite">
               <Verdict check={check} />
+              <Against check={check} />
             </div>
           ) : (
             <p className="muted moment-hint">{phase === "rolling" ? t("Rolling…") : t("The die is cast on the server; tap it to see how it fell.")}</p>
           )}
-          <Breakdown check={check} revealed={revealed} />
-          <DifficultyBlock difficulty={check.difficulty} dc={check.dc} />
-          <div className="moment-tags">
-            {check.advantage !== "normal" && (
+          <Breakdown check={check} />
+          {!revealed && <DifficultyBlock difficulty={check.difficulty} dc={check.dc} />}
+          {check.advantage !== "normal" && (
+            <div className="moment-tags">
               <Badge>{[t(check.advantage === "advantage" ? "Advantage" : "Disadvantage"), check.advantageReason?.trim()].filter(Boolean).join(": ")}</Badge>
-            )}
-          </div>
+            </div>
+          )}
         </div>
       </div>
       {revealed && <VerdictBand check={check} />}
       {(revealed || rolling) && damage && <DamageDice damage={damage} rolling={rolling} />}
       {ruling && (ruling.check || ruling.cost || ruling.ceiling) && (
-        <dl className="moment-ruling" data-testid="card-ruling">
-          {ruling.check && <><dt>{language === "ru" ? "Проверка" : "Check"}</dt><dd>{ruling.check}</dd></>}
-          {ruling.cost && <><dt>{language === "ru" ? "Цена" : "Cost"}</dt><dd>{ruling.cost}</dd></>}
-          {ruling.ceiling && <><dt>{language === "ru" ? "Предел" : "Ceiling"}</dt><dd>{ruling.ceiling}</dd></>}
-        </dl>
-      )}
-      {revealed && outcome && (
-        <p className="moment-outcome" data-testid="card-outcome"><b>{language === "ru" ? "Исход:" : "Outcome:"}</b> {outcome}</p>
+        <details className="moment-how" data-testid="card-ruling">
+          <summary>{c("как это решено", "how it was ruled")}</summary>
+          <dl className="moment-ruling">
+            {ruling.check && <><dt>{c("Что бросаешь", "Your roll")}</dt><dd>{ruling.check}</dd></>}
+            {ruling.cost && <><dt>{c("Чего стоит", "What it costs you")}</dt><dd>{ruling.cost}</dd></>}
+            {ruling.ceiling && <><dt>{c("Самое большее", "The most it can give")}</dt><dd>{ruling.ceiling}</dd></>}
+          </dl>
+        </details>
       )}
       {!revealed && phase === "ready" && (
         <Button primary onClick={() => reveal()}>{t("Roll the die")}</Button>
       )}
-      {revealed && check.interactive && (
-        <button type="button" className="text-link moment-replay" onClick={() => reveal(true)}>{t("Replay presentation")}</button>
+      {(revealed || footer) && (
+        <div className="moment-foot">
+          {revealed && <button type="button" className="text-link moment-replay" onClick={() => reveal(true)}>{t("Replay presentation")}</button>}
+          {footer}
+        </div>
       )}
-      {footer}
     </section>
   );
+}
+
+// FIX_FROM_FLAGS_1 Part 3 (flag 9): the cards this device has had on screen — the «unseen» mark is the absence of the card's
+// key here (the check and its roll number: a reroll is a new roll to see). Kept to the latest 600.
+const SEEN_KEY = "rpg-seen-checks-v1";
+const seenKey = (check: Pick<VisibleCheck, "id" | "rollNumber">) => `${check.id}:${check.rollNumber ?? 1}`;
+let seenCache: string[] | null = null;
+function seenList(): string[] {
+  if (seenCache) return seenCache;
+  try { const raw = JSON.parse(window.localStorage.getItem(SEEN_KEY) ?? "[]"); seenCache = Array.isArray(raw) ? raw.filter((row): row is string => typeof row === "string") : []; }
+  catch { seenCache = []; }
+  return seenCache;
+}
+export function wasSeen(key: string): boolean {
+  return typeof window === "undefined" || seenList().includes(key);
+}
+export function markSeen(key: string) {
+  if (typeof window === "undefined" || wasSeen(key)) return;
+  seenCache = [...seenList(), key].slice(-600);
+  try { window.localStorage.setItem(SEEN_KEY, JSON.stringify(seenCache)); } catch { /* this page only */ }
 }

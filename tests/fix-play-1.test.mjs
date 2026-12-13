@@ -237,8 +237,10 @@ test("the screen: the card's «Outcome:» line, the ruling, the interface line u
   assert.match(timeline, /data-testid="out-of-game"/);
   assert.match(timeline, /c\("Вне игры", "Out of game"\)/);
   const dice = read("src/components/gameplay-dice.tsx");
-  assert.match(dice, /data-testid="card-outcome"/);
-  assert.match(dice, /data-testid="card-ruling"/);
+  // FIX_FROM_FLAGS_1 Part 3 (flag 10): the outcome sentence stays in the turn's prose and leaves the card's face (the record
+  // keeps it for ROLL_CHECK_1's refusal); the ruling folds under «how it was ruled», closed
+  assert.doesNotMatch(dice, /data-testid="card-outcome"/);
+  assert.match(dice, /<details className="moment-how" data-testid="card-ruling">/);
   const surface = read("src/components/play-surface/surface-cards.tsx");
   assert.match(surface, /The DM did not say what came of this roll/);
 });

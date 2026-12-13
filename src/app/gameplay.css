@@ -668,3 +668,98 @@
 .gameplay-turn .gameplay-check {
   max-width: calc(var(--measure) * 1.4);
 }
+
+/* FIX_FROM_FLAGS_1 Part 3 (flags 9, 10): the settled card is the thing — the lit die (die-roll.module.css), beside it the
+   word («Natural 1»), «total 10 vs DC 10» once and the bonus chips once; the verdict band glowing in its colour for a 20 or
+   a 1 for as long as the card is on screen; «how it was ruled» folded, closed; the small links at the foot. */
+.moment-die {
+  cursor: pointer;
+  border-radius: 12px;
+}
+.moment-die:disabled {
+  cursor: default;
+}
+.moment-die:not(:disabled):hover,
+.moment-die:focus-visible {
+  outline: 2px solid #e7c47d66;
+  outline-offset: 2px;
+}
+.moment-word {
+  font: 30px/1.1 Georgia, serif;
+}
+.moment-card.crit .moment-word {
+  color: #ffe2a0;
+  text-shadow: 0 0 14px #e8c06a99;
+}
+.moment-card.fumble .moment-word {
+  color: #eba79c;
+  text-shadow: 0 0 12px #b0504699;
+}
+.moment-against {
+  margin: 6px 0 0;
+  font: 17px/1.3 Georgia, serif;
+  color: #cfc5b0;
+}
+.moment-against b {
+  font-size: 22px;
+  color: #f3e6ca;
+}
+.moment-card.crit {
+  box-shadow: 0 0 26px #e8c06a3d, inset 0 0 0 1px #e8c06a40;
+}
+.moment-card.fumble {
+  box-shadow: 0 0 24px #b0504633, inset 0 0 0 1px #b0504640;
+}
+.moment-band[data-natural="crit"] {
+  animation: moment-flash 900ms ease-out 1, moment-glow 2.6s ease-in-out 900ms infinite;
+  box-shadow: 0 0 22px #e8c06a55;
+}
+.moment-band[data-natural="fumble"] {
+  animation: moment-flash-dark 900ms ease-out 1, moment-glow-dark 2.6s ease-in-out 900ms infinite;
+  box-shadow: 0 0 20px #b0504655;
+}
+@keyframes moment-glow {
+  0%, 100% { box-shadow: 0 0 14px #e8c06a44; text-shadow: 0 0 10px #e8c06a; }
+  50% { box-shadow: 0 0 30px #ffd98a77; text-shadow: 0 0 20px #ffd98a; }
+}
+@keyframes moment-glow-dark {
+  0%, 100% { box-shadow: 0 0 12px #b0504644; text-shadow: 0 0 8px #c0574a; }
+  50% { box-shadow: 0 0 26px #e0685a66; text-shadow: 0 0 16px #e0685a; }
+}
+.moment-how {
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.moment-how > summary {
+  cursor: pointer;
+  width: max-content;
+  color: #b9ab8e;
+  font-size: 13px;
+}
+.moment-how[open] > summary {
+  margin-bottom: 6px;
+}
+.moment-how .moment-ruling dt {
+  font-family: inherit;
+  font-size: 13px;
+}
+.moment-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  font-size: 13px;
+}
+.moment-foot .moment-replay,
+.moment-foot .text-link {
+  font-size: 13px;
+  opacity: 0.85;
+}
+@media (prefers-reduced-motion: reduce) {
+  .moment-band[data-natural="crit"],
+  .moment-band[data-natural="fumble"] {
+    animation: none;
+  }
+}
