@@ -1132,3 +1132,8 @@ he said them, the planner's reading under each; the next round is cut from this 
   first open of the game screen whenever the starting set is undrawn (count the undrawn anchors, not the committed
   turns), and a button «Draw the starting set · N pictures · $x» on the Inventory and Character pages when it is not
   running. Tonight's workaround: the session calls the door for the campaign by hand.
+  - *18:39, from the session's run:* a second cause — **the new campaign's autopilot was off** (provider fal, opening
+    batch on, `autopilot.enabled` false): a campaign made through the API, not the wizard, starts with the autopilot
+    off. The session switched it on and queued the batch by the server door: 14 pictures, ≈ $0.57, 22 of the daily cap
+    of 60. For the round: a campaign copied or created outside the wizard inherits the source campaign's picture
+    settings, or the wizard's defaults (autopilot on).
