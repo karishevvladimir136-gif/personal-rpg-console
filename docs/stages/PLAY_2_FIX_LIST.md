@@ -1145,3 +1145,14 @@ he said them, the planner's reading under each; the next round is cut from this 
   (Quests + Current goal · Heard of · Leads), the «heard of» list as a two-column grid of name + one line, leads as
   cards in a row; a measure cap only on running text. One rule for every page: the content grid spans the viewport
   minus the rail, the text measure is capped per block, never the page.
+- **flag 6 (18:57, the rail's 2D map of the pit head): «карта а) в 2D-движке осталась без красивой штуки сверху, б) не очень
+  соответствует реальности».** (a) The pane draws the bare tile board — green-brown cells, a brick wall for the «Timber
+  headframe», crate glyphs, labels — while the place's painting (right under it on the rail) exists; nothing of the
+  ENGINE_2D chain (cells → sketch → painting) is under the grid. (b) The board's placing is not the painting's: the
+  headframe is a wall along the top instead of the tower over the shaft; the bell-pull sits mid-left on the board but
+  front-left in the painting; the gas lamps mid-right vs front-right; the cage and the winding engine roughly right.
+  Planner: (a) the 2D pane draws the place's painting under the grid, cells aligned to it — the town page already does
+  sketch-over-plan, and 3A/3C align the painting to the cells (`fitInteger`, the vision pass); the tile icons and brick
+  walls go, the labels stay; (b) the plan takes its positions from the painting's vision pass (3C's pins), not from the
+  sketch's cells, so «where things are» is read off the picture the player sees — K's line «pins land on the wrong
+  objects» (C) is the same item. Note: the portrait rings now show faces — the batch of flag 4 arrived.
