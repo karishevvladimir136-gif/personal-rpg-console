@@ -154,3 +154,21 @@ Times are UTC, from the clock.
 - **Tests:** `fix-from-flags-1-dm-line` (3). `play-4-fixes-2-layer` was updated: item 9's first line is now the go line; its
   word ceiling went from 45/40 to 64/56 (measured 62/53); L1's line list in the split test. The diet's mass pin
   (`dm-prompt-diet-1-diet`, ± 500 tokens) still passes.
+
+## Part 6 — the World on the Map page — done; the paid sheet build not made ($0)
+- **Why the owner did not see it:** WORLD_1's world level was on the Map page only at the «world» crumb, and only for a
+  campaign with a world sheet. The page opens at the party's town, and the only «Build the world» button was deep in
+  Settings.
+- **Now** (`live2d-screen.tsx`, `world/world-level.tsx`): with a sheet, the page's top tiers on the party's chain (the
+  world › the known region › the town) are WORLD_1's one zoom, opened at the tier the page is on: the same control goes
+  world ↔ region ↔ town. The place tier below is Part 2's. Under the crumbs, the world line: «World: <name> · sheet built
+  <date> · World Lab» (the Lab stays in the secondary nav as the sheet's workshop). With no sheet: «This campaign has no world
+  sheet yet…» and «Build the world sheet · ≈ $0.34» (WORLD_1's build, on the owner's press). With nothing to build from (no
+  canon text): no line, and the region alone as before.
+- **Checked on the sandbox** (`scripts/fix-from-flags-1/world-check.mjs`, `world-check.json`): the synthetic campaign's
+  sheet is the stand-in's (built at «Play», $0, «Fenuwen», 5 realms). The Map page opened at Saltwick inside the zoom
+  (z = 2). The zoom's own buttons went to the region in 2,564 ms, to the world in 2,466 ms, and back to the town in
+  2,739 ms, each from the click to «settled», on the software renderer (SwiftShader). Shots: `world-map-world-after.jpg`,
+  `world-map-region-after.jpg`, `world-map-town-after.jpg`; the before is `f7-map-*-before.jpg` (the town tier, one pin).
+- **Not run:** the real sheet build (≈ $0.34): no key here. The ledger has no row for it.
+- **Tests:** `fix-from-flags-1-world` (2). The older World/Map tests (11 files, 61 tests) pass unchanged.

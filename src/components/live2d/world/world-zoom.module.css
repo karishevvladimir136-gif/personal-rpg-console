@@ -26,3 +26,9 @@
 .realms { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 4px 18px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--muted, #a89c86); font-size: 14px; line-height: 1.4; }
 .realms b { color: var(--text, #efe6d4); font-weight: 600; }
 .legends { margin: 8px 0 0; color: var(--muted, #a89c86); font-size: 14px; }
+
+/* FIX_FROM_FLAGS_1 Part 6: the Map page's world line — the sheet's name and date, or the button that builds it */
+.worldLine { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin: 0; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px;
+  background: #ffffff05; color: var(--muted); font-size: 15px; }
+.worldLine b { color: var(--brass-hi, #e7c47d); font-family: var(--f-display); font-weight: 600; }
+.worldLine a { color: var(--brass); }

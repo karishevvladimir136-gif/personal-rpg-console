@@ -1,0 +1,58 @@
+{
+ "tiers": [
+  {
+   "tier": "town",
+   "level": "town",
+   "z": "2.00",
+   "max": "2",
+   "settled": "1"
+  },
+  {
+   "tier": "region",
+   "level": "region",
+   "z": "1.00",
+   "max": "2",
+   "settled": "1"
+  },
+  {
+   "tier": "world",
+   "level": "world",
+   "z": "0.00",
+   "max": "2",
+   "settled": "1"
+  }
+ ],
+ "moves": [
+  {
+   "to": "region",
+   "ms": 2564,
+   "level": "region",
+   "z": "1.00",
+   "max": "2",
+   "settled": "1"
+  },
+  {
+   "to": "world",
+   "ms": 2466,
+   "level": "world",
+   "z": "0.00",
+   "max": "2",
+   "settled": "1"
+  },
+  {
+   "to": "town",
+   "ms": 2739,
+   "level": "town",
+   "z": "2.00",
+   "max": "2",
+   "settled": "1"
+  }
+ ],
+ "line": "World: Fenuwen\n· sheet built 13 Dec 2026 ·\nWorld Lab",
+ "opened": {
+  "level": "town",
+  "z": "2.00",
+  "max": "2",
+  "settled": "1"
+ }
+}

@@ -35,7 +35,7 @@ import { Plate, registry as r, useCopy } from "../registry/primitives";
 import s from "./live2d.module.css";
 import { SceneFrame, ScenePlay } from "./scene-play";
 import { SceneMismatches } from "./scene-mismatches";
-import { useWorldSheet, withWorldCrumb, WorldLevel } from "./world/world-level";
+import { useWorldView, withWorldCrumb, WorldLevel, WorldLine } from "./world/world-level";
 
 // The 2D Live screen (docs/stages/LIVE2D_1.md): the painted region with the party
 // marker and travel, the town with its districts, the scene with hotspots. The
@@ -162,7 +162,8 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   const level = position?.level ?? opening.level;
   const focusId = position ? position.focusId : currentId;
   // WORLD_1: with a world sheet the map has a world level — the engine's world and one zoom down from it
-  const world = useWorldSheet(campaignId, !!preview, snapshot.publicState.revision);
+  const worldState = useWorldView(campaignId, !!preview, snapshot.publicState.revision);
+  const world = worldState.world;
   const crumbs = useMemo(() => withWorldCrumb(live2dCrumbs(tree, placements, focusId), world), [tree, placements, focusId, world]);
   const anchorId = level === "scene" ? focusId : crumbs.find((row) => row.level === level)?.anchorId ?? null;
   const view = useMemo(() => live2dView(tree, placements, level, anchorId, focusId), [tree, placements, level, anchorId, focusId]);
@@ -309,7 +310,12 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
   };
 
   let body: React.ReactNode;
-  if (level === "world" && world) body = <WorldLevel world={world} tree={tree} placements={placements} board={board} currentId={currentId} language={language} onIntent={intent} />;
+  // FIX_FROM_FLAGS_1 Part 6 (the owner's «где наш модуль World»): with a world sheet the page's top tiers — the world, the
+  // party's region, its town — are WORLD_1's one zoom, opened at the tier the page is on; the place tier below is Part 2's
+  const partyChain = live2dCrumbs(tree, placements, currentId);
+  const onPartyChain = level === "world" || partyChain.some((row) => row.level === level && row.anchorId === anchorId);
+  const zoomTier = world && onPartyChain && (level === "world" || level === "region" || level === "town") ? level : null;
+  if (zoomTier && world) body = <WorldLevel world={world} tree={tree} placements={placements} board={board} currentId={currentId} language={language} onIntent={intent} start={zoomTier} />;
   else if (level === "world" || level === "region") {
     const regionMap = level === "region" ? regionMapOf(board, view.anchorId) : null;
     const art = level === "region" ? urlFor(regionMap?.pictureId ?? null) : view.anchorId ? anchorUrl({ kind: "location", id: view.anchorId }, "location") : null;
@@ -428,6 +434,7 @@ export function Live2dScreen({ snapshot, play, preview, transport = defaultLive2
       <Plate eyebrow={entry === "map" ? c("Карта", "MAP") : c("2D", "2D LIVE")} title={level === "scene" ? name(focusId) : level === "region" ? (view.anchorName || c("Известный край", "The known region")) : view.anchorName || c("Мир", "World")}
         sub={c("Ведущий решает, что случилось; записи помнят; экран только показывает.", "The DM decides what happened; the records remember; the screen only shows.")} />
       {crumbBar}
+      {entry === "map" && <WorldLine campaignId={campaignId} view={worldState.view} hasPremise={snapshot.documents.some((doc) => doc.status === "canon" && !!doc.body?.trim())} labHref={href("world")} onBuilt={worldState.again} preview={!!preview} />}
       {body}
       {note && <p className={`${s.note} ${note.kind === "warn" ? s.warn : ""}`} role="status">{note.text} {note.kind === "ok" && !preview && <Link href={href("game")} style={{ color: "var(--brass)" }}>{c("Открыть текст", "Open the text")}</Link>}</p>}
     </div>
