@@ -1180,3 +1180,8 @@ he said them, the planner's reading under each; the next round is cut from this 
   structure — the renderer leaves them out); (d) the scene painting under the grid where the room is painted (flag 6's
   rule for levels too). Same round item as flag 6: one map renderer for town, place and level — plan under, painting
   under when there is one, plates on top.
+- *19:20, works (the owner: «зато это вот заработала»):* **PICTURE_COMPOSER_1** on the real game — the panel lists the
+  scene's records with their anchors (the place's painting, the two portraits, «the last turn names no item on record»,
+  the campaign's style «Cinematic noir» always on), the model and its price before the button (GPT Image 2.5 Sunburst
+  ≈ $0.064 / FLUX.2 klein $0.044), the aspect, a free line for mood; «Draw · ≈ $0.064»; the picture lands in the turn.
+  Nothing to fix here.
