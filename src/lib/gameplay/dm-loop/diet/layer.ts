@@ -27,7 +27,7 @@ export const DIET_LINES_EN = [
   "Telegraph a big move a round ahead.",
   "A death is a scene: end the turn there.",
   "Never plan the party's way out.",
-  "Ask first before a long move or one against the hero's word.", // PLAY_4_FIXES_2 item 9, short
+  "Go where the player says; cost goes in the story, never brackets.", // FIX_FROM_FLAGS_1 Part 5 (flag 3), short
   "An empty or garbled turn: ask, do not wait.",
   "Speak to the hero as «you», throughout.",
 ] as const;
@@ -48,7 +48,7 @@ export const DIET_LINES_RU = [
   "Большой ход объявляй за раунд вперёд.",
   "Смерть — это сцена: заканчивай ход на ней.",
   "Никогда не планируй выход для партии.",
-  "Перед ходом дольше сцены или против слова героя спроси одной строкой.",
+  "Куда игрок сказал — туда; цена — в истории, без скобок.", // FIX_FROM_FLAGS_1 Part 5 (flag 3), short
   "Пустой или невнятный ход — спроси, не жди.",
   "К герою — на «ты», во втором лице, всё время.",
 ] as const;

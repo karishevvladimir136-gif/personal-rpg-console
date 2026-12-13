@@ -26,12 +26,20 @@ export const CHECK_TURN_LINES_EN = "When the outcome is uncertain and failure wo
 
 export const CHECK_TURN_LINES_RU = "Когда исход неясен и неудача что-то значит, попроси проверку и остановись: бросает игрок, а исход ты скажешь в следующем ходу. Ходы короткие: проверка режет ход на две короткие половины, и половина с исходом — один-два абзаца. Ложь стражнику, подъём под дождём, прочесть лицо незнакомца — проверки. Что ясно — просто скажи: незапертая дверь, пройти через двор. Что на виду, говори вещами: материал, размер, метка; что требует броска — после броска. Без усилителей и без нарядных хвостов: факт стоит сам по себе.";
 
+// FIX_FROM_FLAGS_1 Part 5 (flag 3): «going to coal mine» was answered with constables in the way and «(Out of game: leaving
+// for the pit now means walking off the watch… Do you still mean to go?)» — the DM argued with the player in a bracket.
+// One line in place of PLAY_4_FIXES_2's «ask in one line» before a long move: the player who says where the hero goes is
+// taken there, the cost told in the story; the DM still never moves the hero further than the player said; the only
+// out-of-game line the DM writes is the rules' («that needs a check»).
+export const GO_LINE_EN = "Take the hero where the player says, and no further; tell the cost in the story — what is left behind, who notices — never as an out-of-game question or bracket; out of game, say only the rules: «that needs a check».";
+export const GO_LINE_RU = "Веди героя туда, куда сказал игрок, и не дальше; цену скажи в истории — что остаётся позади, кто заметит, — никогда вопросом вне игры или в скобках; вне игры говори только правила: «здесь нужна проверка».";
+
 // PLAY_4_FIXES_2 item 9 (PLAYTEST_MODEL_1): the player's first change — the DM sent the hero up the valley for a day, and
 // the morning after a promise to wait, without a word (a turn with nothing in it was waited on as well); and the voice
 // slid from «you» to «Wenna» on turn 4 and stayed in the third person. Two lines, a few words each.
-export const PLAYER_LINES_EN = "Before a move that takes more than a scene's time or breaks what the hero said or promised, ask in one line. An empty or garbled turn: ask, do not wait. Speak to the hero as «you», in the second person, throughout.";
+export const PLAYER_LINES_EN = `${GO_LINE_EN} An empty or garbled turn: ask, do not wait. Speak to the hero as «you», in the second person, throughout.`;
 
-export const PLAYER_LINES_RU = "Перед ходом дольше одной сцены или против сказанного или обещанного героем — спроси одной строкой. Пустой или невнятный ход — спроси, не жди. К герою — на «ты», во втором лице, всё время.";
+export const PLAYER_LINES_RU = `${GO_LINE_RU} Пустой или невнятный ход — спроси, не жди. К герою — на «ты», во втором лице, всё время.`;
 
 // DM_PROMPT_DIET_1 D′ fix 2 (MERGE_ROUND_3: «I go for the one with the crossbow… sword out» and the Foreman's «I attack
 // Vane again, shield first» were each answered with a menu of options, the action never played): a clear order is

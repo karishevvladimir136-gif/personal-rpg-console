@@ -83,6 +83,8 @@ const data = {
   at: new Date().toISOString(), dry, cap, spentUsd: Number(spent().toFixed(6)),
   form: mean(scores.map((s) => s.form)), fragments: scores.reduce((s, r) => s + (r.fragments ?? 0), 0), dialect: scores.reduce((s, r) => s + (r.dialect ?? 0), 0),
   intensifiers: scores.reduce((s, r) => s + (r.intensifiers ?? 0), 0), notSecondPerson: scores.reduce((s, r) => s + (r.notSecondPerson?.length ?? 0), 0),
+  // FIX_FROM_FLAGS_1 Part 5: the out-of-game brackets (the target is 0)
+  outOfGameBrackets: scores.reduce((s, r) => s + (r.outOfGameBrackets?.length ?? 0), 0),
   toldBeforeRoll: scores.reduce((s, r) => s + (r.toldBeforeRoll?.length ?? 0), 0), askedWrong: scores.filter((r) => r.askedRight?.verdict === "no").length,
   lastColumn: scores.reduce((s, r) => s + (r.lastColumn?.length ?? 0), 0), words: mean(scores.map((s) => s.words)),
   writerMass: mean(writerCalls.map((c) => c.provider?.total ?? null)), writerMassEstimate: mean(writerCalls.map((c) => c.estimate.total)),
@@ -106,11 +108,11 @@ const lines = [
   `Previous file: ${previousFile ?? "none (this is the first)"}.`, "",
   "| measure | now | change |", "|---|---|---|",
   ...[["form (mean, 0–10)", "form"], ["fragments (all turns)", "fragments"], ["dialect", "dialect"], ["intensifiers", "intensifiers"], ["words a turn (mean)", "words"],
-    ["not second person", "notSecondPerson"], ["told before the roll", "toldBeforeRoll"], ["asked at the wrong moment", "askedWrong"], ["last column (what the DM did not know)", "lastColumn"],
+    ["not second person", "notSecondPerson"], ["out-of-game bracket (target 0)", "outOfGameBrackets"], ["told before the roll", "toldBeforeRoll"], ["asked at the wrong moment", "askedWrong"], ["last column (what the DM did not know)", "lastColumn"],
     ["writer mass a call (provider tokens)", "writerMass"], ["writer mass a call (app estimate)", "writerMassEstimate"], ["calls a turn (plateau)", "callsPerTurn"], ["cost a turn (plateau, USD)", "costPerTurn"],
     ["cache write (tokens)", "cacheWrite"], ["cache read (tokens)", "cacheRead"], ["uncached input (tokens)", "uncached"]].map(([label, key]) => `| ${label} | ${fmt(data[key])} | ${delta(key)} |`),
-  "", "## Turns", "", "| set | turn | form | fragments | dialect | intensifiers | words | told before roll | asked | last column |", "|---|---|---|---|---|---|---|---|---|---|",
-  ...scores.map((s) => `| ${s.set} | ${s.turn} | ${fmt(s.form)} | ${fmt(s.fragments)} | ${fmt(s.dialect)} | ${fmt(s.intensifiers)} | ${fmt(s.words)} | ${s.toldBeforeRoll?.length ?? "—"} | ${s.askedRight?.verdict ?? "—"} | ${s.lastColumn?.length ?? "—"}${s.lastColumn?.length ? `: ${s.lastColumn.map((x) => x.fact).join("; ").slice(0, 160)}` : ""} |`),
+  "", "## Turns", "", "| set | turn | form | fragments | dialect | intensifiers | words | out-of-game bracket | told before roll | asked | last column |", "|---|---|---|---|---|---|---|---|---|---|---|",
+  ...scores.map((s) => `| ${s.set} | ${s.turn} | ${fmt(s.form)} | ${fmt(s.fragments)} | ${fmt(s.dialect)} | ${fmt(s.intensifiers)} | ${fmt(s.words)} | ${s.outOfGameBrackets?.length ?? "—"} | ${s.toldBeforeRoll?.length ?? "—"} | ${s.askedRight?.verdict ?? "—"} | ${s.lastColumn?.length ?? "—"}${s.lastColumn?.length ? `: ${s.lastColumn.map((x) => x.fact).join("; ").slice(0, 160)}` : ""} |`),
   "", `Records: \`docs/runs/eval-dm/${stamp}/\` (the turns, the scores with every quote, the ledger).`, "",
   `<!-- eval-dm-data ${JSON.stringify(data)} -->`, "",
 ];

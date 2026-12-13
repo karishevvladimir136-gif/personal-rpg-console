@@ -134,3 +134,23 @@ Times are UTC, from the clock.
 - **Tests:** `fix-from-flags-1-pictures` (3). Older pins updated: `merge-round-1` item 4 (the birth save now also turns
   the autopilot on), `views-1` Part 4 and `maps-2-tokens` (the door's `force`). Also fixed: the cut-out plate's 12 px
   font, caught by `fix-s2-f2`'s 13 px floor.
+
+## Part 5 — the DM's bracket (flag 3) — the line is in; the eval turn not run (no key)
+- **L0** (the default layer, `lean-layer.ts`): `GO_LINE_EN` / `GO_LINE_RU` replaces PLAY_4_FIXES_2 item 9's «Before a move
+  that takes more than a scene's time or breaks what the hero said or promised, ask in one line». It reads: «Take the hero
+  where the player says, and no further; tell the cost in the story — what is left behind, who notices — never as an
+  out-of-game question or bracket; out of game, say only the rules: «that needs a check».» «And no further» keeps item 9's
+  own concern: the DM sent the hero up the valley on its own.
+- **L1** (selectable): «Go where the player says; cost goes in the story, never brackets.» (12 words; RU «Куда игрок сказал —
+  туда; цена — в истории, без скобок.») replaces «Ask first before a long move or one against the hero's word.»
+  L2/L3 (measurement layers) are unchanged, as the stage names L0 and L1 only.
+- **The eval**: `scripts/diet/score.mjs` counts each turn's out-of-game brackets with no model
+  (`src/lib/gameplay/dm-loop/out-of-game-brackets.ts`): «(Out of game…)», «(OOC…)», «(Вне игры…)», or a bracketed question
+  put to the player. The rules' own bracket is not counted. `pnpm eval:dm`'s table gains «out-of-game bracket (target 0)»,
+  and its turn table a column. On the owner's own flag-3 turn it counts 1.
+- **Not run:** `pnpm eval:dm --cap 1.6` (≈ $1.1): this environment has no OpenRouter key and no route to openrouter.ai.
+  The plateau's first turn is not compared. For a session in «rpg-console»:
+  `NODE_USE_ENV_PROXY=1 pnpm eval:dm --cap 1.6`.
+- **Tests:** `fix-from-flags-1-dm-line` (3). `play-4-fixes-2-layer` was updated: item 9's first line is now the go line; its
+  word ceiling went from 45/40 to 64/56 (measured 62/53); L1's line list in the split test. The diet's mass pin
+  (`dm-prompt-diet-1-diet`, ± 500 tokens) still passes.

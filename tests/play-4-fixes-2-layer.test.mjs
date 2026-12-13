@@ -8,7 +8,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
-import { CHECK_TURN_LINES_EN, LEAN_LAYER_EN, LEAN_LAYER_RU, ORDER_LINE_EN, PLAYER_LINES_EN, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
+import { CHECK_TURN_LINES_EN, LEAN_LAYER_EN, LEAN_LAYER_RU, ORDER_LINE_EN, PLAYER_LINES_EN, GO_LINE_EN, GO_LINE_RU, PLAYER_LINES_RU, leanLayer } from "../src/lib/gameplay/dm-loop/lean-layer.ts";
 import { FIGHT_LINES_EN } from "../src/lib/fight/layer.ts";
 import { runTwoPassTurn } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
@@ -20,12 +20,14 @@ const systemText = (request) => request.system.map((block) => block.text).join("
 const words = (text) => text.split(/\s+/).filter(Boolean).length;
 
 test("item 9: the two lines close the lean layer, in English and in Russian, a few words each", () => {
-  assert.match(PLAYER_LINES_EN, /^Before a move that takes more than a scene's time or breaks what the hero said or promised, ask in one line\./u);
+  // FIX_FROM_FLAGS_1 Part 5 (flag 3): the first line is now the go line — the player who says where the hero goes is taken
+  // there (and no further), the cost in the story, never an out-of-game question or bracket (it replaced «ask in one line»)
+  assert.ok(PLAYER_LINES_EN.startsWith(GO_LINE_EN) && GO_LINE_EN.startsWith("Take the hero where the player says, and no further;"));
   assert.match(PLAYER_LINES_EN, /An empty or garbled turn: ask, do not wait\./u);
   assert.match(PLAYER_LINES_EN, /Speak to the hero as «you», in the second person, throughout\./u);
-  assert.match(PLAYER_LINES_RU, /^Перед ходом дольше одной сцены или против сказанного или обещанного героем — спроси одной строкой\./u);
+  assert.ok(PLAYER_LINES_RU.startsWith(GO_LINE_RU) && GO_LINE_RU.startsWith("Веди героя туда, куда сказал игрок, и не дальше;"));
   assert.match(PLAYER_LINES_RU, /К герою — на «ты», во втором лице, всё время\./u);
-  assert.ok(words(PLAYER_LINES_EN) <= 45 && words(PLAYER_LINES_RU) <= 40, "a few words each, not a block");
+  assert.ok(words(PLAYER_LINES_EN) <= 64 && words(PLAYER_LINES_RU) <= 56, "a few lines, not a block (the go line is the longest)");
   // MERGE_ROUND_3: FIGHT_FEEL_1's fight lines sit between the check-turn lines and these two, which keep the end.
   // DM_PROMPT_DIET_1 D′ fix 2 (pinned again on purpose): the order line stands just before these two.
   assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
@@ -68,7 +70,7 @@ test("item 9: on the owner's split the writer has the two lines (the playtest ra
       bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: bookkeeperL1 } });
     assert.equal(again.status, "committed", JSON.stringify(c.errors));
     const page = systemText(writerL1.requests[0]);
-    for (const line of ["Ask first before a long move or one against the hero's word.", "An empty or garbled turn: ask, do not wait.", "Speak to the hero as «you», throughout."])
+    for (const line of ["Go where the player says; cost goes in the story, never brackets.", "An empty or garbled turn: ask, do not wait.", "Speak to the hero as «you», throughout."])
       assert.ok(page.includes(line), `L1: the writer's instructions carry «${line}»`);
   } finally { await c.f.db.close(); }
 });

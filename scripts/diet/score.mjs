@@ -10,6 +10,7 @@
 // Writes <dir>/scores.json (merged with what was there). Every call goes through the door (OpenRouter pinned to Anthropic,
 // the ledger, the ceiling); `--dry` skips the model.
 //   node --import ./scripts/fight/fight-feel-1-door.mjs --experimental-transform-types scripts/diet/score.mjs --dir <dir> --kind plateau|layers|mr1 [--truth <file>]
+import { outOfGameBrackets } from "../../src/lib/gameplay/dm-loop/out-of-game-brackets.ts";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { RUBRIC, parse, lines } from "../eval/fix-play-1-score.mjs";
@@ -63,7 +64,9 @@ function recordsOf() {
 const scores = [];
 for (const r of recordsOf()) {
   const base = lines({ narration: r.narration, words: r.record.words ?? r.narration.split(/\s+/).filter(Boolean).length, checks: r.checks, diagnostics: r.record.diagnostics ?? [], cardLines: null }, null, null);
-  if (dry) { scores.push({ id: r.id, variant: r.variant, turn: r.turn, lines: base }); continue; }
+  // FIX_FROM_FLAGS_1 Part 5: the out-of-game brackets, counted with no model
+  const brackets = outOfGameBrackets(r.narration);
+  if (dry) { scores.push({ id: r.id, variant: r.variant, turn: r.turn, lines: base, outOfGameBrackets: brackets }); continue; }
   const rubric = await ask(RUBRIC, `The turn:\n\n${r.narration}`);
   const model = rubric.error ? rubric : (parse(rubric.text) ?? { error: "unparsed", raw: String(rubric.text).slice(0, 300) });
   const scored = lines({ narration: r.narration, words: base.words, checks: r.checks, diagnostics: r.record.diagnostics ?? [], cardLines: null }, model, null);
@@ -71,7 +74,7 @@ for (const r of recordsOf()) {
   const extra = await ask(EXTRA, `The player's line:\n${r.player}\n\nThe narration:\n${r.narration}\n\n${asked}\n\nThe truth (the game's records):\n${r.truth ? JSON.stringify(r.truth) : "(none given: lastColumn is [])"}`);
   const e = extra.error ? null : json(extra.text);
   const row = { id: r.id, variant: r.variant, turn: r.turn, lines: scored, form: scored.form, fragments: scored.shape.fragments, dialect: scored.dialect, idiom: scored.idiom,
-    intensifiers: scored.intensifiers.length, words: scored.words, meanWords: scored.shape.meanWords, simpleShare: scored.shape.simpleShare,
+    intensifiers: scored.intensifiers.length, words: scored.words, meanWords: scored.shape.meanWords, simpleShare: scored.shape.simpleShare, outOfGameBrackets: brackets,
     notSecondPerson: e ? rows(e.notSecondPerson) : null, toldBeforeRoll: e ? rows(e.toldBeforeRoll) : null, askedRight: e?.askedRight ?? null, lastColumn: e ? rows(e.lastColumn) : null,
     quotes: model.error ? null : { narrationFragments: model.narrationFragments, speechFragments: model.speechFragments, dialect: model.dialect, idiom: model.idiom, formWhy: model.formWhy ?? null },
     usd: Number(((rubric.usd ?? 0) + (extra.usd ?? 0)).toFixed(6)), errors: [rubric.error, extra.error, e ? null : "extra unparsed"].filter(Boolean) };
