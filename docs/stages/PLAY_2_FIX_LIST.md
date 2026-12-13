@@ -1115,3 +1115,11 @@ he said them, the planner's reading under each; the next round is cut from this 
   the roll card wider than the text (the picture at least 2× the text's measure, the card at the text's width), and on
   a wide screen the scene thumbnail may grow or the column may become two (picture beside text). Measured from his
   screenshot; a GAME_SCREEN item for the round cut from the flags.
+- **flag 3 (18:07): «не. давай заново — новую кампанию чисто под шахту, можно с тем же миром; иначе это хурма».** The
+  turn before: the hero said «going to coal mine»; the DM put four constables and Captain Varley in the way, Tamsin's
+  whisper, and closed with «(Out of game: leaving for the pit now means walking off the watch long before the six
+  o'clock whistle, and the long crate stays on the quay. Do you still mean to go?)». Planner: two things — the old
+  campaign's open threads (the watch, the crate, the boat) pull every move back, so a mine-only campaign is the right
+  test bed; and the DM's out-of-game question is the «decided for you / argued with the player» pattern (K's declared-
+  action line) — a player who says where he goes should be taken there, with the cost said in the story, not in a
+  bracket. The owner's evening continues on a fresh campaign in the same world.
