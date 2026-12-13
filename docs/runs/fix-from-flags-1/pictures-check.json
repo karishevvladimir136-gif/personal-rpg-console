@@ -1,0 +1,42 @@
+{
+ "apiCampaign": {
+  "status": 200,
+  "id": "c728b7e1-51ee-4295-981b-818ca272f653",
+  "autopilot": {
+   "enabled": true,
+   "items": true,
+   "portraits": true,
+   "figures": true,
+   "places": true,
+   "holdings": true,
+   "autoAccept": true,
+   "provider": "fal",
+   "openingBatch": true
+  }
+ },
+ "synthetic": {
+  "committedTurns": 6,
+  "autopilotBefore": false,
+  "answer": {
+   "status": "queued",
+   "total": 4,
+   "keys": [
+    "entity:012d7d00-1ff4-5933-bfdf-69aaaaa6f86f:portrait",
+    "entity:012d7d00-1ff4-5933-bfdf-69aaaaa6f86f:figure",
+    "location:2d8e18c4-d5b2-5bbd-8a09-956f497dacf8:location",
+    "item:afd98082-0aea-54e6-8f63-edd105af3a48:item"
+   ],
+   "leftOut": 0
+  },
+  "openingAsks": 1,
+  "batchLine": 0
+ },
+ "inventory": {
+  "shown": 0,
+  "text": null
+ },
+ "character": {
+  "shown": 0,
+  "text": null
+ }
+}

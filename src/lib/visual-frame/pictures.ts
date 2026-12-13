@@ -142,9 +142,15 @@ export const NEW_CAMPAIGN_FRAMES: PictureSettings["frames"] = "off";
 export const defaultPictureSettings: PictureSettings = { frames: NEW_CAMPAIGN_FRAMES, quality: "fast", dailyCap: 60, autopilot: defaultPictureAutopilot, models: {}, director: false, timeZone: "UTC", revision: 0 };
 /** MERGE_ROUND_1 item 4: the settings a just-created campaign saves — «on request» — when nothing
  * was saved for it yet (revision 0); null when there is nothing to change. */
-export function newCampaignPictureSettings(settings: PictureSettings): (PictureSettings & { expectedRevision: number }) | null {
-  if (settings.revision !== 0 || settings.frames === NEW_CAMPAIGN_FRAMES) return null;
-  return { ...settings, frames: NEW_CAMPAIGN_FRAMES, expectedRevision: 0 };
+/** FIX_FROM_FLAGS_1 Part 4 (flag 4): a campaign made anywhere — the wizard, the API, a copy — starts with the wizard's
+ * picture defaults: frames «on request» and **the autopilot on** (the starting set drawn at the first open); a copy takes
+ * its source campaign's settings instead. Only while the settings are the unsaved defaults (revision 0). */
+export function newCampaignPictureSettings(settings: PictureSettings, source: PictureSettings | null = null): (PictureSettings & { expectedRevision: number }) | null {
+  if (settings.revision !== 0) return null;
+  if (source) return { ...settings, frames: source.frames, quality: source.quality, dailyCap: source.dailyCap, autopilot: { ...source.autopilot }, models: { ...source.models },
+    director: source.director, expectedRevision: 0 };
+  if (settings.frames === NEW_CAMPAIGN_FRAMES && settings.autopilot.enabled) return null;
+  return { ...settings, frames: NEW_CAMPAIGN_FRAMES, autopilot: { ...settings.autopilot, enabled: true }, expectedRevision: 0 };
 }
 
 // Polish 2: the catalogue of picture models of both providers, one entry per model, and the
@@ -574,6 +580,13 @@ export function openingBatchPlan(snapshot: CampaignSnapshot, board: PictureBoard
     profiles: people.filter((id) => !profileFor(board, { kind: "entity", id })?.look.trim()).map((id) => ({ kind: "entity" as const, id })),
     leftOut: open.length - plan.length,
   };
+}
+/** FIX_FROM_FLAGS_1 Part 4 (flag 4): the starting set still undrawn, whether or not the autopilot is on — what the owner's
+ * «Draw the starting set» button draws (the set's own kinds, the daily cap, fal only). */
+export function startingSetPlan(snapshot: CampaignSnapshot, board: PictureBoard, present: readonly string[] = []): OpeningBatchPlan {
+  const autopilot = board.settings.autopilot;
+  if (autopilot.provider !== "fal") return { plan: [], profiles: [], leftOut: 0 };
+  return openingBatchPlan(snapshot, { ...board, settings: { ...board.settings, autopilot: { ...autopilot, enabled: true, openingBatch: true } } }, present);
 }
 export type OpeningBatchEstimate = { count: number; usdMicros: number; model: PictureModelId; modelLabel: string; dailyCap: number; usedToday: number; leftOut: number };
 /** MERGE_ROUND_1 item 5: what the opening batch will cost, before it runs — each anchor at the quality tier's model

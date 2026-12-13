@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CampaignSnapshot } from "@/lib/persistence/contracts";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import { Image as ImageIcon } from "lucide-react";
-import { frameStatusText, openingBatchEstimate, openingBatchPlan, openingBatchProgress, openingBatchWords, type OpeningBatchEstimate, type PictureSettings } from "@/lib/visual-frame/pictures";
+import { frameStatusText, openingBatchEstimate, openingBatchPlan, openingBatchProgress, openingBatchWords, startingSetPlan, type OpeningBatchEstimate, type PictureSettings } from "@/lib/visual-frame/pictures";
 import { registry as r, useCopy } from "./primitives";
 import { usePictures } from "./live-frames";
 import { useAutopilot } from "./visual-autopilot";
@@ -76,8 +76,8 @@ export function DrawFrameButton({ turnId, disabled = false, className }: { turnI
   );
 }
 
-/** Item 10: asks the server for the opening batch once — the game screen of a campaign whose opening shows and that has
- * no story turn yet — and keeps the board fresh while the batch draws (between two anchors nothing is «in work» for a
+/** Item 10: asks the server for the opening batch once — the game screen of a campaign whose opening shows and whose
+ * starting set is undrawn (FIX_FROM_FLAGS_1 Part 4; it was: no story turn yet) — and keeps the board fresh while the batch draws (between two anchors nothing is «in work» for a
  * moment, so the board's own poll would stop). */
 export function useOpeningBatch(data: CampaignSnapshot, play: PlaySnapshot | null) {
   const pictures = usePictures();
@@ -85,8 +85,10 @@ export function useOpeningBatch(data: CampaignSnapshot, play: PlaySnapshot | nul
   const [estimate, setEstimate] = useState<OpeningBatchEstimate | null>(null);
   const asked = useRef(false);
   const autopilot = pictures?.board.settings.autopilot;
-  const eligible = !!pictures && pictures.loaded && !pictures.preview && !!play && !play.startupPending && !!autopilot?.enabled && !!autopilot.openingBatch &&
-    !play.turns.some((turn) => turn.mode === "game" && turn.status === "committed");
+  // FIX_FROM_FLAGS_1 Part 4 (flag 4): whenever the starting set is undrawn — its anchors counted, not the committed turns (a
+  // campaign whose opening turn ran before the game screen was first opened never got its batch)
+  const undrawn = useMemo(() => (pictures?.loaded ? openingBatchPlan(data, pictures.board).plan.length : 0), [data, pictures]);
+  const eligible = !!pictures && pictures.loaded && !pictures.preview && !!play && !play.startupPending && !!autopilot?.enabled && !!autopilot.openingBatch && undrawn > 0;
   const send = pictures?.send;
   const board = pictures?.board;
   useEffect(() => {
@@ -129,5 +131,52 @@ export function OpeningBatchLine({ data, play }: { data: CampaignSnapshot; play:
       {batch.estimate ? "" : c(` · за сегодня ${today.count} из ${settings.dailyCap} (дневной лимит)`, ` · today ${today.count} of ${settings.dailyCap} (the daily cap)`)}
       {batch.leftOut > 0 ? c(` · ещё ${batch.leftOut} — после лимита, по ходам`, ` · ${batch.leftOut} more after the cap, turn by turn`) : ""}
     </p>
+  );
+}
+
+/** FIX_FROM_FLAGS_1 Part 4 (flag 4): «Draw the starting set · N pictures · cost» on the Inventory and the Character pages —
+ * when the set is undrawn and no batch is running (the autopilot off included: the owner's explicit ask, at the cost shown
+ * before the click); then the batch's progress in its place. */
+export function StartingSetButton({ data }: { data: CampaignSnapshot }) {
+  const c = useCopy();
+  const pictures = usePictures();
+  const [batch, setBatch] = useState<{ keys: string[]; leftOut: number } | null>(null);
+  const [failed, setFailed] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
+  const plan = useMemo(() => (pictures?.loaded && !pictures.preview ? startingSetPlan(data, pictures.board) : null), [data, pictures]);
+  const estimate = useMemo(() => (plan && plan.plan.length && pictures ? openingBatchEstimate(plan, pictures.board) : null), [plan, pictures]);
+  const progress = useMemo(() => (batch && pictures ? openingBatchProgress(pictures.board, batch.keys) : null), [batch, pictures]);
+  const refresh = pictures?.refresh;
+  const active = !!progress && progress.done < progress.total;
+  useEffect(() => {
+    if (!active || !refresh) return;
+    const timer = setTimeout(() => void refresh(), 3000);
+    return () => clearTimeout(timer);
+  }, [active, refresh, progress?.done]);
+  if (!pictures || !pictures.loaded || pictures.preview) return null;
+  if (active && progress) return (
+    <p className={r.note} role="status" data-testid="starting-set-progress">{c(`Рисую стартовый набор · готово ${progress.done} из ${progress.total}`, `Drawing the starting set · ${progress.done} of ${progress.total} done`)}</p>
+  );
+  if (!estimate || !estimate.count) return null;
+  const usd = (estimate.usdMicros / 1_000_000).toFixed(2);
+  const draw = async () => {
+    setSending(true); setFailed(null);
+    try {
+      const value = await pictures.send("pictures.opening", { campaignId: data.campaign.id, force: true }) as { status?: string; keys?: unknown; leftOut?: unknown } | null;
+      if ((value?.status === "queued" || value?.status === "busy") && Array.isArray(value.keys)) setBatch({ keys: value.keys.filter((key): key is string => typeof key === "string"), leftOut: Number(value.leftOut) || 0 });
+      else setFailed(value?.status === "cap" ? c("Дневной лимит картинок исчерпан.", "The day's picture cap is reached.") : c("Сейчас не рисуется.", "Nothing to draw right now."));
+      void pictures.refresh();
+    } catch {
+      setFailed(c("Не получилось начать.", "Could not start."));
+    } finally { setSending(false); }
+  };
+  return (
+    <div className={r.row} style={{ gap: 10, alignItems: "center", flexWrap: "wrap" }} data-testid="starting-set">
+      <button type="button" className={r.btn} disabled={sending} onClick={() => void draw()} data-count={estimate.count} data-usd={usd}>
+        {c(`Нарисовать стартовый набор · ${estimate.count} шт. · $${usd}`, `Draw the starting set · ${estimate.count} ${estimate.count === 1 ? "picture" : "pictures"} · $${usd}`)}
+      </button>
+      <span className={`${r.small} ${r.muted}`}>{c(`${estimate.modelLabel}; за сегодня ${estimate.usedToday} из ${estimate.dailyCap}`, `${estimate.modelLabel}; today ${estimate.usedToday} of ${estimate.dailyCap}`)}</span>
+      {failed && <span className={r.small} role="status">{failed}</span>}
+    </div>
   );
 }

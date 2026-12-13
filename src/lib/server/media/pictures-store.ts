@@ -82,11 +82,14 @@ export async function savePictureSettings(campaignId: string, value: unknown) {
 }
 
 /** MERGE_ROUND_1 item 4: a campaign just created draws frames «on request» — saved once, while its picture settings are
- * still the unsaved defaults (revision 0); an earlier save is never overwritten. Never fails the creation: logged. */
-export async function startNewCampaignPictures(campaignId: string) {
+ * still the unsaved defaults (revision 0); an earlier save is never overwritten. Never fails the creation: logged.
+ * FIX_FROM_FLAGS_1 Part 4: and the autopilot on (the wizard's default), or a copy's source settings. */
+export async function startNewCampaignPictures(campaignId: string, sourceCampaignId: string | null = null) {
   try {
     const ctx = await picturesContext(campaignId);
-    const next = newCampaignPictureSettings((await boardOf(ctx)).settings);
+    // FIX_FROM_FLAGS_1 Part 4 (flag 4): a copy takes its source's picture settings; anything else the wizard's (autopilot on)
+    const source = sourceCampaignId ? await boardOf(await picturesContext(sourceCampaignId)).then((board) => board.settings, () => null) : null;
+    const next = newCampaignPictureSettings((await boardOf(ctx)).settings, source);
     if (next) await savePictureSettings(campaignId, next);
   } catch (error) {
     console.info(JSON.stringify({ event: "new_campaign_frames_failed", campaignId, message: String((error as Error)?.message ?? error).slice(0, 200) }));

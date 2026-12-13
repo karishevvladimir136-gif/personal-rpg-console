@@ -25,6 +25,7 @@ import {
   maxReferencesFor,
   modelForTier,
   openingBatchPlan,
+  startingSetPlan,
   picturesOf,
   planAutopilot,
   profileFor,
@@ -683,14 +684,17 @@ export type OpeningBatchDeps = {
   draft?: (subject: { kind: "entity"; id: string }, board: PictureBoard, snapshot: CampaignSnapshot) => Promise<unknown>;
   run?: (pictureId: string) => Promise<unknown>;
 };
-export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedule = detached): Promise<OpeningBatchStatus> {
+export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedule = detached, options: { force?: boolean } = {}): Promise<OpeningBatchStatus> {
   const { ctx } = deps;
   const running = openingBatches.get(ctx.campaignId);
   if (running) return { status: "busy", total: running.keys.length, keys: running.keys, leftOut: running.leftOut };
   const [board, snapshot, present] = await Promise.all([boardOf(ctx), deps.read(), deps.present?.().catch(() => []) ?? Promise.resolve([] as readonly string[])]);
   const autopilot = board.settings.autopilot;
-  if (!autopilot.enabled || !autopilot.openingBatch || autopilot.provider !== "fal") return { status: "off", total: 0, keys: [] };
-  const { plan, profiles, leftOut } = openingBatchPlan(snapshot, board, present);
+  // FIX_FROM_FLAGS_1 Part 4 (flag 4): the owner's «Draw the starting set» (force) draws it with the autopilot off too;
+  // the screen's own ask needs the autopilot on, as before
+  if (autopilot.provider !== "fal" || (!options.force && (!autopilot.enabled || !autopilot.openingBatch))) return { status: "off", total: 0, keys: [] };
+  const planOf = (records: CampaignSnapshot, now: PictureBoard) => (options.force ? startingSetPlan : openingBatchPlan)(records, now, present);
+  const { plan, profiles, leftOut } = planOf(snapshot, board);
   if (!plan.length) return { status: leftOut ? "cap" : "idle", total: 0, keys: [] };
   const keys = plan.map(batchKey);
   openingBatches.set(ctx.campaignId, { keys, leftOut });
@@ -707,7 +711,7 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
         const [now, records] = await Promise.all([boardOf(ctx), deps.read()]);
         if (!capRemaining(now)) break;
         // drawn meanwhile (a second tab, the opening's own frame) or gone from the records: the next one
-        if (!openingBatchPlan(records, now, present).plan.some((next) => batchKey(next) === batchKey(row))) continue;
+        if (!planOf(records, now).plan.some((next) => batchKey(next) === batchKey(row))) continue;
         const picture = await queueAnchor(ctx, now, records, row.subject, row.composition, "autopilot", null).catch(() => null);
         if (!picture) continue;
         await run(picture.id);
@@ -718,9 +722,9 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
   });
   return { status: "queued", total: keys.length, keys, leftOut };
 }
-export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached) {
+export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached, options: { force?: boolean } = {}) {
   const ctx = await picturesContext(campaignId);
-  return openingBatchWith({ ctx, read: () => readCampaign(campaignId), present: () => presentIdsOf(campaignId) }, schedule);
+  return openingBatchWith({ ctx, read: () => readCampaign(campaignId), present: () => presentIdsOf(campaignId) }, schedule, options);
 }
 
 /** Who is present now (the play configuration), or nobody when it cannot be read. */

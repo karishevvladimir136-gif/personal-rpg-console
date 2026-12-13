@@ -145,7 +145,7 @@ test("Part 2: the portraits of the people present come first — the hero, the c
     // the service reads who is present without side effects, for the step and for the opening batch
     const service = src("src/lib/server/media/pictures-service.ts");
     assert.match(service, /return autopilotStepWith\(\{ ctx, read: \(\) => readCampaign\(campaignId\), present: \(\) => presentIdsOf\(campaignId\) \}, schedule\);/);
-    assert.match(service, /return openingBatchWith\(\{ ctx, read: \(\) => readCampaign\(campaignId\), present: \(\) => presentIdsOf\(campaignId\) \}, schedule\);/);
+    assert.match(service, /return openingBatchWith\(\{ ctx, read: \(\) => readCampaign\(campaignId\), present: \(\) => presentIdsOf\(campaignId\) \}, schedule, options\);/);
     assert.match(src("src/lib/server/gameplay-service.ts"), /export async function readPresence\(campaignId: string\)[^]*?const play = await store\.readPlay\(campaignId\);/);
   } finally { await f.db.close(); }
 });

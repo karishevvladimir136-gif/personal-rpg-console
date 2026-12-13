@@ -110,3 +110,27 @@ Times are UTC, from the clock.
 - **Tests:** `fix-from-flags-1-card` (4). Older pins updated to the new card: `check-turn-1-dice` (the 600–900 ms tumble),
   `fix-play-1` (the «Outcome:» line), `fix-s3-accept-b` (the total beside the word; the outcome line). The focused run of 15
   files gave 128 tests: 124 pass, 3 fail (those three, now updated), 1 skipped.
+
+## Part 4 — the pictures' start (flag 4) — done; the paid run not made ($0)
+- **The trigger** (`frames-switch.tsx` `useOpeningBatch`): the game screen asks for the opening batch on its first open
+  whenever the starting set is undrawn, counted by its anchors (`openingBatchPlan(...).plan.length > 0`). The old gate was
+  «no committed game turn», so a campaign whose opening turn ran before the screen was opened never got its batch.
+- **The button** `StartingSetButton` on Character and Inventory: «Draw the starting set · N pictures · $x», with the model and
+  today's count beside it. It shows while the set is undrawn and no batch is running, the autopilot off included. It asks
+  the server door with `force` (`openingBatchWith(…, { force })` → `startingSetPlan`, the same set, the daily cap, fal only),
+  then shows the batch's progress in its place.
+- **A campaign made outside the wizard** (the API's `campaign.create`, any copy): `startNewCampaignPictures` saves the
+  wizard's defaults at birth, frames on request and **the autopilot on**. A copy that names its source takes the source's
+  picture settings (the argument is there; the app has no copy door yet). A campaign whose settings were saved keeps them.
+- **Checked on the sandbox** (`scripts/fix-from-flags-1/pictures-check.mjs`, `pictures-check.json`):
+  (1) an empty campaign made through `/api/mutations` `campaign.create` reads `autopilot.enabled: true`;
+  (2) the synthetic campaign, with 6 committed turns and its autopilot switched on: the first open of the game screen sent
+  one `pictures.opening` ask and the server queued 4 anchors (the hero's portrait and figure, Saltwick, the brass token).
+  Each failed at «not configured» (no picture key here), $0;
+  (3) with the autopilot off, on the untried first campaign: Inventory and Character both show «Draw the starting set · 3
+  pictures · $0.13» (`f4-inventory-button-after.jpg`, `f4-character-button-after.jpg`).
+  **Not run:** the paid draw itself (no fal key in this environment). Note: a starting-set anchor that was tried and
+  failed (with this style) counts as tried. That is the existing one-try rule, so no button is shown for it.
+- **Tests:** `fix-from-flags-1-pictures` (3). Older pins updated: `merge-round-1` item 4 (the birth save now also turns
+  the autopilot on), `views-1` Part 4 and `maps-2-tokens` (the door's `force`). Also fixed: the cut-out plate's 12 px
+  font, caught by `fix-s2-f2`'s 13 px floor.

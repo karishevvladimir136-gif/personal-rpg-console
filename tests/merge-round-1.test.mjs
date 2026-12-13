@@ -61,13 +61,14 @@ test("item 4: a new campaign starts on «on request»; an earlier save is never 
   assert.equal(pictures.NEW_CAMPAIGN_FRAMES, "off", "«on request» is the stored «off»");
   assert.equal(pictures.defaultPictureSettings.frames, "off");
   const fresh = { ...pictures.defaultPictureSettings, frames: "every", revision: 0 };
-  assert.deepEqual(pictures.newCampaignPictureSettings(fresh), { ...fresh, frames: "off", expectedRevision: 0 }, "the unsaved defaults (the database's «every») become «on request»");
+  // FIX_FROM_FLAGS_1 Part 4 (flag 4): and the autopilot on — the wizard's default, for a campaign made anywhere
+  assert.deepEqual(pictures.newCampaignPictureSettings(fresh), { ...fresh, frames: "off", autopilot: { ...fresh.autopilot, enabled: true }, expectedRevision: 0 }, "the unsaved defaults (the database's «every») become «on request»");
   assert.equal(pictures.newCampaignPictureSettings({ ...fresh, revision: 1 }), null, "a campaign whose settings were saved keeps them");
-  assert.equal(pictures.newCampaignPictureSettings({ ...fresh, frames: "off" }), null, "nothing to change");
+  assert.equal(pictures.newCampaignPictureSettings({ ...fresh, frames: "off", autopilot: { ...fresh.autopilot, enabled: true } }), null, "nothing to change");
   // both ways a campaign is born save it once, right after the creation; a failure never fails the creation
   const store = read("src/lib/server/media/pictures-store.ts");
   const start = store.slice(store.indexOf("export async function startNewCampaignPictures"), store.indexOf("/** A style version"));
-  assert.match(start, /newCampaignPictureSettings\(\(await boardOf\(ctx\)\)\.settings\)/);
+  assert.match(start, /newCampaignPictureSettings\(\(await boardOf\(ctx\)\)\.settings, source\)/);
   assert.match(start, /if \(next\) await savePictureSettings\(campaignId, next\)/);
   assert.match(start, /catch \(error\)/);
   assert.match(read("src/lib/server/repository.ts"), /if \(input\.operation === "campaign\.create"\)\s*await startNewCampaignPictures\(/);

@@ -1,5 +1,6 @@
 "use client";
 
+import { StartingSetButton } from "./frames-switch";
 import type { ReactNode } from "react";
 import { useGameplayRuntime } from "../gameplay-runtime";
 import { PersistentCharacter, PersistentInventory, PersistentParty, RecordBoundary } from "../persistent-records";
@@ -36,8 +37,12 @@ export function CharacterRoute({ tab }: { tab: "char" | "inv" }) {
   return (
     <RecordBoundary>
       {(data) => (
-        <RegistryCharacter key={`${data.campaign.id}:${tab}`} data={data} play={runtime.play} initialTab={tab}
-          legacy={tab === "inv" ? <PersistentInventory /> : <PersistentCharacter />} />
+        <div style={{ display: "grid", gap: 12 }}>
+          {/* FIX_FROM_FLAGS_1 Part 4 (flag 4): «Draw the starting set · N pictures · $x» while the set is undrawn */}
+          <StartingSetButton data={data} />
+          <RegistryCharacter key={`${data.campaign.id}:${tab}`} data={data} play={runtime.play} initialTab={tab}
+            legacy={tab === "inv" ? <PersistentInventory /> : <PersistentCharacter />} />
+        </div>
       )}
     </RecordBoundary>
   );

@@ -230,7 +230,8 @@ test("Part 4: the server runs the batch one picture after another, profiles firs
   assert.match(batch, /if \(!capRemaining\(now\)\) break;/, "within the daily cap");
   assert.match(batch, /openingBatches\.delete\(ctx\.campaignId\)/);
   assert.match(service, /export async function autopilotStep[^]*?if \(openingBatches\.has\(campaignId\)\) return \{ status: "busy" as const \};/);
-  assert.match(src("src/app/api/visual-frame/route.ts"), /case "pictures\.opening": return queueOpeningBatch\(campaignId, schedule\);/);
+  // FIX_FROM_FLAGS_1 Part 4: the owner's button passes `force` (the autopilot may be off); the screen's own ask does not
+  assert.match(src("src/app/api/visual-frame/route.ts"), /case "pictures\.opening": return queueOpeningBatch\(campaignId, schedule, \{ force: /);
   const line = src("src/components/registry/frames-switch.tsx");
   // MERGE_ROUND_1 item 5: the count and the cost lead the line; the progress follows
   assert.match(line, /\$\{batch\.done\} of \$\{batch\.total\} done/);
