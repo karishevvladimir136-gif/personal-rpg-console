@@ -1185,3 +1185,13 @@ he said them, the planner's reading under each; the next round is cut from this 
   the campaign's style «Cinematic noir» always on), the model and its price before the button (GPT Image 2.5 Sunburst
   ≈ $0.064 / FLUX.2 klein $0.044), the aspect, a free line for mood; «Draw · ≈ $0.064»; the picture lands in the turn.
   Nothing to fix here.
+- **flag 9 (20:51, a natural 1 on Arcana at the pit bottom): «а мы вроде делали, чтобы симпатичнее было, не?»** What he
+  sees is CHECK_TURN_1's card settled: a flat SVG d20 outline in the palette with «1» inside, «1 + 9 = 10», the DC block,
+  the «CRITICAL FAILURE» band, «Replay presentation». CHECK_TURN_1 delivered an 820-ms tumble that plays only for a turn
+  the page watched arrive (a reload or a return from another page shows it settled), a flash on 20 and 1, no persisting
+  glow. Beside F&F's reference (the die as a lit object in a gold frame, the number large, a glow that stays) the settled
+  card is plain. Planner: (a) the settled state is the thing — the die as a lit object (shading, a rim, the number large
+  and centred), the verdict band glowing in its colour for a 20 and a 1 for as long as the card is on screen; (b) the
+  tumble 1.5–2 s and played on the card's **first view**, not only on arrival (an «unseen» mark on the turn); (c) the
+  die itself clickable for the replay, «Replay presentation» as a smaller link; (d) sound hook for later. $0, one
+  component (`src/components/dice/die-roll.tsx`).
