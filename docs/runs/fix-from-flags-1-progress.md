@@ -152,7 +152,7 @@ Times are UTC, from the clock.
   The plateau's first turn is not compared. For a session in «rpg-console»:
   `NODE_USE_ENV_PROXY=1 pnpm eval:dm --cap 1.6`.
 - **Tests:** `fix-from-flags-1-dm-line` (3). `play-4-fixes-2-layer` was updated: item 9's first line is now the go line; its
-  word ceiling went from 45/40 to 64/56 (measured 62/53); L1's line list in the split test. The diet's mass pin
+  word ceiling went from 45/40 to 66/56 (measured 65/53); L1's line list in the split test. The diet's mass pin
   (`dm-prompt-diet-1-diet`, ± 500 tokens) still passes.
 
 ## Part 6 — the World on the Map page — done; the paid sheet build not made ($0)

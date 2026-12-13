@@ -31,7 +31,7 @@ export const CHECK_TURN_LINES_RU = "Когда исход неясен и неу
 // One line in place of PLAY_4_FIXES_2's «ask in one line» before a long move: the player who says where the hero goes is
 // taken there, the cost told in the story; the DM still never moves the hero further than the player said; the only
 // out-of-game line the DM writes is the rules' («that needs a check»).
-export const GO_LINE_EN = "Take the hero where the player says, and no further; tell the cost in the story — what is left behind, who notices — never as an out-of-game question or bracket; out of game, say only the rules: «that needs a check».";
+export const GO_LINE_EN = "Take the hero where the player says, and no further; tell the cost in the story — what is left behind, who notices — never as a question out of game or a bracket; out of game, say only the rules: «that needs a check».";
 export const GO_LINE_RU = "Веди героя туда, куда сказал игрок, и не дальше; цену скажи в истории — что остаётся позади, кто заметит, — никогда вопросом вне игры или в скобках; вне игры говори только правила: «здесь нужна проверка».";
 
 // PLAY_4_FIXES_2 item 9 (PLAYTEST_MODEL_1): the player's first change — the DM sent the hero up the valley for a day, and

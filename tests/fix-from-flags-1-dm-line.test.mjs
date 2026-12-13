@@ -11,12 +11,15 @@ import { outOfGameBrackets } from "../src/lib/gameplay/dm-loop/out-of-game-brack
 const src = (file) => readFileSync(new URL(`../${file}`, import.meta.url), "utf8");
 
 test("L0 (the default): the go line, in English and Russian, in place of «ask in one line» before a long move", () => {
-  for (const words of [/Take the hero where the player says, and no further;/, /tell the cost in the story — what is left behind, who notices —/, /never as an out-of-game question or bracket;/, /out of game, say only the rules: «that needs a check»\./])
+  for (const words of [/Take the hero where the player says, and no further;/, /tell the cost in the story — what is left behind, who notices —/, /never as a question out of game or a bracket;/, /out of game, say only the rules: «that needs a check»\./])
     assert.match(GO_LINE_EN, words);
   assert.match(GO_LINE_RU, /Веди героя туда, куда сказал игрок, и не дальше;[\s\S]*никогда вопросом вне игры или в скобках;[\s\S]*«здесь нужна проверка»/);
   assert.ok(leanLayer("English", false).endsWith(PLAYER_LINES_EN) && PLAYER_LINES_EN.startsWith(GO_LINE_EN));
   assert.ok(leanLayer("Russian", true).endsWith(PLAYER_LINES_RU) && PLAYER_LINES_RU.startsWith(GO_LINE_RU));
   assert.doesNotMatch(leanLayer("English", false), /ask in one line/, "the old ask is gone from L0");
+  // the bare words «out-of-game question» mark the out-of-game page for the scripted DMs of the table harnesses
+  // (scripts/game-player-1/scripted.mjs): the layer, on every page, must not carry them
+  assert.doesNotMatch(leanLayer("English", false), /out-of-game question/);
 });
 
 test("L1 (selectable): the same line short — twelve words or fewer — in place of «Ask first before a long move»", () => {

@@ -27,7 +27,7 @@ test("item 9: the two lines close the lean layer, in English and in Russian, a f
   assert.match(PLAYER_LINES_EN, /Speak to the hero as «you», in the second person, throughout\./u);
   assert.ok(PLAYER_LINES_RU.startsWith(GO_LINE_RU) && GO_LINE_RU.startsWith("Веди героя туда, куда сказал игрок, и не дальше;"));
   assert.match(PLAYER_LINES_RU, /К герою — на «ты», во втором лице, всё время\./u);
-  assert.ok(words(PLAYER_LINES_EN) <= 64 && words(PLAYER_LINES_RU) <= 56, "a few lines, not a block (the go line is the longest)");
+  assert.ok(words(PLAYER_LINES_EN) <= 66 && words(PLAYER_LINES_RU) <= 56, "a few lines, not a block (the go line is the longest)");
   // MERGE_ROUND_3: FIGHT_FEEL_1's fight lines sit between the check-turn lines and these two, which keep the end.
   // DM_PROMPT_DIET_1 D′ fix 2 (pinned again on purpose): the order line stands just before these two.
   assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);

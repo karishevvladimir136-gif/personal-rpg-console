@@ -381,6 +381,7 @@ test("the pure readings: card states, the reroll count in words, the answer's wi
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const requireHere = createRequire(import.meta.url);
+let ownerModeOn = true;
 /** The screen's components on a synthetic campaign (the contexts the app provides, stubbed; nothing is sent). */
 function screenLoader(data, play) {
   const cache = new Map();
@@ -400,6 +401,8 @@ function screenLoader(data, play) {
         return { useCampaignData: campaign, useOptionalCampaignData: campaign, useCampaignDraftScope: () => ({ timeline: data.timeline, stale: false }), useUnsavedChanges() {}, TimelineDraftNotice: () => null };
       }
       if (name.endsWith("session-memory-runtime")) return { useSessionMemory: () => memory };
+      // FIX_FROM_FLAGS_1 Part 3: «Void this roll» is shown in owner mode only (a device setting; the render picks it)
+      if (name.endsWith("owner-mode")) return { useOwnerMode: () => ({ on: ownerModeOn, set() {} }) };
       if (name.endsWith("gameplay-runtime")) return { useGameplayRuntime: () => ({ play, loading: false, error: "", afterMutation: async () => {}, refresh: async () => {} }), notifyGameplayChanged: () => {} };
       if (name === "next/link") return { __esModule: true, default: "a" };
       if (name === "next/image") return { __esModule: true, default: "img" };
@@ -465,8 +468,11 @@ test("the game screen: each waiting card its own named reroll and «Rerolls left
   assert.match(gone, /The check was withdrawn — «Onward» goes on without it\./);
   // The latest committed turn's rolled card offers the owner's void; a voided card says so.
   const committed = state.turnOf({ narration: "The sergeant does not believe you.", checks: [state.check("Deception: the seal", { canReroll: false })] });
-  assert.match(renderTurn(state, committed, { latest: true }), />Void this roll \(owner&#x27;s correction\)</);
+  // FIX_FROM_FLAGS_1 Part 3 (flag 10): a small link at the card's foot, «Void this roll», in owner mode only
+  assert.match(renderTurn(state, committed, { latest: true }), /data-testid="card-void">Void this roll</);
   assert.doesNotMatch(renderTurn(state, committed, { latest: false }), /Void this roll/, "only the latest story turn offers it");
+  ownerModeOn = false;
+  try { assert.doesNotMatch(renderTurn(state, committed, { latest: true }), /Void this roll/, "owner mode off: the card is the player's"); } finally { ownerModeOn = true; }
   const voided = state.turnOf({ narration: "The sergeant does not believe you.", checks: [state.check("Deception: the seal", { canReroll: false, voided: { by: "owner", note: null } })] });
   const marked = renderTurn(state, voided, { latest: true });
   assert.match(marked, /Voided by the owner: this roll did not happen/);
