@@ -9,7 +9,7 @@ Screenshots: `docs/runs/fix-from-flags-1/`, named by flag.
 its network could not reach OpenRouter, OpenAI, Anthropic or fal's queue. A running session cannot move to an unrestricted
 environment, so every paid step below was not run. Each one's code is done and checked at $0.
 
-**Gates on the final code:** typecheck 0, lint 0, build 0; the full suite — running at this commit; its numbers follow in the next commit.
+**Gates on the final code:** typecheck 0, lint 0, build 0 (on the final code). Full suite on 11feae2d (`node --test --test-concurrency=2`, keys removed, 39 min): 3,840 tests — 3,811 pass, 1 fail, 28 skipped. The one failure was an older test pinning the settled die's label «Roll the die» (it is now the replay button, «Replay the roll»: flag 9). It was updated in the final commit, and its file passes 31 of 31.
 
 Every check ran on the sandbox (`scripts/sandbox-start.mjs --fake`: the app on :3100, Supabase
 «personal-rpg-console-sandbox» on 4432x, the stand-in DM). It never touched :3000 or the owner's database. Keys were empty

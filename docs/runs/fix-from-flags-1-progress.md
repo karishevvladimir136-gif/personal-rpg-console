@@ -172,3 +172,17 @@ Times are UTC, from the clock.
   `world-map-region-after.jpg`, `world-map-town-after.jpg`; the before is `f7-map-*-before.jpg` (the town tier, one pin).
 - **Not run:** the real sheet build (≈ $0.34): no key here. The ledger has no row for it.
 - **Tests:** `fix-from-flags-1-world` (2). The older World/Map tests (11 files, 61 tests) pass unchanged.
+
+## Part 7 — the gates and the report
+- Typecheck 0, lint 0, build 0 on the final code.
+- **The full suite's catches** (first run, 08:2x–09:0x, stopped once the causes were known):
+  - The go line said «an out-of-game question». The table harnesses' scripted DMs (`scripts/game-player-1/scripted.mjs`)
+    route any page carrying those words as an out-of-game turn, so the prep got the wrong answer. Four tests in
+    `game-party-1`, `game-player-1`, `game-player-2` and `game-player-same-world-1` failed. The line now says «never as a
+    question out of game or a bracket», and a test makes sure the layer never carries the phrase.
+  - `fix-s4-run-1-pending`: «Void this roll» shows in owner mode only. The test stubs the device switch and checks both ways.
+  The fixes are in 11feae2d.
+- **The final run** on 11feae2d: 3,840 tests — 3,811 pass, 1 fail, 28 skipped (39 min). The one failure:
+  `playtest-game-character-ui` pinned the settled die's old label «Roll the die». It is now the replay button. The assert
+  was updated in the final commit; that file passes 31 of 31.
+- Report `docs/runs/fix-from-flags-1-report.md`, ledger `docs/runs/fix-from-flags-1-ledger.json` ($0), `DEV_STATUS.md` updated.

@@ -23,7 +23,7 @@ Branch `claude/fix-from-flags-1` from `origin/claude/play-6` (b7b5b24c). **Owner
   - the DM's go line in L0/L1 (no out-of-game brackets), and the eval counting them;
   - the World on the Map page: one zoom for world › region › town, and a «World: … · sheet built …» line or the build button.
 - **No migration** (122 files, as play-6).
-- **Gates on the final code:** typecheck 0, lint 0, build 0; the full suite — running at this commit; its numbers follow in the next commit.
+- **Gates on the final code:** typecheck 0, lint 0, build 0 (on the final code). Full suite on 11feae2d (`node --test --test-concurrency=2`, keys removed, 39 min): 3,840 tests — 3,811 pass, 1 fail, 28 skipped. The one failure was an older test pinning the settled die's label «Roll the die» (it is now the replay button, «Replay the roll»: flag 9). It was updated in the final commit, and its file passes 31 of 31.
 - **Paid: $0 of $6.** The session ran in «vessan», which has no keys. Not run: the vision pass, the paid draws,
   `pnpm eval:dm`, a real world sheet. For those, one session in «rpg-console» (≈ $1.5).
 - The sandbox stand-in DM can now play a written script and a written town seed (dev server only). That is how this

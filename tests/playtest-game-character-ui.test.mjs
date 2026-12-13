@@ -910,7 +910,9 @@ test("committed narration clears processing copy and interactive dice remain vis
   state.play.turns = [turn(state.data, { checks: [check] })];
   const committed = render("game", state);
   assert.match(committed, /A few crates need carrying/);
-  assert.match(committed, /Roll the die/);
+  // FIX_FROM_FLAGS_1 Part 3 (flag 9): the settled card's die stays on screen as the replay button
+  assert.match(committed, /data-testid="card-die"/);
+  assert.match(committed, /aria-label="Replay the roll"/);
   assert.doesNotMatch(committed, /DM is thinking…|Try again|Action saved|Saved to this campaign/);
 });
 test("a failed session read expands continuity rather than hiding the recovery controls", () => {
