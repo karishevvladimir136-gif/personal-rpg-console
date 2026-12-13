@@ -1,0 +1,20 @@
+{
+  "stage": "FIX_FROM_FLAGS_1",
+  "branch": "claude/fix-from-flags-1",
+  "from": "origin/claude/play-6 b7b5b24c",
+  "ceilingUsd": 6,
+  "guardUsd": 4.5,
+  "spentUsd": 0,
+  "environment": "the cloud environment «vessan», not «rpg-console»: no APP_* keys; the network allows package registries and fal.media only (openrouter.ai, api.openai.com, api.anthropic.com and queue.fal.run unreachable); a running session cannot move to an unrestricted environment",
+  "calls": [],
+  "notRun": [
+    { "part": 2, "what": "the vision pass on a place's painting (≈ $0.02 a place)", "reason": "no fal key; queue.fal.run not reachable" },
+    { "part": 4, "what": "the opening batch's real paintings (the trigger and the button checked at $0: each queued picture failed at «not configured»)", "reason": "no fal key" },
+    { "part": 5, "what": "pnpm eval:dm --cap 1.6 (≈ $1.1), the plateau's first turn compared", "reason": "no OpenRouter key; openrouter.ai not reachable" },
+    { "part": 6, "what": "a real world sheet build (≈ $0.34; the sandbox's stand-in sheet was used, $0)", "reason": "no model key" }
+  ],
+  "standIns": [
+    { "what": "the sandbox's stand-in DM played the synthetic campaign's turns (scripted tool calls through the real loop) and its town seed (a written seed through the app's own parser)", "usd": 0 },
+    { "what": "the sandbox's stand-in world sheet («Fenuwen»), built at «Play» by WORLD_1's own stand-in", "usd": 0 }
+  ]
+}

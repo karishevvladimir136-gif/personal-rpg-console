@@ -8,6 +8,28 @@ Full application suite: 3,084 passed, 0 failed, 27 explicitly skipped (3,111 tot
 
 # Development status
 
+## FIX_FROM_FLAGS_1 — the owner's ten flags from the pit: the screen, the maps, the roll card, the world (`claude/fix-from-flags-1`) — 2026-12-13
+
+Branch `claude/fix-from-flags-1` from `origin/claude/play-6` (b7b5b24c). **Owner acceptance pending; the merge into
+`play-7` is MERGE_ROUND_5.** Report: `docs/runs/fix-from-flags-1-report.md`. Progress: `docs/runs/fix-from-flags-1-progress.md`.
+
+- **What changed:**
+  - the screen takes its width: Story is two columns from 1800 px, the Journal three columns, one measure for prose only;
+  - the maps: the place's painting under the grid, two-word plates, the scene's pins as rings, cut-out tokens (the
+    film's `cutFigure` in `src/lib/pictures`), the town tier as the town's plan, `within: town | region`;
+  - the roll card: a lit die, the sum said once, the tumble on first view, the ruling folded, «Void» in owner mode;
+  - the opening batch whenever the starting set is undrawn, a «Draw the starting set» button, the autopilot on for every
+    new campaign;
+  - the DM's go line in L0/L1 (no out-of-game brackets), and the eval counting them;
+  - the World on the Map page: one zoom for world › region › town, and a «World: … · sheet built …» line or the build button.
+- **No migration** (122 files, as play-6).
+- **Gates on the final code:** typecheck 0, lint 0, build 0; the full suite — running at this commit; its numbers follow in the next commit.
+- **Paid: $0 of $6.** The session ran in «vessan», which has no keys. Not run: the vision pass, the paid draws,
+  `pnpm eval:dm`, a real world sheet. For those, one session in «rpg-console» (≈ $1.5).
+- The sandbox stand-in DM can now play a written script and a written town seed (dev server only). That is how this
+  stage's synthetic campaign was filled.
+- Not touched: FRAME, VIDEO, World Lab.
+
 ## MERGE_ROUND_4 — play-6: the diet, the mask and the chaos run's fixes in one branch (`claude/play-6`) — 2026-12-11
 
 Branch `claude/play-6` from `origin/claude/dm-prompt-diet-1` (0f749013). **Owner acceptance pending.** Report:
