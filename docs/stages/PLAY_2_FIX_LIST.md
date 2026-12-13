@@ -1167,3 +1167,16 @@ he said them, the planner's reading under each; the next round is cut from this 
   the DM names as outside the town («near», «on the road to») hangs under the region, not under the town (the
   bookkeeper's place record gets `within: town | region`). The vista itself is very good — keep it as the town's
   illustration beside the plan.
+- **flag 8 (19:18, the dungeon level «The 300-foot inset», the rail's map): «та же проблема — отличная картинка, но
+  посмотри, какой ужас с картой».** The level pane is a tile board with every record written out as a sentence on the
+  cells: «onsetter's lamp, unlit on its hook», «handcart tracks in the coal dust», «Huw Bevan down the east passage →
+  60 ft», «bell wire end hanging short by the cage gate», «tarred rope tied to an iron ri…» — the labels cover each
+  other, the tokens (Gwil… under a label, the two portrait rings half hidden by glyph boxes) and the walls; the three
+  short names at the top (Onsetter's lamp · Bell wire · Tarred rope) sit on the brick wall; the west road with its rails
+  and the lower passage east — the level's actual structure — are not drawn at all. Planner: (a) the label layer as in
+  the film — short names (≤ 2 words) on plates placed so none covers another or a token, the full line on hover and in
+  the list beside the map; (b) features as glyphs at their cells, people as tokens, nothing written across cells;
+  (c) the level's passages drawn as corridors from the DM's records (the dungeon level already holds them as the grid's
+  structure — the renderer leaves them out); (d) the scene painting under the grid where the room is painted (flag 6's
+  rule for levels too). Same round item as flag 6: one map renderer for town, place and level — plan under, painting
+  under when there is one, plates on top.
