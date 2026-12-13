@@ -1156,3 +1156,14 @@ he said them, the planner's reading under each; the next round is cut from this 
   walls go, the labels stay; (b) the plan takes its positions from the painting's vision pass (3C's pins), not from the
   sketch's cells, so «where things are» is read off the picture the player sees — K's line «pins land on the wrong
   objects» (C) is the same item. Note: the portrait rings now show faces — the batch of flag 4 arrived.
+- **flag 7 (18:58, the Map page, tier «Marrowgate»): «а это что?»** The town tier shows a night vista of the city
+  (viaduct, glass station, docks — labelled «Illustration of the place») with one pin, «Pennock Pit head, Harrow Combine
+  colliery near Marrowgate», dropped on the train crossing the viaduct. Two wrongs: (a) the tier is an illustration, not
+  a town plan — the town has no plan yet, so the page falls back to a picture and still puts pins on it, which reads as
+  a map that lies; (b) the pit head is «near Marrowgate», not in it — the chain Greyharrow › the known region › Marrowgate
+  › Pennock Pit head hangs the colliery under the town. Planner: the town tier draws the town plan (ENGINE_2D's town
+  scale — the town page's look: streets, the known places inside, pins by cells) as soon as the town is known, from its
+  own places; until then the picture is shown as a vista with no pins and a line «no plan of Marrowgate yet»; a place
+  the DM names as outside the town («near», «on the road to») hangs under the region, not under the town (the
+  bookkeeper's place record gets `within: town | region`). The vista itself is very good — keep it as the town's
+  illustration beside the plan.
