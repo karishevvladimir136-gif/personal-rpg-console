@@ -1092,3 +1092,26 @@ listing not confirmed). The owner: «нужно тестить их все… м
 plan says (nothing lost, median under Sunburst 2.5's 1.3 %)? If yes, MAPS_2's mapping and vision pass become a check,
 not the source. One table, a row per model; the three answers: the painter for maps, for scenes, the cutter for tokens.
 
+
+## N. The mine, evening 1 — the owner's flags (12-12, from 18:05 LA)
+
+The freeze's first evening on play-6 (Coal and Thunder, session 2, the Harrow Combine Goods Yard). The owner's flags as
+he said them, the planner's reading under each; the next round is cut from this section.
+
+- **flag 1 (18:05): «снова какая-то хурма с точками и с картой».** On the full-screen scene painting: (a) small orange
+  dots scattered over the picture (the lighthouse, the fence, the wagons, the crates, the quay, the water) — the places'
+  pin points drawn at a size that reads as noise at 2560 px, while the same pins are proper yellow rings on the rail's
+  thumbnail; (b) the two constables are flat sand-coloured discs with a «C» sitting on the wagon, and the heroes are
+  small portrait rings on the quay — the token form the owner has not accepted since play-2 (K-add 17's cut-out tokens
+  were the answer; TOWN_FILM_1 now has the painted cut-out pipeline working on ten figures); (c) the grid map (the 2D
+  pane): a brown tile board with brick walls, place names in white and crate icons — crude beside the painting, and the
+  «C» discs there too. Planner: three items — pins on the full scene sized and styled as on the thumbnail (or hidden
+  until hover); tokens as cut-outs from the portraits (the film's `cutFigure` path) with a name plate, the ring only as
+  the fallback; the 2D pane's look to be decided (sketch-over-plan, as the town page, instead of the tile board).
+- **flag 2 (18:05): «вариант Story хорош, но очень узкий — посмотри, как смотрится».** Story mode on a 2560-px window:
+  the turn column is ≈ 480 px wide with ≈ 800 px of empty dark on each side; the roll card, the picture and the text
+  are all squeezed into it while the right rail (map, scene thumbnail, party) keeps its width. Planner: the column
+  should take the width the window gives — a readable measure for the prose (≈ 70–80 characters), but the picture and
+  the roll card wider than the text (the picture at least 2× the text's measure, the card at the text's width), and on
+  a wide screen the scene thumbnail may grow or the column may become two (picture beside text). Measured from his
+  screenshot; a GAME_SCREEN item for the round cut from the flags.
