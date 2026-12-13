@@ -6,6 +6,7 @@ import { useCampaignData } from "./persistence-context";
 import { Badge, Button, Panel } from "./ui";
 import { TurnTimeline } from "./registry/turn-timeline";
 import { TurnFrame } from "./registry/live-frames";
+import { useTurnLayout } from "./turn-layout";
 import { DmTeachReview } from "./dm-teach-review";
 import { errorMessage, readJson } from "@/lib/persistence/client";
 import type { TeachCommand } from "@/lib/dm-craft/contracts";
@@ -279,6 +280,7 @@ export function GameplayTurn({
 }) {
   const { t, language } = useLanguage();
   const { data } = useCampaignData();
+  const layout = useTurnLayout();
   const speaker = turn.companionId
     ? data?.entities.find((row) => row.id === turn.companionId)
     : turn.mode === "game"
@@ -322,48 +324,50 @@ export function GameplayTurn({
         : turn.failure === "conflict"
           ? "While the move was running the campaign's records changed, so it was not saved and nothing changed in the game. Your text is back in the box — send it again."
           : "The DM could not finish this move, so nothing changed in the game. Your text is back in the box — send it again or change it.";
-  return (
-    <Panel className="gameplay-turn">
-      <article className="gameplay-owner-input">
-        {speaker && data && <SpeakerPortrait snapshot={data} entity={speaker} />}
-        <div className="gameplay-owner-words">
-        <span className="eyebrow">
-          {speaker?.name || t(turn.mode === "feedback" ? "Owner feedback" : "Your action")}
-        </span>
-        <p className="prose">{turn.input}</p>
-        {turn.created_at && (
-          <time dateTime={turn.created_at}>
-            {new Date(turn.created_at).toLocaleString(language)}
-          </time>
-        )}
-        </div>
-      </article>
-      {turn.status === "failed" && (
-        <p role="alert">{t(failureMessage)}</p>
+  const timeline = (part: "all" | "cards" | "text") => (
+    <TurnTimeline
+      turn={turn}
+      trace={live}
+      label={t(turn.mode === "mechanic" ? "Mechanical result" : "DM")}
+      heroId={heroId}
+      party={party}
+      companionRolls={companionRolls}
+      rollsWait={rollsWait}
+      rerollCount={rerollCount}
+      canVoid={latest && (turn.mode === "game" || turn.mode === "companion")}
+      running={running}
+      recording={recording}
+      busy={busy}
+      onCommand={onCommand}
+      part={part}
+      continueAction={
+        <Button primary disabled={busy} onClick={() => onCommand("continue")}>
+          {t("Onward")}
+        </Button>
+      }
+    />
+  );
+  const ownerInput = (
+    <article className="gameplay-owner-input">
+      {speaker && data && <SpeakerPortrait snapshot={data} entity={speaker} />}
+      <div className="gameplay-owner-words">
+      <span className="eyebrow">
+        {speaker?.name || t(turn.mode === "feedback" ? "Owner feedback" : "Your action")}
+      </span>
+      <p className="prose">{turn.input}</p>
+      {turn.created_at && (
+        <time dateTime={turn.created_at}>
+          {new Date(turn.created_at).toLocaleString(language)}
+        </time>
       )}
-      {/* Stage C: the told text, each roll in its place, the continuation and the named pause — one timeline. */}
-      <TurnTimeline
-        turn={turn}
-        trace={live}
-        label={t(turn.mode === "mechanic" ? "Mechanical result" : "DM")}
-        heroId={heroId}
-        party={party}
-        companionRolls={companionRolls}
-        rollsWait={rollsWait}
-        rerollCount={rerollCount}
-        canVoid={latest && (turn.mode === "game" || turn.mode === "companion")}
-        running={running}
-        recording={recording}
-        busy={busy}
-        onCommand={onCommand}
-        continueAction={
-          <Button primary disabled={busy} onClick={() => onCommand("continue")}>
-            {t("Onward")}
-          </Button>
-        }
-      />
-      {/* Fix run E (item 77): the frame of this turn, in this turn (none outside a picture board or for an out-of-game reply). */}
-      {turn.mode === "game" && frame && <TurnFrame turn={turn} />}
+      </div>
+    </article>
+  );
+  const failed = turn.status === "failed" && <p role="alert">{t(failureMessage)}</p>;
+  // Fix run E (item 77): the frame of this turn, in this turn (none outside a picture board or for an out-of-game reply).
+  const picture = turn.mode === "game" && frame ? <TurnFrame turn={turn} /> : null;
+  const after = (
+    <>
       {turn.proposal && (
         <GameplayGuidanceProposal turn={turn} onSaved={onSaved} />
       )}
@@ -387,6 +391,37 @@ export function GameplayTurn({
           </Button>
         </details>
       )}
+    </>
+  );
+  // FIX_FROM_FLAGS_1 Part 1 (flag 2): on a wide Story (and Classic) the turn is two columns — the picture and the roll
+  // cards in the wide one, the prose at its measure beside them; on a narrower Story the picture goes above the prose.
+  if (layout.split) {
+    return (
+      <Panel className="gameplay-turn gameplay-turn-is-split">
+        <div className="gameplay-turn-split">
+          <div className="gameplay-turn-media" data-testid="turn-media">
+            {picture}
+            {timeline("cards")}
+          </div>
+          <div className="gameplay-turn-prose" data-testid="turn-prose">
+            {ownerInput}
+            {failed}
+            {timeline("text")}
+            {after}
+          </div>
+        </div>
+      </Panel>
+    );
+  }
+  return (
+    <Panel className="gameplay-turn">
+      {ownerInput}
+      {failed}
+      {layout.pictureFirst && picture}
+      {/* Stage C: the told text, each roll in its place, the continuation and the named pause — one timeline. */}
+      {timeline("all")}
+      {!layout.pictureFirst && picture}
+      {after}
     </Panel>
   );
 }

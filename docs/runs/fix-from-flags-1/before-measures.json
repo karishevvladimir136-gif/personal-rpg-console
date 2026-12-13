@@ -1,0 +1,98 @@
+[
+ {
+  "file": "f5-journal-2560-before.jpg",
+  "viewport": 2560,
+  "horizontalScroll": false,
+  "mainRight": 2532,
+  "contentRight": 2532,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-codex-2560-before.jpg",
+  "viewport": 2560,
+  "horizontalScroll": false,
+  "mainRight": 2532,
+  "contentRight": 1030,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-journal-1920-before.jpg",
+  "viewport": 1920,
+  "horizontalScroll": false,
+  "mainRight": 1904,
+  "contentRight": 1904,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-codex-1920-before.jpg",
+  "viewport": 1920,
+  "horizontalScroll": false,
+  "mainRight": 1904,
+  "contentRight": 960,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-journal-1440-before.jpg",
+  "viewport": 1440,
+  "horizontalScroll": false,
+  "mainRight": 1424,
+  "contentRight": 1424,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-codex-1440-before.jpg",
+  "viewport": 1440,
+  "horizontalScroll": false,
+  "mainRight": 1424,
+  "contentRight": 939,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-journal-390-before.jpg",
+  "viewport": 390,
+  "horizontalScroll": false,
+  "mainRight": 374,
+  "contentRight": 374,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ },
+ {
+  "file": "f5-codex-390-before.jpg",
+  "viewport": 390,
+  "horizontalScroll": false,
+  "mainRight": 374,
+  "contentRight": 374,
+  "ribbon": null,
+  "prose": null,
+  "rail": null,
+  "thumb": null,
+  "composer": null
+ }
+]

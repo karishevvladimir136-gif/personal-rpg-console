@@ -620,3 +620,51 @@
   .moment-word { font-size: 22px; }
   .moment-sum { font-size: 15px; }
 }
+
+/* FIX_FROM_FLAGS_1 Part 1 (flag 2): a split turn (src/components/turn-layout.tsx) — the turn's picture and its roll cards in
+   the wide column, the prose at its reading measure beside them; the prose column keeps its place when a turn has no
+   picture and no card, so every turn's text lines up under the one before. */
+.gameplay-turn-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+  grid-template-areas: "media prose";
+  column-gap: 32px;
+  align-items: start;
+}
+.gameplay-turn-media {
+  grid-area: media;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+  min-width: 0;
+}
+.gameplay-turn-media:empty {
+  display: none;
+}
+.gameplay-turn-media > figure {
+  width: 100%;
+  margin: 0;
+}
+/* the card at the prose's width, under the picture */
+.gameplay-turn-cards {
+  width: min(100%, var(--measure));
+}
+.gameplay-turn-prose {
+  grid-area: prose;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.gameplay-turn-prose > .gameplay-narration {
+  margin-top: 14px;
+}
+
+/* FIX_FROM_FLAGS_1 Part 1: the one rule — running prose at its reading measure wherever a turn is shown; the roll card a
+   step wider at most, never the page's width */
+.gameplay-turn .prose {
+  max-width: var(--measure);
+}
+.gameplay-turn .gameplay-check {
+  max-width: calc(var(--measure) * 1.4);
+}

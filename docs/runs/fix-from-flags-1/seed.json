@@ -1,0 +1,32 @@
+[
+ {
+  "status": 200,
+  "turn": "committed",
+  "failure": null,
+  "error": null
+ },
+ {
+  "status": 200,
+  "turn": "committed",
+  "failure": null,
+  "error": null
+ },
+ {
+  "status": 200,
+  "turn": "committed",
+  "failure": null,
+  "error": null
+ },
+ {
+  "status": 200,
+  "turn": "committed",
+  "failure": null,
+  "error": null
+ },
+ {
+  "status": 200,
+  "turn": "awaiting_confirmation",
+  "failure": null,
+  "error": null
+ }
+]

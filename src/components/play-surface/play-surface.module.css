@@ -105,10 +105,26 @@
    toolbar under the text box; the rail at the
    right with its own scroll: the place from above, the scene's thumbnail, the party's cards. Nothing else on screen. */
 .surface[data-layout="story"] .stage { background: var(--panel, #171411); }
-.surface[data-layout="story"] .ribbon { --story-col: 504px; grid-column: 1; border-left: 0; background: transparent;
-  --pad-l: max(16px, calc((100cqw - 360px - var(--story-col)) / 2)); --pad-r: var(--pad-l); }
+/* FIX_FROM_FLAGS_1 Part 1 (flag 2): the column takes the width the window gives (the rail's width taken off) — the prose
+   blocks at their reading measure (--measure), the turn's picture wider than the text: full width above the prose on a
+   narrower screen, the wide column beside it from 1800 px (data-split, the turn's own grid in gameplay.css). */
+.surface[data-layout="story"] .ribbon { --story-col: var(--measure); grid-column: 1; border-left: 0; background: transparent;
+  --pad-l: 24px; --pad-r: 24px; }
 .surface[data-layout="story"] .ribbon :global(.gameplay-channel) > form { bottom: 12px; margin: auto 0 12px; padding: 10px 12px 8px; border: 1px solid #6b5535; border-radius: 12px;
   background: #1d1813; box-shadow: 0 8px 26px #000a; }
+/* one column: every block but a turn at the measure, centred; inside a turn the picture full width, the rest at the measure */
+.surface[data-layout="story"] .ribbon > :not(.ribbonHead):not(.history), .surface[data-layout="story"] .history > :not(:global(.session-saved-turn)),
+.surface[data-layout="story"] .ribbon :global(.gameplay-channel) > :not(:global(.session-saved-turn)):not(form), .surface[data-layout="story"] .ribbon .afterTurn {
+  width: 100%; max-width: var(--story-col); margin-inline: auto; box-sizing: border-box; }
+.surface[data-layout="story"] .ribbon :global(.gameplay-channel) > form { width: min(100%, calc(var(--story-col) + 26px)); margin-inline: auto; box-sizing: border-box; }
+.surface[data-layout="story"] .ribbon :global(.gameplay-turn:not(.gameplay-turn-is-split)) > :not(figure) { max-width: var(--story-col); margin-inline: auto; }
+.surface[data-layout="story"] .ribbon :global(.gameplay-turn:not(.gameplay-turn-is-split)) > figure { margin-bottom: 14px; }
+/* two columns (≥ 1800 px): the blocks outside the turns and the docked box line up with the prose column at the right */
+.surface[data-layout="story"][data-split="1"] .ribbon > :not(.ribbonHead):not(.history), .surface[data-layout="story"][data-split="1"] .history > :not(:global(.session-saved-turn)),
+.surface[data-layout="story"][data-split="1"] .ribbon :global(.gameplay-channel) > :not(:global(.session-saved-turn)):not(form), .surface[data-layout="story"][data-split="1"] .ribbon .afterTurn {
+  margin-left: auto; margin-right: 19px; }
+.surface[data-layout="story"][data-split="1"] .ribbon :global(.gameplay-channel) > form { margin-left: auto; margin-right: 6px; }
+.surface[data-layout="story"][data-split="1"] .ribbon .historyMore { align-self: flex-end; }
 .surface[data-layout="story"] .ribbon textarea { min-height: 3.2em; }
 .storyTools { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-left: auto; }
 .toolChip { display: inline-flex; align-items: center; min-height: 30px; padding: 0 10px; border: 1px solid #6b5535; border-radius: 999px; background: #14110e; color: #cbbfa6;
@@ -118,6 +134,11 @@
 .toolChip:disabled { opacity: 0.45; cursor: default; }
 .rail { grid-column: 2; grid-row: 1; display: flex; flex-direction: column; gap: 12px; min-width: 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 12px; border-left: 1px solid var(--line); background: #12100d; scrollbar-width: thin; }
+/* FIX_FROM_FLAGS_1 Part 1: on a wide screen the rail's scene thumbnail grows with it (≥ 1800 px: twice today's area —
+   the rail 480 px instead of 360, the map pane above it a step larger too) */
+@media (min-width: 1800px) {
+  .surface[data-layout="story"] .stage { --surface-columns: minmax(0, 1fr) 480px !important; }
+}
 .railHead { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px; margin: 0; color: var(--brass-dim, #8d7142); font-family: var(--f-mono); font-size: 13px; font-weight: 400;
   letter-spacing: 0.08em; text-transform: uppercase; }
 .railTitle { color: #f3ead8; font-family: var(--f-display); font-size: 15px; letter-spacing: 0; text-transform: none; }

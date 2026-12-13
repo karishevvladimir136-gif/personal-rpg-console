@@ -68,7 +68,9 @@ test("«Кадр сцены» acts on the Stage V frames; the legacy FRAME and v
   assert.match(button, /getElementById\(`turn-frame-\$\{id\}`\)\?\.scrollIntoView\(\{ behavior: "smooth", block: "nearest" \}\)/);
   assert.doesNotMatch(game + button, /getElementById\("registry-frames"\)\?\.scrollIntoView/);
   // Fix S3-accept Б4: the 2D scene shows the turn's frame in its picture, so the turn there leaves it out (`frame` defaults to true).
-  assert.match(src("src/components/gameplay-turn.tsx"), /\{turn\.mode === "game" && frame && <TurnFrame turn=\{turn\} \/>\}/);
+  // FIX_FROM_FLAGS_1 Part 1: the frame is the turn's «picture» — after the told text, above it on a narrow Story, in the
+  // wide column of a split turn.
+  assert.match(src("src/components/gameplay-turn.tsx"), /const picture = turn\.mode === "game" && frame \? <TurnFrame turn=\{turn\} \/> : null;/);
   assert.match(src("src/components/gameplay-turn.tsx"), /frame = true,/);
 });
 

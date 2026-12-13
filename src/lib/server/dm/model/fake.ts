@@ -4,7 +4,10 @@
 // real dm-loop-v1 path (tools, receipts, commit) runs end to end. Only the
 // development server honours RPG_DM_FAKE_MODEL=1; production ignores it.
 import { randomUUID } from "node:crypto";
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { DmModel, DmModelEvent, DmModelRequest, DmToolCall } from "./contracts.ts";
+import { parseTownSeed, type TownSeedAnswer, type TownSeedRequest } from "../../../gameplay/dm-loop/town-seed.ts";
 
 const OPENERS = [
   "The room holds its breath for a moment.",
@@ -34,6 +37,33 @@ function untoldRollActor(request: DmModelRequest) {
   return null;
 }
 
+// FIX_FROM_FLAGS_1: «[stand-in: script {"text": "...", "calls": [{"name": "...", "arguments": {...}}]}]» at the end of the
+// player's words makes the stand-in tell that text and make those tool calls (the ones the request offers) in its first
+// round, then finish — the sandbox's way to give a synthetic campaign quests, places, a dungeon level and rolls through
+// the real loop and its validation, with no model. A refused call is the loop's answer, as for any DM. Dev server only.
+// «[stand-in: script @name]» reads the same JSON from <RPG_STAND_IN_SCRIPTS or .sandbox/stand-in>/<name>.json, so the
+// player's line on screen stays short.
+const SCRIPT = /\[stand-in: script (\{[\s\S]*\}|@[a-z0-9_-]{1,60})\]\s*$/;
+type StandInScript = { text: string | null; calls: { name: string; arguments: Record<string, unknown> }[] };
+
+export function standInScriptOf(words: string): StandInScript | null {
+  const match = SCRIPT.exec(words);
+  if (!match) return null;
+  try {
+    const source = match[1].startsWith("@")
+      ? readFileSync(path.join(process.env.RPG_STAND_IN_SCRIPTS || path.join(process.cwd(), ".sandbox", "stand-in"), `${match[1].slice(1)}.json`), "utf8")
+      : match[1];
+    const parsed = JSON.parse(source) as { text?: unknown; calls?: unknown };
+    const calls = Array.isArray(parsed.calls)
+      ? parsed.calls.filter((row): row is { name: string; arguments: Record<string, unknown> } => !!row && typeof row === "object" && typeof (row as { name?: unknown }).name === "string")
+        .map((row) => ({ name: row.name, arguments: row.arguments && typeof row.arguments === "object" ? row.arguments : {} }))
+      : [];
+    return { text: typeof parsed.text === "string" ? parsed.text : null, calls };
+  } catch {
+    return null;
+  }
+}
+
 export function fakeDmModelEnabled(environment: NodeJS.ProcessEnv = process.env) {
   return environment.NODE_ENV !== "production" && environment.RPG_DM_FAKE_MODEL === "1";
 }
@@ -41,7 +71,9 @@ export function fakeDmModelEnabled(environment: NodeJS.ProcessEnv = process.env)
 export function createFakeDmModel(selection: { providerId: string; modelId: string }): DmModel {
   let calls = 0, streams = 0;
   async function* stream(request: DmModelRequest): AsyncGenerator<DmModelEvent> {
-    const said = lastPlayerText(request).replace(/\s+/g, " ").slice(0, 160);
+    const words = lastPlayerText(request);
+    const script = standInScriptOf(words);
+    const said = words.replace(SCRIPT, "").replace(/\s+/g, " ").trim().slice(0, 160);
     const opener = OPENERS[streams++ % OPENERS.length];
     const hasFinish = request.toolset?.tools.some((tool) => tool.name === "finish_turn") ?? false;
     const actor = hasFinish && request.toolset?.tools.some((tool) => tool.name === "roll") ? untoldRollActor(request) : null;
@@ -51,6 +83,19 @@ export function createFakeDmModel(selection: { providerId: string; modelId: stri
     // MERGE_ROUND_3 decision 11: an out-of-game question (or Teach DM) asks for its own JSON answer; the stand-in gave the
     // digest's, so every such question failed «validation» on the sandbox.
     const outOfGame = !hasFinish && request.system.some((block) => block.text.includes("out-of-game question or feedback from the player"));
+    const offered = new Set(request.toolset?.tools.map((tool) => tool.name) ?? []);
+    const firstRound = request.messages.at(-1)?.role === "user";
+    if (script && !outOfGame && offered.size > 0) {
+      const told = firstRound && hasFinish ? script.text ?? `${opener} ${said}`.trim() : "";
+      for (let at = 0; at < told.length; at += 24) yield { type: "text_delta", text: told.slice(at, at + 24) };
+      const scripted = firstRound ? script.calls.filter((row) => offered.has(row.name) && row.name !== "finish_turn").map((row) => ({ id: `fake_${++calls}_${randomUUID().slice(0, 8)}`, name: row.name, arguments: JSON.stringify(row.arguments) })) : [];
+      const finishArgs = script.calls.find((row) => row.name === "finish_turn")?.arguments ?? { sceneKinds: ["exploration"], spotlight: [], playerMoment: false, nextTension: "calm" };
+      const all = [...scripted, ...(hasFinish ? [{ id: `fake_${++calls}_${randomUUID().slice(0, 8)}`, name: "finish_turn", arguments: JSON.stringify(finishArgs) }] : [])];
+      for (const row of all) yield { type: "tool_call", ...row };
+      yield { type: "usage", usage: { inputTokens: 0, outputTokens: Math.ceil(told.length / 4), cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: 0 } };
+      yield { type: "stop", reason: all.length ? "tool_use" : "end", providerReason: "fake", native: { providerId: selection.providerId as DmModel["providerId"], modelId: selection.modelId, items: [] } };
+      return;
+    }
     const text = outOfGame
       ? JSON.stringify({ narration: `(Out of game) ${said ? `You asked: «${said}». ` : ""}The sandbox game master is a stand-in: it notes the question and changes nothing.`, guidanceProposal: null, teachingCandidate: null })
       : !hasFinish
@@ -67,4 +112,18 @@ export function createFakeDmModel(selection: { providerId: string; modelId: stri
     yield { type: "stop", reason: toolCalls.length ? "tool_use" : "end", providerReason: "fake", native: { providerId: selection.providerId as DmModel["providerId"], modelId: selection.modelId, items: [] } };
   }
   return { providerId: selection.providerId as DmModel["providerId"], modelId: selection.modelId, stream };
+}
+
+// FIX_FROM_FLAGS_1: the stand-in's town seed — with no model on the sandbox, a settlement is seeded from
+// <RPG_STAND_IN_SCRIPTS or .sandbox/stand-in>/town-seed.json when that file exists (the seed's JSON, as the cheap model
+// would answer); the app's own parser reads it and the turn writes it as it writes a real seed. No file: no seed, as before.
+export async function standInTownSeed(request: TownSeedRequest): Promise<TownSeedAnswer> {
+  let raw: string;
+  try {
+    raw = readFileSync(path.join(process.env.RPG_STAND_IN_SCRIPTS || path.join(process.cwd(), ".sandbox", "stand-in"), "town-seed.json"), "utf8");
+  } catch {
+    return { seed: null, costUsdMicros: 0, inputTokens: 0, outputTokens: 0, error: "not_configured" };
+  }
+  const parsed = parseTownSeed(raw, request.known);
+  return { seed: parsed.seed, costUsdMicros: 0, inputTokens: 0, outputTokens: 0, error: parsed.readable ? null : "unreadable" };
 }

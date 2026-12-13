@@ -390,8 +390,9 @@ test("Part 5 (item 12a): the fourth layout «Story» — stored like the others,
   assert.equal(LAYOUT_SPLIT.story.picture + LAYOUT_SPLIT.story.ribbon, 100);
   for (const option of SURFACE_LAYOUTS) assert.equal(layoutColumns(option), layoutColumns(parseLayout(option)));
   const css = src("src/components/play-surface/play-surface.module.css");
-  // the story centred in its field (the rail's 360 px taken off), one measure wide; the input card at that width
-  assert.match(css, /\.surface\[data-layout="story"\] \.ribbon \{ --story-col: 504px; grid-column: 1;[^}]*--pad-l: max\(16px, calc\(\(100cqw - 360px - var\(--story-col\)\) \/ 2\)\); --pad-r: var\(--pad-l\); \}/);
+  // FIX_FROM_FLAGS_1 Part 1 (flag 2) replaced VIEWS_1's 504-px column: the column takes the window's width (the rail taken
+  // off), the prose blocks at the reading measure (--measure), the input card at that width
+  assert.match(css, /\.surface\[data-layout="story"\] \.ribbon \{ --story-col: var\(--measure\); grid-column: 1;[^}]*--pad-l: 24px; --pad-r: 24px; \}/);
   assert.match(css, /\.surface\[data-layout="story"\] \.ribbon :global\(\.gameplay-channel\) > form \{ bottom: 12px; margin: auto 0 12px;/, "the input a card at the prose's width, not a zone");
   assert.match(css, /\.rail \{ grid-column: 2; grid-row: 1;[^}]*overflow-y: auto; overscroll-behavior: contain;/, "the rail scrolls on its own");
   // the slider names it; the surface mounts the rail with the place from above, the thumbnail and the party; nothing else

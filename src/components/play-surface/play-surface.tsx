@@ -60,6 +60,7 @@ import { openAskOf } from "@/lib/gameplay/asked-check";
 import { NarrationNamesProvider, StoryText } from "../narration-names";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
+import { STORY_SPLIT_FROM, TurnLayoutProvider, useMinWidth } from "../turn-layout";
 import { aspectRatio, PictureComposer, type ComposedPicture } from "../registry/picture-composer";
 import { useStyleLook } from "./use-style-look";
 import { mapRefKey } from "@/lib/live2d/engine/lifecycle";
@@ -168,6 +169,10 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // VIEWS_1 Part 5: «Story» — the story column in the middle; the rail at the right holds the place from above, the scene's
   // thumbnail (it opens the scene over the story) and the party's cards; nothing else on the screen.
   const story = layout === "story";
+  // FIX_FROM_FLAGS_1 Part 1 (flag 2): Story takes the window's width — two columns from 1800 px (the picture and the card
+  // beside the prose), one column with the picture above the prose below that.
+  const storyWide = useMinWidth(STORY_SPLIT_FROM) && story;
+  const turnLayout = useMemo(() => ({ split: storyWide, pictureFirst: story && !storyWide }), [story, storyWide]);
   const href = (screen: CampaignScreenId) => chrome?.href?.(screen) ?? `/campaigns/${encodeURIComponent(campaignId)}/${screen}`;
   // MERGE_PLAY_2 contract 4: Settings → World style on this device (the grade's strength, «Show all hotspots», N).
   const prefs = useWorldStylePrefs(campaignId);
@@ -557,7 +562,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-state-key={stateKey} data-drawn-key={drawn ?? ""} data-still={painted ? "1" : "0"} data-renderer={ready ?? ""} data-intents={current ? stateIntents(current).length : 0}
       data-location={view.kind === "scene" || view.kind === "place" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
-      data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""} data-scene-open={story && sceneOpen ? "1" : "0"}>
+      data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""} data-scene-open={story && sceneOpen ? "1" : "0"}
+      data-split={storyWide ? "1" : "0"}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout), "--card-accent": accent } as CSSProperties}>
         {!story && pictureBox}
         {!story && (
@@ -565,6 +571,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           <EdgeCards cards={shownCards} accent={accent} sides={sides} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} data={data} worldMinutes={play?.worldMinutes ?? 0} />
         </div>
         )}
+        <TurnLayoutProvider value={turnLayout}>
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
         <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{askCard}{levelCard}{turnChoice.chips}</>}
           opening={openingText ? <StoryText text={openingText} /> : null}
@@ -609,6 +616,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           </div>
         </Ribbon>
         </NarrationNamesProvider>
+        </TurnLayoutProvider>
         {story && (
           <aside className={s.rail} data-testid="story-rail" aria-label={c("Карта, сцена и отряд", "Map, scene and party")}>
             {/* MERGE_ROUND_1 item 7: the shell's header is gone in Story — its breadcrumb (and the music) head the rail */}

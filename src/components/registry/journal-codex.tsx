@@ -65,10 +65,10 @@ export function RegistryJournal({ data, tableNotes: givenNotes }: { data: Campai
   const place = currentPlace(data);
   const heard = heardOfHere(data);
   const session = currentSession(data);
-  const entries = (rows: JournalEntry[], empty: string) => rows.length ? (
-    <div className={r.stack}>
+  const entries = (rows: JournalEntry[], empty: string, cards = false) => rows.length ? (
+    <div className={cards ? s.leadCards : r.stack} data-testid={cards ? "journal-lead-cards" : undefined}>
       {rows.map((entry) => (
-        <div key={entry.quest.id} className={r.questSide}>
+        <div key={entry.quest.id} className={cards ? `${r.questSide} ${s.leadCard}` : r.questSide}>
           <div className={r.row} style={{ justifyContent: "space-between", alignItems: "flex-start" }}>
             <span className={r.questTitle}>{entry.quest.title}</span>
             <PinButton campaignId={data.campaign.id} pinned={pinned} text={`${entry.quest.title}: ${entry.quest.description}`.slice(0, 300)} source={{ kind: "quest", id: entry.quest.id }} compact />
@@ -83,8 +83,16 @@ export function RegistryJournal({ data, tableNotes: givenNotes }: { data: Campai
     <div className={s.page}>
       <Plate eyebrow={c(`${data.campaign.title} · журнал партии`, `${data.campaign.title} · party journal`)} title={c("Журнал", "Journal")}
         sub={<>{place && <b>{place.name}</b>}{place && session ? " · " : ""}{session?.title}</>} />
-      <div className={s.columns}>
-        <div className={s.column}>
+      {/* FIX_FROM_FLAGS_1 Part 1 (flag 5): the journal takes the width — three columns on a wide screen (quests and the
+          current goal · heard of · leads), two below 1800 px (the second over the third), one on a phone. */}
+      <div className={s.columns} data-columns={heard ? 3 : 2} data-testid="journal-columns">
+        <div className={s.column} data-column="quests">
+          {/* Polish group 9: the goal as one line with a link to its quest, never the quest's text again. */}
+          {goal && (
+            <Panel eyebrow={c("Цель сейчас", "Current goal")}>
+              <a className={r.questTitle} href={`#quest-${goal.id}`}>{goal.title}</a>
+            </Panel>
+          )}
           {journal.arc && (
           <Panel eyebrow={c("Главная арка", "Main arc")}>
             {journal.arc ? (
@@ -145,29 +153,27 @@ export function RegistryJournal({ data, tableNotes: givenNotes }: { data: Campai
           </Panel>
           )}
         </div>
-        <div className={s.column}>
-          {/* Polish group 9: the goal as one line with a link to its quest, never the quest's text again. */}
-          {goal && (
-            <Panel eyebrow={c("Цель сейчас", "Current goal")}>
-              <a className={r.questTitle} href={`#quest-${goal.id}`}>{goal.title}</a>
-            </Panel>
-          )}
-          {heard && (
+        {heard && (
+        <div className={s.column} data-column="heard">
             <Panel eyebrow={c(`Слышал: ${heard.settlement.name}`, `Heard of in ${heard.settlement.name}`)}>
-              <ul style={{ margin: 0, paddingLeft: 18, display: "grid", gap: 6 }} data-testid="journal-heard-of">
+              <ul className={s.heardGrid} data-testid="journal-heard-of">
                 {heard.places.map(({ location, knowledge }) => (
-                  <li key={location.id} data-knowledge={knowledge}>
-                    <Link href={`${codexHref}#${codexAnchor({ kind: "location", id: location.id })}`} className={s.codexLink}>{location.name}</Link>
-                    <span className={r.chip} style={{ marginLeft: 8 }}>{knowledgeWord(c, knowledge)}</span>
-                    {location.description && <span className={`${r.small} ${r.muted}`}> — {location.description}</span>}
+                  <li key={location.id} data-knowledge={knowledge} className={s.heardPlace}>
+                    <span className={s.heardName}>
+                      <Link href={`${codexHref}#${codexAnchor({ kind: "location", id: location.id })}`} className={s.codexLink}>{location.name}</Link>
+                      <span className={r.chip}>{knowledgeWord(c, knowledge)}</span>
+                    </span>
+                    {location.description && <span className={`${r.small} ${r.muted} ${s.heardLine}`} title={location.description}>{location.description}</span>}
                   </li>
                 ))}
               </ul>
             </Panel>
-          )}
+        </div>
+        )}
+        <div className={s.column} data-column="leads">
           {journal.threads.length > 0 && (
             <Panel eyebrow={c("Зацепки", "Leads")}>
-              {entries(journal.threads, "")}
+              {entries(journal.threads, "", true)}
             </Panel>
           )}
           {(journal.debts.length > 0 || journal.promises.length > 0) && (

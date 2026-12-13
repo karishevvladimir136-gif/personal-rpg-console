@@ -22,7 +22,7 @@ import { runCampaignTurn, resumeCampaignTurn, bookkeeperOf, type BookkeeperSelec
   type TwoPassObservation } from "../gameplay/dm-loop/two-pass";
 import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { createDmModel } from "./dm/model";
-import { fakeDmModelEnabled } from "./dm/model/fake";
+import { fakeDmModelEnabled, standInTownSeed } from "./dm/model/fake";
 import { keepLiveTurnLedger, publishLiveTurnEvent } from "./dm/live-turns";
 import { appendObservations } from "../gameplay/dm-loop/observations";
 import { saveTurnSnapshot } from "./turn-snapshots";
@@ -170,7 +170,9 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
     rollCheck: (input) => checkRollsTold(anthropicApiKey(), input),
     // TOWN_SEED_1 Part 1: the town seed — a settlement the party enters gets its heard-of places (none on the stand-in).
     // PLAY_4_LANDING_1: a capital or town of the world sheet the party reaches is seeded as that settlement.
-    ...(!fakeDmModelEnabled() && anthropicApiKey() ? { townSeed: withWorldPlaces((request: TownSeedRequest) => requestTownSeed(anthropicApiKey(), request), () => readPublicWorld(campaignId)) } : {}),
+    ...(!fakeDmModelEnabled() && anthropicApiKey() ? { townSeed: withWorldPlaces((request: TownSeedRequest) => requestTownSeed(anthropicApiKey(), request), () => readPublicWorld(campaignId)) }
+      // FIX_FROM_FLAGS_1: on the stand-in, a seed written for the sandbox's synthetic campaign (fake.ts), else none.
+      : fakeDmModelEnabled() ? { townSeed: standInTownSeed } : {}),
     // Fix S4 run 1 (item 3): the owner's void of a roll is pinned as an owner fact (the DM sees it in every turn after).
     pinCorrection: async (text) => (await dossierService(ownerId, campaignId)).pin(text),
     // DUNGEON_1: the dungeon levels and explorations, read after the claim; saved first after the commit.

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { sheetLines } from "@/lib/inventory/sheet";
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Dices, HelpCircle, Send, Users } from "lucide-react";
 import type { CampaignSnapshot, Entity } from "@/lib/persistence/contracts";
 import type { PlaySnapshot, PublicTurn } from "@/lib/gameplay/contracts";
@@ -38,6 +38,7 @@ import { SessionEnd } from "./session-end";
 import { useAddressee, useTurnAftermath } from "./turn-aftermath";
 import { useSessionMemory } from "../session-memory-runtime";
 import { NarrationNamesProvider, StoryText } from "../narration-names";
+import { CLASSIC_SPLIT_FROM, TurnLayoutProvider, useMinWidth } from "../turn-layout";
 import { createGameViewModel, GameSessionControls } from "../persistent-game";
 import { useChrome, useDmSettings, useShellClock, type CampaignScreenId } from "./shell";
 import { loadDmSettings, saveDmSettings } from "@/lib/gameplay/dm-settings-client";
@@ -107,6 +108,9 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   const runtime = useGameplayRuntime(!!preview);
   const play = preview?.play ?? runtime.play;
   useShellClock(play?.worldMinutes, play?.restRecords);
+  // FIX_FROM_FLAGS_1 Part 1: the one rule on Classic too — on a very wide window the turn splits (picture and cards | prose).
+  const classicWide = useMinWidth(CLASSIC_SPLIT_FROM);
+  const classicLayout = useMemo(() => ({ split: classicWide, pictureFirst: false }), [classicWide]);
   // The same input-mode state the earlier game screen kept ("game" or out-of-character).
   const [inputMode, setInputMode] = useState<"game" | "ooc">("game");
   const ooc = inputMode === "ooc";
@@ -293,6 +297,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
   // WIZARD_POLISH_1 item 11: the classic layout's prose reads the same names as the surface's ribbon — each spoken line
   // with its speaker's face, the names linked to their records.
   return (
+    <TurnLayoutProvider value={classicLayout}>
     <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
     <div className={g.game}>
       <div className={g.column}>
@@ -466,6 +471,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
       </aside>
     </div>
     </NarrationNamesProvider>
+    </TurnLayoutProvider>
   );
 }
 

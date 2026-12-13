@@ -69,8 +69,12 @@ function WithdrawnCard({ check }: { check: VisibleCheck }) {
 }
 
 /** The turn as one timeline: the told text, each roll in its place, the continuation, then the named pause. */
-export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls = "dm", rollsWait = false, rerollCount = null, running = false, recording = false, busy, onCommand, continueAction, canVoid = false }: {
+export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls = "dm", rollsWait = false, rerollCount = null, running = false, recording = false, busy, onCommand, continueAction, canVoid = false, part = "all" }: {
   turn: PublicTurn;
+  /** FIX_FROM_FLAGS_1 Part 1: a split turn (turn-layout.tsx) shows its roll cards beside the told text — «cards» is the wide
+   * column's part (the cards, the dice on their way, the roll chips), «text» the prose column's (the told text, the
+   * asked line, the out-of-game notes, the pause); «all» is the one timeline, each roll in its place. */
+  part?: "all" | "cards" | "text";
   trace: LiveTrace | null;
   /** The narration's eyebrow («Ведущий»; the game screen hides it). */
   label: string;
@@ -102,10 +106,12 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
   const text = turn.narration ?? (told?.view.text || turn.told) ?? "";
   const telling = status === "generating" || status === "pending";
   const quiet = useQuiet(`${told?.view.text.length ?? 0}:${told?.view.changes.length ?? 0}:${status}`, telling && !!text.trim());
-  const { items, pause } = buildTurnTimeline({
+  const built = buildTurnTimeline({
     text, rolls: rollLines(turn, told), checks: turn.checks, heroId, party, companionRolls, status,
     idle: quiet, working: told?.view.working, rollsWait, language: c.ru ? "ru" : "en",
   });
+  const items = part === "all" ? built.items : built.items.filter((item) => (item.kind === "text") === (part === "text"));
+  const pause = part === "cards" ? null : built.pause;
   const awaiting = status === "awaiting_confirmation";
   // Fix S4 run 1 (items 3, 11r): only the cards of this pause wait; a card resolved at an earlier pause, withdrawn or
   // voided never shows «Roll the die» again, and each waiting card has its own reroll, named by its title.
@@ -186,6 +192,7 @@ export function TurnTimeline({ turn, trace, label, heroId, party, companionRolls
         return <RollChip key={item.key} who={item.who} text={item.text} tone={item.tone} />;
     }
   };
+  if (part === "cards") return <div className={`gameplay-turn-cards ${t.timeline}`} data-testid="turn-cards">{items.map(render)}</div>;
   return (
     <article className="gameplay-narration">
       <span className="eyebrow">{label}</span>

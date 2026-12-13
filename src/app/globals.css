@@ -8,6 +8,11 @@
 }
 
 :root {
+  /* FIX_FROM_FLAGS_1 Part 1 (flags 2, 5): one rule for every page — the content grid spans the viewport minus the rail
+     (--content-max), and only running prose is held to a reading measure (--measure: about 70–80 characters of the
+     17 px story text), never the page. */
+  --content-max: 100%;
+  --measure: 540px;
   --bg: #0b1012;
   --panel: #0e1518;
   --text: #e4e0d6;
@@ -5640,5 +5645,12 @@ main {
   .dm-craft-language,
   .dm-craft-stages {
     padding: 0.7rem;
+  }
+}
+
+/* FIX_FROM_FLAGS_1 Part 1: the type grows a step on very wide screens (shell.module.css), the measure with it. */
+@media (min-width: 2200px) {
+  :root {
+    --measure: 580px;
   }
 }
