@@ -1123,3 +1123,12 @@ he said them, the planner's reading under each; the next round is cut from this 
   test bed; and the DM's out-of-game question is the «decided for you / argued with the player» pattern (K's declared-
   action line) — a player who says where he goes should be taken there, with the cost said in the story, not in a
   bracket. The owner's evening continues on a fresh campaign in the same world.
+- **flag 4 (18:34, the Inventory page of the new campaign): «как будто не фиксили — снова нет автогенерации предметов»;
+  every item tile is a glyph, the figure «not drawn yet».** Planner, from the code on play-6: the opening batch (E) is
+  there, but its trigger is the game screen's client (`frames-switch.tsx` `useOpeningBatch`), eligible only while **no
+  game turn is committed** — so a campaign whose opening turn ran before the owner opened the game screen (this one was
+  made and opened by the session through the API) never gets its batch; the server door (`openingBatchWith`) has no
+  such gate, only `autopilot.enabled && openingBatch && provider === "fal"`. Fix for the round: the batch fires on the
+  first open of the game screen whenever the starting set is undrawn (count the undrawn anchors, not the committed
+  turns), and a button «Draw the starting set · N pictures · $x» on the Inventory and Character pages when it is not
+  running. Tonight's workaround: the session calls the door for the campaign by hand.
