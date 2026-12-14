@@ -71,13 +71,15 @@ test("the parser: a compass point and feet or a cell, six kinds, moving; a bad e
   assert.deepEqual(inSightOf([{ name: "x", kind: "boat", bearing: { direction: "s", feet: 5 } }, { junk: 1 }]).length, 1, "a stored list read back keeps the well-formed");
 });
 
-test("the tool and the rules: finish_turn inSight (one optional field, the strict budget holds), the threshold's «what appears» is the list, both languages", async () => {
+test("the tool and the rules: finish_turn inSight (optional light bearer, the strict budget holds), the threshold's «what appears» is the list, both languages", async () => {
   const { dmLoopTools } = await import("../src/lib/gameplay/dm-loop/tools.ts");
   const finishTool = dmLoopTools.find((tool) => tool.name === "finish_turn");
   const field = finishTool.parameters.properties.inSight;
   assert.ok(field.optional, "inSight is optional");
-  assert.deepEqual(Object.keys(field.items.properties), ["name", "kind", "bearing", "moving"]);
-  assert.ok(Object.values(field.items.properties).every((row) => !row.optional), "no optional field inside an entry");
+  const { carriedBy, ...base } = field.items.properties;
+  assert.deepEqual(Object.keys(base), ["name", "kind", "bearing", "moving"]);
+  assert.ok(Object.values(base).every((row) => !row.optional), "existing entry fields stay required");
+  assert.ok(carriedBy.optional && carriedBy.type === "string", "only the visible light bearer is optional");
   assert.deepEqual(field.items.properties.kind.enum, [...SIGHT_KINDS]);
   assert.match(field.description, /what appears at a threshold is this list/);
   // Anthropic's strict tools hold at most 24 optional parameters in total (the toolset compiles at import)

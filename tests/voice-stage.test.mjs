@@ -310,7 +310,8 @@ test("§5 the flags are logged per turn (migration 70) and the next turn's tail 
       { deps: { afterCommit: async ({ narration }) => { handed = narration; } } });
     assert.equal(one.result.status, "committed", JSON.stringify(c.errors));
     assert.equal(handed, "— Вы украли у нас небо, — говорит Фрол.", "the single loop hands the committed narration to afterCommit");
-    assert.match(readFileSync(new URL("../src/lib/gameplay/dm-loop/two-pass/runtime.ts", import.meta.url), "utf8"), /input, source: claim\.source, narration \}\)/, "the split runtime hands it too");
+    assert.match(readFileSync(new URL("../src/lib/gameplay/dm-loop/two-pass/runtime.ts", import.meta.url), "utf8"), /commitDmTurn\(\{ claim, deps, informed, shadow, loop,[^\n]* narration,/, "the split runtime hands narration to the common path");
+    assert.match(readFileSync(new URL("../src/lib/gameplay/dm-loop/turn-records.ts", import.meta.url), "utf8"), /input, source: claim\.source, narration \}\)/, "the common path passes it to afterCommit");
     assert.match(readFileSync(new URL("../src/lib/server/gameplay-service.ts", import.meta.url), "utf8"), /scheduleQuotableCheck\(\{ ownerId, campaignId, operationId, narration/, "the server schedules the check after the commit");
     // The server's store of the check (as runQuotableCheck writes it).
     const call = async (action, payload) => (await c.f.one("select public.rpg_dossier($1,$2,$3,$4::jsonb,null) result", [c.owner, c.cid, action, JSON.stringify(payload)])).result;

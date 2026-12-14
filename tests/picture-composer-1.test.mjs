@@ -126,7 +126,8 @@ test("Part 1: the panel on the game screen — the Classic turn tools, the Story
   assert.match(src("src/components/registry/live-frames.tsx"), /<PictureComposer data=\{data\} play=\{play\} live=\{live\} where="panel" \/>/);
   const surface = src("src/components/play-surface/play-surface.tsx");
   assert.match(surface, /<PictureComposer data=\{data\} play=\{play\} live=\{liveView\} where="story" className=\{s\.toolChip\} onQueued=/);
-  assert.match(surface, /<StoryTools [^>]*composer=\{storyComposer\}/);
+  assert.match(surface, /<StoryTools [^>]*composer=\{theatre \? undefined : storyComposer\}/);
+  assert.match(surface, /\{\(toolsFit \|\| tableTools\) && storyComposer\}/, "The illustrated view mounts a single composer, behind Table tools on phones");
   assert.match(src("src/components/play-surface/story-rail.tsx"), /\{composer\}\n {4}<\/span>/);
   // Story: the picture opens over the story as the scene does
   assert.match(surface, /\{story && composed && <ComposedOverlay composed=\{composed\} onClose=\{\(\) => setComposed\(null\)\} \/>\}/);

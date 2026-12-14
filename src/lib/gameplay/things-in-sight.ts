@@ -17,8 +17,9 @@ export type Compass = (typeof COMPASS)[number];
  * PLAY_4_FIXES_2 item 5: `near` — a person on record the narration puts in the scene with no bearing given: beside the
  * party, drawn on the nearest free cell (the server writes it; the DM's own list gives bearings). */
 export type SightBearing = { direction: Compass; feet: number } | { cell: [number, number] } | { near: true };
-/** `entityId`: a person on record in sight (the DM listed them, or the narration named them in the scene). */
-export type ThingInSight = { name: string; kind: SightKind; bearing: SightBearing; moving?: true; entityId?: string };
+/** `entityId` is for a person in sight. A light may refer to its visible bearer by exact public name.
+ * A bearer never makes somebody present, even when the bearer was named in a previous turn. */
+export type ThingInSight = { name: string; kind: SightKind; bearing: SightBearing; moving?: true; entityId?: string; carriedBy?: string };
 
 export const IN_SIGHT_MAX = 8;
 /** The stored list: the DM's eight and the people on record the server adds (item 5). */
@@ -44,6 +45,18 @@ export const COMPASS_STEP: Record<Compass, [number, number]> = { n: [0, -1], ne:
 
 const clean = (value: unknown, max: number) => (typeof value === "string" ? value.normalize("NFC").replace(/\s+/gu, " ").trim().slice(0, max).trim() : "");
 const nameKey = (name: string) => name.toLocaleLowerCase().replace(/^(?:the|a|an)\s+/u, "");
+
+// Never turn a partial name, a pronoun or an ambiguous match into a new source of light.
+const carrierName = (value: unknown) => {
+  const name = clean(value, SIGHT_NAME_MAX + 1);
+  return name.length <= SIGHT_NAME_MAX ? name : "";
+};
+export function lightBearer<T extends { name: string }>(people: readonly T[], raw: unknown): T | null {
+  const name = carrierName(raw).toLowerCase();
+  if (!name) return null;
+  const matches = people.filter((person) => carrierName(person.name).toLowerCase() === name);
+  return matches.length === 1 ? matches[0] : null;
+}
 
 /** The tool's words: «n 200» (a compass point and feet; «ft» or «feet» may follow) or «cell 7,3». */
 function bearingText(text: string): SightBearing | string {
@@ -76,7 +89,7 @@ function bearingOf(value: unknown, stored = false): SightBearing | string {
  * name already on record (`recordNames`, lower case) is dropped — unless `people` binds it (lower-case name → id): a
  * person on record listed as kind person stays in sight, bound to the record (PLAY_4_FIXES_2 item 5). `stored`: a list read
  * back (the server's `near` and `entityId` kept, up to IN_SIGHT_STORED_MAX). */
-export function parseInSight(value: unknown, recordNames: ReadonlySet<string> = new Set(), options: { people?: ReadonlyMap<string, string>; stored?: boolean } = {}):
+export function parseInSight(value: unknown, recordNames: ReadonlySet<string> = new Set(), options: { people?: ReadonlyMap<string, string>; carriers?: readonly { id: string; name: string; present: boolean }[]; stored?: boolean } = {}):
   { things: ThingInSight[]; dropped: { name: string; reason: string }[] } {
   const max = options.stored ? IN_SIGHT_STORED_MAX : IN_SIGHT_MAX;
   const things: ThingInSight[] = [];
@@ -100,7 +113,20 @@ export function parseInSight(value: unknown, recordNames: ReadonlySet<string> = 
     if (typeof bearing === "string") { drop(bearing); continue; }
     if (things.length >= max) { drop(`at most ${max} things`); continue; }
     seen.add(key);
-    things.push({ name, kind: kind as SightKind, bearing, ...(row.moving === true ? { moving: true as const } : {}), ...(person ? { entityId: person } : {}) });
+    const carriedBy = kind === "light" ? carrierName(row.carriedBy) : "";
+    things.push({ name, kind: kind as SightKind, bearing, ...(row.moving === true ? { moving: true as const } : {}),
+      ...(person ? { entityId: person } : {}), ...(carriedBy ? { carriedBy } : {}) });
+  }
+  // The same turn can also list a person explicitly. Resolve only after the entire list
+  // has been checked so the order of light and person cannot change the result.
+  if (!options.stored && things.some((thing) => thing.carriedBy)) {
+    const present = (options.carriers ?? []).filter((row) => row.present || things.some((thing) => thing.entityId === row.id));
+    for (const thing of things) {
+      if (!thing.carriedBy) continue;
+      const holder = lightBearer(present, thing.carriedBy);
+      if (holder) thing.carriedBy = carrierName(holder.name);
+      else delete thing.carriedBy;
+    }
   }
   return { things, dropped };
 }
@@ -113,7 +139,7 @@ export function inSightOf(value: unknown): ThingInSight[] {
 /** One line for the DM's context and the tests: «the lighter (boat, n 200 ft, moving)». */
 export function sightLine(thing: ThingInSight): string {
   const where = "cell" in thing.bearing ? `cell ${thing.bearing.cell[0]},${thing.bearing.cell[1]}` : "near" in thing.bearing ? "in the scene, by the party" : `${thing.bearing.direction} ${thing.bearing.feet} ft`;
-  return `${thing.name} (${thing.kind}, ${where}${thing.moving ? ", moving" : ""})`;
+  return `${thing.name} (${thing.kind}, ${where}${thing.moving ? ", moving" : ""}${thing.carriedBy ? `, carried by ${thing.carriedBy}` : ""})`;
 }
 
 // ---- PLAY_4_FIXES_2 item 5: the list the turn keeps (MAPS_2's things in sight, settled by the server) ----
@@ -185,7 +211,8 @@ export function settleInSight(input: { said: readonly ThingInSight[] | null | un
       const index = sameThing(thing, input.last, taken);
       if (index < 0) return [];
       const before = input.last[index];
-      if (before.moving || !("direction" in before.bearing)) return [];
+      // Taking, passing, carrying or setting down a lamp breaks the stationary-bearing rule.
+      if (before.carriedBy || thing.carriedBy || before.moving || !("direction" in before.bearing)) return [];
       taken.add(index);
       return [{ thing, before }];
     });

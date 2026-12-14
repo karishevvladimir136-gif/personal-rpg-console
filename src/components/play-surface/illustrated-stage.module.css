@@ -192,7 +192,7 @@
   position: absolute;
   z-index: 3;
   font: 13px/1.25 var(--f-ui, "Segoe UI", sans-serif);
-  padding: 0 3px;
+  padding: 0 1px;
   text-align: center;
   pointer-events: none;
   color: #fff4da;

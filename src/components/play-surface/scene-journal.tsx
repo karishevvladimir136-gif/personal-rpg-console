@@ -4,7 +4,7 @@ import { BookOpen, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import type { PublicTurn } from "@/lib/gameplay/contracts";
 import type { PlaceToken } from "@/lib/live2d-gl/place-top-down";
-import { memoryScope, rememberFrame, visibleFrames, type MemoryFrame } from "@/lib/ui/scene-memory";
+import { memoryScope, newObservations, previousVisit, rememberFrame, visibleFrames, type MemoryFrame } from "@/lib/ui/scene-memory";
 import type { SurfacePicture } from "./surface-states";
 import s from "./play-surface.module.css";
 
@@ -42,11 +42,15 @@ export function SceneJournal({ campaignId, timeline, epoch, turns, locationId, t
   }, [capture, latest, locationId, key, pictureId, title, tokens, turns, timeline]);
   const current = rows.find((row) => row.id === focus) ?? rows[0];
   const memory = places.find((row) => row.id === current?.id);
+  const previous = current && memory ? previousVisit(rows, places, current.id) : null;
+  const noticed = current && previous ? newObservations(current, previous) : [];
   const name = ru ? "Воспоминания" : "Memories";
   return <>
     <button className={s.viewToggle} type="button" disabled={!latest} title={name} aria-label={name} onClick={() => {
       const saved = read();
-      setPlaces(saved.length ? saved : frames.current);
+      const liveIds = new Set(rows.map((row) => row.id));
+      const known = new Map([...saved, ...frames.current].filter((row) => liveIds.has(row.id)).map((row) => [row.id, row]));
+      setPlaces([...known.values()]);
       setFocus(latest); setMissing(""); dialog.current?.showModal();
     }}><BookOpen size={17} /><span>{name}</span></button>
     <dialog ref={dialog} aria-label={name} className={s.memories} onClose={() => setFocus(null)}>
@@ -63,6 +67,13 @@ export function SceneJournal({ campaignId, timeline, epoch, turns, locationId, t
             <img alt={memory.title} src={pictureOf(memory.picture).url} onError={() => setMissing(memory.picture)} />
             {memory.party.map((p, i) => <span key={i} style={{ left: p.x * 100 + "%", top: p.y * 100 + "%" }}>{p.initials}</span>)}
           </div>}
+          {previous && <details className={s.pastVisit}>
+            <summary>{ru ? "В прошлый раз здесь" : "Last time here"}</summary>
+            <p>{previous.narration}</p>
+            {noticed.length > 0 && <p><strong>{ru ? "Теперь заметно" : "Now in view"}</strong> · {noticed.join(" · ")}</p>}
+            <button type="button" onClick={() => setFocus(previous.id)}>{ru ? "Открыть прошлый ход" : "Visit that turn"}</button>
+          </details>}
+          {current?.input && <p className={s.memoryAction}>{current.input}</p>}
           <p>{current?.narration}</p>
         </article>
       </div>

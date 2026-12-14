@@ -158,8 +158,9 @@ function Painting({ state, picture, targets, active, selected, labels, marking, 
           {/* eslint-disable-next-line @next/next/no-img-element -- existing same-origin illustration at its original aspect */}
           <img className={s.picture} src={picture.url} alt={state.title} draggable={false} onLoad={() => setLoaded(true)} onError={failed} />
           <div className={s.air} aria-hidden="true" />
-          {shown.map(({ target: t, key }) => t.lit && t.point && (
-            <span key={key} className={s.glow} aria-hidden="true" style={{ left: t.point.x * 100 + "%", top: t.point.y * 100 + "%" }} />
+          {shown.map(({ target: t, key, top, height }) => t.lit && t.point && (
+            <span key={key} className={s.glow} aria-hidden="true" data-bearer={t.token ? key : undefined}
+              style={{ left: t.point.x * 100 + "%", top: t.token ? top + height * .5 - rect.y : t.point.y * 100 + "%" }} />
           ))}
         </div>
         {loaded && shown.map(({ target, key, left, top, width, height }) => (
@@ -315,8 +316,8 @@ export function IllustratedStage({
         {/* Remain mounted for the same renderer, turn acknowledgements and existing pan/zoom state. */}
         <div className={s.plan} inert={painted || list} aria-hidden={painted || list} data-hidden={painted}>{plan}</div>
         {picture && <div className={s.illustration} inert={!painted} aria-hidden={!painted} data-hidden={!painted}>
-          <Painting key={picture.url} state={state} picture={picture} targets={targets} active={active?.key ?? null}
-            selected={selected?.key ?? null} hover={hover} choose={choose} labels={alt || list}
+          <Painting key={picture.url} state={state} picture={picture} targets={targets} active={active?.bearerKey ?? active?.key ?? null}
+            selected={selected?.bearerKey ?? selected?.key ?? null} hover={hover} choose={choose} labels={alt || list}
             marking={marking} mark={newPin} failed={() => setFailure(picture.url)} />
         </div>}
         <div id={listId} className={s.list} role="group" aria-label={objects} hidden={!list}>

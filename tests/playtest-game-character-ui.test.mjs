@@ -131,7 +131,11 @@ function renderer({
       },
     }).outputText;
     function localRequire(name) {
-      if (name === "react" && react) return { ...require("react"), ...react };
+      if (name === "react" && react) return { ...require("react"),
+        useImperativeHandle(ref, init) {
+          if (typeof ref === "function") ref(init());
+          else if (ref) ref.current = init();
+        }, ...react };
       if (name.endsWith("language-context"))
         return {
           useLanguage: () => ({

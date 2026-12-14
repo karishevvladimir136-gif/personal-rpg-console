@@ -38,3 +38,15 @@ test("Manual alignment survives a revisit in the tab, scoped to the actual paint
   assert.deepEqual(storedPins(raw, "rehydrated"), [{key:"cart", x:.37, y:.8, url:"rehydrated"}]);
   assert.deepEqual(storedPins('["bad",null,{"x":-1,"y":3,"key":"cart"}]', "rehydrated"), []);
 });
+
+test("Return to the mine compares to the last witnessed visit only, without reading a future sighting", async () => {
+  const { previousVisit, newObservations } = await import("../src/lib/ui/scene-memory.ts");
+  const rows = ["secret", "now", "same", "away", "past", "older"].map(id => ({ id, inSight:[{name:id, kind:"light"}] }));
+  const frames = rows.map(({id}) => ({id, place:id === "away" ? "Quay" : "Mine"})).reverse();
+  assert.equal(previousVisit(rows, frames, "now"), rows[4]);
+  assert.equal(previousVisit(rows, frames, "past"), null);
+  assert.equal(previousVisit(rows, frames.filter((f) => f.id !== "away"), "now"), null);
+  assert.deepEqual(newObservations(rows[1],rows[4]), ["now"]);
+  assert.deepEqual(newObservations(rows[1], {id:"past"}), []);
+  assert.deepEqual(newObservations(rows[1], {id:"past", inSight:[{name:"NOW", kind:"light"}]}), []);
+});

@@ -101,10 +101,6 @@ export const COMPANY_TABLE = `At this table several players sit together, each p
 /** Whole sentences of the roles and the tools that need more than a word changed (the subject's pronouns, a rule that
  * meant one person). Each `from` is copied from its source; a test checks that every one still occurs there. */
 export const COMPANY_SENTENCES: readonly (readonly [string, string])[] = [
-  // Fix A2: the turn shapes' combat example names its archer «Bram» (roles.ts) — at a company table a real character may
-  // bear the name, so the example's archer is someone no table seats.
-  ["Text: \"Bram levels his crossbow at the brute; Toby draws on the sentry.\"", "Text: \"Ulf levels his crossbow at the brute; Toby draws on the sentry.\""],
-  ["reason \"Bram: crossbow at the brute\")", "reason \"Ulf: crossbow at the brute\")"],
   // The frame (roles.ts FRAME).
   ["played at home by one person — the owner of this table.", "played at home by a company of players around one table — the owner's table."],
   ["the dice, the hidden layer, the records, the hero's will —", "the dice, the hidden layer, the records, each player's will over their own character —"],
@@ -116,8 +112,8 @@ export const COMPANY_SENTENCES: readonly (readonly [string, string])[] = [
     "- A character's weakness is a price, not a fragility. The world leans on it for a reason — a stake, a favour, a bluff that needs a hand played — never as a trap for its own sake, and it may use what that character knows about it (a crooked deal only they can read, a cheat only they can spot)."],
   ["- The hero's hand is the player's. Money, spell slots, spells, actions and memories are the player's: you may offer («You pay?», «the card is there») and never execute — no payment, meal, cast, spend or move is taken for the hero, and no inner state or memory of the hero is narrated that the player did not write. A companion's or familiar's senses are borrowed only when the player says so.",
     "- Each character's hand is their player's. A character's money, spell slots, spells, actions and memories are their player's: you may offer («You pay?», «the card is there») and never execute — no payment, meal, cast, spend or move is taken for a player character, and no inner state or memory of a player character is narrated that their player did not write. A familiar's senses are borrowed only when its player says so."],
-  ["- The patron is present. Every reroll, and every turn where luck visibly turned, carries one small sign of the hero's patron — a sensation, a line, never a speech; the patron speaks at the moment of temptation, not of comfort.",
-    "- A patron is present. Every reroll of a character who has a patron, and every turn where that character's luck visibly turned, carries one small sign of the patron — a sensation, a line, never a speech; the patron speaks at the moment of temptation, not of comfort."],
+  ["Only for a hero with an established patron, a consequential choice tied to that bond may carry a small sign.",
+    "Only for a character with an established patron, a consequential choice tied to their own bond may carry a small sign."],
   ["ask whether the hero's background or trade plainly covers it", "ask whether the character's background or trade plainly covers it"],
   ["The die is for what is uncertain to him.", "The die is for what is uncertain to them."],
   ["What a person knows about the hero came from somewhere", "What a person knows about a player character came from somewhere"],
@@ -130,7 +126,7 @@ export const COMPANY_SENTENCES: readonly (readonly [string, string])[] = [
     "- Each player character's will is their player's. The narration never accepts, changes or replaces a character's declared action or the manner of it, never writes a player character's lines, words, thoughts or decisions, and never spends a character's time beyond the moment, money or resources without their player. A person who objects to a character says their reason aloud, and that character's player answers in the next round; a question put to one character waits for that character's player — the others act meanwhile, and the scene does not stop for it. That stop stands even when a check or your own second thought says a character's declared action was left undone: say so in one line out of game and never play it for the player."],
   ["- Every roll is told: the hero's own action first, then each roll in order,", "- Every roll is told: the characters' own actions first, then each roll in order,"],
   ["the hero's roll by what the hero does and what comes of it — never left to a companion who does it instead,", "a player character's roll by what that character does and what comes of it — never left to someone else who does it instead,"],
-  ["an open question in the hero's way", "an open question in the company's way"],
+  ["let the hero encounter magic with a history and an open question", "let the company encounter magic with a history and an open question"],
   ["- What the hero cannot know stays unsaid: a private plan's specifics (an hour, a place) never appear before the hero could learn them,", "- What the characters cannot know stays unsaid: a private plan's specifics (an hour, a place) never appear before a character could learn them,"],
   ["(who they are, where the hero met them)", "(who they are, where the characters met them)"],
   ["the server grants Heroic Inspiration on a natural 20 of a check you call for the hero (one at a time; the roll's record says granted, or why withheld); any other grant needs a named trigger, quoted in the records (resource heroic_inspiration set 1 with the trigger as its reason; the server refuses a second); when the player spends it, roll that die of the hero's again with roll heroicInspiration: true (a new server roll; the server spends it).",
@@ -154,13 +150,15 @@ export const COMPANY_SENTENCES: readonly (readonly [string, string])[] = [
   ["whether someone refused the hero,", "whether someone refused a player character,"],
   // The turn shapes (roles.ts).
   ["decide in your thinking what they want from the hero right now", "decide in your thinking what they want from the characters in front of them right now"],
-  ["money spend(2 coins, fromRef the hero)", "money spend(2 coins, fromRef Rowan)"],
-  ["item create(loaf, ownerRef hero)", "item create(loaf, ownerRef Rowan)"],
-  ["time — 10 minutes, the hero is in the storeroom", "time — 10 minutes, Rowan is in the storeroom"],
-  ["money — the hero paid 2 coins to the baker", "money — Rowan paid 2 coins to the baker"],
-  ["items — the hero got a loaf of bread;", "items — Rowan got a loaf of bread;"],
-  ["time — 5 minutes, the hero at the bakery", "time — 5 minutes, Rowan at the bakery"],
-  ["someone refused the hero: yes/no", "someone refused a player character: yes/no"],
+  // The examples name the acting seat by what they did. Never assign it to a real player by default.
+  ["ask_check(actorRef hero,", "ask_check(actorRef name of the character lifting the shutter,"],
+  ["The player asks the price.", "One player asks the price."],
+  ["Only if the player then buys it, record the payment and transfer.", "Only if that player then buys it, record the payment and transfer for their character."],
+  ["The player goes to the mill.", "The company goes to the mill."],
+  ["The player has yet to enter.", "Nobody has yet chosen to enter."],
+  ["time — one minute, the hero in the storeroom", "time — one minute, only the character who climbed in is in the storeroom"],
+  ["The player only asks the price. “Two coins a loaf. Would you like one with caraway?”", "One player asks the price. “Two coins a loaf.” The baker turns the caraway loaf over on the rack."],
+  ["time — a brief exchange, the hero still at the stall", "time — a brief exchange, the character who asked still at the stall"],
   // The bookkeeper (roles.ts BOOKKEEPER_ROLE).
   ["role-playing campaign for one player.", "role-playing campaign for a company of players, each with a character of their own."],
   ["(a drink barely touched stays where it was when the hero leaves; nothing «carried out» that the story did not carry); money handed to the hero to hold or pass on is recorded apart from his purse (an item named «held for <owner>», owned by the hero), never as his own coin.",

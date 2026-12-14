@@ -295,3 +295,7 @@
   .surface[data-table="1"] .ribbon :global(.gameplay-send-row) { margin-block:0; gap:6px; }
   .surface[data-table="1"] .ribbon :global(.gameplay-narration .prose) { line-height:1.5; }
 }
+
+.pastVisit { margin:12px 0; padding:10px 14px; border-radius:8px; background:#213332; font:16px/1.55 var(--f-ui,system-ui); }
+.pastVisit summary { cursor:pointer; color:#f3d596; }
+.memoryAction { margin:14px 0; padding-left:14px; border-left:2px solid #caac65; color:#f0d394; font:16px/1.5 var(--f-ui,system-ui); }

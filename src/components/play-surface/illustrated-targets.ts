@@ -1,6 +1,7 @@
 import type { EngineSceneState } from "../../lib/live2d/engine/scene-state.ts";
 import type { PlaceToken } from "../../lib/live2d-gl/place-top-down.ts";
 import type { PlaceThing } from "../../lib/live2d-gl/sight-things.ts";
+import { lightBearer } from "../../lib/gameplay/things-in-sight.ts";
 import { cssToPlace, type RectLayout } from "../../lib/live2d-gl/view.ts";
 
 type Point = { x: number; y: number };
@@ -12,6 +13,8 @@ export type StageTarget = {
   token: PlaceToken | null;
   point: Point | null;
   lit: boolean;
+  /** A carried light focuses its bearer without duplicating the actor hit box. */
+  bearerKey?: string;
   heard: PlaceThing["heard"];
   source: "pin" | "local" | "actor" | "unlocated" | "observation";
 };
@@ -56,8 +59,9 @@ export function stageTargets(input: {
       lit: !!point && (feature?.state === "lit" || feature?.state === "burning"),
     });
   }
+  const tokenKey = (token: PlaceToken) => token.hotspot ?? token.entityId ?? token.ref;
   for (const token of tokens) {
-    const key = token.hotspot ?? token.entityId ?? token.ref;
+    const key = tokenKey(token);
     const row = results.get(key);
     results.set(key, {
       key, label: token.name, note: row?.note ?? "", token, point: url && valid(token.point) ? token.point : null,
@@ -67,8 +71,17 @@ export function stageTargets(input: {
   // Bearings refer to the plan. A sound gets its compass direction, never a body on the illustration.
   for (const thing of things ?? []) {
     if (results.has(thing.key)) continue;
+    // Recompute from this turn only. A plan bearing never becomes a point on the painting.
+    const token = thing.kind === "light" && thing.carriedBy ? lightBearer(tokens, thing.carriedBy) : null;
+    const target = token?.entityId ? results.get(tokenKey(token)) : null;
+    const bearer = target?.point && target.token === token ? target : null;
+    if (bearer) {
+      bearer.lit = true;
+      bearer.note = [bearer.note, thing.name].filter(Boolean).join(" · ");
+    }
     results.set(thing.key, {
-      key: thing.key, label: thing.name, note: "", token: null, point: null,
+      key: thing.key, label: thing.name, note: bearer?.label ?? "", token: null, point: null,
+      ...(bearer ? { bearerKey: bearer.key } : {}),
       lit: thing.kind === "light", heard: thing.heard, source: "observation",
     });
   }

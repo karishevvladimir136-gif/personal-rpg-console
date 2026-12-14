@@ -18,6 +18,8 @@ export type PlaceThing = {
   water: "place" | "own" | null;
   /** MERGE_ROUND_2 decision 3: a sound — heard, not seen: the way it comes from, seen from the hero (its arc points there). */
   heard: Compass | null;
+  /** Public bearer of this light at the end of this turn, if any. */
+  carriedBy?: string;
 };
 export type PlaceWithThings = PlaceTopDown & { things: PlaceThing[] };
 
@@ -79,7 +81,8 @@ export function withThingsInSight(place: PlaceTopDown, list: unknown): PlaceWith
     if (!spot) return;
     taken.add(`${spot.x},${spot.y}`);
     const heard = thing.kind !== "sound" ? null : "direction" in thing.bearing ? thing.bearing.direction : compassToward(from, spot);
-    out.push({ key: `sight-${index}-${engineHash(thing.name)}`, name: thing.name, kind: thing.kind, x: spot.x, y: spot.y, moving: !!thing.moving, beyond, water: on, heard });
+    out.push({ key: `sight-${index}-${engineHash(thing.name)}`, name: thing.name, kind: thing.kind, x: spot.x, y: spot.y, moving: !!thing.moving, beyond, water: on, heard,
+      ...(thing.carriedBy ? { carriedBy: thing.carriedBy } : {}) });
   });
   return { ...place, things: out, key: engineHash(JSON.stringify([place.key, out])) };
 }

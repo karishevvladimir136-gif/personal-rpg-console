@@ -38,6 +38,6 @@ test("the server scheduler takes the slot at schedule time", () => {
   const text = readFileSync(new URL("../src/lib/server/hidden-layer-prep.ts", import.meta.url), "utf8");
   // MERGE_PLAY_2 a9: the slot is one per server process (prepProcessState), not one per copy of this module.
   assert.match(text, /const \{ running, failedAt, known, waited, arcRunning \} = prepProcessState\(\);/);
-  assert.match(text, /running\.take\(campaignId, \(\) => prepHiddenLayer\(campaignId, ownerId, reason\), later \? \(begin\) => after\(begin\) : undefined\)/);
+  assert.match(text, /running\.take\(campaignId, \(\) => prepHiddenLayer\(campaignId, ownerId, reason, expectedTimeline\), later \? \(begin\) => after\(begin\) : undefined\)/);
   assert.doesNotMatch(text, /after\(run\)/);
 });

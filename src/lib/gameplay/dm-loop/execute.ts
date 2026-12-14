@@ -3259,10 +3259,12 @@ function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result
   // MAPS_2 Part 3 (SCENE_THINGS): the things in sight at the end of the turn — a bad entry is dropped with its reason in
   // the receipt, never the turn; a name on record is a record (a person is marked present instead)
   // PLAY_4_FIXES_2 item 5: a person on record listed in sight stays there, bound to the record, and is marked present.
-  const people = shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction" && row.kind !== "player");
-  const sight = parseInSight(args.inSight, new Set(shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction")
-    .map((row) => row.name.normalize("NFC").trim().toLocaleLowerCase())),
-  { people: new Map(people.map((row) => [row.name.normalize("NFC").trim().toLocaleLowerCase().replace(/^(?:the|a|an)\s+/u, ""), row.id])) });
+  const actors = shadow.snapshot.entities.filter((row) => row.campaign_id === shadow.campaignId && row.kind !== "faction");
+  const people = actors.filter((row) => row.kind !== "player");
+  const sight = parseInSight(args.inSight, new Set(actors.map((row) => row.name.normalize("NFC").trim().toLocaleLowerCase())), {
+    people: new Map(people.map((row) => [row.name.normalize("NFC").trim().toLocaleLowerCase().replace(/^(?:the|a|an)\s+/u, ""), row.id])),
+    carriers: actors.map((row) => ({ id: row.id, name: row.name, present: shadow.isPresent(row.id) || (row.kind === "player" && row.id === shadow.hero().id) })),
+  });
   if (args.inSight !== undefined && args.inSight !== null) meta.inSight = sight.things;
   const seenPeople = sight.things.flatMap((thing) => (thing.entityId && !shadow.isPresent(thing.entityId) ? [thing.entityId] : []));
   if (seenPeople.length) {

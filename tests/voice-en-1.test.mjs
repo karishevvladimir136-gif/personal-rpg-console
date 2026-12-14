@@ -10,6 +10,7 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { fileURLToPath } from "node:url";
 import { join } from "node:path";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { buildDmLoopContext, estimateTokens } from "../src/lib/gameplay/dm-loop/context.ts";
@@ -255,13 +256,13 @@ test("§3 the bank conversion: numbers and source lines dropped, `## kind · reg
   assert.deepEqual(rows.map((row) => [row.kind, row.register ?? null]), [["bargaining", "spoken"], ["argument", null], ["owner's pick", "neutral"], ["quiet", null]]);
   assert.ok(rows[0].text.includes("\n\nA second paragraph"), "a multi-paragraph passage stays one");
   assert.equal(convertBank("## 1. quiet\nA text with no source line.", { sourceLine: false }).counts.passages, 1);
-  assert.ok(insideRepo(new URL("..", import.meta.url).pathname, "docs/x.md"));
-  assert.ok(!insideRepo(new URL("..", import.meta.url).pathname, join(tmpdir(), "x.md")));
+  assert.ok(insideRepo(fileURLToPath(new URL("..", import.meta.url)), "docs/x.md"));
+  assert.ok(!insideRepo(fileURLToPath(new URL("..", import.meta.url)), join(tmpdir(), "x.md")));
 });
 
 test("§3 the conversion script reads and writes outside the repository only and prints counts, never a passage", async () => {
   const run = promisify(execFile);
-  const root = new URL("..", import.meta.url).pathname;
+  const root = fileURLToPath(new URL("..", import.meta.url));
   const dir = await mkdtemp(join(tmpdir(), "voice-en-bank-"));
   try {
     await writeFile(join(dir, "bank-src.md"), PROJECT_FILE, "utf8");
@@ -456,7 +457,7 @@ test("§6 the English set over turns: flags by tell, the over-used and LAMP mark
 
 test("§6 the metrics script: --lang en over synthetic samples, the examples overlap and the reference rows from files outside the repo, phrases of the bank never printed", async () => {
   const run = promisify(execFile);
-  const root = new URL("..", import.meta.url).pathname;
+  const root = fileURLToPath(new URL("..", import.meta.url));
   const dir = await mkdtemp(join(tmpdir(), "voice-en-metrics-"));
   try {
     const sample = (voice, narration) => ({ language: "en", variant: { id: "A", voice }, turns: [{ narration, quotable: { flags: [{ line: "x", why: "y", tell: "neat_ending" }] } }] });
@@ -480,7 +481,7 @@ test("§6 the metrics script: --lang en over synthetic samples, the examples ove
 
 test("§7 the English synthetic campaign builds, its examples file is written outside the repo only, and the replay counts it by language and refuses a turn of the other language", async () => {
   const run = promisify(execFile);
-  const root = new URL("..", import.meta.url).pathname;
+  const root = fileURLToPath(new URL("..", import.meta.url));
   const dir = await mkdtemp(join(tmpdir(), "voice-en-replay-"));
   const out = `scripts/eval/out/voice-en-1-test-${randomUUID().slice(0, 8)}.json`;
   try {

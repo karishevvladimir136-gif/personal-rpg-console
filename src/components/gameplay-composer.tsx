@@ -165,6 +165,7 @@ export function GameplayComposer({
   const { t } = useLanguage();
   const memory = useSessionMemory();
   const [journal, setJournal] = useState<DraftJournal>(emptyJournal);
+  const [lastInsert, setLastInsert] = useState<{ before: string; after: DraftJournal; start: number; end: number } | null>(null);
   const current = useRef(journal);
   const busyRef = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -328,7 +329,9 @@ export function GameplayComposer({
           journalNeedsTimelineReview(d, play.timeline) || !sameTimeline(data?.timeline, play.timeline) || area.value !== d.text) return false;
       const edit = insertSceneWord(d.text, area.selectionStart, area.selectionEnd, word, actionMaxCharacters);
       if (!edit) return false;
+      const start = area.selectionStart, end = area.selectionEnd;
       write({ ...d, text: edit.text });
+      setLastInsert({ before: d.text, after: current.current, start, end });
       requestAnimationFrame(() => {
         if (area.isConnected && area.value === edit.text) {
           area.focus();
@@ -338,6 +341,20 @@ export function GameplayComposer({
       return true;
     },
   }));
+  // Identity guards edits, new attempts and restored timelines, even when two drafts contain the same text.
+  const canUndoInsert = !!lastInsert && lastInsert.after === journal && ready && !busy && !recording && !scope.stale &&
+    sameTimeline(data?.timeline, play.timeline) && !journalNeedsTimelineReview(journal, play.timeline);
+  const undoInsert = () => {
+    if (!canUndoInsert || !lastInsert || current.current !== lastInsert.after || busyRef.current) return;
+    setLastInsert(null);
+    write({ ...current.current, text: lastInsert.before });
+    requestAnimationFrame(() => {
+      const area = areaRef.current;
+      if (!area || area.value !== lastInsert.before) return;
+      area.focus();
+      area.setSelectionRange(lastInsert.start, lastInsert.end);
+    });
+  };
   const boxText = recording ? held.text : turnSentAway(journal, knownAttempt, busy, error) ? "" : journal.text;
   useLayoutEffect(() => growToText(areaRef.current), [boxText]);
   const accept = async (turn: PublicTurn) => {
@@ -775,6 +792,13 @@ export function GameplayComposer({
               maxLength={actionMaxCharacters}
               disabled={!ready || (recording ? held.send : busy || !!journal.attempt)}
               data-recording={recording ? "true" : undefined}
+              onKeyDown={(event) => {
+                if (canUndoInsert && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey &&
+                    !event.nativeEvent.isComposing && event.code === "KeyZ") {
+                  event.preventDefault();
+                  undoInsert();
+                }
+              }}
               onChange={(event) =>
                 recording ? setHeld({ text: event.target.value, send: false })
                   : write({ ...current.current, text: event.target.value })
@@ -865,6 +889,7 @@ export function GameplayComposer({
                 )}
               </Button>
             )}
+            {canUndoInsert && <Button type="button" onClick={undoInsert}>{c("Отменить вставку", "Undo insert")}</Button>}
             {inputTools}
           </div>
           {journal.attempt && timelineBlocked && !knownAttempt && (

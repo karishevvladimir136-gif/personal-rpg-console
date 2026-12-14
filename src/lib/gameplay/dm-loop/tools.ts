@@ -481,6 +481,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
           kind: { type: "string", enum: [...SIGHT_KINDS] },
           bearing: str("From the hero: a compass point and feet («n 200»; north is the far side of the place), or a fight's cell («cell 7,3»).", 24),
           moving: { type: "boolean" },
+          carriedBy: opt(str("Light only: exact public name of the person visibly carrying it now. Omit if put down, unseen or unclear.", 80)),
         }) }),
     }),
   },
