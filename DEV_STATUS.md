@@ -1,3 +1,11 @@
+# Play 7 · Chalk line trial
+
+[What changed and how to repeat it](docs/runs/play-7-chalk.md) · [Fully checked checkpoint](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/da0f9dd89b1f11f72c8af490b0cdc6bbc3ebafd3) · [Current plan](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/plan)
+
+On `astra/play-7`, timed threats now give the DM a remaining-minute estimate between ticks. The mine prep asks for a stable measuring mark and memorial order. Seven isolated JavaScript checks passed. The Node and build rerun on this follow-up needs a connected checkout. Keep the owner installation unchanged.
+
+---
+
 # Play 7 · acceptance checkpoint
 
 **Candidate** [89ad8615](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/89ad8615049334841227236c73edd933b442b408) on `astra/second-shift`. [Run report](docs/runs/play-7-acceptance-report.md) · [Browser evidence](docs/runs/play-7/browser.md) · [Four choices at the gate](docs/runs/play-7/choices.json) · [Plan](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/plan).
