@@ -14,8 +14,8 @@ import { runTwoPassTurn } from "../src/lib/gameplay/dm-loop/two-pass/index.ts";
 
 const finish = { name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } };
 const search = { name: "loot", arguments: { action: "search" } };
-const line = "Among them, a Bone Flute of heron's bone. A shepherd's.";
-const pause = "You pause.";
+const line = "Among them, a Bone Flute of heron's bone. A shepherd's.\n\nWhat do you do?";
+const pause = "You pause.\n\nWhat do you do?";
 const ledger = "<ledger>search: reeds. PRIVATE_PLAN.</ledger>";
 
 for (const mode of ["single", "split", "split fallback", "bookkeeper find"]) {
@@ -55,6 +55,8 @@ for (const mode of ["single", "split", "split fallback", "bookkeeper find"]) {
       assert.equal(result.status, "committed", JSON.stringify(c.errors));
       const visible = (value) => {
         assert.match(value, /You pause/);
+        assert.equal(value.match(/What do you do\?/g)?.length, 1, value);
+        assert.ok(value.endsWith("What do you do?"), value);
         assert.equal(value.match(/Bone Flute/g)?.length, 1, value);
         assert.equal(value.match(/A shepherd's\./g)?.length, 1, value);
         assert.doesNotMatch(value, /drowning|Unseen Note|Secret message|PRIVATE_PLAN|ledger/i);

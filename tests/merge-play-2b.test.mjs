@@ -77,10 +77,11 @@ test("the server keeps a fight turn's effects with the encounter (EFFECTS_1's br
   assert.equal(recordTurnEffects(fresh.source, fresh.shadow, 1), 0);
   // both commit paths call it, and a failure never fails a turn
   for (const path of ["src/lib/gameplay/dm-loop/loop.ts", "src/lib/gameplay/dm-loop/two-pass/runtime.ts"]) {
-    const text = read(path);
-    assert.match(text, /try \{ recordTurnEffects\(source, shadow, Date\.now\(\)\); \} catch/, path);
-    assert.ok(text.indexOf("recordTurnEffects(source") < text.indexOf("await store.commit(lease"), `${path}: before the commit`);
+    assert.match(read(path), /return await commitDmTurn\(\{ claim, deps, informed, shadow, loop,/, path);
   }
+  const text = read("src/lib/gameplay/dm-loop/turn-records.ts");
+  assert.match(text, /try \{ recordTurnEffects\(source, shadow, Date\.now\(\)\); \} catch/);
+  assert.ok(text.indexOf("recordTurnEffects(source") < text.indexOf("await store.commit(lease"), "shared effects before the commit");
 });
 
 test("the queue as the database keeps it: malformed rows dropped, the newest 24 kept", () => {

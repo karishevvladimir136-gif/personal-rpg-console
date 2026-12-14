@@ -19,7 +19,7 @@ import { parseCharacterModel, type CharacterEvidence, type CharacterModel } from
 import { validateToolArguments } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L, PRIVATE_PATCHES_FOR_CALLS, turnCallCap, turnItemCap, type DmLoopTurnLimits } from "./limits.ts";
 import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROUPS, TENSION_CLASSES } from "./tools.ts";
-import { allPlans, duePlans, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
+import { allPlans, duePlans, firstInterruption, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
 import { dietOf } from "./diet/flags.ts";
@@ -1266,12 +1266,16 @@ function dueAfterTime(shadow: ShadowState, before: number): JsonObject {
   return { duePlans: due, hint: `${due.length} off-screen plan${due.length > 1 ? "s" : ""} came due while time passed (${shadow.worldMinutes - before} min). Advance them now in this turn: note_world (set the plan's next step or planStatus done/dropped), note_character for the people involved, and let the hero notice only what reaches them.` };
 }
 function advanceTime(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
-  const minutes = int(args.minutes) ?? 0;
-  fightTimeGuard(shadow, minutes, fightContext(ctx));
   const before = shadow.worldMinutes;
+  const requested = int(args.minutes) ?? 0;
+  const cue = args.waiting === true
+    ? firstInterruption(shadow.source.privateState, shadow.snapshot.publicState.current_location_id, before, requested) : null;
+  const minutes = cue?.elapsed ?? requested;
+  fightTimeGuard(shadow, minutes, fightContext(ctx));
   advanceMinutes(shadow, minutes, "advance_time", ctx);
   const due = dueAfterTime(shadow, before);
-  return ok({ minutes, worldMinutes: shadow.worldMinutes, ...due }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
+  return ok({ minutes, worldMinutes: shadow.worldMinutes, ...due, ...(cue ? { pause: {
+    signs: cue.warnings, hint: "Stop here. Show only what is perceptible. Include a response already declared by the player. Do not spend the unused time." } } : {}) }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
     null, chip.time(ctx.language, minutes));
 }
 function moveParty(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
@@ -3074,6 +3078,15 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     const plan: OffScreenPlan = { key, actorId, goal, dueWorldMinutes: due, setAtWorldMinutes: shadow.now,
       consequence: args.consequence !== undefined ? str(args.consequence) : existing?.consequence ?? "",
       warning: args.warning !== undefined ? str(args.warning) : existing?.warning ?? "", status };
+    if (status === "open" && args.warningInMinutes !== undefined) {
+      const place = shadow.snapshot.publicState.current_location_id;
+      const wait = int(args.warningInMinutes) ?? 0;
+      reject(!!place && !!plan.warning.trim() && wait > 0 && shadow.now + wait < due,
+        "warningInMinutes needs a current place and a visible warning before the plan lands.");
+      plan.interruption = { place: place!, minute: shadow.now + wait };
+    } else if (status === "open" && args.dueInMinutes === undefined && plan.warning && existing?.interruption) {
+      plan.interruption = existing.interruption;
+    }
     shadow.setPrivate("fact", key, serializePlan(plan));
     // Findings S3: a plan set before the message's time passing (written first, recordOrder) that comes due in it is told
     // here, as the time receipt would have listed it; the loop keeps the turn open for it (foldsFinish).
@@ -3083,7 +3096,7 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
         hint: `This plan came due while this message's time passed (${shadow.worldMinutes - due} min ago). Advance it now in this turn: note_world planStatus, and play what reaches the hero.` } : {}) },
       status === "open" ? (cameDue ? "DM plan updated; it came due as time passed" : "DM plan updated") : "DM plan resolved");
   }
-  reject(args.actorRef === undefined && args.dueInMinutes === undefined && args.planStatus === undefined && args.consequence === undefined && args.warning === undefined,
+  reject(args.actorRef === undefined && args.dueInMinutes === undefined && args.planStatus === undefined && args.consequence === undefined && args.warning === undefined && args.warningInMinutes === undefined,
     "actorRef, dueInMinutes, consequence, warning and planStatus belong to a plan: use a fact key that starts with plan_.");
   const value = str(args.value);
   reject(value.length > 0 && value.length <= 2000, "A set note needs a value of up to 2000 characters.");

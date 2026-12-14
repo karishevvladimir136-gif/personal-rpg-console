@@ -14,6 +14,7 @@ import { WORLD_FACT_PREFIX } from "../../../world/digest.ts";
 import type { Diet } from "./flags.ts";
 
 import { WRITER_BASE, WRITER_TOOLS } from "../writer-guidance.ts";
+import { writerDefinition } from "../two-pass/check-handoff.ts";
 export { WRITER_BASE };
 const hasWorldSheet = (source: RuntimeSource) => {
   const facts = source.privateState.fact;
@@ -46,8 +47,11 @@ export function dietBookkeeperTools(source: RuntimeSource, diet: Diet, writerTex
 
 const compiled = new Map<string, CompiledToolset>();
 /** The compiled toolset of a list of names, kept (the same list gives the same bytes, so the cache holds). */
-export function toolsetOf(names: readonly string[]): CompiledToolset {
-  const key = names.join(",");
-  if (!compiled.has(key)) compiled.set(key, compileToolset(dmLoopTools.filter((tool: DmToolDefinition) => names.includes(tool.name))));
+export function toolsetOf(names: readonly string[], writer = false): CompiledToolset {
+  const key = (writer ? "writer:" : "") + names.join(",");
+  if (!compiled.has(key)) {
+    const tools = dmLoopTools.filter((tool: DmToolDefinition) => names.includes(tool.name));
+    compiled.set(key, compileToolset(writer ? tools.map(writerDefinition) : tools));
+  }
   return compiled.get(key)!;
 }

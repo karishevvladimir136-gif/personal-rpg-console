@@ -93,6 +93,7 @@ const NEW_MIGRATIONS = [
   "202612120106_merge_round_3_claim_fence.sql",
   "202612130101_astra_turn_loot.sql",
   "202612130102_astra_world_publish.sql",
+  "202612130103_astra_digest.sql",
 ];
 const pictures = (f, cid, action, payload = {}) =>
   f.one("select public.rpg_pictures($1,$2,$3,$4::jsonb) result", [f.owner, cid, action, JSON.stringify(payload)]).then((row) => row.result);

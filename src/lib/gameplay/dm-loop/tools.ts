@@ -268,6 +268,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     parameters: object({
       minutes: { type: "integer", minimum: 0, maximum: L.maxMinutesPerTurn },
       reason: str("What takes the time.", L.maxShortText),
+      waiting: opt({ type: "boolean", description: "True when waiting for an opportunity. Stop at the first local sign. Include any response the player already declared, then leave the next choice open." }),
     }),
   },
   {
@@ -330,6 +331,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       dueInMinutes: opt({ type: "integer", minimum: 0, maximum: 525600, description: "Plan: game minutes from now until the next step lands." }),
       consequence: opt(str("Plan: what happens when it lands and nobody interferes.", L.maxShortText)),
       warning: opt(str("Plan: the fair warning the hero may notice before it lands (empty: none).", L.maxShortText)),
+      warningInMinutes: opt({ type: "integer", minimum: 1, maximum: 525600, description: "Optional. When a concrete warning will be visible HERE, before the deadline. Only for events a waiting hero can act on. Omit for secret events." }),
       planStatus: opt({ type: "string", enum: ["open", "done", "dropped"], description: "Plan: resolve it (done or dropped) or reopen it with a new due time." }),
     }),
   },

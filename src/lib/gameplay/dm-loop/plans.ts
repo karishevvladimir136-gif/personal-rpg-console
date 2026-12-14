@@ -15,6 +15,7 @@ export type OffScreenPlan = {
   setAtWorldMinutes: number;
   consequence: string;
   warning: string;
+  interruption?: { place: string; minute: number };
   status: "open" | "done" | "dropped";
 };
 
@@ -25,6 +26,7 @@ export function parsePlan(key: string, raw: unknown): OffScreenPlan | null {
   let value: Record<string, unknown>;
   try { value = JSON.parse(raw); } catch { return null; }
   if (!value || typeof value !== "object") return null;
+  const cue = value.interruption as { place?: unknown; minute?: unknown } | null;
   const status = value.status === "done" || value.status === "dropped" ? value.status : "open";
   return {
     key, actorId: typeof value.actorId === "string" ? value.actorId : null,
@@ -34,6 +36,8 @@ export function parsePlan(key: string, raw: unknown): OffScreenPlan | null {
     consequence: typeof value.consequence === "string" ? value.consequence : "",
     warning: typeof value.warning === "string" ? value.warning : "",
     status,
+    ...(cue && typeof cue.place === "string" && typeof cue.minute === "number" && Number.isSafeInteger(cue.minute)
+      ? { interruption: { place: cue.place, minute: cue.minute } } : {}),
   };
 }
 
@@ -55,4 +59,23 @@ export function serializePlan(plan: OffScreenPlan): string {
   const { key: _key, ...body } = plan;
   void _key;
   return JSON.stringify(body);
+}
+
+/** A visible change can interrupt waiting only at the agreed location. Legacy and remote plans
+ * have no window. Never expose a hidden deadline by truncating an ordinary wait. */
+export function firstInterruption(privateState: JsonObject, at: string | null, now: number, minutes: number) {
+  if (!at || !Number.isSafeInteger(now) || !Number.isSafeInteger(minutes) || minutes <= 0) return null;
+  let earliest: number | null = null;
+  const warnings: string[] = [];
+  for (const plan of allPlans(privateState)) {
+    const cue = plan.interruption;
+    if (plan.status !== "open" || !cue || !plan.warning.trim() || cue.place !== at ||
+        cue.minute <= now || cue.minute > now + minutes || cue.minute >= plan.dueWorldMinutes) continue;
+    if (earliest === null || cue.minute < earliest) {
+      earliest = cue.minute;
+      warnings.length = 0;
+    }
+    if (earliest === cue.minute && warnings.length < 4) warnings.push(plan.warning);
+  }
+  return earliest === null ? null : { elapsed: earliest - now, warnings };
 }

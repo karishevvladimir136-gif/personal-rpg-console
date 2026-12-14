@@ -101,6 +101,6 @@
 @container (max-width: 480px) {
   .title { display: none; }
   .header, .controls { padding: 4px; }
-  .board button { padding: 4px 7px; font-size: 12px; min-height: 27px; min-width: 28px; }
-  .readout { font-size: 11px; bottom: 3px; left: 4px; padding: 2px 5px; }
+  .board button { padding: 4px 7px; font-size: 13px; min-height: 32px; min-width: 32px; }
+  .readout { font-size: 14px; bottom: 3px; left: 4px; padding: 2px 5px; }
 }

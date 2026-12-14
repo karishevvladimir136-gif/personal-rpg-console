@@ -54,9 +54,9 @@ export function combatStarted(receipts: DmLoopReceipt[]): boolean {
 
 /** The two DM modes share a single commit boundary. Effects are projected before
  * the write, the live status and best-effort consumers only see the result. */
-export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks, pin, narration, sentAt }: {
+export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks, pin, narration, question, sentAt }: {
   claim: TurnClaim; deps: DmLoopDependencies; informed: RuntimeSource; shadow: ShadowState;
-  loop: DmLoopCheckpoint; checks: RecordedCheck[]; pin: DmLoopPin; narration: string; sentAt: number;
+  loop: DmLoopCheckpoint; checks: RecordedCheck[]; pin: DmLoopPin; narration: string; question?: string | null; sentAt: number;
 }) {
   const { source, lease } = claim;
   const { input } = claim.turn;
@@ -67,8 +67,11 @@ export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks
   };
   // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
   try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
-  const { extra, deferred } = publicFinds(loop.receipts, narration, dmLoopLimits.maxNarrationChars);
-  narration += extra;
+  const limit = dmLoopLimits.maxNarrationChars - (question ? question.length + 2 : 0);
+  if (narration.length > limit) narration = narration.slice(0, limit - 1).trimEnd() + "…";
+  const { extra, deferred } = publicFinds(loop.receipts, narration, limit);
+  const tail = extra + (question ? (narration || extra ? "\n\n" : "") + question : "");
+  narration += tail;
   const records = turnRecords(informed, source, operationId, loop.receipts, narration, deferred);
   const result = await store.commit(lease, {
     ...(records.documents ? { documents: records.documents } : {}),
@@ -78,7 +81,7 @@ export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks
     privatePatches: shadow.privatePatches, checks, guidanceProposal: null,
     dmLoop: { receipts: loop.receipts, meta: loop.meta, usage: loop.usage, requests: loop.requests },
   });
-  if (result.status === "committed" && extra) observe({ type: "live", operationId, event: { type: "text", text: extra } });
+  if (result.status === "committed" && tail) observe({ type: "live", operationId, event: { type: "text", text: tail } });
   observe({ type: "live", operationId, event: { type: "status", status: result.status === "committed" ? "committed" : "failed" } });
   if (result.status === "committed") {
     const inputTokens = loop.usage.reduce((sum, entry) => sum + entry.inputTokens, 0);

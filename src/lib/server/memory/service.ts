@@ -52,7 +52,7 @@ export async function mutateMemory(
           )
         : await store.retry(validateMemoryRequest(value, campaignId, "retry"));
   // Stage 4 §4: «Закончить сессию» — a loop campaign's closed session is digested in the background.
-  if (action === "end") scheduleDigest(campaignId, validateMemoryRequest(value, campaignId, "end").sessionId, "end");
+  if (action === "end") scheduleDigest(campaignId, validateMemoryRequest(value, campaignId, "end").sessionId, "end", timeline);
   // Polish item 22: a loop campaign pays for one memory — the Stage 4 digest — never the legacy summaries.
   const loop = (await readDmSettings(campaignId).catch(() => null))?.runtime === DM_LOOP_RUNTIME;
   return {

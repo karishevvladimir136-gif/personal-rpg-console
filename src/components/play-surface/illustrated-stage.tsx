@@ -92,7 +92,11 @@ function Painting({ state, picture, targets, active, selected, labels, marking, 
   useEffect(() => {
     const el = box.current;
     if (!el) return;
-    const measure = () => setSize({ width: el.clientWidth, height: el.clientHeight });
+    const measure = () => {
+      // The narrow layout folds while editing. Keep a usable projection for the first frame after blur.
+      const width = el.clientWidth, height = el.clientHeight;
+      if (width > 0 && height > 0) setSize((last) => last.width === width && last.height === height ? last : { width, height });
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(el);
     measure();

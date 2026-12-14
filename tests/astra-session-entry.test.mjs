@@ -59,7 +59,10 @@ function fixture() {
     "./dm/model/fake": { fakeDmModelEnabled: () => false },
     "./anthropic-endpoint": { anthropicApiKey: () => state.provider ? "test-only" : "" },
     "./public-campaign": { readPublicCampaign: async () => snapshot },
-    "./dossier": { dossierService: () => ({ source: async () => { state.jobSources++; return { timeline: state.jobTimeline, snapshot }; } }) },
+    "./dossier": { dossierService: () => ({
+      source: async () => { state.jobSources++; return { timeline: state.jobTimeline, snapshot }; },
+      digestSource: async () => { state.jobSources++; return { alreadyCommitted: false, basis: "fixture", source: { timeline: state.jobTimeline, snapshot } }; },
+    }) },
     "../gameplay/dm-loop/loop": runtime,
     "../gameplay/dm-loop/contracts": runtime,
     "../gameplay/dm-loop/digest-guard": guard,
@@ -163,4 +166,61 @@ test("the live table enters once despite a StrictMode remount and record refresh
   context.data = structuredClone(context.data);
   GameSessionEntry();
   assert.deepEqual(requests, [["campaign", timeline]]);
+});
+
+test("the worker reports commit failures, retries the whole digest, and skips an already published session", async () => {
+  const id = randomUUID(), sessionId = randomUUID(), timeline = { timelineId: randomUUID(), epoch: 1 };
+  const snapshot = { sessions: [{ id: sessionId, status: "closed" }], entities: [], campaign: {},
+    scenes: [{ session_id: sessionId, role: "narration", body: "A flood." }] };
+  const source = { snapshot, timeline, runtime: { worldMinutes: 125 }, privateState: {} };
+  const deadline = { kind: "fact", key: "cl_front_flood", value: "a clock" };
+  const commits = [];
+  let published = false, calls = 0;
+  const dossier = {
+    digestSource: async () => ({ alreadyCommitted: published, basis: "captured", source }),
+    digest: async (payload, bound) => {
+      commits.push({ payload, bound });
+      if (commits.length === 1) throw new Error("test private notes failure");
+      published = true;
+      return { replayed: false };
+    },
+    source: async () => source,
+  };
+  const worker = load("lib/server/session-digest.ts", {
+    "node:crypto": { randomUUID },
+    "./campaign-authorization": { authorizeCampaign: async () => ({ user: { id: "owner" } }) },
+    "./dm-settings": { readDmSettings: async () => ({ runtime: "dm-loop-v1", options: { pureSimulation: false } }) },
+    "./dossier": { dossierService: () => dossier },
+    "./production-configuration": { readProductionSettings: async () => ({}) },
+    "./dm/model": { createDmModel: () => ({}) },
+    "../production/dm-loop-pin": { dmLoopProfile: () => ({}), dmLoopPinFromProfile: () => ({ effort: "high" }) },
+    "../model-runtime/dm-models": { dmModelSpec: () => null },
+    "../saves/fence": fence,
+    "../gameplay/dm-loop/contracts": { DM_LOOP_RUNTIME: "dm-loop-v1" },
+    "../gameplay/dm-loop/digest-guard": guard,
+    "../gameplay/dm-loop/depth": { EFFORT_ORDER: ["high"] },
+    "../gameplay/dm-loop/inner-voice": { innerVoiceWrites: () => [] },
+    "../gameplay/dm-loop/arcs": { gameTurns: () => 1, arcPrepDue: () => false },
+    "../gameplay/dm-loop/private-notes": { privateNotes: () => [] },
+    "../gameplay/dm-loop/content-layer": { frontsBetweenSessions: () => ({ writes: [deadline], moves: [] }) },
+    "../gameplay/dm-loop/digest": { sessionShape: () => ({}), buildDigestRequest: () => ({}), firstPersonPer100: () => 0,
+      runDigest: async () => {
+        calls++;
+        return { digest: { recap: "The river rises.", plans: [], folds: [], dispositions: [], stinger: "", voices: [],
+          title: "Flood", notebook: "Bell", ending: { form: "plain", cards: [], threads: [] } } };
+      } },
+  });
+  const run = () => worker.digestClosedSession(id, sessionId, "retry", timeline);
+  await run();
+  assert.equal(guard.readDigestStatus(id, sessionId).state, "failed");
+  assert.equal(guard.readDigestStatus(id, sessionId).reason, "test private notes failure");
+  await run();
+  assert.equal(guard.readDigestStatus(id, sessionId).state, "done");
+  assert.equal(commits[1].payload.basis, "captured");
+  assert.equal(commits[1].payload.recap, "The river rises.");
+  assert.deepEqual(commits[1].bound, timeline);
+  assert.deepEqual(commits[1].payload.notes, { set: [deadline], remove: [] });
+  await run();
+  assert.equal(calls, 2);
+  assert.equal(commits.length, 2);
 });

@@ -47,6 +47,7 @@ import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "./limits
 import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import type { DungeonBase } from "../../live2d/dungeon/tool.ts";
+import { closingQuestionStream, splitClosingQuestion } from "./closing-question.ts";
 import { commitDmTurn } from "./turn-records.ts";
 import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
 import { isUntoldBlowsAsk, tellsAttack, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
@@ -319,7 +320,7 @@ export function rollTextOffsets(transcript: { role: string; text?: string; toolC
   let text = "";
   for (const message of transcript) {
     if (message.role !== "assistant") continue;
-    text = joinText(text, message.text ?? "");
+    text = joinText(text, splitClosingQuestion(message.text ?? "").text);
     for (const call of message.toolCalls ?? []) {
       const receipt = receipts.find((row) => row.call.id === call.id);
       if (receipt && receipt.result.ok && receipt.call.name === "roll") out[String(receipt.position)] = text.length;
@@ -749,7 +750,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           }
           // finish_turn ends the turn once narration exists; a model that calls it
           // before writing (Opus tends to put text last) is asked for the text.
-          if (shadow.finished && !loop.text.trim()) {
+          if (shadow.finished && !loop.text.trim() && !loop.transcript.some((row) => row.role === "assistant" && splitClosingQuestion(row.text).question)) {
             shadow.finished = false;
             loop.transcript.push({ role: "user", text: loop.meta?.askedCheck ? askNarrateNow(ru) : N.NARRATE_NOW });
           } else if (shadow.finished && outcomePending && !outcomeAsked()) {
@@ -843,6 +844,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         let firstTextMs: number | null = null;
         let firstWordMs: number | null = null;
         let roundText = "";
+        const closing = closingQuestionStream((text) => live({ type: "text", text }));
         // A text part that follows a tool call inside the same message is joined
         // like the text of a new request: a paragraph break after a finished
         // sentence, nothing after an interrupted one (polish, item 23 and the Мокей turn).
@@ -868,13 +870,13 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
                 const piece = continuation(roundText, event.text);
                 roundText += piece;
                 if (piece.trim()) partStart = false;
-                if (piece) live({ type: "text", text: piece });
+                if (piece) closing.push(piece);
               } else {
                 const fresh = !roundText.trim();
                 roundText += event.text;
                 const piece = fresh ? continuation(loop.text, roundText) : event.text;
                 if (piece.trim()) partStart = false;
-                if (piece) live({ type: "text", text: piece });
+                if (piece) closing.push(piece);
               }
             } else if (event.type === "tool_call") {
               partStart = true;
@@ -907,6 +909,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           stopHeartbeat();
         }
         requireRule(stop);
+        closing.finish();
         const entry: DmLoopUsageEntry = { ...(usage ?? { providerId: pin.providerId, modelId: pin.modelId, effort,
           inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: null, costUsd: 0,
           firstTextMs, requestBytes }), latencyMs: Math.round(now() - started), toolCalls: toolCalls.length, firstTextMs, firstWordMs };
@@ -929,7 +932,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         }
         // A request the cap cut before it wrote anything leaves no assistant message (an empty one is invalid).
         if (roundText.trim() || toolCalls.length) loop.transcript.push({ role: "assistant", text: roundText, toolCalls, native: stop.native });
-        loop.text = joinText(loop.text, roundText);
+        loop.text = joinText(loop.text, splitClosingQuestion(roundText).text);
         await persist("generating");
         if (stop.reason === "refusal") { diagnostic({ kind: "model_refusal", providerReason: stop.providerReason }); break; }
         if (cut) {
@@ -1005,8 +1008,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       await persist("generating");
     }
     // MERGE_PLAY_2 a4: a closing aside that only restates a roll the story told is not kept.
+    const question = loop.transcript.flatMap((message) => message.role === "assistant" ? [splitClosingQuestion(message.text).question] : []).filter(Boolean).at(-1);
     let narration = dropRestatedRollAside(stripToolMarkup(loop.text).trim());
-    if (!narration) {
+    if (!narration && !question) {
       diagnostic({ kind: "empty_narration" });
       await persist("generating");
       throw new DmError("provider", true);
@@ -1118,7 +1122,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
     if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold" || row.kind === "foe_weapon_added")) await persist("generating");
-    return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, sentAt });
+    return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, question, sentAt });
   } catch (error) {
     // Fix S4 run 1: a refused card press already released the turn unchanged; it answers, it does not fail the turn.
     if (error instanceof CardPressRefused) throw new TurnError("validation");

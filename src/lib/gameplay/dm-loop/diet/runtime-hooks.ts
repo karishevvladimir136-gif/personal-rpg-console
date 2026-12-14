@@ -15,7 +15,7 @@ import { SCENE_BASE_KEY } from "./scene-base.ts";
 /** The writer's toolset this turn (null: the merged page's). */
 export function dietWriterToolset(context: DmLoopContext) {
   const names = context.diet?.writerTools;
-  return names ? { names, toolset: toolsetOf(names) } : null;
+  return names ? { names, toolset: toolsetOf(names, true) } : null;
 }
 /** The bookkeeper's toolset this turn, chosen once on the writer's text (null: the merged page's). */
 export function dietBookkeeperToolset(context: DmLoopContext, source: RuntimeSource, writerText: string) {

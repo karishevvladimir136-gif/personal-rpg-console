@@ -12,15 +12,19 @@ import { VOICE_SAMPLES_MAX_CHARS } from "../gameplay/dm-loop/voice";
 
 export type { DossierView, NotebookView } from "../gameplay/dossier/contracts";
 
-function serviceRpc(ownerId: string): DossierRpc {
+type DossierFunction = "rpg_dossier" | "rpg_session_digest";
+type PrivateNotesWrite = { set: { kind: "fact" | "clock" | "consequence"; key: string; value: string }[]; remove: { kind: "fact" | "clock" | "consequence"; key: string }[] };
+type DigestSource = { alreadyCommitted: true } | { alreadyCommitted: false; basis: string; source: RuntimeSource & { timeline: TimelineFence } };
+
+function serviceRpc(ownerId: string, rpc: DossierFunction): DossierRpc {
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key || process.env.RPG_OWNER_USER_ID !== ownerId) throw new PersistenceError("not_configured");
   const client = createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false } });
-  return async (args) => await client.rpc("rpg_dossier", args);
+  return async (args) => await client.rpc(rpc, args);
 }
 
-async function call(ownerId: string, campaignId: string, action: string, payload: unknown, timeline: unknown = null) {
-  const response = await serviceRpc(ownerId)({ p_owner_id: ownerId, p_campaign_id: campaignId, p_action: action, p_payload: payload, p_timeline: timeline });
+async function call(ownerId: string, campaignId: string, action: string, payload: unknown, timeline: unknown = null, rpc: DossierFunction = "rpg_dossier") {
+  const response = await serviceRpc(ownerId, rpc)({ p_owner_id: ownerId, p_campaign_id: campaignId, p_action: action, p_payload: payload, p_timeline: timeline });
   if (response.error) throw databaseError(response.error as { message?: string; code?: string });
   return response.data;
 }
@@ -79,11 +83,13 @@ export async function dossierService(ownerId: string, campaignId: string) {
     notebook: () => call(ownerId, campaignId, "notebook", {}).then(parseNotebook),
     /** The same source a turn claims (private state included); server-only. */
     source: () => call(ownerId, campaignId, "source", {}) as Promise<RuntimeSource & { timeline: TimelineFence }>,
-    digest: (payload: { sessionId: string; recap: string; title: string; notebook: string; plans: { key: string; value: string }[]; playerLikes?: string; stinger?: string; ending?: import("../persistence/contracts").SessionEnding }, timeline: unknown) =>
-      call(ownerId, campaignId, "digest", { requestId: randomUUID(), ...payload }, timeline),
-    /** Fix run B1/B2: the server's background writes into the DM's private notes (the prep's hidden layer, the
-     * digest's update of it, the folds of closed notes), fenced on the timeline, per key. */
-    privateNotes: (payload: { set: { kind: "fact" | "clock" | "consequence"; key: string; value: string }[]; remove: { kind: "fact" | "clock" | "consequence"; key: string }[] }, timeline: unknown) =>
+    /** The generation basis and source are read together. Repeat schedules skip the model after a successful commit. */
+    digestSource: (sessionId: string) => call(ownerId, campaignId, "source", { sessionId }, null, "rpg_session_digest") as Promise<DigestSource>,
+    digest: (payload: { basis: string; notes: PrivateNotesWrite; sessionId: string; recap: string; title: string; notebook: string;
+      plans: { key: string; value: string }[]; playerLikes?: string; stinger?: string; ending?: import("../persistence/contracts").SessionEnding }, timeline: TimelineFence) =>
+      call(ownerId, campaignId, "commit", { requestId: randomUUID(), ...payload }, timeline, "rpg_session_digest") as Promise<{ replayed: boolean }>,
+    /** Standalone background writes such as prep. Digest changes use the atomic commit above. */
+    privateNotes: (payload: PrivateNotesWrite, timeline: unknown) =>
       call(ownerId, campaignId, "private_notes", { requestId: randomUUID(), ...payload }, timeline),
     /** Fix run B3: an owner's standing out-of-game rule, pinned as an owner fact (the owner removes it like any pin). */
     pin: (text: string) => call(ownerId, campaignId, "pin", { requestId: randomUUID(), text: text.slice(0, 300) }),

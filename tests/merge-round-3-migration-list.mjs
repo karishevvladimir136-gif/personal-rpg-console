@@ -31,4 +31,5 @@ export const SINCE_PLAY_2B = [
   "202612120106_merge_round_3_claim_fence.sql",
   "202612130101_astra_turn_loot.sql",
   "202612130102_astra_world_publish.sql",
+  "202612130103_astra_digest.sql",
 ];

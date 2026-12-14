@@ -9,6 +9,7 @@ import { dossierService } from "./dossier";
 import { readProductionSettings } from "./production-configuration";
 import { createDmModel } from "./dm/model";
 import { createMemoryStore } from "./memory/store";
+import { createSaveStore } from "./saves/store";
 import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { dmModelSpec, dmUsageCost, type DmEffort } from "../model-runtime/dm-models";
 import { buildDigestRequest, firstPersonPer100, runDigest, sessionShape, unparsedReason } from "../gameplay/dm-loop/digest";
@@ -47,7 +48,12 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
     const settings = await readDmSettings(campaignId);
     if (settings.runtime !== DM_LOOP_RUNTIME) return skip("the campaign does not play on the turn loop");
     const dossier = await dossierService(user.id, campaignId);
-    const source = await dossier.source();
+    const input = await dossier.digestSource(sessionId);
+    if (input.alreadyCommitted) {
+      setStatus(campaignId, sessionId, { state: "done", reason: null, costUsd: null });
+      return;
+    }
+    const { source } = input;
     if (expectedTimeline && !sameTimeline(expectedTimeline, source.timeline)) return skip("timeline changed before entry");
     const session = source.snapshot.sessions.find((row) => row.id === sessionId);
     if (!session) return skip("the session does not exist");
@@ -68,8 +74,8 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
     // Fix run A4 (item 17): the digest thinks at the depth range's base (high at least), never at its top.
     const base = settings.depth ? settings.depth.min : pin.effort;
     const effort: DmEffort = EFFORT_ORDER[Math.max(EFFORT_ORDER.indexOf("high"), EFFORT_ORDER.indexOf(base))];
-    // DM_LAYER_2 Part 2: the fronts move between sessions — computed before the digest (so the «Meanwhile» and the notebook
-    // can carry what landed), written with it; once per session, never in a turn. None in a pure simulation.
+    // Session beats and elapsed world-time deadlines feed the recap and commit with it.
+    // A timed front already advanced during play retains its cursor. Pure simulation has neither.
     const fronts = settings.options.pureSimulation ? { writes: [], moves: [] } : frontsBetweenSessions(source, sessionId);
     const request = buildDigestRequest(source, { id: session.id, title: session.title, scenes, startWorldMinutes: null, endWorldMinutes: source.runtime.worldMinutes, shape }, effort, { frontMoves: fronts.moves });
     const model = createDmModel(pin);
@@ -83,29 +89,27 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
       setStatus(campaignId, sessionId, { state: "failed", reason: "the model's answer could not be read; try again", costUsd: cost });
       return;
     }
-    await dossier.digest({ sessionId, recap: result.digest.recap, title: result.digest.title, notebook: result.digest.notebook,
-      plans: result.digest.plans, stinger: result.digest.stinger, ending: result.digest.ending,
-      // Fix run A2: the digest's observations are appended to the DM's notes, never written over them.
-      ...(result.digest.playerLikes ? { playerLikes: appendObservations(String(source.snapshot.campaign.dm_likes ?? ""), result.digest.playerLikes) } : {}) }, source.timeline);
-    // Fix run B1/B2: the hidden layer kept current and the closed notes of finished matters folded (one line each,
-    // closed, with the span they covered); a failure here never undoes the digest.
+    // One commit covers the public recap and every private change, including elapsed deadlines.
     const folds = result.digest.folds;
     // Findings S3 §6: the voice blocks of the companions and the people who recur, written beside the layer and the folds.
     const voices = innerVoiceWrites(result.digest.voices, source.snapshot.entities, source.privateState);
     // DM_LAYER_2: the dispositions the digest wrote (kept across sessions) and the fronts' new clocks.
     const turnNow = gameTurns(source);
     const dispositions = result.digest.dispositions.map((row) => ({ kind: "fact" as const, ...dispositionFact(row.entityId, { disposition: row.disposition, reason: row.reason || dispositionOf(source, row.entityId)?.reason || "", turn: turnNow }) }));
-    if (result.digest.hiddenLayer || folds.length || voices.length || dispositions.length || fronts.writes.length) {
-      const notes = privateNotes(source.privateState);
-      const set = [...(result.digest.hiddenLayer ? [{ kind: "fact" as const, key: HIDDEN_LAYER_KEY, value: result.digest.hiddenLayer }] : []),
-        ...folds.map((fold, index) => {
-          const covered = notes.filter((note) => fold.keys.some((k) => k.kind === note.kind && k.key === note.key));
-          const since = Math.min(...covered.map((note) => note.since ?? Infinity)), until = Math.max(...covered.map((note) => note.until ?? 0));
-          return { kind: "fact" as const, key: `fold_${sessionId.slice(0, 8)}_${index}`, value: serializeNote(fold.line, Number.isFinite(since) ? since : null, until || source.runtime.worldMinutes) };
-        }), ...voices, ...dispositions, ...fronts.writes];
-      await dossier.privateNotes({ set, remove: folds.flatMap((fold) => fold.keys) }, source.timeline)
-        .catch((error) => console.info(JSON.stringify({ event: "session_digest_notes_failed", campaignId, sessionId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
-    }
+    const notes = privateNotes(source.privateState);
+    const set = [...(result.digest.hiddenLayer ? [{ kind: "fact" as const, key: HIDDEN_LAYER_KEY, value: result.digest.hiddenLayer }] : []),
+      ...folds.map((fold, index) => {
+        const covered = notes.filter((note) => fold.keys.some((k) => k.kind === note.kind && k.key === note.key));
+        const since = Math.min(...covered.map((note) => note.since ?? Infinity)), until = Math.max(...covered.map((note) => note.until ?? 0));
+        return { kind: "fact" as const, key: `fold_${sessionId.slice(0, 8)}_${index}`, value: serializeNote(fold.line, Number.isFinite(since) ? since : null, until || source.runtime.worldMinutes) };
+      }), ...voices, ...dispositions, ...fronts.writes];
+    const saved = await dossier.digest({ sessionId, basis: input.basis, notes: { set, remove: folds.flatMap((fold) => fold.keys) },
+      recap: result.digest.recap, title: result.digest.title, notebook: result.digest.notebook,
+      plans: result.digest.plans, stinger: result.digest.stinger, ending: result.digest.ending,
+      // The DM's observations append to the previous ones. Their revision is part of the generation basis.
+      ...(result.digest.playerLikes ? { playerLikes: appendObservations(String(source.snapshot.campaign.dm_likes ?? ""), result.digest.playerLikes) } : {}) }, source.timeline);
+    setStatus(campaignId, sessionId, { state: "done", reason: null, costUsd: cost });
+    if (saved.replayed) return;
     // Fix S3-accept Е1: the «Судьбы» cards' people without a portrait are drawn in one batch now, within the cap, after
     // the response; a failure here never undoes the digest.
     if (result.digest.ending.form === "cards" && result.digest.ending.cards.length)
@@ -119,9 +123,14 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
       folded: folds.reduce((sum, fold) => sum + fold.keys.length, 0), costUsd: cost, latencyMs: Math.round(performance.now() - started) }));
     if (fronts.moves.length) console.info(JSON.stringify({ event: "fronts_advanced", campaignId, sessionId, moves: fronts.moves.map((move) => ({ key: move.key, step: move.step, filled: move.filled, segments: move.segments, landed: move.landed.length, doom: !!move.doom })) }));
     // DM_LAYER_2 Part 2: an arc's end is an event — the prep runs again, once, with what play left (a failure never undoes the digest).
-    if (!settings.options.pureSimulation && arcPrepDue(await dossier.source()))
-      await prepNextArc(campaignId, user.id).catch((error) => console.info(JSON.stringify({ event: "arc_prep_failed", campaignId, sessionId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) })));
-    setStatus(campaignId, sessionId, { state: "done", reason: null, costUsd: cost });
+    if (!settings.options.pureSimulation) {
+      try {
+        const next = await dossier.source();
+        if (sameTimeline(next.timeline, source.timeline) && arcPrepDue(next)) await prepNextArc(campaignId, user.id);
+      } catch (error) {
+        console.info(JSON.stringify({ event: "arc_prep_failed", campaignId, sessionId, message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
+      }
+    }
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.info(JSON.stringify({ event: "session_digest_failed", campaignId, sessionId, reason, message }));
@@ -153,11 +162,11 @@ export function scheduleDigest(campaignId: string, sessionId: string, reason: "e
 
 /** The player asked for the digest again (a failed or missing one); runs only for a closed session of the owner's campaign. */
 export async function retryDigest(campaignId: string, sessionId: string): Promise<DigestStatus> {
-  await authorizeCampaign(campaignId);
+  const { user } = await authorizeCampaign(campaignId);
   if (digestInFlight(campaignId, sessionId)) return readDigestStatus(campaignId, sessionId)!;
   // A status left «running» by a schedule that never started (a restart) does not block the owner's retry.
   clearStaleRunning(campaignId, sessionId);
-  scheduleDigest(campaignId, sessionId, "retry");
+  scheduleDigest(campaignId, sessionId, "retry", await createSaveStore(user.id).fence(campaignId));
   return readDigestStatus(campaignId, sessionId)!;
 }
 

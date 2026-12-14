@@ -71,7 +71,7 @@ import { parseCharacterModel, type CharacterModel } from "../character-model.ts"
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
-import { allPlans } from "./plans.ts";
+import { allPlans, firstInterruption } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
 import { characterSpeechOff, legacyVoiceLayer, registerAndVoiceText } from "./lean-layer.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
@@ -574,9 +574,16 @@ export function privateNotesGauge(source: RuntimeSource): { used: number; budget
 
 function offScreenPlans(source: RuntimeSource): Budgeted {
   const plans = allPlans(source.privateState).filter((plan) => plan.status === "open");
+  const next = firstInterruption(source.privateState, source.snapshot.publicState.current_location_id, source.runtime.worldMinutes, 525600);
   const entries = plans.map((plan) => ({ label: plan.key, text: `- ${json({ key: plan.key,
     actor: plan.actorId ? source.snapshot.entities.find((e) => e.id === plan.actorId)?.name ?? plan.actorId : "the world",
     goal: clipChars(plan.goal, 600), due: worldDay(plan.dueWorldMinutes), consequence: plan.consequence, warning: plan.warning || null })}` }));
+  if (next) {
+    const signs = clipChars(next.warnings.join(" / "), 320);
+    entries.unshift({ label: "next local change", text: source.snapshot.campaign.language === "ru"
+      ? `Если герой ждёт здесь, через ${next.elapsed} мин. он сможет вмешаться. Покажи только доступное восприятию: ${signs}. Выполни заранее заявленное действие и остановись. advance_time waiting=true.`
+      : `If waiting here, the hero can intervene in ${next.elapsed} minutes. Show only what reaches them: ${signs}. Include their declared response and stop. advance_time waiting=true.` });
+  }
   return withinBudget(entries, DOSSIER_BUDGETS.layer3.plans, "Off-screen plans (private; the receipts of time passing list those that came due; resolve with note_world planStatus):");
 }
 

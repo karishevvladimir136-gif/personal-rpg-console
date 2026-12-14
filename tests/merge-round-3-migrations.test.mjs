@@ -31,6 +31,6 @@ test("play-2b's 103 migrations are on disk unchanged, and none after them sorts 
 
 test("the list pinned here is the list on disk, in file order", () => {
   assert.deepEqual(files.slice(PLAY_2B.count), SINCE_PLAY_2B);
-  assert.equal(SINCE_PLAY_2B.length, 21);
+  assert.equal(SINCE_PLAY_2B.length, 22);
   assert.deepEqual([...SINCE_PLAY_2B].sort(), SINCE_PLAY_2B, "in file order");
 });
