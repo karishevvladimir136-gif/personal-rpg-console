@@ -2,7 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, useImperativeHandle, type Ref, type ReactNode } from "react";
 import { insertSceneWord, type SceneEdit } from "@/lib/ui/scene-action";
-import { openAskOf } from "@/lib/gameplay/asked-check";
+import { askAnswerLine, openAskOf } from "@/lib/gameplay/asked-check";
 import { AskCard } from "./dice/ask-card";
 import Link from "next/link";
 import { useLanguage } from "./language-context";
@@ -50,7 +50,7 @@ import {
   sessionGateLabels,
   turnAllowedBySession,
 } from "@/lib/memory/client-state";
-import { sameTimeline, timelineChangedMessage } from "@/lib/saves/client-state";
+import { sameTimeline, timelineChangedMessage, timelineKey } from "@/lib/saves/client-state";
 import { followLiveTurn, type LiveTurnView } from "@/lib/gameplay/live-turn-client";
 import { provisionalTurn, traceLive, type LiveTrace } from "@/lib/ui/turn-timeline";
 import { rerollsLeft } from "@/lib/gameplay/reroll-allowance";
@@ -60,9 +60,9 @@ import { turnSentAway } from "@/lib/ui/composer-draft";
 /** Stage C (item 63): the streams this page has seen told, by turn — a remounted composer keeps the order
  * of a told turn's rolls and text (the saved record has the text and the rolls, not where each came). */
 const toldTurns = new Map<string, LiveTrace>();
-function rememberTold(trace: LiveTrace) {
-  toldTurns.delete(trace.view.operationId);
-  toldTurns.set(trace.view.operationId, trace);
+function rememberTold(key: string, trace: LiveTrace) {
+  toldTurns.delete(key);
+  toldTurns.set(key, trace);
   while (toldTurns.size > 40) toldTurns.delete(toldTurns.keys().next().value!);
 }
 
@@ -176,38 +176,52 @@ export function GameplayComposer({
   const [reviewAbsent, setReviewAbsent] = useState(false);
   // Provisional narration of the turn in flight (dm-loop-v1 streams it), with the place of each change in the
   // text (stage C, items 53, 63): the turn is told in order and the told text stays on screen.
-  const [trace, setTrace] = useState<LiveTrace | null>(null);
+  const [observed, setObserved] = useState<{ scope: string; trace: LiveTrace } | null>(null);
   const traceRef = useRef<LiveTrace | null>(null);
   const followed = useRef<string | null>(null);
+  const activation = JSON.stringify([campaignId, timelineKey(play.timeline)]);
+  const active = useRef<string | null>(activation);
+  const trace = observed?.scope === activation ? observed.trace : null;
+  const setTrace = (value: LiveTrace | null) => setObserved(value ? { scope: activation, trace: value } : null);
+  const traceKey = (id: string) => JSON.stringify([activation, id]);
   const stopLive = useRef<() => void>(() => {});
   const liveListener = useRef(onLiveView);
   useEffect(() => {
     liveListener.current = onLiveView;
   }, [onLiveView]);
   const follow = (operationId: string) => {
+    if (active.current !== activation) return;
     stopLive.current();
     followed.current = operationId;
     // Opened again for the same turn (after «Дальше»), the stream replays it from the start: the told text stays.
     if (traceRef.current?.view.operationId !== operationId) {
-      traceRef.current = toldTurns.get(operationId) ?? null;
+      traceRef.current = toldTurns.get(traceKey(operationId)) ?? null;
       setTrace(traceRef.current);
     }
-    stopLive.current = followLiveTurn(campaignId, operationId, (view) => {
+    let listening = true;
+    const stop = followLiveTurn(campaignId, operationId, (view) => {
+      if (!listening || active.current !== activation || followed.current !== operationId || view.operationId !== operationId) return;
       traceRef.current = traceLive(traceRef.current, view);
-      rememberTold(traceRef.current);
+      rememberTold(traceKey(operationId), traceRef.current);
       setTrace(traceRef.current);
       liveListener.current?.(traceRef.current.view);
     });
+    stopLive.current = () => { listening = false; followed.current = null; stop(); };
   };
   const followRef = useRef(follow);
   useEffect(() => { followRef.current = follow; });
-  useEffect(() => () => stopLive.current(), []);
+  // A restore can reuse an operation id. Never replay a stream across activations.
+  useLayoutEffect(() => {
+    active.current = activation;
+    return () => { active.current = null; stopLive.current(); traceRef.current = null; };
+  }, [activation]);
   const live: LiveTurnView | null = (trace?.replay ?? trace)?.view ?? null;
-  const traceFor = (turnId: string) => (trace?.view.operationId === turnId ? trace : toldTurns.get(turnId) ?? null);
+  const traceFor = (turnId: string) => (trace?.view.operationId === turnId ? trace : toldTurns.get(traceKey(turnId)) ?? null);
   const key = journalKey(campaignId, mode, companionId, scope.timeline);
   const draftListener = useRef(onDraftText);
   useEffect(() => { draftListener.current = onDraftText; }, [onDraftText]);
   const write = (next: DraftJournal) => {
+    if (active.current !== activation) return;
     next = { ...next, timeline: next.timeline ?? scope.timeline };
     current.current = next;
     setJournal(next);
@@ -291,7 +305,7 @@ export function GameplayComposer({
       if (mounted && followed.current !== runningTurnId) followRef.current(runningTurnId);
     });
     return () => { mounted = false; };
-  }, [runningTurnId]);
+  }, [runningTurnId, activation]);
   const knownAttempt =
     journal.attempt &&
     play.turns.find((turn) => turn.id === journal.attempt?.operationId);
@@ -301,16 +315,21 @@ export function GameplayComposer({
     const next = reconcileJournal(current.current, knownAttempt);
     if (next === current.current) return;
     current.current = next;
-    saveJournal(localStorageForDraft(), key, next);
-    queueMicrotask(() => setJournal(next));
-  }, [knownAttempt, key, scope.stale]);
+    const saved = saveJournal(localStorageForDraft(), key, next);
+    queueMicrotask(() => {
+      if (active.current !== activation || current.current !== next) return;
+      setStored(saved);
+      setJournal(next);
+      draftListener.current?.(next.text);
+    });
+  }, [knownAttempt, key, scope.stale, activation]);
   // Polish 3 §2: while the bookkeeper records («recording»), the composer is open for the next
   // action; a send is held and goes the moment the turn commits (no two-commit turn).
   const [held, setHeld] = useState<{ text: string; send: boolean }>({ text: "", send: false });
   const heldRef = useRef(held);
   useEffect(() => { heldRef.current = held; }, [held]);
   const sendRef = useRef<() => Promise<void>>(async () => {});
-  const recording = busy && live?.status === "recording";
+  const recording = busy && live?.status === "recording" && !journal.rollFor;
   // Stage C: the turn just sent is shown (its stream tells it) before its record reaches this screen.
   const sent = journal.attempt;
   const pendingTurn = busy && sent && (sent.mode === "game" || sent.mode === "companion") &&
@@ -322,25 +341,6 @@ export function GameplayComposer({
   // the journal; they come back to the box only when the send failed and «Try again» will send them. (Before, the box
   // showed the sent words, greyed, until the turn's final commit — through the whole telling and any roll card.)
   const classicAsk = classicChecks && !historyOnly && mode === "game" ? openAskOf(play.turns) : null;
-  useImperativeHandle(sceneEdit, () => ({
-    insert(word: string) {
-      const area = areaRef.current, d = current.current;
-      if (!area || area.disabled || !ready || busy || d.attempt || d.command || scope.stale ||
-          journalNeedsTimelineReview(d, play.timeline) || !sameTimeline(data?.timeline, play.timeline) || area.value !== d.text) return false;
-      const edit = insertSceneWord(d.text, area.selectionStart, area.selectionEnd, word, actionMaxCharacters);
-      if (!edit) return false;
-      const start = area.selectionStart, end = area.selectionEnd;
-      write({ ...d, text: edit.text });
-      setLastInsert({ before: d.text, after: current.current, start, end });
-      requestAnimationFrame(() => {
-        if (area.isConnected && area.value === edit.text) {
-          area.focus();
-          area.setSelectionRange(edit.caret, edit.caret);
-        }
-      });
-      return true;
-    },
-  }));
   // Identity guards edits, new attempts and restored timelines, even when two drafts contain the same text.
   const canUndoInsert = !!lastInsert && lastInsert.after === journal && ready && !busy && !recording && !scope.stale &&
     sameTimeline(data?.timeline, play.timeline) && !journalNeedsTimelineReview(journal, play.timeline);
@@ -358,23 +358,34 @@ export function GameplayComposer({
   const boxText = recording ? held.text : turnSentAway(journal, knownAttempt, busy, error) ? "" : journal.text;
   useLayoutEffect(() => growToText(areaRef.current), [boxText]);
   const accept = async (turn: PublicTurn) => {
+    if (active.current !== activation) return;
+    if (!sameTimeline(turn.timeline, play.timeline)) {
+      stopLive.current();
+      setError(timelineChangedMessage);
+      await onSaved();
+      return;
+    }
     write(reconcileJournal(current.current, turn));
     // The committed turn's narration replaces the provisional text (the trace keeps where each roll came);
     // a turn paused for the player keeps its told text in place (item 63); a failed one discards it.
     stopLive.current();
     if (turn.status === "failed" || turn.status === "cancelled") {
-      toldTurns.delete(turn.id);
+      toldTurns.delete(traceKey(turn.id));
       if (traceRef.current?.view.operationId === turn.id) {
         traceRef.current = null;
         setTrace(null);
       }
     }
     await onSaved();
+    if (active.current !== activation) return;
     const next = heldRef.current;
     if (next.text.trim() && turn.status === "committed" && next.send) {
       write({ ...current.current, text: next.text });
       setHeld({ text: "", send: false });
-      window.setTimeout(() => { void sendRef.current(); }, 0);
+      const queued = current.current;
+      window.setTimeout(() => {
+        if (active.current === activation && current.current === queued) void sendRef.current();
+      }, 0);
     } else if (next.text.trim()) {
       // A typed draft that was not sent stays in the composer.
       write({ ...current.current, text: next.text });
@@ -402,6 +413,7 @@ export function GameplayComposer({
     try {
       await action();
     } catch (cause) {
+      if (active.current !== activation) return;
       setError(
         cause instanceof GameplayClientError &&
         !["unavailable", "provider"].includes(cause.code)
@@ -413,7 +425,7 @@ export function GameplayComposer({
       setBusy(false);
     }
   };
-  const send = () =>
+  const send = (roll?: { id: string; line: string }) =>
     run(async () => {
       if (
         scope.stale ||
@@ -433,6 +445,11 @@ export function GameplayComposer({
         )
       )
         return;
+      if (roll) {
+        const pending = openAskOf(play.turns);
+        if (mode !== "game" || pending?.state !== "open" || pending.ask.id !== roll.id ||
+            askAnswerLine(pending.ask) !== roll.line || current.current.command || current.current.attempt) return;
+      }
       if (current.current.command) {
         if (mode === "game" || mode === "companion") follow(current.current.command.operationId);
         const result = await resume(current.current.command);
@@ -458,23 +475,27 @@ export function GameplayComposer({
       }
       // Fix S4 run 1 (item 11w): a story message while a card waits is refused with its reason, never silently.
       if (!previous && cardWaits && current.current.text.trim()) { setError(cardWaitsReason); return; }
-      if (!previous && (!current.current.text.trim() || unresolved)) return;
-      const target = (mode === "game" || mode === "companion") && resolveSend?.(current.current.text) || { mode, companionId };
+      const input = roll?.line ?? current.current.text;
+      if (!previous && (!input.trim() || unresolved)) return;
+      // A die answer belongs to the game, even when the draft addresses a companion.
+      const target = roll ? { mode: "game" as const, companionId: null }
+        : (mode === "game" || mode === "companion") && resolveSend?.(current.current.text) || { mode, companionId };
       const attempt = prepareAttempt(previous, {
         timeline: play.timeline,
         campaignId,
         expectedRevision: play.revision,
         mode: target.mode,
-        input: current.current.text,
+        input,
         companionId: target.companionId,
         listenerIds: target.mode === "companion" ? listeners : [],
         mechanic,
       });
-      write({ ...current.current, attempt });
+      write({ ...current.current, attempt, rollFor: roll?.id ?? (previous ? current.current.rollFor : undefined) });
       if (target.mode === "game" || target.mode === "companion") follow(attempt.operationId);
       try {
         await accept(await sendTurn(attempt));
       } catch (cause) {
+        if (active.current !== activation) return;
         // Fix S3-pre A-62: the answer did not arrive — the stored turn says what happened (it may be committed); when it
         // cannot be read either, the attempt stays for «Повторить» (the outcome is unknown, so nothing is resent blindly).
         if (cause instanceof GameplayClientError && cause.code === "unavailable") {
@@ -493,12 +514,13 @@ export function GameplayComposer({
           try {
             await accept(await loadTurn(campaignId, attempt.operationId));
           } catch (lookup) {
+            if (active.current !== activation) return;
             // Only a confirmed absent operation permits editing the original submission.
             if (
               lookup instanceof GameplayClientError &&
               lookup.code === "not_found"
             ) {
-              write({ ...current.current, attempt: null, command: null });
+              write({ ...current.current, attempt: null, command: null, rollFor: undefined });
               await onSaved();
             }
           }
@@ -564,12 +586,14 @@ export function GameplayComposer({
       try {
         result = await resume(pending);
       } catch (cause) {
+        if (active.current !== activation) return;
         if (!refusedCardPress(cause, action)) throw cause;
         // The server changed nothing (the card no longer waits, or no reroll is left): the screen says so.
         setError(cardRefusal(action));
         await onSaved();
         return;
       }
+      if (active.current !== activation) return;
       if (detached) { await onSaved(); return; }
       write({ ...current.current, command: null });
       await accept(result);
@@ -599,6 +623,36 @@ export function GameplayComposer({
     memory.error ? null : memory.snapshot,
     mode,
   );
+  const rollBlocked = !ready || busy || stateChangingBusy || timelineBlocked || !sessionAllowed || !currentSession ||
+    !!journal.attempt || !!journal.command;
+  const rollCheck = async (id: string, line: string) => {
+    if (busyRef.current || current.current.command || current.current.attempt) return;
+    if (rollBlocked) {
+      setError(timelineBlocked ? timelineChangedMessage : c("Дождись открытия хода. Черновик сохранён.", "Wait for the turn to open. Your draft is safe."));
+      return;
+    }
+    await send({ id, line });
+  };
+  useImperativeHandle(sceneEdit, () => ({
+    roll: rollCheck,
+    insert(word: string) {
+      const area = areaRef.current, d = current.current;
+      if (!area || area.disabled || !ready || busy || d.attempt || d.command || scope.stale ||
+          journalNeedsTimelineReview(d, play.timeline) || !sameTimeline(data?.timeline, play.timeline) || area.value !== d.text) return false;
+      const edit = insertSceneWord(d.text, area.selectionStart, area.selectionEnd, word, actionMaxCharacters);
+      if (!edit) return false;
+      const start = area.selectionStart, end = area.selectionEnd;
+      write({ ...d, text: edit.text });
+      setLastInsert({ before: d.text, after: current.current, start, end });
+      requestAnimationFrame(() => {
+        if (area.isConnected && area.value === edit.text) {
+          area.focus();
+          area.setSelectionRange(edit.caret, edit.caret);
+        }
+      });
+      return true;
+    },
+  }));
   return (
     <div className="gameplay-channel">
       <TimelineDraftNotice stale={scope.stale} />
@@ -750,13 +804,7 @@ export function GameplayComposer({
       )}
       {!historyOnly && beforeInput}
       {classicAsk && <AskCard key={classicAsk.ask.id} ask={classicAsk.ask} rolling={classicAsk.state === "rolling"}
-        busy={!ready || busy || !!unresolved || !!journal.attempt || !!journal.command || scope.stale}
-        onRoll={(text) => {
-          if (busyRef.current || current.current.command || current.current.attempt || classicAsk.state !== "open") return;
-          if (current.current.text.trim() && !window.confirm(c("Заменить черновик броском?", "Replace this draft with a roll?"))) return;
-          write({ ...current.current, text });
-          void send();
-        }} />}
+        busy={rollBlocked} onRoll={(line) => rollCheck(classicAsk.ask.id, line)} />}
       {!historyOnly && mode !== "feedback" && !currentSession && (
         <p className="muted">
           {t("Choose an open resume session before sending an action.")}
@@ -850,6 +898,9 @@ export function GameplayComposer({
               )}
             </p>
           )}
+          {journal.rollFor && journal.attempt && !busy && !activeKnownAttempt && (
+            <p role="status">{c("Повторится только ответ на проверку. Черновик останется здесь.", "Retry sends only the roll answer. Your draft will stay here.")}</p>
+          )}
           {shouldShowComposerError(error, knownAttempt) && (
             <p role="alert">{t(error)}</p>
           )}
@@ -905,13 +956,13 @@ export function GameplayComposer({
                         journal.attempt!.operationId,
                       );
                       await accept(turn);
-                      if (sameTimeline(turn.timeline, play.timeline))
+                      if (active.current === activation && sameTimeline(turn.timeline, play.timeline))
                         setReviewAbsent(true);
                     } catch (cause) {
                       if (
                         cause instanceof GameplayClientError &&
                         cause.code === "not_found" &&
-                        !scope.stale
+                        !scope.stale && active.current === activation
                       )
                         setReviewAbsent(true);
                       throw cause;

@@ -3,7 +3,7 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { LiveTurnView } from "@/lib/gameplay/live-turn-client";
-import { journalKey, loadJournal, saveJournal } from "@/lib/gameplay/client-state";
+import { journalKey, journalNeedsTimelineReview, loadJournal, saveJournal } from "@/lib/gameplay/client-state";
 import { draftStorage } from "@/lib/ui/composer-draft";
 import type { TimelineFence } from "@/lib/saves/contracts";
 import { GameplayComposer } from "../gameplay-composer";
@@ -16,14 +16,14 @@ import s from "./play-surface.module.css";
 
 /** Put a sentence into the composer's own saved draft (the composer reads it when it remounts). False while a turn is
  * in flight (its words are kept as they are) or when the draft cannot be stored. */
-export function writeSentence(input: { campaignId: string; timeline: TimelineFence | undefined; text: string }): boolean {
+export function writeSentence(input: { campaignId: string; timeline: TimelineFence | undefined; text: string; expectedText: string }): boolean {
   const storage = draftStorage();
   const journal = loadJournal(storage, input.campaignId, "game", null, input.timeline);
-  if (journal.attempt || journal.command) return false;
+  if (journal.attempt || journal.command || journal.text !== input.expectedText || journalNeedsTimelineReview(journal, input.timeline)) return false;
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, sceneEdit, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null, inputTools }: {
+export function SurfaceBox({ play, sceneEdit, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null, consumeSend, inputTools }: {
   play: PlaySnapshot;
   sceneEdit?: import("react").Ref<import("@/lib/ui/scene-action").SceneEdit>;
   nonce: number;
@@ -40,25 +40,27 @@ export function SurfaceBox({ play, sceneEdit, nonce, onSaved, onLiveView, before
   companionRolls?: "dm" | "player";
   /** MERGE_PLAY_2B amendment 11: a sentence to send as soon as the box holds it (the split's Enter or «Send» — a key or a
    * button the player pressed to send, never a click on the picture). */
-  sendRequest?: { text: string; n: number } | null;
+  sendRequest?: { text: string; revision: number } | null;
+  consumeSend?: () => void;
   /** VIEWS_1 Part 5: the «Story» layout's small toolbar, in the input card's send row under the text box. */
   inputTools?: ReactNode;
 }) {
   const wrap = useRef<HTMLDivElement>(null);
-  const sendN = sendRequest?.n ?? 0;
-  const sendText = sendRequest?.text ?? "";
   useEffect(() => {
-    if (!sendN || !sendText) return;
+    if (!sendRequest?.text) return;
+    const sendText = sendRequest.text;
+    if (sendRequest.revision !== play.revision) { consumeSend?.(); return; }
     // the box remounts with the written draft; send once it holds exactly that sentence (a few frames at most)
     let frame = 0, tries = 0;
     const tick = () => {
       const area = wrap.current?.querySelector("textarea");
-      if (area && !area.disabled && area.value.trim() === sendText.trim()) { area.form?.requestSubmit(); return; }
+      if (area && !area.disabled && area.value === sendText) { consumeSend?.(); area.form?.requestSubmit(); return; }
       if (++tries < 40) frame = requestAnimationFrame(tick);
+      else consumeSend?.();
     };
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
-  }, [sendN, sendText]);
+  }, [sendRequest, play.revision, consumeSend]);
   useEffect(() => {
     if (!focusNonce) return;
     const frame = requestAnimationFrame(() => {
@@ -71,7 +73,8 @@ export function SurfaceBox({ play, sceneEdit, nonce, onSaved, onLiveView, before
   }, [focusNonce, nonce]);
   return (
     <div ref={wrap} className={s.box} data-testid="surface-box"
-      onSubmitCapture={() => { const area = wrap.current?.querySelector("textarea"); if (area && !area.disabled && area.value.trim()) onSend?.(area.value); }}
+      onInputCapture={() => { if (sendRequest) consumeSend?.(); }}
+      onSubmitCapture={() => { if (sendRequest) consumeSend?.(); const area = wrap.current?.querySelector("textarea"); if (area && !area.disabled && area.value.trim()) onSend?.(area.value); }}
       onKeyDownCapture={(event) => {
         // Enter sends the sentence as the turn (the composer's own submit); Shift+Enter is a new line.
         const target = event.target as HTMLElement;
