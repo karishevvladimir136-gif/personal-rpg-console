@@ -54,12 +54,16 @@ test("2.3 KF-hidden-layer: when the prep runs — never from Settings, rebuilt w
   assert.equal(prepDecision("first_turn", { ...base, committedTurns: 3 }), "none", "a played campaign never waits");
   assert.equal(prepDecision("first_turn", { ...base, hasLayer: true }), "none");
   assert.ok(FIRST_TURN_PREP_WAIT_MS >= 90_000 && FIRST_TURN_PREP_WAIT_MS <= 180_000);
-  // The wiring: the Settings screen reads /play «for=settings», the route passes prep: false, the save of «Тайны» schedules
+  // The wiring: the Settings screen reads /play «for=settings», GET is a query and POST enters play, the save of «Тайны» schedules
   // the rebuild, the first turn awaits the prep.
   assert.match(src("src/components/registry/settings-screen.tsx"), /\/api\/campaigns\/\$\{id\}\/play\?for=settings/);
-  assert.match(src("src/app/api/campaigns/[campaignId]/play/route.ts"), /get\("for"\) === "settings"[\s\S]*readPlay\(campaignId, forSettings \? \{ prep: false \} : \{\}\)/);
+  const route = src("src/app/api/campaigns/[campaignId]/play/route.ts");
+  const query = route.slice(route.indexOf("function GET"), route.indexOf("function POST"));
+  assert.match(query, /readPlay\(campaignId\)/);
+  assert.doesNotMatch(query, /resumePlaySession/);
+  assert.match(route, /function POST[\s\S]*resumePlaySession\(campaignId, await readWriteRequest\(request/);
   const service = src("src/lib/server/gameplay-service.ts");
-  assert.match(service, /options\.prep !== false && prepSchedulable\(campaignId[,)]/);
+  assert.match(service, /function resumePlaySession[\s\S]*prepSchedulable\(campaignId,/);
   assert.match(service, /if \(newOrdinary && input\.mode === "game"\)\s+await awaitFirstTurnPrep\(/);
   assert.match(src("src/lib/server/dm-secrets.ts"), /if \(v\.rebuild !== false && v\.body\.trim\(\) && v\.body\.trim\(\) !== \(was \?\? ""\)\.trim\(\)\) scheduleSecretsPrep\(campaignId, user\.id\)/);
   assert.match(src("src/lib/server/hidden-layer-prep.ts"), /if \(hiddenLayerOf\(source\) && reason !== "secrets"\)/, "a rebuild runs although a layer exists");

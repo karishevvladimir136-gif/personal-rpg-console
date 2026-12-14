@@ -7,6 +7,7 @@ import type {
   ResumeInput,
   TurnInput,
 } from "./contracts.ts";
+import type { TimelineFence } from "../saves/contracts.ts";
 import type { CombatReadinessConfirmation, CombatReadinessProposal } from "./combat-readiness.ts";
 
 export class GameplayClientError extends Error {
@@ -72,6 +73,8 @@ const base = (campaignId: string) =>
   `/api/campaigns/${encodeURIComponent(campaignId)}`;
 export const loadPlay = (campaignId: string) =>
   request<PlaySnapshot>(`${base(campaignId)}/play`);
+export const resumePlaySession = (campaignId: string, timeline: TimelineFence) =>
+  request<{ digest: boolean }>(`${base(campaignId)}/play`, timeline);
 export const loadTurn = (campaignId: string, id: string) =>
   request<PublicTurn>(`${base(campaignId)}/turns/${encodeURIComponent(id)}`);
 export const sendTurn = (input: TurnInput) =>

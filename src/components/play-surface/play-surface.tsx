@@ -60,6 +60,7 @@ import { openAskOf } from "@/lib/gameplay/asked-check";
 import { NarrationNamesProvider, StoryFocus, StoryText } from "../narration-names";
 import { distinctSceneNames, type SceneEdit } from "@/lib/ui/scene-action";
 import { IllustratedStage } from "./illustrated-stage";
+import { pinScope } from "./illustrated-targets";
 import { SceneJournal } from "./scene-journal";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
@@ -177,6 +178,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // beside the prose), one column with the picture above the prose below that.
   const [reading, setReading] = useState(false);
   const [tableTools, setTableTools] = useState(false);
+  const toolsFit = useMinWidth(530);
   useEffect(() => {
     try { if (window.localStorage.getItem("rpg-story-reading") === "1") queueMicrotask(() => setReading(true)); } catch { /* local preference */ }
   }, []);
@@ -532,7 +534,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     </div>
   );
   const illustrated = theatre && view.kind === "place" && !dungeon.here && !!scene && !!topDown;
-  const focusScope = JSON.stringify([campaignId, data.timeline?.epoch, currentId, scene?.revision]);
+  const pinStorage = viewPictureId && viewPlaceId && data.timeline?.timelineId
+    ? pinScope(campaignId, data.timeline.timelineId, data.timeline.epoch, viewPlaceId, viewPictureId) : undefined;
+  const focusScope = JSON.stringify([campaignId, data.timeline?.timelineId, data.timeline?.epoch, viewPlaceId, scene?.revision]);
   const selection = focus?.scope === focusScope ? focus : null;
   const select = (key: string | null) => setFocus({ scope: focusScope, key, hover: null });
   const hover = (key: string | null) => setFocus((old) => ({
@@ -669,7 +673,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
                 sendRequest={sendRequest}
                 inputTools={<>
                   {theatre && <>
-                    {storyComposer}
+                    {(toolsFit || tableTools) && storyComposer}
                     <button type="button" className={s.toolChip} aria-expanded={tableTools} onClick={() => setTableTools(!tableTools)}>
                       {c("За столом", "Table tools")} {tableTools ? "−" : "+"}
                     </button>
@@ -698,7 +702,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
               {region?.painting?.seam && <span className={s.stageBadge} data-seam="1">{c(SEAM_LINE.ru, SEAM_LINE.en)}</span>}
             </h3>
             {illustrated && scene
-              ? <div className={s.illustration}><IllustratedStage key={JSON.stringify([campaignId, currentId, data.timeline?.epoch])}
+              ? <div className={s.illustration}><IllustratedStage key={pinStorage ?? focusScope} pinStorage={pinStorage}
                   state={scene.state} tokens={sceneTokens} things={placeThings} plan={pictureBox}
                   selectedKey={selection?.key ?? null} hoverKey={selection?.hover ?? null} onSelect={select} onHover={hover}
                   onInsert={insertNoun} eventId={savedTop?.id ?? null} pinsChecked={!!scene.pins} exactKeys={ownedKeys} /></div>
@@ -708,9 +712,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             <StoryPartyCards data={data} play={play} portraitOf={portraitOf}
               onFocusPerson={illustrated ? (id) => select(sceneTokens.find((t) => t.entityId === id)?.hotspot ?? id) : undefined} />
             {theatre && play && <SceneJournal key={JSON.stringify([campaignId, data.timeline?.timelineId, data.timeline?.epoch])} campaignId={campaignId} timeline={data.timeline?.timelineId}
-              epoch={data.timeline?.epoch} turns={turns} locationId={currentId} title={title}
+              epoch={data.timeline?.epoch} turns={turns} locationId={viewPlaceId} title={title}
               pictureId={illustrated ? viewPictureId : null} pictureOf={pictureOf} tokens={illustrated ? sceneTokens : []}
-              capture={illustrated && !!savedTop && savedTop.mode === "game" && !busy && boardLoaded} ru={language === "ru"} />}
+              capture={illustrated && viewPlaceId === currentId && !!savedTop && savedTop.mode === "game" && !busy && boardLoaded} ru={language === "ru"} />}
           </aside>
         )}
       </section>

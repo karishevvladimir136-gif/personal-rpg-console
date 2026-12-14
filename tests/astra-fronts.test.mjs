@@ -29,6 +29,7 @@ test("A / AAA / ABC do not change a physical deadline. A dramatic front still ge
   const dramatic = parsePrepFronts([{ ...flood, minutesPerSegment: null }]);
   assert.equal(advanceFronts(dramatic, "s1", 8, 240).fronts[0].filled, 1);
   assert.match(frontsBlock([start], true), /30 мин/);
+  assert.match(frontsBlock([start, ...dramatic], false), /Deadlines use world time, other threats change between sessions/);
 });
 
 test("Partial time carries through a targeted intervention. A long jump shows the aftermath", () => {
@@ -49,6 +50,7 @@ test("Partial time carries through a targeted intervention. A long jump shows th
   const done = advance(600);
   assert.ok(done.done);
   assert.equal(done.pending.length, 1);
+  assert.match(frontsBlock([done], false), /passed unseen/);
   assert.match(portentHint([done], 4, false).line, /mill is gone/);
   assert.deepEqual(frontsBetweenSessions(source, "s2"), { writes: [], moves: [] });
 });

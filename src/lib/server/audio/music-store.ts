@@ -12,7 +12,7 @@ import { latestCommittedTurn } from "../../audio/mood-select";
 import { MAX_TRACK_BYTES, sniffAudio, type AudioContentType } from "../../audio/models";
 import { isMoodId } from "../../audio/moods";
 import { signalFromPlay } from "../../audio/mood-select";
-import { readPlay } from "../gameplay-service";
+import { readPlaySnapshot } from "../play-queries";
 import { readPublicCampaign } from "../public-campaign";
 
 // The music store: one RPC (rpg_music) for rows, the private rpg-media bucket for
@@ -157,7 +157,7 @@ export async function musicTrackBytes(campaignId: string, trackId: string): Prom
  * and the current place say. Nothing DM-private is read here. */
 export async function musicSceneSignal(campaignId: string): Promise<SceneSignalView> {
   await authorizeCampaign(campaignId);
-  const [play, data] = await Promise.all([readPlay(campaignId), readPublicCampaign(campaignId)]);
+  const [play, data] = await Promise.all([readPlaySnapshot(campaignId), readPublicCampaign(campaignId)]);
   const signal = signalFromPlay({ turns: play.turns, encounters: play.encounters, worldMinutes: play.worldMinutes }, data);
   const narration = latestCommittedTurn(play)?.narration ?? null;
   return { ...signal, narration: typeof narration === "string" ? narration.slice(-4000) : null, turnPending: play.turns.some((turn) => turn.status !== "committed" && turn.status !== "cancelled" && turn.status !== "failed") };

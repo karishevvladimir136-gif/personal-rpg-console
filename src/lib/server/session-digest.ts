@@ -1,4 +1,6 @@
 import "server-only";
+import type { TimelineFence } from "../saves/contracts";
+import { sameTimeline } from "../saves/fence";
 import { randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { authorizeCampaign } from "./campaign-authorization";
@@ -31,7 +33,7 @@ export { readDigestStatus, entryCheckDue, entryDigestAllowed, type DigestStatus 
  * main model at high effort (or the top of the depth range when higher), then
  * the recap, the chapter title, the notebook and the plans are written through
  * rpg_dossier. Never throws into a request; logs one event either way. */
-export async function digestClosedSession(campaignId: string, sessionId: string, reason: "end" | "entry" | "retry"): Promise<void> {
+export async function digestClosedSession(campaignId: string, sessionId: string, reason: "end" | "entry" | "retry", expectedTimeline?: TimelineFence): Promise<void> {
   if (!enterDigest(campaignId, sessionId)) return;
   const started = performance.now();
   // Every early return says why (polish item 11: the digest used to exit without a word).
@@ -46,6 +48,7 @@ export async function digestClosedSession(campaignId: string, sessionId: string,
     if (settings.runtime !== DM_LOOP_RUNTIME) return skip("the campaign does not play on the turn loop");
     const dossier = await dossierService(user.id, campaignId);
     const source = await dossier.source();
+    if (expectedTimeline && !sameTimeline(expectedTimeline, source.timeline)) return skip("timeline changed before entry");
     const session = source.snapshot.sessions.find((row) => row.id === sessionId);
     if (!session) return skip("the session does not exist");
     // «Закончить сессию» writes the memory boundary and leaves the row open until
@@ -137,14 +140,14 @@ const later: Schedule = (work) => {
 /** After a session ends: the digest runs after the response, play never waits. Fix run A4 (items 17, 81):
  * one digest per session at a time — a second schedule while one runs (the entry digest that raced the
  * end digest, three entry digests from parallel `/play` reads) does nothing. */
-export function scheduleDigest(campaignId: string, sessionId: string, reason: "end" | "entry" | "retry"): boolean {
+export function scheduleDigest(campaignId: string, sessionId: string, reason: "end" | "entry" | "retry", expectedTimeline?: TimelineFence): boolean {
   if (!digestSchedulable(campaignId, sessionId)) {
     console.info(JSON.stringify({ event: "session_digest_skipped", campaignId, sessionId, reason, why: "a digest of this session is already running" }));
     return false;
   }
   setStatus(campaignId, sessionId, { state: "running", reason: null, costUsd: null });
-  try { after(() => digestClosedSession(campaignId, sessionId, reason)); }
-  catch { void digestClosedSession(campaignId, sessionId, reason); }
+  const run = () => digestClosedSession(campaignId, sessionId, reason, expectedTimeline);
+  try { after(run); } catch { void run(); }
   return true;
 }
 
@@ -171,7 +174,7 @@ export async function digestOnEntry(campaignId: string, snapshot: CampaignSnapsh
       try {
         await createMemoryStore(ownerId, undefined, play.timeline).end({ requestId: randomUUID(), campaignId, sessionId: current.id,
           expectedRevision: play.revision, timeline: play.timeline });
-        if (entryDigestAllowed(campaignId, current.id)) scheduleDigest(campaignId, current.id, "entry");
+        if (entryDigestAllowed(campaignId, current.id)) scheduleDigest(campaignId, current.id, "entry", play.timeline);
         return current.id;
       } catch { /* a stale session that cannot be closed now is closed by the owner */ }
     }
@@ -182,7 +185,7 @@ export async function digestOnEntry(campaignId: string, snapshot: CampaignSnapsh
     .sort((a, b) => b.updated_at.localeCompare(a.updated_at))[0];
   if (closed && !closed.recap.trim()) {
     if (!entryDigestAllowed(campaignId, closed.id)) return null;
-    scheduleDigest(campaignId, closed.id, "entry");
+    scheduleDigest(campaignId, closed.id, "entry", play.timeline);
     return closed.id;
   }
   // An ended session (END pressed, «Продолжить» not yet) without its digest: run it now.
@@ -192,7 +195,7 @@ export async function digestOnEntry(campaignId: string, snapshot: CampaignSnapsh
       const memory = await createMemoryStore(ownerId, undefined, play.timeline).read(campaignId);
       if (memory.currentBoundary?.sessionId === current.id && memory.currentBoundary.state !== "continued") {
         if (!entryDigestAllowed(campaignId, current.id)) return null;
-        scheduleDigest(campaignId, current.id, "entry");
+        scheduleDigest(campaignId, current.id, "entry", play.timeline);
         return current.id;
       }
     } catch { /* memory unavailable: the next entry asks again */ }

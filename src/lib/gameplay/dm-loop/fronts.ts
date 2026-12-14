@@ -168,11 +168,22 @@ export function findFront(fronts: readonly Front[], value: string): Front | null
 /** The private tail: every front with its clock, its people and its portents (landed, shown, to come). */
 export function frontsBlock(fronts: readonly Front[], ru: boolean): string {
   if (!fronts.length) return "";
-  const head = ru
+  const head = !fronts.some((front) => front.timed)
+    ? ru
+      ? "Фронты (только твои). Часы идут между сессиями на одно деление, на два, если герой знал и не тронул, ни на одно, пока он действует против."
+      : "Fronts (yours alone; their clocks move between sessions). One segment, two when the hero knew and left it alone, none while they act against it."
+    : ru
     ? "Фронты (только твои). Часы идут сами. Сроки зависят от времени мира, остальные угрозы меняются между сессиями. Действие против угрозы удерживает её на этот ход или сессию:"
     : "Fronts (yours alone). Clocks run automatically. Deadlines use world time, other threats change between sessions. Acting against one holds it for that turn or session:";
   const lines = fronts.map((front) => {
-    const portents = front.portents.map((text, index) => `${index < front.landed ? (front.pending.some((row) => row.index === index) ? (ru ? "[выпало, покажи]" : "[landed, show it]") : (ru ? "[показано]" : "[shown]")) : `[${ru ? "на делении" : "at segment"} ${portentAt(front, index)}]`} ${text}`).join(" · ");
+    const doomShown = front.done && !front.pending.some((row) => row.index === -1);
+    const warningsShown = front.shown - (doomShown ? 1 : 0);
+    const portents = front.portents.map((text, index) => {
+      const status = index >= front.landed ? `[${ru ? "на делении" : "at segment"} ${portentAt(front, index)}]`
+        : front.pending.some((row) => row.index === index) ? (ru ? "[выпало, покажи]" : "[landed, show it]")
+        : index < warningsShown ? (ru ? "[показано]" : "[shown]") : (ru ? "[упущено]" : "[passed unseen]");
+      return `${status} ${text}`;
+    }).join(" · ");
     const pace = front.timed ? ` (${front.timed.minutesPerSegment} ${ru ? "мин/деление" : "min/segment"})` : "";
     return `- ${front.key}: ${front.threat} — ${ru ? "часы" : "clock"} ${front.filled}/${front.segments}${pace}${front.done ? (ru ? " (исполнилось)" : " (the doom has landed)") : ""}. ${ru ? "Если никто не вмешается" : "If nobody acts"}: ${front.doom}`
       + `${front.people.length ? ` ${ru ? "За этим стоят" : "Behind it"}: ${front.people.join(", ")}.` : ""} ${ru ? "Знамения" : "Portents"}: ${portents}`;

@@ -21,11 +21,13 @@ test("one rule for every page: --content-max spans, --measure only for prose", (
   assert.doesNotMatch(journal, /max-width: 1180px/, "the journal and the codex no longer stop at 1180 px");
 });
 
-test("flag 2: Story — two columns from 1800 px (picture and cards | prose), the picture above the prose below that", () => {
+test("flag 2: reading layout keeps its two columns from 1800 px (picture and cards | prose), the picture above the prose below that", () => {
   const layout = src("src/components/turn-layout.tsx");
   assert.match(layout, /export const STORY_SPLIT_FROM = 1800;/);
   const surface = src("src/components/play-surface/play-surface.tsx");
-  assert.match(surface, /const storyWide = useMinWidth\(STORY_SPLIT_FROM\) && story;/);
+  assert.match(surface, /const storyWide = useMinWidth\(STORY_SPLIT_FROM\) && story && !theatre;/);
+  assert.match(surface, /data-table=\{theatre \? "1" : "0"\}/);
+  assert.match(surface, /<IllustratedStage\b/);
   assert.match(surface, /split: storyWide, pictureFirst: story && !storyWide/);
   assert.match(surface, /<TurnLayoutProvider value=\{turnLayout\}>\s*<NarrationNamesProvider[^>]*>\s*<Ribbon/);
   const turn = src("src/components/gameplay-turn.tsx");

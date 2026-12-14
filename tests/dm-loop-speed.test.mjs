@@ -94,6 +94,7 @@ test("Character Model bounds are generous: long lists and texts are kept; an ove
     const long = (n, seed) => Array.from({ length: n }, (_, i) => `${seed} ${i}: ${"a long, specific note about this person ".repeat(3)}`.slice(0, 120));
     const played = await c.turn("I watch the organiser work.", [
       { text: "He works.", toolCalls: [
+        { name: "upsert_character", arguments: { ref: c.npc, present: true } },
         { name: "note_character", arguments: { actorRef: c.npc,
           identity: { values: long(4, "value"), wants: long(3, "want"), boundaries: long(2, "boundary"), loyalties: long(2, "loyalty"), signatures: long(4, "signature"),
             observableVoice: "Brisk and polite, with a habit of answering questions about himself with questions about work; ".repeat(4).slice(0, 300) },
@@ -108,9 +109,10 @@ test("Character Model bounds are generous: long lists and texts are kept; an ove
     assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
     const receipts = (await c.row(played.input.operationId)).checkpoint.dmLoop.receipts;
     assert.equal(receipts[0].result.ok, true, receipts[0].result.reason);
-    assert.equal(receipts[1].result.ok, false);
+    assert.equal(receipts[1].result.ok, true, receipts[1].result.reason);
+    assert.equal(receipts[2].result.ok, false);
     // The schema check names the field and the bound before the model is even built.
-    assert.match(receipts[1].result.reason, new RegExp(`current\\.goal: longer than ${B.listText}`));
+    assert.match(receipts[2].result.reason, new RegExp(`current\\.goal: longer than ${B.listText}`));
     const stored = JSON.parse((await c.state()).dmState.npc[`character_${c.npc}`]);
     assert.equal(stored.identity.values.length, 4);
     assert.equal(stored.beliefs.length, 4);

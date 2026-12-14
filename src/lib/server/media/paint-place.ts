@@ -1,6 +1,6 @@
 import "server-only";
 import { readCampaign } from "../repository";
-import { readPlay, readWorldClock } from "../gameplay-service";
+import { readPlaySnapshot, readWorldClock } from "../play-queries";
 import { PersistenceError } from "../errors";
 import { isUuid } from "../../persistence/validation";
 import { anthropicApiKey } from "../anthropic-endpoint";
@@ -141,7 +141,7 @@ async function writeSheetAhead(campaignId: string, locationId: string): Promise<
   // party arriving (the sheet writer's default: the hero and the companions).
   const here = snapshot.publicState.current_location_id === locationId;
   const [present, clock] = await Promise.all([
-    here ? readPlay(campaignId).then((play) => play.configuration?.presentEntityIds ?? null).catch(() => null) : Promise.resolve(null),
+    here ? readPlaySnapshot(campaignId).then((play) => play.configuration?.presentEntityIds ?? null).catch(() => null) : Promise.resolve(null),
     readWorldClock(campaignId).catch(() => ({ worldMinutes: null })),
   ]);
   const source = sheetSourceOf(snapshot, locationId, { presentIds: present ?? undefined, timeOfDay: timeOfDay(clock.worldMinutes) });

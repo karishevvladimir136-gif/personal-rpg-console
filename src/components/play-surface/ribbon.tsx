@@ -83,11 +83,15 @@ export function LayoutSlider({ layout, onChange, back = "2d" }: { layout: Surfac
     "2d": c("Картина 70 %, лента ответа 30 %", "Picture 70%, the reply's ribbon 30%"),
     hybrid: c("Картина и лента пополам", "Picture and ribbon half and half"),
     classic: c("Только текст: игровой экран как раньше", "Text only: the play screen as it was"),
-    story: c("История в центре; справа карта места, сцена и отряд", "The story in the middle; the place's map, the scene and the party at the right"),
+    story: c("Сцена, план, отряд и рассказ ведущего", "Scene, plan, party and the DM’s story"),
   };
   const toggle = (option: SurfaceLayout) => (layout === "classic" ? option === back : option === "classic");
   return (
     <div className={s.slider} role="group" aria-label={c("Раскладка экрана", "Screen layout")} data-testid="layout-slider" data-layout={layout}>
+      {layout === "story" && <select className={s.mobileLayout} aria-label={c("Раскладка экрана", "Screen layout")} value={layout}
+        onChange={(event) => onChange(event.currentTarget.value as SurfaceLayout)}>
+        {SURFACE_LAYOUTS.map((id) => <option key={id} value={id}>{words[id]}</option>)}
+      </select>}
       {SURFACE_LAYOUTS.map((option) => (
         <button key={option} type="button" title={hints[option]} data-layout-option={option}
           data-testid={toggle(option) ? "surface-toggle" : undefined} aria-pressed={layout === option} onClick={() => onChange(option)}>

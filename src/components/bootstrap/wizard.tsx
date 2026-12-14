@@ -15,6 +15,7 @@ import {
   versionAdventureAttempt,
   type AdventureTransport,
 } from "../../lib/adventures/client";
+import { secondShift } from "../../lib/adventures/second-shift";
 import { depthRangeLabel, wizardAdventurePremise, wizardAdventureSetup, wizardAdventureTitle, wizardSteps } from "../../lib/adventures/wizard-text";
 import { dmTurnModels, loadDmSettings, saveDmSettings, type DmSettings } from "../../lib/gameplay/dm-settings-client";
 import { DEFAULT_DEPTH_RANGE, EFFORT_ORDER, type DepthRange } from "../../lib/gameplay/dm-loop/depth";
@@ -388,6 +389,14 @@ function AdventureStep({ language, initial, busy, hasPrepared, onSave, campaignT
     }}>
       <h2 className={r.h2}>{ru ? "Во что играем?" : "What do we play?"}</h2>
       <p className={w.help} data-adventure-title="">{ru ? `Первое приключение кампании «${title}».` : `The first adventure of “${title}”.`}</p>
+      {!hasPrepared && !premise && !wishes && <div>
+        <button type="button" className={r.btnGhost} disabled={busy}
+          onClick={() => { setPremise(secondShift[language].premise); setWishes(secondShift[language].wishes); }}>
+          {ru ? "Взять завязку «Вторая смена»" : "Use the Second shift opening"}
+        </button>
+        <p className={w.help}>{ru ? "В затопленной шахте остались шестеро. Фэнтези на один вечер. Заполнит два поля ниже, их можно изменить." :
+          "Six people trapped in a flooded mine. An evening of fantasy. Fills in both fields below for you to edit."}</p>
+      </div>}
       <label className={w.field}><span>{ru ? "Во что играем" : "What we play"}</span>
         <textarea rows={8} style={{ minHeight: 200 }} maxLength={19000} value={premise} onChange={(event) => setPremise(event.target.value)}
           placeholder={ru ? "Завязка своими словами: где начинаем, какое дело, чего хочется — сколько угодно подробностей. Пусто — ведущий выберет начало сам."

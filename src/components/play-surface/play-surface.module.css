@@ -283,3 +283,15 @@
   .memoryBody button { min-width:170px; }
   .memoryBody article { max-height:48dvh; }
 }
+
+.mobileLayout { display:none; }
+@media(max-width:529px){
+  .surface[data-table="1"] .slider > button { display:none; }
+  .surface[data-table="1"] .slider { border-radius:7px; padding:0; }
+  .surface[data-table="1"] .mobileLayout { display:block; background:#241f18; color:#ebd4aa; border-radius:7px; min-height:34px; max-width:100px; padding:3px 5px; font: 14px/1.4 var(--f-ui,system-ui); }
+  .surface[data-table="1"] .ribbonHead { gap:4px; padding:5px 8px; }
+  .surface[data-table="1"] .viewToggle { padding-inline:7px; }
+  .surface[data-table="1"] .ribbon :global(.gameplay-channel) > form { padding:6px var(--pad-r); gap:6px; }
+  .surface[data-table="1"] .ribbon :global(.gameplay-send-row) { margin-block:0; gap:6px; }
+  .surface[data-table="1"] .ribbon :global(.gameplay-narration .prose) { line-height:1.5; }
+}

@@ -280,7 +280,7 @@ test("Part 2: a front's clock — one segment a session, two when the hero knew 
   assert.equal(frontStep(fronts[0], "s5"), 0);
 });
 
-test("Part 2: a front advances only between sessions — never in a turn, once per session", async () => {
+test("Part 2: a dramatic front advances only between sessions — never in a turn, once per session", async () => {
   const c = await loopCampaign();
   try {
     await c.turn("I look around.", [{ text: "The square is quiet. ", toolCalls: [finish()] }]);

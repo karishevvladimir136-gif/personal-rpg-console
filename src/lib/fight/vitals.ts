@@ -15,8 +15,24 @@ function setState(person: Vitals, state: "dying" | "dead" | "stable" | null) {
   if (state === "dead") person.active = false;
 }
 
-export function partyHealth(person: Vitals, hp: number, hurt: boolean) {
-  if (deadInFight(person)) return;
+/** Test each hit after mitigation. Two smaller hits never count as one massive hit. */
+export function massivePartyHit(before: number, max: number, hits: readonly number[]): boolean {
+  if (max <= 0) return false;
+  let hp = before;
+  for (const damage of hits) {
+    if (damage - hp >= max) return true;
+    hp = Math.max(0, hp - damage);
+  }
+  return false;
+}
+
+export function partyHealth(person: Vitals, hp: number, hurt: boolean, massive = false): boolean {
+  if (deadInFight(person)) return false;
+  if (hp === 0 && hurt && massive) {
+    person.deathSaves = null;
+    setState(person, "dead");
+    return true;
+  }
   if (hp > 0) {
     person.deathSaves = null;
     setState(person, null);
@@ -24,6 +40,7 @@ export function partyHealth(person: Vitals, hp: number, hurt: boolean) {
     if (person.conditions.includes("stable") || person.deathSaves?.success === 3) person.deathSaves = null;
     setState(person, "dying");
   }
+  return false;
 }
 
 export function partySave(person: Vitals, save: string) {

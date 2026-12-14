@@ -47,7 +47,7 @@ export function updateMemories(actor: { id: string; name: string }, present: boo
     const existing = prior ?? beliefs.find((row) => row.text === text && row.aboutActorId === aboutActorId);
     if (existing && existing.text === text && existing.confidence === b.confidence && existing.aboutActorId === aboutActorId) continue;
     attended();
-    const next: Belief = { id: existing?.id ?? key(actor.id, evidence, "b", text, beliefs.length), text, aboutActorId,
+    const next = { id: existing?.id ?? key(actor.id, evidence, "b", text, beliefs.length), text, aboutActorId,
       confidence: b.confidence, evidence, ...(b.via && { via: b.via }) };
     if (existing) beliefs[beliefs.indexOf(existing)] = next;
     else beliefs.push(next);

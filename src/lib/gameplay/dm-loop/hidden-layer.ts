@@ -5,6 +5,7 @@
 // clocks and one wondrous thread into the private notes under a reserved key the budgets never drop. Grounded in the
 // world, the canon, the owner's own «Тайны» and what has happened in play; never shown to the player (the owner sees it
 // only after opting in). The session digest keeps it current. This module is the pure part: the request, the parse.
+import { shiftPrep } from "./second-shift-prep.ts";
 import { ROUTES_KEY, adventureDraft, adventureOf, bindRoutes, evidenceOf, readyAdventure, routeAsk, shownVillainClues, type Adventure } from "./adventure.ts";
 import type { TurnInput } from "../contracts.ts";
 import type { RuntimeSource } from "../server-contracts.ts";
@@ -85,7 +86,8 @@ export function buildPrepRequest(source: RuntimeSource, effort: DmEffort, rebuil
   // DM_LAYER_2: a rebuild never re-rolls — the places already on the seed table are named, and keep what was drawn for them.
   const seeded = seedTableOf(source).filter((row) => row.state !== "returned").map((row) => row.place);
   const placesLine = seeded.length ? `\n\nPlaces already on the seed table (list them again by these exact names; their kinds are drawn and do not change): ${seeded.join("; ")}.` : "";
-  const ask = `${text}${companyOn(source.dmOptions) ? `\n\n${COMPANY_PREP}` : ""}${voicesLine}${placesLine}`;
+  const situation = !rebuild ? shiftPrep(source, wishes) : "";
+  const ask = `${text}${situation ? "\n\n" + situation : ""}${companyOn(source.dmOptions) ? `\n\n${COMPANY_PREP}` : ""}${voicesLine}${placesLine}`;
   const messages: DmMessage[] = [{ role: "user", text: ask }];
   return { system, messages, effort, tokens: system.reduce((sum, block) => sum + estimateTokens(block.text), 0) + estimateTokens(ask) };
 }

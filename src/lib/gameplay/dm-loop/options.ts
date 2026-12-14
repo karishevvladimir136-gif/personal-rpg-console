@@ -44,6 +44,8 @@ export type DmOptions = {
   /** FIGHT_FEEL_1 items 14–15 (`src/lib/fight/options.ts`): absent = «saves» and the killing-blow ask on. */
   fightMode?: FightMode;
   killingBlow?: boolean;
+  /** Only a campaign that explicitly opts in may skip party death saves for massive damage. */
+  partyInstantDeath?: boolean;
 } & DietOptions;
 export type DmNarration = "plain" | "literary";
 export type DmMemoryPreset = "compact" | "standard" | "wide";

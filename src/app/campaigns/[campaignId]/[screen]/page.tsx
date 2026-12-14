@@ -20,6 +20,7 @@ import {
 } from "@/components/registry/routes";
 import { ChronicleRoute } from "@/components/registry/chronicle";
 import { LiveRoute, MapRoute } from "@/components/live2d/route";
+import { GameSessionEntry } from "@/components/game-session-entry";
 import { PlaySurfaceRoute } from "@/components/play-surface/play-surface";
 
 export default async function Page({
@@ -55,7 +56,7 @@ export default async function Page({
     // TWO_HANDS_1: the play screen is the surface (map / scene / battle with the docked box); «Text only» keeps the
     // classic screen (PersistentGame's live layout) on the same composer and the same turn.
     case "game":
-      return <PlaySurfaceRoute />;
+      return <><GameSessionEntry /><PlaySurfaceRoute /></>;
     case "character":
       return <CharacterRoute tab="char" />;
     case "inventory":

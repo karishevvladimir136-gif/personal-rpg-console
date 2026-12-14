@@ -8,11 +8,13 @@ import { recordTurnEffects } from "./fight-effects.ts";
 import type { DmLoopCheckpoint, DmLoopPin, DmLoopObservation, DmLoopReceipt } from "./contracts.ts";
 import { dungeonSave } from "../../live2d/dungeon/tool.ts";
 import { savePayload } from "../../live2d/dungeon/records.ts";
+import { dmLoopLimits } from "./limits.ts";
+import { publicFinds } from "../../loot/told.ts";
 import { lootSave } from "../../loot/tool.ts";
 import { lootSavePayload } from "../../loot/records.ts";
 import { DmError } from "../dm-errors.ts";
 
-export function turnRecords(informed: RuntimeSource, source: RuntimeSource, operationId: string, receipts: DmLoopReceipt[], narration: string) {
+export function turnRecords(informed: RuntimeSource, source: RuntimeSource, operationId: string, receipts: DmLoopReceipt[], narration: string, deferred: ReturnType<typeof publicFinds>["deferred"]) {
   // A store might be unavailable when resuming a paused turn. Never commit the
   // inventory half of a receipt, nor silently drop a recorded change to a level.
   const changedLoot = receipts.some(({ call, result }) => {
@@ -25,6 +27,15 @@ export function turnRecords(informed: RuntimeSource, source: RuntimeSource, oper
     throw new DmError("unavailable", true);
   const dungeon = dungeonSave(informed.dungeon, receipts);
   const loot = lootSave(informed.loot, receipts, narration, source.snapshot, operationId, dungeon?.after.levels, source);
+  if (loot && deferred.size) {
+    loot.after = { ...loot.after, things: loot.after.things.map((thing) => {
+      const pending = deferred.get(thing.key);
+      if (!pending) return thing;
+      const before = loot.before.ledger.things.find((row) => row.key === thing.key);
+      if (pending.unseen && thing.status === "found" && before?.status === "seeded") return before;
+      return { ...thing, told: Math.max(before?.told ?? 0, Math.min(thing.told, pending.told)) };
+    }) };
+  }
   const documents = {
     ...(dungeon ? { dungeon: savePayload(operationId, dungeon.before, dungeon.after) } : {}),
     ...(loot ? { loot: lootSavePayload(operationId, loot.before, loot.after) } : {}),
@@ -56,7 +67,9 @@ export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks
   };
   // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
   try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
-  const records = turnRecords(informed, source, operationId, loop.receipts, narration);
+  const { extra, deferred } = publicFinds(loop.receipts, narration, dmLoopLimits.maxNarrationChars);
+  narration += extra;
+  const records = turnRecords(informed, source, operationId, loop.receipts, narration, deferred);
   const result = await store.commit(lease, {
     ...(records.documents ? { documents: records.documents } : {}),
     narration, visualDescription: "",
@@ -65,6 +78,7 @@ export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks
     privatePatches: shadow.privatePatches, checks, guidanceProposal: null,
     dmLoop: { receipts: loop.receipts, meta: loop.meta, usage: loop.usage, requests: loop.requests },
   });
+  if (result.status === "committed" && extra) observe({ type: "live", operationId, event: { type: "text", text: extra } });
   observe({ type: "live", operationId, event: { type: "status", status: result.status === "committed" ? "committed" : "failed" } });
   if (result.status === "committed") {
     const inputTokens = loop.usage.reduce((sum, entry) => sum + entry.inputTokens, 0);

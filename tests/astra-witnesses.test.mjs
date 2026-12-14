@@ -34,12 +34,20 @@ test("Marta keeps the promise through a full-list replay, save and reload. Ivo o
     const saved = await c.f.saves(c.cid, "create", await c.f.command(c.cid, { kind: "manual", name: "Gate" }));
     const { source, input } = await run("Marta and Ivo, where next?", "They wait.", note("Marta", { episodes: [{ meaning: "A new road." }] }));
     assert.equal((await modelOf(c, "Marta")).episodes.length, 3);
+    // Force the writer's budget trim with a long personal history.
+    const martaKey = "character_" + (await c.state()).entities.find((row) => row.name === "Marta").id;
+    const long = JSON.parse(source.privateState.npc[martaKey]);
+    long.episodes.splice(1, 0, ...Array.from({ length: 38 }, (_, i) => ({
+      meaning: ("Long-ago event " + i + ". ").repeat(30), cue: null, evidence: first.evidence,
+    })));
+    source.privateState.npc[martaKey] = JSON.stringify(long);
     for (const role of ["writer", "dm"]) {
       const system = buildDmLoopContext(source, input, { role }).system.map((block) => block.text).join("\n");
       const marta = system.split("\n").find((line) => line.startsWith("- Marta ") && line.includes("model:"));
       const ivo = system.split("\n").find((line) => line.startsWith("- Ivo ") && line.includes("model:"));
       assert.match(marta, /brass bell/);
       assert.match(marta, /seen/);
+      if (role === "writer") assert.match(marta, /Partial memory/);
       assert.match(ivo, /gate crashed/);
       assert.match(ivo, /heard/);
       assert.doesNotMatch(ivo, /brass bell/);

@@ -1,4 +1,6 @@
 import "server-only";
+import type { TimelineFence } from "../saves/contracts";
+import { sameTimeline } from "../saves/fence";
 import { randomInt, randomUUID } from "node:crypto";
 import { after } from "next/server";
 import { readDmSettings } from "./dm-settings";
@@ -37,13 +39,13 @@ export function prepSchedulable(campaignId: string, now = Date.now(), trigger: P
 }
 
 /** Takes the campaign's slot at once (PLAY_PACKAGE_1); `later` begins the paid call after the response. */
-function start(campaignId: string, ownerId: string, reason: PrepReason, later = false): Promise<void> {
-  return running.take(campaignId, () => prepHiddenLayer(campaignId, ownerId, reason), later ? (begin) => after(begin) : undefined);
+function start(campaignId: string, ownerId: string, reason: PrepReason, later = false, expectedTimeline?: TimelineFence): Promise<void> {
+  return running.take(campaignId, () => prepHiddenLayer(campaignId, ownerId, reason, expectedTimeline), later ? (begin) => after(begin) : undefined);
 }
 
-export function schedulePrep(campaignId: string, ownerId: string, reason: "first" | "existing", pureSimulation = false): boolean {
+export function schedulePrep(campaignId: string, ownerId: string, reason: "first" | "existing", pureSimulation = false, expectedTimeline?: TimelineFence): boolean {
   if (!prepSchedulable(campaignId, Date.now(), "play", pureSimulation)) return false;
-  void start(campaignId, ownerId, reason, true);
+  void start(campaignId, ownerId, reason, true, expectedTimeline);
   return true;
 }
 
@@ -69,7 +71,7 @@ export async function awaitFirstTurnPrep(campaignId: string, ownerId: string, co
   if (timer) clearTimeout(timer);
 }
 
-export async function prepHiddenLayer(campaignId: string, ownerId: string, reason: PrepReason): Promise<void> {
+export async function prepHiddenLayer(campaignId: string, ownerId: string, reason: PrepReason, expectedTimeline?: TimelineFence): Promise<void> {
   const started = performance.now();
   const skip = (why: string) => console.info(JSON.stringify({ event: "hidden_layer_prep_skipped", campaignId, reason, why }));
   try {
@@ -79,6 +81,7 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
     if (settings.options.pureSimulation) return skip("pure simulation: no preparation");
     const dossier = await dossierService(ownerId, campaignId);
     const source = await dossier.source();
+    if (expectedTimeline && !sameTimeline(expectedTimeline, source.timeline)) return skip("timeline changed before entry");
     if (hiddenLayerOf(source) && reason !== "secrets") { known.add(campaignId); return; }
     const production = await readProductionSettings(campaignId);
     const pin = dmLoopPinFromProfile(dmLoopProfile(production.runtimePolicy, settings.split?.writer ?? settings.dmTurn));

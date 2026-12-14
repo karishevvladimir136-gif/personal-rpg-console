@@ -76,7 +76,7 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
     "./errors": { PersistenceError: class extends Error {} },
     "../persistence/validation": { isUuid: () => true },
     "../saves/fence": { isTimelineFence: () => true },
-    "./saves/store": { createSaveStore: () => ({ fence: async () => ({ timelineId: "timeline", epoch: 1 }) }) },
+    "./play-queries": { ownerPlayQueries: async () => ({ store, owner: { user: { id: "owner" }, client }, timeline: { timelineId: "timeline", epoch: 1 } }) },
     // PLAY_4_FIXES_2 item 2: the out-of-game take-back (never reached here).
     "./saves/rewind": { rewindLastGameTurn: async () => { throw new Error("rewind is not part of this test"); } },
     "./dm": { createTurnStore: () => store },

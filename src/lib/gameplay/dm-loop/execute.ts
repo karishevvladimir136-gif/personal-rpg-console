@@ -56,7 +56,8 @@ import { isLevelingKey } from "../../leveling/record.ts";
 import type { AskedCheck } from "../asked-check.ts";
 import { fightTimeGuard, noteRobbed, withFight, type FightContext } from "../../fight/hooks.ts";
 import { robberyOf } from "../../loot/bodies.ts";
-import { deadInFight, partyHealth, partySave } from "../../fight/vitals.ts";
+import { fightOptions } from "../../fight/options.ts";
+import { deadInFight, massivePartyHit, partyHealth, partySave } from "../../fight/vitals.ts";
 import { turnCompanion } from "../../fight/turned.ts";
 
 export type ToolContext = {
@@ -423,11 +424,14 @@ function bundledDamage(shadow: ShadowState, args: Args, ctx: ToolContext, roll: 
       const before = target.hp ?? max;
       const after = Math.max(0, before - total);
       shadow.apply(entityChange(shadow, target, { hp: after, max_hp: max }));
-      mirrorFightHp(shadow, target, after, max, before - after, str(args.reason), roll.actor, ctx.language);
-      value.applied = { target: target.name, before, after, max, band: hpBand(after, max) };
-      applied = `; ${target.name} ${before} → ${after}/${max} (${hpBand(after, max)})`;
+      const instant = mirrorFightHp(shadow, target, after, max, before - after, str(args.reason), roll.actor, ctx.language, total);
+      if (instant) value.partyInstantDeath = target.name;
+      const band = instant ? "dead" : hpBand(after, max);
+      value.applied = { target: target.name, before, after, max, band };
+      applied = `; ${target.name} ${before} → ${after}/${max} (${instant ? "dead from massive damage" : band})`;
       const controlled = new Set(shadow.runtime.configuration?.controlledEntityIds ?? [shadow.hero().id]);
       if (controlled.has(target.id)) player = chip.hp(ctx.language, target.name, isHero(target), before, after, max, str(args.reason));
+      if (instant) player = partyDeathLine(ctx.language, target.name, player);
       // Fix run B3 («Твой момент» never fired in session 2): the party's blow that drops a foe is the player's moment —
       // the result says so, so the DM hands the finishing description over instead of writing it.
       if (after === 0 && before > 0 && roll.actor && controlled.has(roll.actor.id) && !controlled.has(target.id))
@@ -1824,14 +1828,15 @@ function resourceTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoop
     let next = set ?? current + (delta ?? 0);
     next = Math.max(0, Math.min(maxHp, next));
     shadow.apply(entityChange(shadow, actor, { hp: next, max_hp: maxHp }));
-    mirrorFightHp(shadow, actor, next, maxHp, current - next, reason, null, ctx.language);
+    const instant = mirrorFightHp(shadow, actor, next, maxHp, current - next, reason, null, ctx.language,
+      set === null && delta !== null && delta < 0 ? -delta : 0);
     // Fix S3-pre (opening attacks): hit points given for the first time take the damage an opening attack already dealt.
     if (actor.max_hp === null && settlePendingDamage(shadow, shadow.entity(actor.id)!)) next = shadow.entity(actor.id)!.hp ?? next;
     const controlled = new Set(shadow.runtime.configuration?.controlledEntityIds ?? [shadow.hero().id]);
     // The hero's and the party's hit points are the player's business; an NPC's stay with the DM.
     const player = controlled.has(actor.id) && (current !== next || max !== null) ? chip.hp(ctx.language, actor.name, isHero(actor), current, next, maxHp, reason) : null;
-    return ok({ actor: actor.name, resource: "hp", before: current, after: next, max: maxHp, reason },
-      `${actor.name}: HP ${current} → ${next}/${maxHp} (${reason})`, null, player);
+    return ok({ actor: actor.name, resource: "hp", before: current, after: next, max: maxHp, reason, ...(instant ? { partyInstantDeath: actor.name } : {}) },
+      `${actor.name}: HP ${current} → ${next}/${maxHp} (${reason})${instant ? " — dead from massive damage" : ""}`, null, instant ? partyDeathLine(ctx.language, actor.name, player) : player);
   }
   // Fix run F (item 32 b): a counter named in the campaign language gets a Latin key; the name stays as its label.
   const parsed = counterKeyOf(str(args.resource));
@@ -2202,9 +2207,15 @@ function restTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
 }
 
 // --- combat ----------------------------------------------------------------
+function partyDeathLine(language: ChipLanguage, name: string, previous: string | null) {
+  const line = language === "ru" ? `${name} · мгновенная смерть от огромного урона` : `${name} · instant death from massive damage`;
+  return previous ? `${previous} · ${line}` : line;
+}
+
 /** Fix S3-pre B-6: a wound recorded outside combat attack (a roll's bundled damage, resource hp) moves the open fight's
  * mirror too — the bars, the battlefield block and the fight's card read it — with a log line for the card. */
-function mirrorFightHp(shadow: ShadowState, target: Entity, after: number, max: number, damage: number, what: string, by: Entity | null, language: ChipLanguage) {
+function mirrorFightHp(shadow: ShadowState, target: Entity, after: number, max: number, damage: number, what: string, by: Entity | null, language: ChipLanguage, incoming = 0) {
+  let instant = false;
   const fight = fightRows(shadow);
   if (!fight.active) return;
   const fighter = fight.rows().map(fight.fighterOf).find((row) => row.entityId === target.id);
@@ -2213,7 +2224,9 @@ function mirrorFightHp(shadow: ShadowState, target: Entity, after: number, max: 
     reject(!(damage < 0 && deadInFight(fighter.combatant)), "Ordinary healing cannot revive a dead participant.");
     const was = fighter.combatant;
     if (after === 0 || was.deathSaves || was.conditions.some((word) => /^(?:dying|stable|при смерти)$/iu.test(word))) {
-      partyHealth(was, after, damage > 0);
+      const massive = incoming > 0 && target.max_hp !== null && fightOptions(shadow.source.dmOptions).partyInstantDeath
+        && massivePartyHit(after + damage, max, [incoming]);
+      instant = partyHealth(was, after, damage > 0 || incoming > 0, massive);
       fight.saveFighter(fighter);
     }
   } else {
@@ -2227,6 +2240,7 @@ function mirrorFightHp(shadow: ShadowState, target: Entity, after: number, max: 
       result: language === "ru" ? `${damage} урона → ${target.name}` : `${damage} damage → ${target.name}`, ref: null }].slice(-MAX_LOG);
     fight.saveField(field);
   }
+  return instant;
 }
 
 /** Fix S3-pre (opening attacks): the damage an opening attack dealt before the person's hit points were on record is
@@ -2520,6 +2534,7 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
   }
   // The hit points: a foe's mirror and record, a party member's record (as resource hp would).
   let hpLine = "";
+  let instant = false;
   let appliedHp: FightAttackResult["applied"] = null;
   // Fix S3-pre (opening attacks): a person with no hit points anywhere yet (recorded bare by an opening attack, or a
   // record without its stat block) is never put down by arithmetic on nothing: the damage waits for their hit points.
@@ -2535,18 +2550,22 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
     if (!partyIds.has(target.id)) tf.combatant.hp = { current: next, max };
     shadow.apply(entityChange(shadow, target, { hp: next, max_hp: max }));
     if (coupDeGrace) { tf.combatant.conditions = [...new Set([...tf.combatant.conditions.filter((c) => !/unconscious|без сознания|dying|при смерти/iu.test(c)), "dead"])].slice(0, 12); tf.combatant.active = false; }
-    else if (partyIds.has(target.id)) partyHealth(tf.combatant, next, totalDamage > 0);
-    else if (next === 0 && !tf.combatant.conditions.includes("dead") && !tf.combatant.conditions.includes("unconscious")) tf.combatant.conditions = [...tf.combatant.conditions, "unconscious"];
+    else if (partyIds.has(target.id)) {
+      const massive = next === 0 && target.max_hp !== null && fightOptions(shadow.source.dmOptions).partyInstantDeath
+        && massivePartyHit(current, max, results.map((hit) => Number(hit.damage)));
+      instant = partyHealth(tf.combatant, next, totalDamage > 0, massive);
+      if (instant) playerLines.push(partyDeathLine(l, target.name, null));
+    } else if (next === 0 && !tf.combatant.conditions.includes("dead") && !tf.combatant.conditions.includes("unconscious")) tf.combatant.conditions = [...tf.combatant.conditions, "unconscious"];
     // Fix S3-pre B-17: the band word, so the story tells the wound the hit points left.
-    hpLine = ` HP ${current} → ${next}/${max} (${coupDeGrace ? "dead: coup de grâce" : next === 0 && partyIds.has(target.id) ? "down, dying: death saves follow" : hpBand(next, max)})`;
-    appliedHp = { target: target.name, before: current, after: next, max, band: coupDeGrace ? "dead" : hpBand(next, max) };
+    hpLine = ` HP ${current} → ${next}/${max} (${coupDeGrace ? "dead: coup de grâce" : instant ? "dead from massive damage" : next === 0 && partyIds.has(target.id) ? "down, dying: death saves follow" : hpBand(next, max)})`;
+    appliedHp = { target: target.name, before: current, after: next, max, band: coupDeGrace || instant ? "dead" : hpBand(next, max) };
   }
   if (af.participantId === field.activeParticipantId) af.combatant.economy.action = false;
   fight.saveFighter(af);
   fight.saveFighter(tf);
   fight.saveField(field);
   const summary = `${results.map((row, index) => `${count > 1 ? `#${index + 1}: ` : ""}${row.total} vs AC ${row.ac} — ${row.hit ? `hit${row.crit ? " (crit)" : ""}, ${row.damage} ${row.damageType ?? ""} damage` : "miss"}${(row.rules as string[]).length ? ` [${(row.rules as string[]).join("; ")}]` : ""}`).join("; ")}; ${target.name}${hpLine || " unhurt"}. Narrate it.`;
-  return { value: { attacker: attacker.name, target: target.name, feet, cover: look?.cover ?? null, rulesModule: field.rules, attacks: results, totalDamage, ...(recorded ? { checkId: recorded.id } : {}) },
+  return { value: { attacker: attacker.name, target: target.name, feet, cover: look?.cover ?? null, rulesModule: field.rules, attacks: results, totalDamage, ...(instant ? { partyInstantDeath: target.name } : {}), ...(recorded ? { checkId: recorded.id } : {}) },
     summary: `${attacker.name} attacks ${target.name}: ${summary}`, check: recorded, player: playerLines.join("\n"), applied: appliedHp, totalDamage, hits };
 }
 

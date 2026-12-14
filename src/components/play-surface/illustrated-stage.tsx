@@ -12,7 +12,7 @@ import { FIGURE_SHARE_OF_PICTURE } from "@/lib/pictures/figure-size";
 import { plateName } from "@/lib/map/plates";
 import { usePanZoom } from "../live2d/engine/use-pan-zoom";
 import { ZoomControls } from "../live2d/engine/zoom-controls";
-import { pinFromClick, stageTargets, targetAt, type LocalPin, type StageTarget } from "./illustrated-targets";
+import { encodePins, storedPins, pinFromClick, stageTargets, targetAt, type LocalPin, type StageTarget } from "./illustrated-targets";
 import s from "./illustrated-stage.module.css";
 
 export type IllustratedStageProps = {
@@ -29,6 +29,7 @@ export type IllustratedStageProps = {
   exactKeys?: readonly string[];
   /** Latest committed turn in this place. */
   eventId?: string | null;
+  pinStorage?: string;
 };
 
 function Actor({ token }: { token: PlaceToken }) {
@@ -187,7 +188,7 @@ function Painting({ state, picture, targets, active, selected, labels, marking, 
 /** Story's illustration and tactical plan share an inspected object. Inspection is deliberately
  * local. Only the insert button can edit the draft, and this component has no turn API. */
 export function IllustratedStage({
-  state, tokens, things, plan, selectedKey, hoverKey, onSelect, onHover, onInsert, pinsChecked, exactKeys, eventId,
+  state, tokens, things, plan, selectedKey, hoverKey, onSelect, onHover, onInsert, pinsChecked, exactKeys, eventId, pinStorage,
 }: IllustratedStageProps) {
   const ru = state.language === "ru";
   const c = (russian: string, english: string) => ru ? russian : english;
@@ -195,7 +196,11 @@ export function IllustratedStage({
   const [list, setList] = useState(false);
   const [alt, setAlt] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
-  const [local, setLocal] = useState<LocalPin[]>([]);
+  const [local, setLocal] = useState<LocalPin[]>(() => {
+    if (typeof window === "undefined" || !pinStorage || !state.picture?.url) return [];
+    try { return storedPins(window.sessionStorage.getItem(pinStorage), state.picture.url); }
+    catch { return []; }
+  });
   const [aligning, setAligning] = useState<{ key: string; url: string } | null>(null);
   const [localFocus, setLocalFocus] = useState<string | null>(null);
   const [localHover, setLocalHover] = useState<string | null>(null);
@@ -256,14 +261,22 @@ export function IllustratedStage({
       window.removeEventListener("keyup", keyup);
     };
   });
+  const keep = (pins: LocalPin[]) => {
+    setLocal(pins);
+    if (!pinStorage || !picture) return;
+    try {
+      if (pins.length) window.sessionStorage.setItem(pinStorage, encodePins(pins, picture.url));
+      else window.sessionStorage.removeItem(pinStorage);
+    } catch { /* In private browsing the current scene can still remember its pins. */ }
+  };
   const newPin = (pin: LocalPin) => {
-    setLocal((old) => [...old.filter((p) => p.url === pin.url && p.key !== pin.key), pin]);
+    keep([...local.filter((p) => p.url === pin.url && p.key !== pin.key), pin]);
     setAligning(null);
   };
-  const unpin = () => setLocal((old) => old.filter((p) => p.url !== picture?.url || p.key !== selected?.key));
+  const unpin = () => keep(local.filter((p) => p.url !== picture?.url || p.key !== selected?.key));
   const canAlign = !!selected && painted && selected.source !== "observation" && !selected.token;
   const objects = c("Здесь", "Here");
-  const help = c("Нажми на предмет на картине. Привязка действует до ухода со сцены.", "Tap the object in the painting. The pin lasts until you leave this scene.");
+  const help = c("Нажми на предмет. Метка останется на этой картине в текущей вкладке.", "Tap the object. The pin stays on this painting in this tab.");
   const insert = c("В текст хода", "Insert in draft");
   const placePin = c("Указать на картине", "Locate on painting");
   const clearPin = c("Убрать свою метку", "Remove local pin");

@@ -173,8 +173,8 @@ test("decision 9: Saves by default (Heroic by choice), the killing blow on, the 
   const { DEFAULT_DEADLY_FACTOR } = await import("../src/lib/leveling/record.ts");
   const { foeBlock } = await import("../src/lib/fight/stat-block.ts");
   const { contourOf, contourLine } = await import("../src/lib/fight/contour.ts");
-  assert.deepEqual(fightOptions(null), { mode: "saves", killingBlow: true });
-  assert.deepEqual(fightOptions({ fightMode: "heroic" }), { mode: "heroic", killingBlow: true });
+  assert.deepEqual(fightOptions(null), { mode: "saves", killingBlow: true, partyInstantDeath: false });
+  assert.deepEqual(fightOptions({ fightMode: "heroic" }), { mode: "heroic", killingBlow: true, partyInstantDeath: false });
   assert.deepEqual([DEADLY_FACTOR, DEFAULT_DEADLY_FACTOR], [1.5, 1.5]);
   for (const kind of ["goblin", "kobold", "bandit", "thief"]) assert.equal(contourOf(foeBlock({ name: `A ${kind}`, row: { kind, scores: [10, 14, 10, 10, 8, 8] } })).want, "purse", kind);
   const ghoul = foeBlock({ name: "Ghoul", row: { kind: "ghoul", scores: [13, 15, 10, 7, 10, 6] } });

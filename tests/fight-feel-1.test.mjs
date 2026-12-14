@@ -127,9 +127,9 @@ test("targets: the smart pick the caster, the wounded, the light; the simple the
   assert.deepEqual(Object.values(suggestTarget({ foe: { placement: at(4, 4) }, contour: ghoul, party, field, hitBy: null })).slice(0, 3), ["t", "Tam", "finish"]);
 });
 
-test("the options: Saves and the killing-blow ask by default; the settings save accepts the two switches, nothing else", () => {
-  assert.deepEqual(fightOptions({}), { mode: "saves", killingBlow: true });
-  assert.deepEqual(fightOptions({ fightMode: "heroic", killingBlow: false }), { mode: "heroic", killingBlow: false });
+test("the options: Saves and the killing-blow ask by default; the settings save accepts the fight switches, nothing else", () => {
+  assert.deepEqual(fightOptions({}), { mode: "saves", killingBlow: true, partyInstantDeath: false });
+  assert.deepEqual(fightOptions({ fightMode: "heroic", killingBlow: false }), { mode: "heroic", killingBlow: false, partyInstantDeath: false });
   assert.deepEqual(parseDmOptionsPatch({ fightMode: "heroic", killingBlow: false }), { fightMode: "heroic", killingBlow: false });
   assert.throws(() => parseDmOptionsPatch({ fightMode: "brutal" }), /options\.fightMode is not allowed/);
   assert.equal(parseDmOptions({}).fightMode, undefined, "absent until the owner sets it");

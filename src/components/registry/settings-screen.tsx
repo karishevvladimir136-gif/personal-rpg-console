@@ -396,6 +396,11 @@ export function RegistrySettings({ data, more, preview }: {
                         "The language of the DM's own rules. The Russian ones are written in Russian, not translated. On the probes the Russian ones gave cleaner speech (no calques, fewer choppy paragraphs), an earlier first word and records as exact — so they are the default.")}</p>
                     </>
                   )}
+                  {split && <Switch title={c("Короткие инструкции писателя", "Compact writer instructions")}
+                    hint={c("Пробный режим для спокойных сцен с простым рассказом в одиночной игре. В бою, под землёй, в компании и в режиме симуляции остаются полные инструкции.",
+                      "Try a shorter brief for quiet solo scenes with plain narration. Fights, dungeon floors, company play and pure simulation keep the full brief.")}
+                    checked={current?.options.dietWriter === "compact"} disabled={saving || !current || !!chrome?.href}
+                    onChange={(value) => void saveDepth({ options: { dietWriter: value ? "compact" : "full" } })} />}
                   <span className={r.eyebrow}>{c("Память ведущего", "DM memory")}</span>
                   <Segmented label={c("Память ведущего", "DM memory")} value={current?.options.memory ?? "standard"} disabled={saving || !current || !!chrome?.href}
                     options={[{ value: "compact", label: c("компактно", "compact") }, { value: "standard", label: c("стандарт", "standard") }, { value: "wide", label: c("широко", "wide") }]}
@@ -427,6 +432,8 @@ export function RegistrySettings({ data, more, preview }: {
                     options={[{ value: "saves", label: c(...FW.saves) }, { value: "heroic", label: c(...FW.heroic) }]}
                     onChange={(value) => void saveDepth({ options: { fightMode: value as FightMode } })} />
                   <p className={r.note} style={{ margin: 0 }}>{c(...FW.modeHint)}</p>
+                  <Switch title={c(...FW.partyInstantDeathTitle)} hint={c(...FW.partyInstantDeathHint)}
+                    checked={current?.options.partyInstantDeath === true} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { partyInstantDeath: value } })} />
                   <Switch title={c(...FW.killingBlowTitle)} hint={c(...FW.killingBlowHint)}
                     checked={current?.options.killingBlow !== false} disabled={saving || !current || !!chrome?.href} onChange={(value) => void saveDepth({ options: { killingBlow: value } })} />
                 </div>

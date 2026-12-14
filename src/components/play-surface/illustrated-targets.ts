@@ -85,3 +85,21 @@ export function targetAt(boxes: readonly { key: string; left: number; top: numbe
   const distance = (r: typeof hits[number]) => Math.hypot(r.left + r.width / 2 - x, r.top + r.height / 2 - y);
   return hits.sort((a, b) => distance(a) - distance(b))[0].key;
 }
+
+/** Only the coordinates and a public key are kept in the tab. A restored timeline or new painting has its own scope. */
+export function pinScope(campaign: string, timeline: string, epoch: number, place: string, painting: string) {
+  return JSON.stringify(["rpg-alignment-v1", campaign, timeline, epoch, place, painting]);
+}
+
+export function storedPins(raw: string | null, url: string): LocalPin[] {
+  try {
+    const rows: unknown = JSON.parse(raw ?? "[]");
+    if (!url || !Array.isArray(rows)) return [];
+    return rows.slice(-80).filter((row) => row && valid(row) && typeof row.key === "string" && row.key.length > 0 && row.key.length <= 256)
+      .map(({ x, y, key }) => ({ x, y, key, url }));
+  } catch { return []; }
+}
+
+export function encodePins(pins: readonly LocalPin[], url: string) {
+  return JSON.stringify(pins.filter((row) => row.url === url).slice(-80).map(({ key, x, y }) => ({ key, x, y })));
+}

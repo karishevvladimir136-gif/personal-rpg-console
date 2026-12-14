@@ -3,10 +3,10 @@ import { rewindLastGameTurn } from "./saves/rewind";
 import { after } from "next/server";
 import { authorizeCampaign } from "./campaign-authorization";
 import { PersistenceError } from "./errors";
-import { isUuid } from "../persistence/validation";
+import { ownerPlayQueries } from "./play-queries";
+export { readPresence, readTurn, readWorldClock } from "./play-queries";
 import type { TimelineFence } from "../saves/contracts";
-import { isTimelineFence } from "../saves/fence";
-import { createSaveStore } from "./saves/store";
+import { isTimelineFence, sameTimeline } from "../saves/fence";
 import { createTurnStore } from "./dm";
 import { readAstraFirstOpeningStatus } from "./astra-first-status";
 import { productionServices } from "./production-service";
@@ -64,13 +64,6 @@ import {
 } from "../gameplay/request-validation";
 import { anthropicApiKey } from "./anthropic-endpoint";
 
-// Service credentials do not replace the verified browser-owner and campaign guard.
-async function authorizedStore(campaignId: string) {
-  const owner = await authorizeCampaign(campaignId);
-  // Bind once. A concurrent activation causes a conflict, never a new-branch retry.
-  const timeline = await createSaveStore(owner.user.id).fence(campaignId);
-  return { ...storesFor(owner.user.id, timeline), owner, timeline };
-}
 type OwnerClient = Awaited<ReturnType<typeof authorizeCampaign>>["client"];
 async function reviewedPlayerSheets(client: OwnerClient, campaignId: string) {
   const result = await client.from("rpg_entities").select("character_sheet")
@@ -248,28 +241,42 @@ async function openingPending(client: OwnerClient, campaignId: string, timeline:
     (sheet.mode === "structured_rpg" || sheet.mode === "narrative"))) return false;
   return !(await readAstraFirstOpeningStatus(campaignId, timeline));
 }
-/** Polish 2: the world clock without side effects (no digest, no settings read) — for the picture
- * path, which only needs the time of day of the snapshot it draws from. */
-export async function readWorldClock(campaignId: string): Promise<{ worldMinutes: number | null }> {
-  const { store } = await authorizedStore(campaignId);
-  const play = await store.readPlay(campaignId);
-  return { worldMinutes: Number.isFinite(play.worldMinutes) ? play.worldMinutes : null };
+/** The exact same startup and provider checks apply to entry and to the public readiness indicator. */
+async function loopAvailability(owner: Awaited<ReturnType<typeof authorizeCampaign>>, campaignId: string, timeline: TimelineFence,
+  settings: Awaited<ReturnType<typeof readProductionSettings>>, dmSettings: DmSettings) {
+  const pending = await openingPending(owner.client, campaignId, timeline, settings.ruleset.id);
+  const choice = dmLoopPinFromProfile(dmLoopProfile(settings.runtimePolicy, dmSettings.split?.writer ?? dmSettings.dmTurn));
+  const key = choice.providerId === "anthropic" ? anthropicApiKey() : process.env.OPENAI_API_KEY;
+  // A stand-in can serve a turn, but a session job still requires a configured provider.
+  return { pending, choice, configured: fakeDmModelEnabled() || !!key?.trim(), canSchedule: !!key?.trim() };
 }
-/** MAPS_2 Part 2: who is present and the fight on record, without side effects (no digest, no prep) — for the picture
- * path's on-demand portraits and foe-kind tokens. */
-export async function readPresence(campaignId: string): Promise<{ presentIds: string[]; participants: { entityId: string | null; name: string; encounterId: string; resources: unknown }[]; activeEncounterId: string | null }> {
-  const { store } = await authorizedStore(campaignId);
+
+/** Entry is a command from the live game route. Settings, focus, polling and renderers only query play. */
+export async function resumePlaySession(campaignId: string, value: unknown) {
+  const { store, owner, timeline } = await ownerPlayQueries(campaignId);
+  if (!isTimelineFence(value)) throw new PersistenceError("validation");
+  if (!sameTimeline(value, timeline)) throw new PersistenceError("conflict");
   const play = await store.readPlay(campaignId);
-  const active = play.encounters.find((row) => row.status === "active") ?? null;
-  return {
-    presentIds: [...(play.configuration?.presentEntityIds ?? [])],
-    participants: play.participants.map((row) => ({ entityId: row.entity_id, name: row.public_name, encounterId: row.encounter_id, resources: row.public_resources })),
-    activeEncounterId: active?.id ?? null,
-  };
+  if (!sameTimeline(timeline, play.timeline)) throw new PersistenceError("conflict");
+  if (play.turns.some((turn) => turn.status === "pending" || turn.status === "generating" || turn.status === "awaiting_confirmation"))
+    return { digest: false };
+  const dmSettings = await readDmSettings(campaignId);
+  if (dmSettings.runtime !== DM_LOOP_RUNTIME) return { digest: false };
+  const settings = await readProductionSettings(campaignId);
+  const { pending, canSchedule } = await loopAvailability(owner, campaignId, timeline, settings, dmSettings);
+  if (pending || !canSchedule || !entryCheckDue(`${campaignId}:${timeline.timelineId}:${timeline.epoch}`)) return { digest: false };
+  const snapshot = await readPublicCampaign(campaignId);
+  if (!sameTimeline(timeline, snapshot.timeline)) throw new PersistenceError("conflict");
+  const digest = await digestOnEntry(campaignId, snapshot, play, owner.user.id).catch(() => null);
+  const pure = dmSettings.options.pureSimulation;
+  if (prepSchedulable(campaignId, Date.now(), "play", pure))
+    schedulePrep(campaignId, owner.user.id, play.turns.some((turn) => turn.status === "committed") ? "existing" : "first", pure, timeline);
+  return { digest: digest !== null };
 }
-/** `prep: false` — the Settings screen's read never schedules the DM's prep (fix S3-pre, KF-hidden-layer). */
-export async function readPlay(campaignId: string, options: { prep?: boolean } = {}) {
-  const { store, owner, timeline } = await authorizedStore(campaignId);
+
+/** A query only. Reading the current play snapshot never closes a session or schedules work. */
+export async function readPlay(campaignId: string) {
+  const { store, owner, timeline } = await ownerPlayQueries(campaignId);
   const play = await store.readPlay(campaignId);
   const settings = await readProductionSettings(campaignId);
   const dmSettings = await readDmSettings(campaignId);
@@ -277,23 +284,9 @@ export async function readPlay(campaignId: string, options: { prep?: boolean } =
   const takeoverActive = settings.ruleset.id === "world-logic-v1" &&
     (await store.takeoverStatus?.(campaignId))?.active === true;
   if (dmSettings.runtime === DM_LOOP_RUNTIME) {
-    const pending = await openingPending(owner.client, campaignId, timeline, settings.ruleset.id);
-    const choice = dmLoopPinFromProfile(dmLoopProfile(settings.runtimePolicy, dmSettings.split?.writer ?? dmSettings.dmTurn));
-    const key = choice.providerId === "anthropic" ? anthropicApiKey() : process.env.OPENAI_API_KEY;
-    // Stage 4 §4: on entry, a stale open session is closed and digested, a
-    // closed one without «Ранее в…» gets its digest; never blocks the read.
-    // Fix run A4: at most once a minute per campaign, never while a turn is unresolved (the poll is cheap now).
-    if (!pending && key?.trim() && !play.turns.some((turn) => turn.status === "pending" || turn.status === "generating" || turn.status === "awaiting_confirmation") &&
-      entryCheckDue(campaignId)) {
-      try { await digestOnEntry(campaignId, await readPublicCampaign(campaignId), play, owner.user.id); }
-      catch { /* the digest is a background courtesy */ }
-      // Fix run B1: the DM's prep writes the campaign's hidden layer once (before its first turn, or now for a campaign
-      // that has none); in the background, never twice at a time, a failed one retried an hour later at the soonest.
-      const pure = dmSettings.options.pureSimulation;
-      if (options.prep !== false && prepSchedulable(campaignId, Date.now(), "play", pure)) schedulePrep(campaignId, owner.user.id, play.turns.some((turn) => turn.status === "committed") ? "existing" : "first", pure);
-    }
+    const { pending, choice, configured } = await loopAvailability(owner, campaignId, timeline, settings, dmSettings);
     // PLAY_PACKAGE_1 decision 2: the sandbox stand-in answers every DM request, so the DM counts as configured.
-    return { ...(pending ? { ...play, startupPending: true } : play), configured: fakeDmModelEnabled() || !!key?.trim(), model: choice.modelId,
+    return { ...(pending ? { ...play, startupPending: true } : play), configured, model: choice.modelId,
       rulesetId: settings.ruleset.id };
   }
   const startupPending = await campaignStartupPending(owner.client, campaignId, timeline,
@@ -330,11 +323,6 @@ export async function readPlay(campaignId: string, options: { prep?: boolean } =
       ? { rulesetId: settings.ruleset.id }
       : {}),
   };
-}
-export async function readTurn(campaignId: string, operationId: string) {
-  const { store } = await authorizedStore(campaignId);
-  if (!isUuid(operationId)) throw new PersistenceError("not_found");
-  return store.getPublic(campaignId, operationId);
 }
 export async function submitTurn(campaignId: string, value: unknown) {
   const { user, client } = await authorizeCampaign(campaignId);

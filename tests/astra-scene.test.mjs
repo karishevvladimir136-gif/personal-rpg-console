@@ -27,3 +27,14 @@ test("A branch can only replay a frame for an available public turn, never a lat
   assert.deepEqual(visibleFrames(JSON.stringify([{...frame,party:[{x:null}]}]),new Set(["first"])),[]);
   assert.equal(rememberFrame(first, { ...frame, id:"second" }, 1).length,1);
 });
+
+test("Manual alignment survives a revisit in the tab, scoped to the actual painting and restored timeline", async () => {
+  const { pinScope, storedPins, encodePins } = await import("../src/components/play-surface/illustrated-targets.ts");
+  const key = pinScope("campaign", "line", 1, "mine", "painting");
+  assert.notEqual(key, pinScope("campaign", "line", 2, "mine", "painting"));
+  assert.notEqual(key, pinScope("campaign", "line", 1, "mine", "revision"));
+  const raw = encodePins([{ key: "cart", x: .37, y: .8, url: "private" }, { key: "door", x: .4, y: .1, url: "other" }], "private");
+  assert.doesNotMatch(raw, /private|door/);
+  assert.deepEqual(storedPins(raw, "rehydrated"), [{key:"cart", x:.37, y:.8, url:"rehydrated"}]);
+  assert.deepEqual(storedPins('["bad",null,{"x":-1,"y":3,"key":"cart"}]', "rehydrated"), []);
+});

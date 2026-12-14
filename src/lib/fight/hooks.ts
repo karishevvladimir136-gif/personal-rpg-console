@@ -329,7 +329,7 @@ function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx:
           foe.looted.push(row.name);
           out.lines.push(ru ? `${foe.name}: ${row.name} пал, а больше никого не видно — обирает тело, а не гонится (падальщик).` : `${foe.name}: ${row.name} is down and no one else is in sight — it loots the body instead of pursuing (a scavenger).`);
         }
-        if (contour.want === "capture") out.lines.push(ru ? `${foe.name} хочет взять ${row.name} живым: без сознания, не мёртв — связать после.` : `${foe.name} wants ${row.name} alive: knocked out, not killed — bound after.`);
+        if (contour.want === "capture" && !isDead(row)) out.lines.push(ru ? `${foe.name} хочет взять ${row.name} живым: без сознания, не мёртв — связать после.` : `${foe.name} wants ${row.name} alive: knocked out, not killed — bound after.`);
       }
     }
     if (!isDead(prior) && isDead(row) && !state.deaths.includes(row.name)) {
@@ -346,9 +346,11 @@ function afterCall(shadow: ShadowState, call: { name: string }, args: Args, ctx:
     const mode = fightOptions(shadow.source.dmOptions).mode;
     state.wipe = { op: ctx.operationId, mode, round: after.round };
     state.pause = { op: ctx.operationId, kind: "wipe", who: party.map((r) => r.name).join(", "), refused: false };
+    const savesContinue = party.some((row) => !isDead(row) && !row.conditions.includes("stable"));
+    const savesLine = savesContinue ? (ru ? "; спасброски от смерти идут дальше" : "; the death saves go on") : "";
     out.lines.push(mode === "heroic"
-      ? (ru ? "Партия пала — на ногах никого. Режим «Героический»: мёртвый — мёртв. Расскажи сценой — решают обстоятельства: кто стоит, кто может унести, чего хочет враг; спасброски от смерти идут дальше." : "The party has fallen — no one stands. Heroic mode: dead is dead. Tell it as a scene — the circumstances decide: who stands, who can carry, what the foe wants; the death saves go on.")
-      : (ru ? "Партия пала — на ногах никого. Расскажи сценой — решают обстоятельства (кто стоит, кто унесёт, чего хочет враг); спасброски от смерти идут дальше. Режим «Сохранения»: после сцены, не раньше, предложи откат — к началу боя или на N ходов назад; никогда не вмешивайся до." : "The party has fallen — no one stands. Tell it as a scene — the circumstances decide (who stands, who can carry, what the foe wants); the death saves go on. Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back."));
+      ? (ru ? `Партия пала — на ногах никого. Режим «Героический»: мёртвый — мёртв. Расскажи сценой — решают обстоятельства: кто стоит, кто может унести, чего хочет враг${savesLine}.` : `The party has fallen — no one stands. Heroic mode: dead is dead. Tell it as a scene — the circumstances decide: who stands, who can carry, what the foe wants${savesLine}.`)
+      : (ru ? `Партия пала — на ногах никого. Расскажи сценой — решают обстоятельства (кто стоит, кто унесёт, чего хочет враг)${savesLine}. Режим «Сохранения»: после сцены, не раньше, предложи откат — к началу боя или на N ходов назад; никогда не вмешивайся до.` : `The party has fallen — no one stands. Tell it as a scene — the circumstances decide (who stands, who can carry, what the foe wants)${savesLine}. Saves mode: after the scene, never before, offer the rollback — to the fight's start or N turns back.`));
     if (mode === "saves") out.player.push(ru ? "Партия пала. Можно загрузить сохранение перед этим боем или на несколько ходов раньше." : "The party has fallen. You may load the save from before this fight, or a few turns back.");
   }
   // the foes' wounds and falls

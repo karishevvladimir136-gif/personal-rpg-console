@@ -202,10 +202,18 @@ test("scene folds: a closed scene is folded by the bookkeeper (refused without o
     }
     const now = await split(c, "We wait on the stair.", said("The ferry is late."));
     const page = systemOf(now.writer.requests[0]);
-    assert.ok(!page.includes("SCENE-ONE-VERBATIM"), "scene 1's verbatim narration has left the window (the current scene and the one before stay)");
-    assert.match(page, /Scene folds of this session/);
-    for (const truth of ["thirty gold", "noon on day 26", "Agna the ferrywoman", "Hedda Marsh"]) assert.ok(page.includes(truth), `the fold keeps «${truth}»`);
-    assert.ok(page.includes("Scene 3 at the Chapel"), "the scene before the current one is verbatim");
+    // An older quote can come back through retrieval now. Check the fold and the actual window separately,
+    // so a matching retrieval cannot disguise an incomplete fold or a duplicate in verbatim history.
+    const foldsAt = page.indexOf("Scene folds of this session");
+    const historyAt = page.indexOf("The current scene and the one before, verbatim");
+    const retrievalAt = page.indexOf("Retrieved memory (public, quoted;");
+    assert.ok(foldsAt >= 0 && historyAt > foldsAt && retrievalAt > historyAt);
+    const folds = page.slice(foldsAt, historyAt);
+    const history = page.slice(historyAt, retrievalAt);
+    for (const truth of ["thirty gold", "noon on day 26", "Agna the ferrywoman", "Hedda Marsh"]) assert.ok(folds.includes(truth), `the fold keeps «${truth}»`);
+    assert.ok(!page.slice(0, retrievalAt).includes("SCENE-ONE-VERBATIM"), "scene 1 has left the verbatim window");
+    assert.ok(history.includes("Scene 3 at the Chapel"), "the scene before the current one is verbatim");
+    assert.ok(page.slice(retrievalAt).includes("SCENE-ONE-VERBATIM"), "the returned quote is available outside the window");
   } finally { await c.f.db.close(); }
 });
 

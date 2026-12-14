@@ -1,4 +1,4 @@
-import { readTurn } from "@/lib/server/gameplay-service";
+import { readTurn } from "@/lib/server/play-queries";
 import { publicJson } from "@/lib/persistence/route-response";
 import { gameplayErrorResponse } from "@/lib/gameplay/http-response";
 export const runtime = "nodejs";

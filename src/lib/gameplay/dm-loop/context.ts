@@ -396,7 +396,27 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, p
     ? { label: row.name, text: `- ${row.name} (${row.id}, in the scene) — model: ${modelText(snapshot, model, characterSpeechOff(source))}${signatureLine(model)}${voiceOf(row)}` }
     : tier === "relevant" ? { label: row.name, text: `- ${row.name} (${row.id}) — core: ${modelCore(source, model)}` }
       : { label: row.name, text: `- ${row.name} (${row.id}): ${clipChars(model.current.goal ?? model.identity.wants[0] ?? model.identity.observableVoice, 160)}` }), ...unmodelled];
-  const budgeted = withinBudget(entries, presence ? PRESENCE_MODELS : memoryBudgets(source).models, cut.title ?? "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
+  const modelBudget = presence ? PRESENCE_MODELS : memoryBudgets(source).models;
+  // A long personal history used to drop the entire witness. Compress oversized present cards
+  // before the normal whole-entry trim. Keep a cue match, the first commitment and the latest event.
+  const onstage = rows.filter((entry) => entry.tier === "present");
+  if (onstage.reduce((total, _, index) => total + estimateTokens(entries[index].text) + 1, 0) > modelBudget) {
+    const share = Math.floor(modelBudget / onstage.length);
+    for (const [index, { model, row }] of onstage.entries()) {
+      if (estimateTokens(entries[index].text) + 1 <= share) continue;
+      const recent = model.episodes.at(-1);
+      const match = model.episodes.find((e) => e.cue && lower.includes(e.cue.toLocaleLowerCase()));
+      const kept = [...new Set([match, model.episodes[0], recent])].flatMap((e) => e ? [{
+        meaning: clipChars(e.meaning, 180), via: e.origins ? [...new Set(e.origins.map((row) => row.via ?? "unspecified"))] : e.via ?? "unspecified",
+      }] : []);
+      const beliefs = model.beliefs.slice(-2).map((b) => ({ id: beliefHandle(model.actorId, b, model.beliefs.indexOf(b)),
+        text: clipChars(b.text, 110), via: b.via ?? "unspecified", confidence: b.confidence }));
+      const compact = { witness: "This person alone. Partial memory.", episodes: kept, beliefs,
+        goal: clipChars(model.current.goal ?? "", 140), voice: clipChars(model.identity.observableVoice, 120) };
+      entries[index].text = `- ${row.name} (${row.id}, in the scene) — model: ${json(compact)}`;
+    }
+  }
+  const budgeted = withinBudget(entries, modelBudget, cut.title ?? "Character Models (private; full for people in the scene, the core for people mentioned or relevant, one line for the rest; identity is fixed, current state and episodes evolve with note_character):");
   const statblocks = Object.entries((source.privateState.npc as JsonObject | undefined) ?? {})
     .filter(([key, value]) => key.startsWith("statblock_") && typeof value === "string" && (!(cut.statKeep ?? cut.keep) || (cut.statKeep ?? cut.keep)!(key.slice("statblock_".length))))
     .map(([key, value]) => { const actor = snapshot.entities.find((row) => row.id === key.slice("statblock_".length)); return actor ? `- ${actor.name}: ${clipChars(String(value), 600)}` : null; })

@@ -1,7 +1,7 @@
 import "server-only";
 import { openingReservation } from "./opening-reservation";
 import { readCampaign } from "../repository";
-import { readPresence, readTurn, readWorldClock } from "../gameplay-service";
+import { readPresence, readTurn, readWorldClock } from "../play-queries";
 import { parseCombatant } from "../../live2d/battle/contracts";
 import { kindTokenPlan, type KindFoe } from "../../visual-frame/foe-kinds";
 import { readMapLayout } from "../map-layout";
@@ -259,7 +259,7 @@ async function requestFrameUnlogged(campaignId: string, value: unknown, schedule
   const placeAnchor = place ? anchorFor(board, { kind: "location", id: place.id }, "location").picture : null;
   const heroId = snapshot.entities.find((row) => row.kind === "player" && entityIds.includes(row.id))?.id ?? null;
   const heroFigure = heroId ? anchorFor(board, { kind: "entity", id: heroId }, "figure").picture : null;
-  // The world clock through a side-effect-free read (readPlay can start a digest); a failure leaves the time out.
+  // The world clock through a side-effect-free read; a failure leaves the time out.
   const clock = await readWorldClock(campaignId).catch(() => ({ worldMinutes: null }));
   const compiled = compileRecordsFrame({
     modelId: model, shot: drawnShot, style: styleTextFor(board, snapshot.settings.values.visualStyle), items: snapshot.items, maxReferences: maxReferencesFor(model),

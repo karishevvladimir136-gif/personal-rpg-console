@@ -111,7 +111,7 @@ test("Part 3: a turn that starts a fight asks for its place's painted battle bac
   assert.match(src("src/components/live2d/battle/battle-screen.tsx"), /battleMapOf\(board, field\.locationId\)\?\.pictureId/, "the battle map draws the place's picture");
 });
 
-test("Part 3: the owner's existing campaign gets its hidden layer on the next /play read (never from Settings); the layer's text is never on a screen unless the owner opts in", async () => {
+test("Part 3: the owner's existing campaign gets its hidden layer on the next game entry (never from Settings); the layer's text is never on a screen unless the owner opts in", async () => {
   const { prepDecision } = await import("../src/lib/gameplay/dm-loop/prep-schedule.ts");
   const { hiddenLayerOf } = await import("../src/lib/gameplay/dm-loop/hidden-layer.ts");
   const { HIDDEN_LAYER_KEY } = await import("../src/lib/gameplay/dm-loop/private-notes.ts");
@@ -126,11 +126,11 @@ test("Part 3: the owner's existing campaign gets its hidden layer on the next /p
     const before = await read();
     assert.ok(!hiddenLayerOf(before), "no layer yet");
     const state = { hasLayer: false, running: false, failedRecently: false, waitedBefore: false, committedTurns: 1 };
-    assert.equal(prepDecision("play", state), "background", "armed: the game screen's first read starts the prep");
+    assert.equal(prepDecision("play", state), "background", "armed: entering the live game starts the prep");
     assert.equal(prepDecision("settings", state), "none", "the Settings screen never starts it");
     assert.equal(prepDecision("first_turn", state), "none", "a campaign with turns never makes a turn wait");
     // The service's gate: the prep is scheduled with «existing» for a campaign that has committed turns.
-    assert.match(src("src/lib/server/gameplay-service.ts"), /if \(options\.prep !== false && prepSchedulable\(campaignId, Date\.now\(\), "play", pure\)\) schedulePrep\(campaignId, owner\.user\.id, play\.turns\.some\(\(turn\) => turn\.status === "committed"\) \? "existing" : "first", pure\);/);
+    assert.match(src("src/lib/server/gameplay-service.ts"), /if \(prepSchedulable\(campaignId, Date\.now\(\), "play", pure\)\)\s+schedulePrep\(campaignId, owner\.user\.id, play\.turns\.some\(\(turn\) => turn\.status === "committed"\) \? "existing" : "first", pure, timeline\);/);
     // Once written, the layer: the DM reads it; the owner's «Что видит ведущий» shows only that it exists until opted in.
     const play = await (await c.deps((await import("../src/lib/gameplay/dm-loop/scripted-model.ts")).createScriptedDmModel([]))).store.readPlay(c.cid);
     await c.dossier("private_notes", { set: [{ kind: "fact", key: HIDDEN_LAYER_KEY, value: "Тайный слой кампании (подготовка ведущего):\nПравда: мельник продаёт зерно разбойникам." }], remove: [] }, play.timeline);

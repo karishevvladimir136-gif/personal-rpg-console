@@ -1,4 +1,6 @@
 import test from "node:test";
+import { parseDmOptions, parseDmOptionsPatch } from "../src/lib/gameplay/dm-loop/options.ts";
+import { fightOptions } from "../src/lib/fight/options.ts";
 import { awardRoom, xpFor, progressOf } from "../src/lib/leveling/progress.ts";
 import { statedPayment } from "../src/lib/gameplay/dm-loop/stated-payment.ts";
 import { emptyPictureBoard, startingSetPlan, openingBatchQuote, openingRowCost } from "../src/lib/visual-frame/pictures.ts";
@@ -47,6 +49,76 @@ const health = ({ state }, id) => state.runtime.participants.find(p => p.entity_
 const hp = (t, actorRef, delta) => t.call("resource", { actorRef, resource: "hp", delta, reason: delta > 0 ? "Healed" : "Fall" });
 const fall = (t, id) => hp(t, id, -t.state.entity(id).hp);
 const end = t => t.call("combat", { action: "end", outcome: "victory", summary: "The crossing is clear." }).value;
+
+function lethalTable(dmOptions) {
+  const t = table();
+  t.state.source.dmOptions = parseDmOptions(dmOptions);
+  t.start();
+  return t;
+}
+
+test("Instant death requires an explicit boolean, independent from heroic rollback", () => {
+  assert.equal(fightOptions({ fightMode: "heroic" }).partyInstantDeath, false);
+  assert.equal(fightOptions({ partyInstantDeath: "true" }).partyInstantDeath, false);
+  assert.throws(() => parseDmOptionsPatch({ partyInstantDeath: 1 }), /partyInstantDeath/);
+  for (const fightMode of ["saves", "heroic"]) for (const partyInstantDeath of [false, true]) {
+    const t = lethalTable(parseDmOptionsPatch({ fightMode, partyInstantDeath }));
+    fall(t, t.ally);
+    const result = hp(t, t.hero, -36);
+    const row = health(t, t.hero);
+    assert.ok(row.conditions.includes(partyInstantDeath ? "dead" : "dying"));
+    assert.equal(row.conditions.includes("dead"), partyInstantDeath);
+    assert.equal(fightOf(t).wipe.mode, fightMode);
+    assert.equal(result.player.includes("load the save"), fightMode === "saves");
+    assert.equal(fightOf(t).deaths.length, partyInstantDeath ? 1 : 0);
+  }
+});
+
+test("One hit can kill at the exact threshold, while a multiattack total cannot", () => {
+  for (const [damage, count, lethal] of [["3d10+6",1,true], ["3d10+5",1,false], ["1d10+2",3,false]]) {
+    const t = lethalTable({ partyInstantDeath: true });
+    const r = t.call("combat", { action: "attack", actorRef: t.foe, targetRef: t.hero, attackBonus: 8, ac: 10, damage, count, ranged: true });
+    assert.equal(r.value.totalDamage, damage === "3d10+5" ? 35 : 36);
+    assert.equal(health(t, t.hero).conditions.includes("dead"), lethal);
+    assert.equal(!!r.value.partyInstantDeath, lethal);
+    assert.equal(r.summary.includes("death saves follow"), !lethal);
+    if (lethal) {
+      assert.match(r.player, /instant death/);
+      assert.throws(() => t.call("combat", { action: "condition", actorRef: t.hero, deathSave: "success" }), /Death saves have ended/);
+    }
+  }
+});
+
+test("A companion takes the same rule on a failed save. An HP correction cannot kill.", () => {
+  const t = lethalTable({ partyInstantDeath: true });
+  t.call("resource", { actorRef: t.hero, resource: "hp", set: 0, reason: "Correction" });
+  assert.ok(health(t, t.hero).conditions.includes("dying"));
+  const result = t.call("roll", { kind: "save", visibility: "player", actorRef: t.ally, formula: "1d20", dc: 19, damage: "2d10", reason: "Falling stone" });
+  assert.equal(result.value.damage.total, 20);
+  assert.equal(result.value.damage.applied.band, "dead");
+  assert.ok(health(t, t.ally).conditions.includes("dead"));
+  assert.equal(health(t, t.ally).deathSaves ?? null, null);
+});
+
+test("When every party member dies instantly the wipe still honors Saves without asking for more saves", () => {
+  const t = lethalTable({ partyInstantDeath: true });
+  hp(t, t.hero, -36);
+  const result = hp(t, t.ally, -20);
+  assert.ok(fightOf(t).wipe);
+  assert.doesNotMatch(result.summary, /death saves go on/);
+  assert.match(result.player, /load the save/);
+  assert.equal(fightOf(t).deaths.length, 2);
+});
+
+test("The party setting never changes the existing foe massive damage rule", () => {
+  for (const partyInstantDeath of [false, true]) {
+    const t = lethalTable({ partyInstantDeath });
+    const result = hp(t, t.foe, -38);
+    assert.ok(result.value.deadOutright);
+    assert.equal(result.value.killingBlow, undefined);
+    assert.ok(health(t, t.foe).conditions.includes("dead"));
+  }
+});
 
 test("The last point of XP reaches the cap, for a story award and a victory", () => {
   const a = table(19,354999), b = table(19,354999);

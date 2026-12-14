@@ -1,6 +1,6 @@
 import "server-only";
 import { readCampaign } from "../../server/repository";
-import { readPlay, readWorldClock } from "../../server/gameplay-service";
+import { readPlaySnapshot, readWorldClock } from "../../server/play-queries";
 import { PersistenceError } from "../../server/errors";
 import { isUuid } from "../../persistence/validation";
 import type { CampaignSnapshot } from "../../persistence/contracts";
@@ -32,7 +32,7 @@ const detached: Schedule = (work) => { void work().catch((error) => log("live2d_
 /** Who is present now, by the play configuration (public), when it can be read. */
 async function presentIds(campaignId: string): Promise<string[] | null> {
   try {
-    const play = await readPlay(campaignId);
+    const play = await readPlaySnapshot(campaignId);
     return play.configuration?.presentEntityIds ?? null;
   } catch {
     return null;
