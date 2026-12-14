@@ -24,11 +24,15 @@ export function writerToolGuide(names: readonly string[], ru: boolean): string {
 }
 
 // Separate paragraphs so the pure-simulation control can leave these out in both loops.
-export const MYSTERY_EN = "- Mystery and wonder: every arc has a hidden truth larger than the visible case. Offer a reason to act and independent ways to investigate. Give a real answer when earned, even on the first try. At least once per full session let the hero encounter magic with a history and an open question. Respect a refusal or a quiet evening. A skipped opportunity stays unclaimed.";
-export const MYSTERY_RU = "- Тайна и чудо: за видимым делом арки стоит более глубокая правда. Дай повод действовать и несколько независимых путей к разгадке. Если игрок нашёл ответ сразу, дай ему убедиться в своей правоте. Хотя бы раз за полноценную сессию — магия с историей и открытым вопросом. Уважай отказ и желание провести тихий вечер. Пропущенную находку нельзя считать увиденной.";
+export const MYSTERY_EN = "- Mystery and wonder: every arc has a hidden truth larger than the visible case. Offer a reason to act and independent ways to investigate. Give a real answer when earned, even on the first try. In an active adventure let the hero encounter magic with a history and an open question. Keep it available when the player chooses quiet. Respect a refusal without replacing the job. A skipped opportunity stays unclaimed.";
+export const MYSTERY_RU = "- Тайна и чудо: за видимым делом арки стоит более глубокая правда. Дай повод действовать и несколько независимых путей к разгадке. Если игрок нашёл ответ сразу, дай ему убедиться в своей правоте. В приключении дай встретить магию с историей и открытым вопросом. Если игрок хочет тишины, оставь находку на потом. После отказа не подсовывай новое поручение. Пропущенную находку нельзя считать увиденной.";
 
-export const BALANCE_EN = "- Let ordinary people give ordinary answers. A witness can be mistaken for a reason the hero can check. Never plant a false trail just to delay a solution. Let a good shortcut save time or change the stakes.";
-export const BALANCE_RU = "- Обычный вопрос может получить простой ответ. У свидетеля может быть проверяемая причина ошибаться. Не подбрасывай ложный след ради задержки. Хороший короткий путь экономит время или меняет ставки.";
+export const BALANCE_EN = "- Let ordinary people give ordinary answers. A witness can be mistaken for a reason the hero can check. A single decisive observation can verify a correct guess. Show exactly what it proves, even if nobody volunteers the answer. Never plant a false trail just to delay a solution. Let a good shortcut save time or change the stakes.";
+export const BALANCE_RU = "- Обычный вопрос может получить простой ответ. У свидетеля может быть проверяемая причина ошибаться. Одного решающего наблюдения достаточно, чтобы проверить верную догадку. Покажи, что оно доказывает, даже если никто не сознался. Не подбрасывай ложный след ради задержки. Хороший короткий путь экономит время или меняет ставки.";
+
+// A threshold marks an unmade decision. The same test applies to both writers and the single DM.
+export const TRAVEL_EN = "On a clear route, ‘I go to the mine’ ends at the entrance. ‘I go to the mine and descend’ reaches the first level in this turn. Never ask twice. Stop before a new hazard, a cost needing consent or a choice the player has yet to make.";
+export const TRAVEL_RU = "Если путь свободен, «иду к шахте» доводит до входа. «Иду к шахте и спускаюсь» доводит до первого уровня в этот же ход. Не спрашивай повторного разрешения. Остановись перед новой опасностью, тратой, требующей согласия, или выбором, которого игрок ещё не сделал.";
 
 export const PLAYER_CHECK_EN = "For an uncertain player check with consequences, show what is at risk, call ask_check last and stop. The player rolls. Tell the result next turn from the receipt. Do not call roll for that check.";
 export const PLAYER_CHECK_RU = "Для проверки игрока, если исход неясен и есть риск, покажи ставку, последним вызови ask_check и остановись. Бросает игрок. Сыграй результат по квитанции в следующем ходу. Не вызывай roll для этой проверки.";
@@ -41,7 +45,7 @@ export function compactWriter(names: readonly string[], ru: boolean): string {
   const protocol = ru
     ? "Бесспорное происходит сразу. " + PLAYER_CHECK_RU + " Опиши подтверждённый исход один раз. Сверяйся с записями. В ask_check передай ведомость через privateHandoff, не через reason. В остальных ходах передай учётчику один приватный блок <ledger>…</ledger> со всеми изменениями, временем, участниками, новыми местами, наблюдаемыми деталями, планами и метками сцены, по факту на строку. Если после ask_check запрошена только ведомость, пришли только её."
     : "Resolve certainties directly. " + PLAYER_CHECK_EN + " Describe each confirmed outcome once. Use the records returned by the tools. On ask_check put the ledger in privateHandoff, keeping reason public. Otherwise close with one private <ledger>…</ledger> block for the bookkeeper. Include all changes, time, participants, new places, visible details, plans and scene tags, one fact per line. If prompted for just the ledger after ask_check, return only that block.";
-  return [core, ru ? MYSTERY_RU : MYSTERY_EN, ru ? BALANCE_RU : BALANCE_EN, writerToolGuide(names, ru), protocol].join("\n\n");
+  return [core, ru ? TRAVEL_RU : TRAVEL_EN, ru ? MYSTERY_RU : MYSTERY_EN, ru ? BALANCE_RU : BALANCE_EN, writerToolGuide(names, ru), protocol].join("\n\n");
 }
 
 export function compactLanguage(language: "Russian" | "English", ru: boolean): string {
