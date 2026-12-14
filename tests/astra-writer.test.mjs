@@ -62,7 +62,7 @@ test("compact writer opt-in preserves fantasy, language and owner settings, and 
     const option = { dietWriter: "compact" };
     const trial = layer(option);
     assert.ok(trial.length < layer({}).length / 2);
-    assert.match(trial, /Run a long campaign[\s\S]*At least once per full session[\s\S]*ask_check[\s\S]*<ledger>…<\/ledger>/u);
+    assert.match(trial, /Run a long campaign[\s\S]*In an active adventure[\s\S]*ask_check[\s\S]*<ledger>…<\/ledger>/u);
     assert.doesNotMatch(trial, /Shape of a turn/u);
     assert.match(layer(option, { snapshot: { ...source.snapshot, settings: { ...source.snapshot.settings, values: { ...source.snapshot.settings.values, language: "ru" } } } }), /Вслушайся в намерение игрока/u);
     for (const other of [{ company: true }, { dietPage: "P5" }, { dietLayer: "L2" }, { narration: "literary" }]) {

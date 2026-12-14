@@ -127,7 +127,7 @@ export function contentNow(source: RuntimeSource, playerInput: string, ru: boole
     : `Floating secrets (not tied to a place): ${revealed} of ${cap} revealed this session.${revealed >= cap ? " The session's cap is reached: no more until the next one." : ""} When one is revealed, mark it (note_world kind content, key secret, value: which).`;
   const presentIds = new Set(source.runtime.configuration?.presentEntityIds ?? []);
   const present = source.snapshot.entities.filter((row) => presentIds.has(row.id) && row.kind === "npc").map((row) => ({ id: row.id, name: row.name }));
-  return [...doors, secrets, wonderNow(source, ru), dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
+  return [...doors, secrets, wonderNow(source, ru, playerInput), dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
 }
 
 // --- in the turn: the DM's marks (note_world kind «content») ------------------------------------------------------------
@@ -136,6 +136,8 @@ export type ContentStore = {
   source: Pick<RuntimeSource, "privateState" | "snapshot"> & Partial<Pick<RuntimeSource, "runtime">>;
   /** The game turn being played, when the caller knows it. */
   turn?: number;
+  /** Immutable on the real shadow, including recovery after a pause. */
+  readonly operationId?: string;
   setPrivate(kind: "fact", key: string, value: string): void;
 };
 export type ContentMark = { ok: true; summary: string; value: Record<string, unknown> } | { ok: false; reason: string; hint: string | null };

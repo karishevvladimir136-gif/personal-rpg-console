@@ -13,7 +13,7 @@ export type Adventure = { arc: number; clues: string[]; wonder: Wonder; reward: 
 type Route = { id: string; text: string; via: "place" | "witness" | "record" | "event"; source: string };
 type Plan = { arc: number; routes: Route[]; wonder: Wonder; reward: string };
 type Receipt = { turn: number; operation: string; session: string; quote: string };
-type Evidence = { shown: Record<string, Receipt>; pending: Record<string, string> };
+type Evidence = { shown: Record<string, Receipt>; pending: Record<string, string>; pendingOperation?: string };
 
 const clean = (v: unknown, n: number) => typeof v === "string" ? v.replace(/\s+/g, " ").trim().slice(0, n) : "";
 const object = (v: unknown): Record<string, unknown> => v && typeof v === "object" && !Array.isArray(v) ? v as Record<string, unknown> : {};
@@ -113,6 +113,7 @@ export function evidenceOf(source: Private): Evidence {
     if (valid(key) && typeof r.operation === "string" && typeof r.turn === "number" && typeof r.quote === "string")
       result.shown[key] = { turn: r.turn, operation: clean(r.operation, 64), quote: clean(r.quote, 120), session: clean(r.session, 64) };
   }
+  if (typeof row.pendingOperation === "string") result.pendingOperation = clean(row.pendingOperation, 64);
   for (const [key, item] of Object.entries(object(row.pending))) {
     if (valid(key) && typeof item === "string") result.pending[key] = clean(item, 120);
   }
@@ -125,7 +126,7 @@ export const shownVillainClues = (source: Private) =>
 export function queueEvidence(store: ContentStore, value: string): ContentMark {
   const m = /^(v[1-4]|a\d+_[1-3]|wonder)\s*:\s*([\s\S]+)$/u.exec(value.trim());
   const plan = adventureOf(store.source);
-  const permitted = [...(plan?.routes.map((r) => r.id) ?? []), ...(villainOf(store.source)?.clues.map((_, i) => "v" + (i + 1)) ?? []), "wonder"];
+  const permitted = [...(plan?.routes.map((r) => r.id) ?? []), ...(villainOf(store.source)?.clues.map((_, i) => "v" + (i + 1)) ?? []), ...(plan ? ["wonder"] : [])];
   const quote = clean(m?.[2], 121);
   if (!m || !permitted.includes(m[1]) || quote.length < 8 || quote.length > 120)
     return { ok: false, reason: "Give an evidence ID and 8–120 exact characters from this turn's public narration.", hint: permitted.join(", ") };
@@ -133,6 +134,12 @@ export function queueEvidence(store: ContentStore, value: string): ContentMark {
   const id = m[1], session = store.source.snapshot.publicState.current_session_id ?? "none";
   if (record.shown[id] && (id !== "wonder" || record.shown[id].session === session))
     return { ok: true, summary: "already shown", value: { id } };
+  // A restored shadow may include an unconfirmed mark. Never let the next line of
+  // public dialogue retroactively prove an earlier operation's private quotation.
+  if (store.operationId !== record.pendingOperation) record.pending = {};
+  if (store.operationId) record.pendingOperation = store.operationId;
+  if (id.startsWith("a") && Object.entries(record.pending).some(([other, text]) => other !== id && other.startsWith("a") && text === quote))
+    return { ok: false, reason: "This exact observation already backs another approach this turn.", hint: "Only mark the route actually followed, using its own public words." };
   record.pending[id] = quote;
   store.setPrivate("fact", EVIDENCE_KEY, JSON.stringify(record));
   return { ok: true, summary: "evidence awaits public text", value: { id } };
@@ -141,10 +148,14 @@ export function queueEvidence(store: ContentStore, value: string): ContentMark {
 export function confirmEvidence(store: ContentStore, operation: string, turn: number, publicText: string): void {
   const record = evidenceOf(store.source);
   if (!Object.keys(record.pending).length) return;
+  if (record.pendingOperation !== undefined ? record.pendingOperation !== operation : !!store.operationId) {
+    store.setPrivate("fact", EVIDENCE_KEY, JSON.stringify({ shown: record.shown, pending: {} }));
+    return;
+  }
   const text = publicText.replace(/\s+/g, " ");
   const session = store.source.snapshot.publicState.current_session_id ?? "none";
   for (const [id, quote] of Object.entries(record.pending)) {
-    if (quote.length >= 8 && text.includes(quote)) record.shown[id] = { operation, session, turn, quote };
+    if (quote.length >= 8 && quote.length <= 120 && text.includes(quote)) record.shown[id] = { operation, session, turn, quote };
   }
   store.setPrivate("fact", EVIDENCE_KEY, JSON.stringify({ shown: record.shown, pending: {} }));
 }
@@ -165,14 +176,18 @@ export function routesBlock(source: Private, ru: boolean): string {
   ].filter(Boolean).join("\n");
 }
 
-export function wonderNow(source: RuntimeSource, ru: boolean): string {
+/** A direct request can set aside this turn's optional prompt. Never change the campaign,
+ * cancel a front, or infer a policy from a mention of quiet, reported speech or an NPC. */
+export function wonderNow(source: RuntimeSource, ru: boolean, input = ""): string {
+  const current = input.trim();
+  if (/(?:^|[.!?]\s+)(?:i (?:want|need) (?:a )?quiet (?:moment|evening|break)|(?:я )?хочу (?:минуту тишины|тихий вечер))[.!]?$/iu.test(current)) return "";
   const plan = adventureOf(source);
   const last = evidenceOf(source).shown.wonder;
   if (!plan || last?.session === (source.snapshot.publicState.current_session_id ?? "none")) return "";
-  if (last) return ru ? "В новой сессии покажи новую грань чуда, его прошлое и вопрос, если игрок не выбрал покой. Не повторяй прежнее открытие."
-    : "A new session. Offer a fresh facet of wonder with a history and a question, unless the player wants quiet. Do not repeat the discovery.";
+  if (last) return ru ? "Если игрок сам вернулся к этому делу, доступна новая грань чуда. Не повторяй прежнее открытие и не прерывай передышку."
+    : "A fresh facet of wonder is available if the player returns to this pursuit. Do not repeat the discovery or interrupt a breather.";
   const w = plan.wonder;
-  return (ru ? "В этой сессии ещё нет отметки wonder. Вплети чудо с историей и вопросом в выбранное дело. Уважай отказ и передышку. " :
-    "No wonder marked this session. Weave a wonder with a past and a question into the chosen pursuit. Respect refusal and quiet. ") +
+  return (ru ? "Возможное чудо для выбранного дела. Если игрок отказался от этого дела или хочет передышку, отложи находку. " :
+    "A wonder is available for the chosen pursuit. Set it aside if the player declines this job or asks for quiet. ") +
     [w.thing, w.history, w.question].filter(Boolean).join(" · ");
 }

@@ -109,6 +109,28 @@ test("Receipts require the final public words; a missing quote cannot be credite
   assert.match(wonderNow(source, true), /чуда/);
   assert.equal(applyContentMark(store, "evidence", "v1: The lead seal").summary, "already shown");
 });
+test("Private evidence belongs to one operation and a single observation cannot fill all three roads", () => {
+  const { store, source } = setup();
+  store.operationId = "abandoned";
+  assert.ok(applyContentMark(store, "evidence", "a1_2: Two names on the roll").ok);
+  assert.equal(applyContentMark(store, "evidence", "a1_1: Two names on the roll").ok, false);
+  assert.equal(evidenceOf(source).pendingOperation, "abandoned");
+  store.operationId = "later";
+  contentAfterTurn({ before: structuredClone(source), store, operationId: "later", publicText: "Two names on the roll.", random: () => 1 });
+  assert.deepEqual(evidenceOf(source), { shown: {}, pending: {} });
+  delete source.privateState.fact[ROUTES_KEY];
+  assert.equal(applyContentMark(store, "evidence", "wonder: A brass lantern").ok, false);
+});
+
+test("A direct request for quiet defers one reminder without treating a quote or a declined job as a campaign switch", () => {
+  const { source } = setup();
+  assert.equal(wonderNow(source, false, "I return to the gate. I want a quiet moment."), "");
+  assert.equal(wonderNow(source, true, "Возвращаюсь. Хочу минуту тишины."), "");
+  for (const input of ['She says "I want a quiet moment."', "I decline the job and follow the wire.", "A quiet lever clicks.", "I inspect the lantern."])
+    assert.match(wonderNow(source, false, input), /a lantern/);
+  assert.match(wonderNow(source, false, "I return to the lamp."), /A wonder is available/);
+});
+
 test("Scripted turn persists the proof with the operation in disposable PGlite", async () => {
   const c = await loopCampaign();
   const finish = { name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } };

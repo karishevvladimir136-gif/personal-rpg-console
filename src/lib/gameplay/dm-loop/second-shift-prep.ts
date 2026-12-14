@@ -6,10 +6,10 @@ export function shiftPrep(source: Pick<RuntimeSource, "adventureContext" | "dmOp
   if (!shiftRequested(source.adventureContext?.premise, wishes) || source.dmOptions?.pureSimulation === true) return "";
   return [
     "Second shift, a prepared situation. Respect the owner's additions, established facts and the world's rules. Translate names to the table's language.",
-    "The six lamps are linked to the six trapped people. A handle works like a compass pointing to its miner. A light goes out on rescue. Preserve that property if a player unhooks one. Pay for each rescue and let shortcuts save real pump fuel. A setback can cost time without erasing a rescue.",
+    "Each of six handles points to its miner even when unhooked. The lamp goes dark on rescue. Set the price and fuel supply up front. Pay each rescue. A shortcut saves fuel for a choice between protecting those left and opening the intake.",
     "In the lower refuge a rescue spell slowed time forty years ago. Twenty-three more miners survived. Water is reaching the seal. Set a physical clock tied to water and fuel that only advances with world time. Leave an opportunity to intervene before each irreversible change.",
-    "The hidden bank of lamps behind the board bears the names on the memorial. Dim light through cracks and a ringing speaking tube can betray it once the first lamps go dark. Let an earlier search or deduction work. If the call is answered, a miner wants his little boy sent home before dark. That boy is the foreman. Let the player decide what to tell him.",
-    "Three independent ways into the refuge: the miner can describe a way in, a ventilation plan shows the old intake, a lamp cable runs through it. Let any one suffice. Keep the other ways optional. Put these observations and the compass lamp in the clues and wonder fields. Leave ordinary rooms alone.",
+    "Show the brass memorial and a few names before the reveal. The hidden lamps bear those names. A wire taps against the plaque even after the pump stops. Let a named roll call get individual replies. One miner wants his little boy home before dark. That boy is the foreman. Leave disclosure to the player.",
+    "Three ways in, available early: the miner on the speaking tube, a ventilation plan, the tapping wire to the old intake. Let any one suffice. Put the observations, test and telltale response in clues. Put the compass handle in wonder. Leave ordinary rooms alone.",
     "If the party leaves, the foreman can try with the remaining fuel. Keep the six and the twenty-three separate in the records. Respect a refusal, leave room for a quiet return and never move the hook to the next village.",
   ].join("\n");
 }
