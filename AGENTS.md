@@ -4,9 +4,9 @@ Use this checkout as working memory. The owner names the task and may change its
 
 ## Resume
 
-1. Resolve the current branch, its remote head, the assigned code revision and the planner revision. Inspect local changes and preserve unrelated work. The planner writes on `claude/handoff`. The application branch is named in the task. Do not infer it from `main`.
+1. Resolve the current branch, its remote head, the assigned code revision and the planner revision. Inspect local changes and preserve unrelated work. Astra (Codex) is the lead planner. Start with [the current plan](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/astra/plan/README.md) on `astra/plan`. Check `claude/handoff` for historical decisions and later contributions. The application branch is named in the task. Do not infer it from `main`.
 2. Read the relevant brief on the planner branch, then `CLAUDE.md`, `DEV_STATUS.md`, `docs/SANDBOX.md` and the current run report on the code branch. Check for nearer instructions. For Second shift, start with [the checkpoint](docs/runs/second-shift-report.md) and [the review](docs/runs/astra-review-1.md).
-3. Resume the existing `astra/*` branch from its latest head. For new work branch from the assigned app revision. Work through reproduction, implementation and verification autonomously within the approved task. Preserve the planner's merge rounds. Never push to main, force push, rewrite published commits or open a PR to main.
+3. Resume the existing `astra/*` branch from its latest head. For new work branch from the assigned app revision. Work through reproduction, implementation and verification autonomously within the approved task. Coordinate the integration rounds described in the current plan. Never push to main, force push, rewrite published commits or open a PR to main.
 
 ## Test the player's experience
 
@@ -18,4 +18,4 @@ On Node 24 with the pinned package manager run `pnpm typecheck`, `pnpm lint`, `p
 
 ## Checkpoint
 
-Write code, comments, commits and repository reports in English. Keep UI text bilingual. At each useful stopping point commit a coherent unit with tests, publish to the assigned branch and verify its head. Update the top of `DEV_STATUS.md` and the run report. Record the revision tested, commands and outcomes, any new migrations, unresolved risks, a short player walkthrough and the next reproducible check. Distinguish tests still in progress or unavailable. Record only decisions requiring the owner at the end. A checkpoint preserves context across chats. It does not automatically start another job.
+Write code, comments, commits and repository reports in English. Keep UI text bilingual. At each useful stopping point commit a coherent unit with tests, publish to the assigned branch and verify its head. Update the top of `DEV_STATUS.md` and the run report. At a stage boundary, record the tested app commit, outcome and next action in `astra/plan` so a new session can resume from the evidence. Record the revision tested, commands and outcomes, any new migrations, unresolved risks, a short player walkthrough and the next reproducible check. Distinguish tests still in progress or unavailable. Record only decisions requiring the owner at the end. A checkpoint preserves context across chats. It does not automatically start another job.
