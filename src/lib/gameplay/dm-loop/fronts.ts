@@ -165,6 +165,27 @@ export function findFront(fronts: readonly Front[], value: string): Front | null
 
 // --- what the DM reads --------------------------------------------------------------------------------------------------
 
+/** Only the private, per-turn page sees this projection. The stored cursor includes
+ * time bought by the party. Do not tick a clock or infer that a warning was seen. */
+export function deadlineGuide(fronts: readonly Front[], worldMinutes: number, ru: boolean): string {
+  if (!Number.isSafeInteger(worldMinutes) || worldMinutes < 0) return "";
+  const rows = fronts.flatMap((front) => {
+    if (front.done || !front.timed || front.stance?.against) return [];
+    const { cursor, minutesPerSegment } = front.timed;
+    if (cursor === null || cursor > worldMinutes || !Number.isSafeInteger(cursor) || cursor < 0) return [];
+    const duration = (front.segments - front.filled) * minutesPerSegment;
+    if (!Number.isSafeInteger(duration) || duration <= 0) return [];
+    const left = duration - (worldMinutes - cursor);
+    return left > 0 ? [{ key: front.key, left }] : [];
+  });
+  if (!rows.length) return "";
+  const times = rows.sort((a, b) => a.left - b.left).slice(0, FRONTS_MAX)
+    .map(({ key, left }) => `${key} ≈ ${left} ${ru ? "мин" : "min"}`).join(" · ");
+  return ru
+    ? `Только ведущему. До исхода при прежнем темпе — ${times}. При повторном осмотре сравни тот же видимый ориентир. Не раскрывай скрытые сроки.`
+    : `DM only. Time to outcome at the current rate — ${times}. On a second look, compare the same visible landmark. Keep unseen deadlines private.`;
+}
+
 /** The private tail: every front with its clock, its people and its portents (landed, shown, to come). */
 export function frontsBlock(fronts: readonly Front[], ru: boolean): string {
   if (!fronts.length) return "";
