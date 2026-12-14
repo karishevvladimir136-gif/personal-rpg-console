@@ -4,6 +4,8 @@
 
 **I would change what the writer has to decide.** Keep judgment about a person's motives, risk, timing and the telling. Move arithmetic, permission to commit, visibility, pending decisions and proof of delivery into the harness. Give the writer the facts that matter at the instant a choice is still open.
 
+**Keep adventure a promise of the fantasy game.** A lighter writer still owes the player a real mystery, a chance to encounter wonder and answers they can act on. [The second shift](adventure.md) shows where the current prep can fail, how to preserve the session minimum and why an efficient hero should get a better outcome.
+
 ## What reaches the model
 
 I captured the first writer request of a scripted split turn in each language on a fresh synthetic PGlite campaign. Default P6, L0, fixed tools, plain, single player. These are `loop/tokens.ts` estimates of the first system block. They exclude tool schemas, the rest of the page and provider overhead.

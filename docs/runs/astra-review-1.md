@@ -21,6 +21,8 @@ Paths below refer to [app c7e7dbff](https://github.com/karishevvladimir136-gif/p
 
 [Architecture follow-up](astra-review-1/architecture.md) · The same search in both DM modes, what Marta remembers after loading, and the order I would change the code.
 
+[Would the smart hero still get an adventure?](astra-review-1/adventure.md) · Three ways clues and endings can slip through the harness, a rescue to replay and what I would keep compulsory.
+
 [DM design](astra-review-1/dm-design.md) · What the writer actually reads, what the harness should take over and [a bilingual trial with six scenes](astra-review-1/writer-trial.md).
 
 ## The one change I would play first
