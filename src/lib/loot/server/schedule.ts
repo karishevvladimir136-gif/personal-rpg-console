@@ -6,7 +6,7 @@ import type { Ledger } from "../ledger.ts";
 import { levelSeedRequest, levelsToSeed, seedScope, settlementSeedRequest } from "../seeding.ts";
 import { requestLootSeed, seedModelFor } from "../seed-model.ts";
 import type { SeedRequest } from "../seed.ts";
-import { readLoot, saveLoot } from "./store.ts";
+import { readLoot, saveLootSeed } from "./store.ts";
 
 // LOOT_1 Part 2: the seeding off the turn's path. A level is seeded after the commit of the turn that laid its graph; a
 // settlement when a turn starts in it once TOWN_SEED_1 has seeded it. One call a scope, never twice at once in this
@@ -16,11 +16,13 @@ import { readLoot, saveLoot } from "./store.ts";
 const inFlight = new Set<string>();
 const log = (event: string, fields: Record<string, unknown>) => console.info(JSON.stringify({ event, ...fields }));
 
-async function seedInBackground(ownerId: string, campaignId: string, apiKey: string, model: string, requestOf: (ledger: Ledger) => SeedRequest | null) {
+async function seedInBackground(ownerId: string, campaignId: string, apiKey: string, model: string, source: RuntimeSource, requestOf: (ledger: Ledger) => SeedRequest | null) {
+  const timeline = source.snapshot.timeline ?? source.runtime.timeline;
+  if (!timeline) return;
   const first = await readLoot(ownerId, campaignId);
   const request = requestOf(first.ledger);
-  if (!request || inFlight.has(`${campaignId}:${request.scope.key}`)) return;
-  const flight = `${campaignId}:${request.scope.key}`;
+  if (!request || inFlight.has(`${campaignId}:${timeline.epoch}:${request.scope.key}`)) return;
+  const flight = `${campaignId}:${timeline.epoch}:${request.scope.key}`;
   inFlight.add(flight);
   try {
     const at = new Date().toISOString();
@@ -31,7 +33,7 @@ async function seedInBackground(ownerId: string, campaignId: string, apiKey: str
       const done = await seedScope(ask, base.ledger, { ...request, ledger: base.ledger }, at);
       if (!done.outcome) { log("loot_seed_failed", { campaignId, scope: request.scope.key, error: done.reply.error ?? "unreadable" }); return; }
       try {
-        await saveLoot(ownerId, campaignId, `loot-seed:${request.scope.key}`.slice(0, 200), base, done.outcome.ledger);
+        await saveLootSeed(ownerId, campaignId, `loot-seed:${request.scope.key}`.slice(0, 200), base, done.outcome.ledger, timeline);
         log("loot_seeded", { campaignId, scope: request.scope.key, placed: done.outcome.accepted.length, refused: done.outcome.refused.length, costUsd: done.reply.costUsd });
         return;
       } catch (error) {
@@ -46,7 +48,7 @@ async function seedInBackground(ownerId: string, campaignId: string, apiKey: str
 /** After a commit: the levels the turn laid that are not seeded yet. */
 export function scheduleLevelSeeding(ownerId: string, campaignId: string, apiKey: string, dmModelId: string | null, source: RuntimeSource, levels: readonly Level[]) {
   for (const level of levels) {
-    void seedInBackground(ownerId, campaignId, apiKey, seedModelFor(dmModelId), (ledger) => (levelsToSeed([level], ledger).length ? levelSeedRequest(level, source, ledger) : null))
+    void seedInBackground(ownerId, campaignId, apiKey, seedModelFor(dmModelId), source, (ledger) => (levelsToSeed([level], ledger).length ? levelSeedRequest(level, source, ledger) : null))
       .catch((error) => log("loot_seed_failed", { campaignId, scope: `level:${level.locationId}`, message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
   }
 }
@@ -54,6 +56,6 @@ export function scheduleLevelSeeding(ownerId: string, campaignId: string, apiKey
 /** At a turn's start: the settlement the party stands in, once seeded by the town seed and not by the loot. */
 export function scheduleSettlementSeeding(ownerId: string, campaignId: string, apiKey: string, dmModelId: string | null, source: RuntimeSource, ledger: Ledger) {
   if (!settlementSeedRequest(source, ledger)) return;
-  void seedInBackground(ownerId, campaignId, apiKey, seedModelFor(dmModelId), (fresh) => settlementSeedRequest(source, fresh))
+  void seedInBackground(ownerId, campaignId, apiKey, seedModelFor(dmModelId), source, (fresh) => settlementSeedRequest(source, fresh))
     .catch((error) => log("loot_seed_failed", { campaignId, scope: "settlement", message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
 }

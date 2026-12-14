@@ -1,6 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
-import { applyMutation, readCampaign } from "../../server/repository";
+import { readCampaign } from "../../server/repository";
 import { readMapLayout } from "../../server/map-layout";
 import { readCampaignPacks } from "../../server/pack-configuration";
 import { adventureService } from "../../server/adventures";
@@ -14,15 +14,14 @@ import { fakeDmModelEnabled } from "../../server/dm/model/fake";
 import { dmLoopPinFromProfile, dmLoopProfile } from "../../production/dm-loop-pin";
 import { dmModelSpec, dmUsageCost, type DmEffort } from "../../model-runtime/dm-models";
 import { hiddenLayerOf, ownerSecretsText } from "../../gameplay/dm-loop/private-notes";
-import type { CampaignSnapshot } from "../../persistence/contracts";
 import { worldSeed } from "../assemble";
 import { buildWorldSheet, type WorldTextModel } from "../build";
-import { pageFactValue, WORLD_FACT_PREFIX, worldDigest, worldDocumentTitle, worldPages } from "../digest";
+import { worldPublication } from "./publication";
 import { mergePackFacts, packFacts, type PackFacts } from "../pack-facts";
 import type { WorldSheet } from "../sheet";
 import { partyOf, worldBuildSource } from "../source";
 import { syntheticSheet } from "../synthetic";
-import { beginWorldBuild, failWorldBuild, readWorldRecord, saveWorldSheet, worldSheetContext, type WorldJob, type WorldSheetContext, type WorldSheetRecord } from "./store";
+import { beginWorldBuild, failWorldBuild, readWorldRecord, publishWorldSheet, worldSheetContext, type WorldJob, type WorldSheetContext, type WorldSheetRecord } from "./store";
 
 // WORLD_1 Part 2: the world's build as a background job of the opening batch's pattern — started at «Play» (the
 // opening's commit) for a new campaign, or by the owner's «Build the world» for an existing one; never automatically
@@ -85,17 +84,24 @@ export async function ensureWorldSheet(campaignId: string, input: { trigger: "pl
   const current = await readWorldRecord(ctx);
   if (input.trigger === "play" && current.status !== "none") return { status: current.status === "building" ? "building" : "existing", version: current.version };
   const begun = await beginWorldBuild(ctx, input.trigger);
-  if (!begun.started) return { status: "building", version: begun.version };
+  if (!begun.started) return { status: begun.status === "building" ? "building" : "existing", version: begun.version };
   log("world_sheet_queued", { campaignId, version: begun.version, trigger: input.trigger });
-  schedule(() => runWorldBuild(ctx, begun.version, current));
+  try { schedule(() => runWorldBuild(ctx, begun.version, begun)); }
+  catch (error) {
+    await failWorldBuild(ctx, { version: begun.version, job: { error: "schedule_failed" } });
+    throw error;
+  }
   return { status: "queued", version: begun.version };
 }
 
 async function runWorldBuild(ctx: WorldSheetContext, version: number, before: WorldSheetRecord) {
   const started = Date.now();
+  let publishing = false;
   const job: WorldJob = { ms: 0, costUsdMicros: 0, model: null, rounds: [], error: null, issues: [], source: "words", standIn: false };
   try {
     const [snapshot, layout] = await Promise.all([readCampaign(ctx.campaignId), readMapLayout(ctx.campaignId)]);
+    if (!snapshot.timeline || snapshot.timeline.timelineId !== layout.timeline.timelineId || snapshot.timeline.epoch !== layout.timeline.epoch)
+      throw new Error("world_timeline_changed");
     const packs = await boundPackFacts(ctx, layout.timeline);
     const dossier = await dossierService(ctx.ownerId, ctx.campaignId);
     let hidden = "";
@@ -122,47 +128,17 @@ async function runWorldBuild(ctx: WorldSheetContext, version: number, before: Wo
       log("world_sheet_built", { campaignId: ctx.campaignId, version, ok: false, ms: job.ms, costUsdMicros: job.costUsdMicros, model: job.model, rounds: job.rounds?.length ?? 0, error: job.error, issues: job.issues?.length ?? 0 });
       return;
     }
-    const digest = worldDigest(sheet);
-    job.digestTokens = digest.tokens;
-    // the game went on meanwhile: the records are read again before anything is written
-    const now = await readCampaign(ctx.campaignId);
-    let documentId: string | null = before.documentId;
-    try { documentId = await writeWorldCanon(now, before.documentId, sheet, digest.text); }
-    catch (error) { log("world_sheet_canon_failed", { campaignId: ctx.campaignId, message: String((error as Error)?.message ?? error).slice(0, 200) }); }
-    await writeWorldPages(ctx, now, sheet).catch((error) => log("world_sheet_pages_failed", { campaignId: ctx.campaignId, message: String((error as Error)?.message ?? error).slice(0, 200) }));
-    await saveWorldSheet(ctx, { version, sheet, job, documentId });
+    publishing = true;
+    const publication = worldPublication(version, sheet, job, snapshot.timeline);
+    await publishWorldSheet(ctx, publication);
     // the sheet's text is the campaign's; the log names its size, never its content
     log("world_sheet_built", { campaignId: ctx.campaignId, version, ok: true, ms: Date.now() - started, costUsdMicros: job.costUsdMicros, model: job.model, rounds: job.rounds?.length ?? 0, source: job.source,
-      realms: sheet.realms.length, places: sheet.places.length, rivers: sheet.rivers.length, roads: sheet.roads.length, disputes: sheet.disputes.length, settled: sheet.settled.length, digestTokens: digest.tokens, party: partyOf(now, layout.placements).regionId !== null });
+      realms: sheet.realms.length, places: sheet.places.length, rivers: sheet.rivers.length, roads: sheet.roads.length, disputes: sheet.disputes.length, settled: sheet.settled.length, digestTokens: publication.job.digestTokens, party: partyOf(snapshot, layout.placements).regionId !== null });
   } catch (error) {
-    job.ms = Date.now() - started; job.error = String((error as Error)?.message ?? error).slice(0, 160);
-    await failWorldBuild(ctx, { version, job }).catch(() => undefined);
+    job.ms = Date.now() - started;
+    job.error = publishing ? "publication_failed" : String((error as Error)?.message ?? error).slice(0, 160);
+    // A superseded build is already marked stale. The guarded fail cannot replace the winner.
+    await failWorldBuild(ctx, { version, job }).catch(() => log("world_sheet_failure_unrecorded", { campaignId: ctx.campaignId, version }));
     log("world_sheet_built", { campaignId: ctx.campaignId, version, ok: false, ms: job.ms, error: job.error });
   }
-}
-
-/** The digest as a canon document of the campaign: the DM reads it every turn among the world's facts (layer 2), the
- * owner reads and corrects it in the Library. An archived document is the owner's decision and stays archived. */
-async function writeWorldCanon(snapshot: CampaignSnapshot, documentId: string | null, sheet: WorldSheet, body: string): Promise<string | null> {
-  if (!snapshot.timeline) return documentId;
-  const doc = documentId ? snapshot.documents.find((row) => row.id === documentId) ?? null : null;
-  if (doc?.status === "archived" || (doc && doc.body === body)) return doc.id;
-  const saved = await applyMutation({ requestId: randomUUID(), operation: "document.save", campaignId: snapshot.campaign.id, expectedRevision: doc?.revision ?? 0,
-    timeline: snapshot.timeline, correctionScope: "campaign", payload: { ...(doc ? { id: doc.id } : {}), title: worldDocumentTitle(sheet), status: "canon", body } });
-  return saved.id;
-}
-
-/** The overview and each realm's page into the DM's private notes (`world_*` facts): never in the per-turn notes
- * (context.ts keeps the prefix out), opened by the `world_page` tool. Pages of an earlier build are replaced. */
-async function writeWorldPages(ctx: WorldSheetContext, snapshot: CampaignSnapshot, sheet: WorldSheet) {
-  if (!snapshot.timeline) return;
-  const dossier = await dossierService(ctx.ownerId, ctx.campaignId);
-  const pages = worldPages(sheet);
-  const keep = new Set(pages.map((page) => page.key));
-  let stale: string[] = [];
-  try {
-    const fact = (await dossier.source()).privateState.fact;
-    if (fact && typeof fact === "object" && !Array.isArray(fact)) stale = Object.keys(fact).filter((key) => key.startsWith(WORLD_FACT_PREFIX) && !keep.has(key));
-  } catch { /* nothing to remove */ }
-  await dossier.privateNotes({ set: pages.map((page) => ({ kind: "fact" as const, key: page.key, value: pageFactValue(page) })), remove: stale.map((key) => ({ kind: "fact" as const, key })) }, snapshot.timeline);
 }

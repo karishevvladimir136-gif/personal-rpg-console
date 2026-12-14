@@ -31,17 +31,17 @@ export const DIET_DEFAULT_PAGE: DietPage = "P6";
 export const DIET_DEFAULT_LAYER: DietLayer = "L0";
 /** MERGE_ROUND_4 Part 2 item 2 (the owner, 12-11): the default page keeps every tool on the list (`dietTools: false`) — a
  * change in the tool list clears the provider's cache (+$0.22–0.28 a turn, measured twice in DM_PROMPT_DIET_1) against
- * ≈ $0.003 a turn for keeping every tool. Applied over the default page only: a campaign that names a page variant
- * (`dietPage`) gets the variant as measured, and `dietTools: true` turns the situational tools back on. */
+ * ≈ $0.003 a turn for keeping every tool. Implicit and explicit P6 use the same production defaults.
+ * For the original measured P6 variant opt in explicitly with dietTools: true. */
 export const DIET_DEFAULT_OVERRIDES: Readonly<Partial<Record<DietFlag, boolean>>> = Object.freeze({ tools: false });
 
 /** The option keys of the diet (`dietPage`, `dietLayer`, `dietFacts` …) with their allowed values, for options.ts. */
 export const DIET_OPTION_VALUES = {
-  dietPage: DIET_PAGES, dietLayer: DIET_LAYERS,
+  dietPage: DIET_PAGES, dietLayer: DIET_LAYERS, dietWriter: ["full", "compact"],
   dietFacts: [true, false], dietTwoPages: [true, false], dietCanonPages: [true, false], dietPresence: [true, false],
   dietHistory: [true, false], dietTools: [true, false], dietSceneCache: [true, false], dietHandles: [true, false],
 } as const;
-export type DietOptions = { dietPage?: DietPage; dietLayer?: DietLayer; dietFacts?: boolean; dietTwoPages?: boolean; dietCanonPages?: boolean;
+export type DietOptions = { dietPage?: DietPage; dietLayer?: DietLayer; dietWriter?: "full" | "compact"; dietFacts?: boolean; dietTwoPages?: boolean; dietCanonPages?: boolean;
   dietPresence?: boolean; dietHistory?: boolean; dietTools?: boolean; dietSceneCache?: boolean; dietHandles?: boolean };
 const KEY: Record<DietFlag, keyof DietOptions> = { facts: "dietFacts", twoPages: "dietTwoPages", canonPages: "dietCanonPages", presence: "dietPresence",
   history: "dietHistory", tools: "dietTools", sceneCache: "dietSceneCache", handles: "dietHandles" };
@@ -51,7 +51,7 @@ export function dietOf(options: unknown): Diet {
   const stored = options && typeof options === "object" && !Array.isArray(options) ? options as Record<string, unknown> : {};
   const page = (DIET_PAGES as readonly unknown[]).includes(stored.dietPage) ? stored.dietPage as DietPage : DIET_DEFAULT_PAGE;
   const layer = (DIET_LAYERS as readonly unknown[]).includes(stored.dietLayer) ? stored.dietLayer as DietLayer : DIET_DEFAULT_LAYER;
-  const flags = { ...PAGE_VARIANTS[page], ...(stored.dietPage === undefined || !(DIET_PAGES as readonly unknown[]).includes(stored.dietPage) ? DIET_DEFAULT_OVERRIDES : {}) } as Record<DietFlag, boolean>;
+  const flags = { ...PAGE_VARIANTS[page], ...(page === DIET_DEFAULT_PAGE ? DIET_DEFAULT_OVERRIDES : {}) } as Record<DietFlag, boolean>;
   for (const flag of DIET_FLAGS) if (typeof stored[KEY[flag]] === "boolean") flags[flag] = stored[KEY[flag]] as boolean;
   return { ...flags, page, layer };
 }

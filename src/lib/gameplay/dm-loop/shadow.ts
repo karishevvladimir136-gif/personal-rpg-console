@@ -79,7 +79,15 @@ export class ShadowState {
     const shadow = new ShadowState(source, operationId);
     if (!delta) return shadow;
     for (const change of delta.changes) shadow.apply(change);
-    shadow.privatePatches.push(...structuredClone(delta.privatePatches));
+    // The claim is the original source. Rebuild both the pending write list and its
+    // materialized values once, in order. clone() starts with materialized values instead.
+    for (const patch of delta.privatePatches) {
+      if (patch.operation === "advance" && patch.kind === "clock" && patch.amount !== null)
+        shadow.advanceClock(patch.key, patch.amount);
+      else if (patch.operation === "set" && patch.value !== null)
+        shadow.setPrivate(patch.kind, patch.key, patch.value);
+      else throw new Error("Invalid private checkpoint patch");
+    }
     for (const entry of delta.localKeys) shadow.localKeys.set(entry.key, { family: entry.family as ShadowRef["family"], id: entry.id });
     for (const id of delta.createdIds) shadow.createdIds.add(id);
     shadow.source.runtime.worldMinutes = delta.worldMinutes;

@@ -619,8 +619,14 @@ function onEnd(args: Args, ctx: FightContext, view: View, state: FightState, out
   const by: NonNullable<FightState["end"]>["by"] = outcome === "objective-completion" || state.objective?.status === "met" ? "objective"
     : state.wipe ? "party-down" : foesLeft.length === 0 ? "last-foe" : foesLeft.every((f) => f.broken || f.morale.some((m) => m.broke)) ? "foes-broke" : "other";
   state.end = { outcome, by, round: view.round };
-  const fled = state.foes.filter((f) => f.morale.some((m) => m.response === "flee" || m.response === "withdraw" || m.response === "hide")).length;
-  const surrendered = state.foes.filter((f) => f.morale.some((m) => m.response === "surrender")).length;
+  // Morale records an intention. Count only realized exits and surrenders, once per foe.
+  const leaving = new Set<string>(), yielding = new Set<string>();
+  for (const row of view.fighters) {
+    if (row.side !== "foe" || !row.entityId) continue;
+    if (row.conditions.some((c) => /^(?:surrendered|сдался|сдалась)$/iu.test(c))) yielding.add(row.entityId);
+    else if (row.withdrawn || row.conditions.some((c) => /^(?:fled|бежал|бежала)$/iu.test(c))) leaving.add(row.entityId);
+  }
+  const fled = leaving.size, surrendered = yielding.size;
   const rolls = state.foes.reduce((n, f) => n + f.morale.length, 0);
   const plan = state.plan.length ? (ru ? `; план: выполнено ${state.plan.filter((s) => s.status === "followed").length}, изменено ${state.plan.filter((s) => s.status === "changed").length}, не отмечено ${state.plan.filter((s) => s.status === "open").length}`
     : `; the plan: followed ${state.plan.filter((s) => s.status === "followed").length}, changed ${state.plan.filter((s) => s.status === "changed").length}, unmarked ${state.plan.filter((s) => s.status === "open").length}`) : "";
@@ -628,7 +634,7 @@ function onEnd(args: Args, ctx: FightContext, view: View, state: FightState, out
     : { objective: "on the objective", "party-down": "the party fell", "last-foe": "on the last foe", "foes-broke": "the foes broke", other: "otherwise" }[by];
   out.lines.push(ru ? `Бой окончен — ${byText}${state.objective ? ` (цель «${state.objective.text}»: ${state.objective.status === "met" ? "достигнута" : state.objective.status === "lost" ? "потеряна" : "открыта"})` : ""}; бросков морали ${rolls}, бежали ${fled}, сдались ${surrendered}; партия потеряла ${state.partyHp} хитов${plan}.`
     : `The fight ended — ${byText}${state.objective ? ` (objective «${state.objective.text}»: ${state.objective.status})` : ""}; morale rolls ${rolls}, fled ${fled}, surrendered ${surrendered}; the party lost ${state.partyHp} HP${plan}.`);
-  out.value.ended = { by, objective: state.objective?.status ?? null } as unknown as JsonObject;
+  out.value.ended = { by, objective: state.objective?.status ?? null, fled, surrendered } as unknown as JsonObject;
   out.player.push(ru ? (by === "objective" ? `Бой окончен на цели: ${state.objective?.text ?? ""}` : "") : (by === "objective" ? `The fight ends on the objective: ${state.objective?.text ?? ""}` : ""));
 }
 

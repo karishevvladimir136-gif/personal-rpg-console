@@ -50,7 +50,7 @@ export function dietHistory(source: RuntimeSource, worldDay: (minutes: number) =
   let used = window.reduce((sum, row) => sum + estimateTokens(`[${row.role}] ${row.body}`) + 2, 0);
   const dropped: string[] = [];
   while (window.length > 1 && used > verbatimTokens) { used -= estimateTokens(`[${window[0].role}] ${window[0].body}`) + 2; window = window.slice(1); }
-  if (window.length < scenes.length) dropped.push("older scenes before the verbatim window (folds and recaps keep them)");
+  if (window.length < scenes.length) dropped.push("older scenes before the verbatim window");
   const firstShown = window[0]?.sequence ?? Infinity;
   const session = source.snapshot.publicState.current_session_id ?? null;
   const earlier = folds.filter((fold) => (fold.session === session || fold.session === null) && (sequenceOf.get(stableGameplayId(fold.after, "scene:narration")) ?? Infinity) < firstShown);

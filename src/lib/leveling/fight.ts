@@ -12,7 +12,7 @@ import { fightBand, type LevelingBandInput } from "../fight/band.ts";
 import { currentSettlement } from "../gameplay/dm-loop/town-detail.ts";
 import { pushAward } from "./record.ts";
 import { earnedNote, progressIn, recordIn, writeRecord } from "./tool.ts";
-import { gameTurnOf, levelingOn, liftToFloor, settleQuestBeats, xpFor } from "./progress.ts";
+import { awardRoom, gameTurnOf, levelingOn, liftToFloor, settleQuestBeats } from "./progress.ts";
 
 type HpRow = { actorRef?: unknown; max?: unknown; ac?: unknown; cr?: unknown; homebrew?: unknown; attack?: unknown; dpr?: unknown; kind?: unknown };
 const num = (v: unknown) => (typeof v === "number" && Number.isFinite(v) ? v : null);
@@ -74,7 +74,7 @@ export function fightXpAtEnd(shadow: ShadowState, ctx: ToolContext, encounterId:
   const total = fight.foes.reduce((sum, row) => sum + row.xp, 0);
   const size = Math.max(1, shadow.partyIds().length);
   const share = outcome === "escape" ? 0 : Math.floor(total / size);
-  const gained = Math.min(share, Math.max(0, xpFor(Math.min(record.cap, before.earned + 2)) - 1 - record.xp));
+  const gained = Math.min(share, awardRoom(before.earned, record.cap, record.xp));
   if (gained > 0) {
     record.xp += gained;
     const names = [...new Map(fight.foes.map((row) => [row.name, row])).keys()].slice(0, 4).join(", ");

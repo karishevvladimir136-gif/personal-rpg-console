@@ -29,8 +29,8 @@ test("play-2b's 103 migrations are on disk unchanged, and none after them sorts 
   for (const name of SINCE_PLAY_2B) assert.ok(version(name) > version(PLAY_2B.last), `${name} sorts after play-2b's last`);
 });
 
-test("the list pinned here is the list on disk, in file order (sixteen since play-2b, plus Part 2's)", () => {
+test("the list pinned here is the list on disk, in file order", () => {
   assert.deepEqual(files.slice(PLAY_2B.count), SINCE_PLAY_2B);
-  assert.equal(SINCE_PLAY_2B.length, 19);
+  assert.equal(SINCE_PLAY_2B.length, 21);
   assert.deepEqual([...SINCE_PLAY_2B].sort(), SINCE_PLAY_2B, "in file order");
 });

@@ -29,4 +29,6 @@ export const SINCE_PLAY_2B = [
   "202612120105_merge_round_3_take_back_line.sql",
   // MERGE_ROUND_3 Part 2 decision 11: the claim's source stamped with the timeline fence (the out-of-game 409).
   "202612120106_merge_round_3_claim_fence.sql",
+  "202612130101_astra_turn_loot.sql",
+  "202612130102_astra_world_publish.sql",
 ];

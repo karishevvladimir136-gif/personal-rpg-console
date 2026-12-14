@@ -15,6 +15,7 @@ import { syntheticDraft, syntheticSheet } from "../src/lib/world/synthetic.ts";
 import { estimateTokens } from "../src/lib/gameplay/dm-loop/tokens.ts";
 import { dmLoopTools } from "../src/lib/gameplay/dm-loop/tools.ts";
 import { workOf } from "../src/lib/gameplay/dm-loop/contracts.ts";
+import { worldPublication } from "../src/lib/world/server/publication.ts";
 import { fixture, world } from "./phase35-storage-fixture.mjs";
 
 const OPTIONS = { language: "en", seed: "t", source: { kind: "words", packVersionIds: [], model: null } };
@@ -263,12 +264,13 @@ test("migration 202612101401: one build in flight, the sheet stored whole, a fin
     const again = await call(f, w.cid, "begin", { trigger: "owner", staleSeconds: 900 });
     assert.deepEqual([again.started, again.version], [false, 1], "one build in flight");
     const sheet = syntheticSheet("sql");
-    await fails(call(f, w.cid, "save", { version: 2, sheet, job: {}, documentId: null }), "rpg_conflict");
-    await fails(call(f, w.cid, "save", { version: 1, sheet: { version: 2 }, job: {}, documentId: null }), "rpg_validation");
-    const saved = await call(f, w.cid, "save", { version: 1, sheet, job: { ms: 1200, costUsdMicros: 0, model: "stand-in" }, documentId: null });
+    const publication = worldPublication(1, sheet, {}, await f.fence(w.cid));
+    await fails(call(f, w.cid, "publish", { ...publication, version: 2 }), "rpg_conflict");
+    await fails(call(f, w.cid, "publish", { ...publication, sheet: { version: 2 } }), "rpg_validation");
+    const saved = await call(f, w.cid, "publish", { ...publication, job: { ms: 1200, costUsdMicros: 0, model: "stand-in" } });
     assert.deepEqual([saved.status, saved.version, saved.sheetVersion, saved.job.ms], ["ready", 1, 1, 1200]);
     assert.deepEqual(saved.sheet, JSON.parse(JSON.stringify(sheet)), "the sheet comes back as stored");
-    await fails(call(f, w.cid, "save", { version: 1, sheet, job: {}, documentId: null }), "rpg_conflict");
+    await fails(call(f, w.cid, "publish", publication), "rpg_conflict");
     await fails(f.one("update rpg_private.world_sheets set job='{}' where campaign_id=$1", [w.cid]), "rpg_conflict");
     await fails(f.one("delete from rpg_private.world_sheets where campaign_id=$1", [w.cid]), "rpg_conflict");
     // the owner's «Build the world»: a new version; while it builds — and if it fails — the earlier sheet stays the sheet

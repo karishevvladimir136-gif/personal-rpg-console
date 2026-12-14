@@ -24,6 +24,7 @@ const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, 
   description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
 const str = (description: string, maxLength: number): DmSchema => ({ type: "string", minLength: 1, maxLength, description });
 const opt = <T extends DmSchema>(schema: T): T => ({ ...schema, optional: true });
+const witnessMode = opt({ type: "string", enum: ["seen", "heard", "inferred"], description: "How this character learned it in this scene." });
 const object = (properties: Record<string, DmSchema>): DmObjectSchema => ({ type: "object", properties });
 
 // Fix run D: the item kinds of the inventory model (docs/runs/fix-s2-inventory-design.md §1).
@@ -283,7 +284,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   {
     name: "note_character",
-    description: "Private Character Model of a non-player character or companion: identity (set once for a new model; fixed afterwards), current state (goal, stress, preoccupation, obligation), beliefs, relationships, remembered episodes. Only the DM sees it. Lists replace the stored lists.",
+    description: "Private Character Model of a non-player character or companion: identity (set once for a new model; fixed afterwards), current state (goal, stress, preoccupation, obligation), beliefs, relationships, remembered episodes. Only the DM sees it. Update one relationship per person and one belief by revises id. Append only new episodes. Keep each witness separate. Record how this person knows (via) only when present. Never transfer knowledge from another card.",
     strict: { anthropic: false },
     parameters: object({
       actorRef: ref("Whose model."),
@@ -301,9 +302,9 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
         preoccupation: opt(str("What occupies them now.", L.characterModel.listText)),
         obligation: opt(str("What they owe or must do.", L.characterModel.listText)),
       })),
-      beliefs: opt({ type: "array", maxItems: L.characterModel.beliefs, items: object({ text: str("What they believe.", L.characterModel.longText), confidence: { type: "string", enum: ["tentative", "supported"] }, aboutRef: opt(ref("Who it is about.")) }) }),
+      beliefs: opt({ type: "array", maxItems: L.characterModel.beliefs, items: object({ via: witnessMode, revises: opt(str("Id of this person’s belief to update. Omit for a new belief.", 80)), text: str("What they believe.", L.characterModel.longText), confidence: { type: "string", enum: ["tentative", "supported"] }, aboutRef: opt(ref("Who it is about.")) }) }),
       relationships: opt({ type: "array", maxItems: L.characterModel.relationships, items: object({ actorRef: ref("The other person."), affection: { type: "string", enum: ["distant", "open", "close"] }, trust: { type: "string", enum: ["low", "guarded", "earned"] }, respect: { type: "string", enum: ["low", "mixed", "high"] }, unresolvedHurt: opt(str("An unresolved hurt.", L.characterModel.listText)) }) }),
-      episodes: opt({ type: "array", maxItems: L.characterModel.episodes, items: object({ meaning: str("What this episode meant to them.", L.characterModel.longText), cue: opt(str("What brings it back.", L.characterModel.cue)) }) }),
+      episodes: opt({ type: "array", maxItems: L.characterModel.episodes, items: object({ via: witnessMode, meaning: str("What this episode meant to them.", L.characterModel.longText), cue: opt(str("What brings it back.", L.characterModel.cue)) }) }),
       speech: opt({ ...object({
         register: str("Vocabulary and register in a line.", L.characterModel.voice),
         sentenceLength: { type: "string", enum: ["short", "mixed", "long"] },
@@ -318,7 +319,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   {
     name: "note_world",
     strict: { anthropic: false },
-    description: "Private DM notes about the world: facts (set), clocks (set or advance by an amount), factions, consequences, and off-screen plans. Keys are stable identifiers (lowercase, dashes). A plan is a fact whose key starts with plan_: who pursues what, when it comes due (in game minutes from now), the consequence and whether the hero gets a fair warning; the receipts of advance_time, move_party and rest list the plans that came due, and you resolve a plan by setting planStatus. A note that stopped being true is closed (operation close), not overwritten; recall still finds it. kind content (operation set) is a mark on the content layer the context shows you, by key: secret (a floating secret revealed; value: which), portent (a landed portent shown; value: the front's key), against / touched (the hero's stance toward a front; value: its key), disposition (value «Name: hostile | wary | indifferent | friendly | devoted — why»), arc_end (the account given; value: how it ended), villain (died; value: how), seed (what a place drawn after prep holds, value «place: what»; never for an empty place). The player never sees these.",
+    description: "Private DM notes about the world: facts (set), clocks (set or advance by an amount), factions, consequences, and off-screen plans. Keys are stable identifiers (lowercase, dashes). A plan is a fact whose key starts with plan_: who pursues what, when it comes due (in game minutes from now), the consequence and whether the hero gets a fair warning; the receipts of advance_time, move_party and rest list the plans that came due, and you resolve a plan by setting planStatus. A note that stopped being true is closed (operation close), not overwritten; recall still finds it. kind content (operation set) is a mark on the content layer the context shows you, by key: secret (a floating secret revealed; value: which), portent (a landed portent shown; value: the front's key), against / touched (the hero's stance toward a front; value: its key), disposition (value «Name: hostile | wary | indifferent | friendly | devoted — why»), evidence (value «id: exact public phrase» for a clue or wonder shown this turn), arc_end (when won, lost or left with consequences, value: how), villain (died; value: how), seed (what a place drawn after prep holds, value «place: what»; never for an empty place). The player never sees these.",
     parameters: object({
       kind: { type: "string", enum: ["fact", "clock", "faction", "consequence", "content"] },
       key: { type: "string", minLength: 1, maxLength: 120, pattern: "^[a-zA-Z0-9_-]+$" },

@@ -1,7 +1,6 @@
 // Chat with DM and Teach DM on a loop campaign (stage task §2b): the
-// out-of-game question is answered by the campaign's own model, from the same
-// first two layers a turn sees (how to run, the world) and the public parts of
-// the dossier — never the private notes, plans or Character Models — and it may
+// out-of-game question is answered by the campaign's own model from a separate
+// public page of table notes, scenes, party and pins. The answer may
 // propose a DM Style change or a craft card through the existing
 // approve/reject flow (a teachingCandidate, validated by the old turn engine).
 // Fix S4 run 1 (items 3, 11b): a «?» may come while a roll card waits. The answer then sees the waiting cards (their
@@ -12,7 +11,7 @@ import type { PublicTurn, TurnInput } from "../contracts.ts";
 import type { DmModel, DmMessage, DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import type { DmEffort } from "../../model-runtime/dm-models.ts";
 import { parseFeedback } from "../dm-schema.ts";
-import { buildDmLoopContext } from "./context.ts";
+import { publicTableBlocks } from "./context.ts";
 import { waitingCardsOf } from "./check-corrections.ts";
 import { companyOn, companyRequest } from "./company.ts";
 
@@ -27,7 +26,7 @@ FIX_S4 item 1 — a fact settled here: when this exchange settles a fact of the 
 Rules for teachingCandidate: campaign_style changes one to three of the seven fields and leaves the rest null; global_craft is only for a lesson the player explicitly wants for every campaign, must contain no campaign names, facts, secrets or identifiers, and keeps guidance under 1600 characters per language. When unsure, teachingCandidate is null. Nothing here takes effect until the owner approves it.`;
 
 /** PLAY_4_FIXES_2 item 2: the rewind line of the instructions (out-of-game questions only). */
-export const REWIND_INSTRUCTION = `A take-back: when the player asks to take back their last turn (it did not do what they meant: «take it back», «rewind», «undo that»), add "rewind": "what is undone, in a few words" to your JSON and say in your answer that it is taken back. The server then loads the save from before that turn: the clock, the places, the journal and the things go back with it. Never narrate the undone turn again from memory.`;
+export const REWIND_INSTRUCTION = `A take-back: when the player asks to take back their last turn (it did not do what they meant: «take it back», «rewind», «undo that»), add "rewind": "what is undone, in a few words" to your JSON as a request. Never claim success yourself. Only the server can confirm after it loads the save from before that turn: the clock, the places, the journal and the things go back with it. Never narrate the undone turn again from memory.`;
 export function parseRewind(value: unknown): string | null {
   if (typeof value !== "string") return null;
   const line = value.replace(/\s+/g, " ").trim().slice(0, 300);
@@ -80,12 +79,9 @@ export function loopFeedbackProvider(model: DmModel, effort: DmEffort, base: DmP
     plan: base.plan.bind(base),
     narrate: base.narrate.bind(base),
     feedback: async (source: RuntimeSource, input: TurnInput): Promise<ProviderResult<FeedbackResult>> => {
-      // publicSource (the old engine) already stripped the private state; the
-      // dossier then holds only public records.
-      const context = buildDmLoopContext(source, { ...input, mode: "game" });
-      // Every layer but «now» (polish item 12: the stable dossier and the session's tail), then the question.
-      const prefix = context.system.slice(0, -1);
-      const now = context.system.at(-1)!;
+      const page = publicTableBlocks(source);
+      const prefix = page.slice(0, -1);
+      const now = page.at(-1)!;
       // Fix S4 run 1: an out-of-game question while a card waits sees the waiting cards (never on Teach DM).
       const cards = input.mode === "ooc" ? waitingCardsBlock(source.runtime.turns) : null;
       const waitingIds = new Set(input.mode === "ooc" ? waitingCardsOf(source.runtime.turns).map(({ check }) => check.id) : []);
@@ -112,8 +108,10 @@ export function loopFeedbackProvider(model: DmModel, effort: DmEffort, base: DmP
       // FIX_S4 item 1: a fact of the hero's story settled out of game (out-of-game questions only, never Teach DM).
       const tableFact = input.mode === "ooc" ? parseTableFact(fact) : null;
       // PLAY_4_FIXES_2 item 2: a take-back, out-of-game questions only (never Teach DM, never while a card waits).
-      const rewind = input.mode === "ooc" && !waitingIds.size ? parseRewind(rewound) : null;
+      const request = input.mode === "ooc" ? parseRewind(rewound) : null;
+      const rewind = !waitingIds.size ? request : null;
       const output: FeedbackResult = { ...parseFeedback(parsed && typeof parsed === "object" && !Array.isArray(parsed) ? rest : parsed),
+        ...(request && !rewind ? { narration: source.snapshot.settings.values.language === "ru" ? "Сначала завершите ожидающий бросок. Ход не отменён." : "Resolve the pending roll first. The turn was not undone." } : {}),
         ...(withdrawals.length ? { withdrawChecks: withdrawals } : {}), ...(tableFact ? { tableFact } : {}), ...(rewind ? { rewind } : {}) };
       return { output, usage: { model: model.modelId, inputTokens: usage.inputTokens, outputTokens: usage.outputTokens, calls: 1,
         latencyMs: Math.round(performance.now() - started), cachedInputTokens: usage.cacheReadTokens, reasoningTokens: usage.reasoningTokens ?? undefined } };

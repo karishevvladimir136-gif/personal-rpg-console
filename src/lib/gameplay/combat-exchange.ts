@@ -136,7 +136,7 @@ export function decisionContext(source: RuntimeSource, input: TurnInput, ids: st
     // recollections only; the private DM ledger is not combat stimulus.
     beliefs: model.beliefs.filter((row) => row.evidence.visibility === "public"),
     relationships: model.relationships.filter((row) => row.evidence.visibility === "public"),
-    episodes: model.episodes.filter((row) => row.evidence.visibility === "public"),
+    episodes: model.episodes.filter((row) => row.evidence.visibility === "public" && (row.origins?.every((origin) => origin.evidence.visibility === "public") ?? true)),
   }));
   const locationId = source.snapshot.publicState.current_location_id;
   const currentScene = source.snapshot.scenes.find((row) =>

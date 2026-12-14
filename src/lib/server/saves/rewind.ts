@@ -15,9 +15,10 @@ export function turnToTakeBack(turns: readonly PublicTurn[]): PublicTurn | null 
 }
 
 export async function rewindLastGameTurn(ownerId: string, campaignId: string, turns: readonly PublicTurn[], note: string, supplied?: SupabaseClient,
-  answerOperationId?: string) {
+  answerOperationId?: string, targetTurnId?: string) {
   if (ownerId !== process.env.RPG_OWNER_USER_ID) throw new DmError("unavailable");
   const undone = turnToTakeBack(turns);
+  if (targetTurnId && undone?.id !== targetTurnId) throw new DmError("conflict");
   if (!undone) throw new DmError("validation");
   const saves = await createSaveStore(ownerId, supplied).read(campaignId) as SavesSnapshot;
   let client = supplied;
@@ -29,6 +30,6 @@ export async function rewindLastGameTurn(ownerId: string, campaignId: string, tu
   const { data, error } = await client.rpc("rpg_rewind", { p_owner_id: ownerId, p_campaign_id: campaignId, p_payload: {
     requestId: randomUUID(), campaignId, timeline: saves.timeline, expectedRevision: saves.runtimeRevision, expectedSavesRevision: saves.revision,
     operationId: undone.id, label: "Taken back", note: note.slice(0, 600), ...(answerOperationId ? { answerOperationId } : {}) } });
-  if (error) throw new DmError(error.message?.includes("rpg_conflict") ? "conflict" : error.message?.includes("rpg_validation") ? "validation" : "unavailable");
+  if (error) throw new DmError(error.message?.includes("rpg_conflict") ? "conflict" : /rpg_(?:validation|not_found)/.test(error.message ?? "") ? "validation" : "unavailable");
   return data;
 }

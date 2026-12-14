@@ -1,7 +1,7 @@
 // LOOT_1 Part 3: the DM's loot tool. Every call is checked against the turn's ledger — the ledger as it stood when the
 // turn began (read after the claim, `LootBase`), with this turn's earlier accepted loot calls replayed on top (their
 // ledger changes are on their receipts as `ops`, so a resumed turn rebuilds the same ledger). Nothing is written to the
-// ledger during the turn: after the commit the server saves the replayed ledger (lootSave → the loot store). What the
+// ledger during the turn: the server commits the replayed ledger and the turn together. What the
 // player gets is written in the turn itself, through the item and money tools' own paths (the inventory row and the
 // «gained» card). A rejected call returns the reason to the model; the turn goes on.
 import { ToolReject } from "../gameplay/dm-loop/shadow.ts";
@@ -14,7 +14,10 @@ import type { Level } from "../live2d/dungeon/level.ts";
 import { parseSeedAnswer } from "./seed.ts";
 import type { SlotSpec } from "./slots.ts";
 import { checkSeed, PROTECTED } from "./validate.ts";
-import { bodyThings, type BodyState } from "./bodies.ts";
+import type { RecordedCheck } from "../gameplay/server-contracts.ts";
+import type { DungeonBase } from "../live2d/dungeon/tool.ts";
+import { resolvedSearch, searchRoom } from "./search.ts";
+import { fallen, bodyThings, type BodyState } from "./bodies.ts";
 
 export { LOOT_ACTIONS, LOOT_TOOL } from "./tool-schema.ts";
 
@@ -24,15 +27,16 @@ type ItemResult = { ok: boolean; value?: unknown; player?: string | null; summar
 /** The few things of the turn's shadow state the tool reads. */
 export type LootShadow = {
   snapshot: { publicState: { current_location_id: string | null }; locations: readonly { id: string; name: string; detail?: unknown }[];
-    entities: readonly { id: string; name: string; kind?: string; stats?: Record<string, number> | null }[];
+    entities: readonly (BodyState["snapshot"]["entities"][number] & { stats?: Record<string, number> | null })[];
     /** MERGE_ROUND_4 item 2: what a body carries (the executor's shadow has them; a test's stand-in may not). */
     items?: BodyState["snapshot"]["items"] };
   resolve(value: unknown, families: ("locations" | "entities")[], what: string): { id: string };
   partyIds(): string[];
+  isPresent?(id: string): boolean;
 };
 /** The item and money tools' own paths, as the executor hands them over (the card lines come from there). */
 export type LootDoors = { item(args: Args): ItemResult; money(args: Args): ItemResult };
-export type LootCtx = { loot?: LootBase | null; receipts: readonly Receipt[]; checks: readonly { success: boolean }[]; operationId?: string; playerLine?: string; language?: string };
+export type LootCtx = { loot?: LootBase | null; receipts: readonly Receipt[]; checks: readonly RecordedCheck[]; dungeon?: DungeonBase | null; operationId?: string; playerLine?: string; language?: string };
 
 /** One change of the ledger, carried on the receipt so the save (and a resumed turn) replays it. */
 export type LootOp = { key: string; set: Partial<Pick<LootThing, "status" | "itemId" | "holderId" | "told" | "foundTurn" | "woken">> } | { add: LootThing } | { scope: Scope };
@@ -112,7 +116,16 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
   const ledger = replayLoot(ctx.loot, ctx.receipts);
   const { here, parent } = hereOf(shadow);
   const ru = ctx.language === "ru";
-  const passed = ctx.checks.some((row) => row.success), failed = ctx.checks.length > 0 && !passed;
+  const room = here && (args.action === "search" || args.action === "take") ? searchRoom(ctx, here) : null;
+  const inReach = (thing: LootThing) => atPlace(thing, here, parent) &&
+    (!room?.onLevel || !thing.where.node || thing.where.node === room.node);
+  const checkFor = (node: string | null, foe: string | null) => here ?
+    resolvedSearch(ctx, shadow.partyIds(), { here, node, foe }) : null;
+  const guardBody = (id: string) => {
+    const person = shadow.snapshot.entities.find((row) => row.id === id);
+    if (!person || !fallen(person) || shadow.partyIds().includes(id) || shadow.isPresent?.(id) === false)
+      fail("Only a fallen non-party character here can be searched.", "For a willing handover, use item or money transfer.");
+  };
   const thingOf = (value: unknown): LootThing => {
     const key = str(value);
     const found = ledger.things.find((row) => row.key === key) ?? ledger.things.find((row) => nameKey(row.name) === nameKey(key));
@@ -126,16 +139,21 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
   switch (args.action) {
     case "search": {
       if (!here) fail("The party has no current place.");
-      let pool = ledger.things.filter((row) => atPlace(row, here, parent));
-      const foe = str(args.foe), node = str(args.node);
+      let pool = ledger.things.filter(inReach);
+      const foe = str(args.foe), node = str(args.node) || room?.node || null;
+      if (room?.onLevel && node !== room.node) fail("The party is not in that room.");
+      const check = checkFor(node, foe || null);
+      const failed = check?.success === false;
       let body: LootThing[] = [];
       if (foe) {
         let ids = [foe];
         try { ids = [foe, shadow.resolve(foe, ["entities"], "foe").id]; } catch { /* a level's content key */ }
-        pool = ledger.things.filter((row) => row.where.foe && (ids.includes(row.where.foe) || nameKey(row.where.label).startsWith(nameKey(foe))));
+        pool = ledger.things.filter((row) => row.where.foe && (ids.includes(row.where.foe) || nameKey(row.where.label) === nameKey(foe))
+          && (inReach(row) || (!row.where.levelId && !row.where.placeId && row.scope === `body:${row.where.foe}`)));
         // MERGE_ROUND_4 item 2: a person's body carries what they hold — laid out as found things the first time it is searched
         const person = ids.length > 1 ? ids[1] : null;
-        if (person && shadow.snapshot.items) body = bodyThings({ snapshot: { entities: shadow.snapshot.entities, items: shadow.snapshot.items }, partyIds: () => shadow.partyIds() }, person, pool, turn);
+        if (person) guardBody(person);
+        if (person && shadow.snapshot.items) body = bodyThings({ snapshot: { entities: shadow.snapshot.entities, items: shadow.snapshot.items }, partyIds: () => shadow.partyIds() }, person, pool, turn).map((row) => ({ ...row, where: { ...row.where, placeId: here, node } }));
       } else if (node) pool = pool.filter((row) => row.where.node === node);
       // a foe's thing is on the body: a search of the room names the body; the body's own search (foe) lays it out
       const seeded = pool.filter((row) => row.status === "seeded");
@@ -160,7 +178,7 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const ops: LootOp[] = [], found: ReturnType<typeof show>[] = [], stays: string[] = [];
       for (const thing of open) {
         const hidden = thing.slot === "hidden";
-        if (hidden && !passed) { stays.push(thing.name); continue; }
+        if (hidden && (!check?.success || (thing.where.node && thing.where.node !== node))) { stays.push(thing.name); continue; }
         if (failed && thing.slot !== "trimmings" && thing.slot !== "foe") { stays.push(thing.name); continue; }
         const fragment = thing.told === 0 ? thing.fragments[0] ?? null : null;
         ops.push({ key: thing.key, set: { status: "found", foundTurn: turn, told: Math.max(thing.told, fragment ? 1 : 0) } });
@@ -169,15 +187,22 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       const said = [found.length ? `Found: ${found.map((row) => row.name).join(", ")} — narrate them in things (the line, the material, the mark), the first fragment in one piece; take hands one over.` : "", owing.trim(), onBody.trim(),
         stays.length ? (failed ? `It stays hidden: ${stays.join(", ")} (a second try costs something — time, noise, a tool — or a rival comes for it).`
           : `Something is hidden here (${stays.length}): show the cue, then end the turn on ask_check (Investigation or Perception); search again in the outcome turn.`) : ""].filter(Boolean).join(" ");
-      return { value: { action: "search", found, ...(stays.length ? { stays: stays.length } : {}), said, ops }, summary: `loot search: ${found.length} found, ${stays.length} stay`, player: null };
+      return { value: { action: "search", found, ...(check ? { checkId: check.id } : {}), ...(stays.length ? { stays: stays.length } : {}), said, ops }, summary: `loot search: ${found.length} found, ${stays.length} stay`, player: null };
     }
     case "take": {
       const thing = thingOf(args.thing);
       if (thing.status === "taken") fail(`${thing.name} is held already${thing.holderId ? ` by ${shadow.snapshot.entities.find((row) => row.id === thing.holderId)?.name ?? "someone"}` : ""}.`, "A hand-over is item transfer (its card line shows it).");
       if (thing.status === "lost") fail(`${thing.name} is gone.`);
+      const bodyId = thing.where.foe;
+      if (bodyId && (thing.scope === `body:${bodyId}` || shadow.snapshot.entities.some((row) => row.id === bodyId))) guardBody(bodyId);
+      const legacyBody = bodyId && thing.scope === `body:${bodyId}` && !thing.where.placeId && !thing.where.levelId;
+      if (!inReach(thing) && !legacyBody) fail(`${thing.name} is not here (${thing.where.label}).`);
       if (thing.status === "seeded") {
-        if (!atPlace(thing, here, parent) && !thing.where.foe) fail(`${thing.name} is not here (${thing.where.label}).`);
-        if (thing.slot === "hidden" && !passed) fail(`${thing.name} is hidden: it is found only on a passed check this turn.`, "Show the cue and end the turn on ask_check; search in the outcome turn.");
+        const check = checkFor(thing.where.node ?? room?.node ?? null, bodyId);
+        if (thing.slot === "hidden" && !check?.success)
+          fail(`${thing.name} is hidden: it is found only on a passed check this turn.`, "Show the cue and end the turn on ask_check; search in the outcome turn.");
+        if (check?.success === false && thing.slot !== "trimmings" && thing.slot !== "foe")
+          fail("The search failed. A direct take cannot find what the search missed.");
       }
       const holder = str(args.holderRef) ? shadow.resolve(args.holderRef, ["entities"], "holderRef").id : shadow.partyIds()[0];
       if (!holder) fail("Who takes it? holderRef.");
@@ -193,6 +218,8 @@ export function lootTool(shadow: LootShadow, args: Args, ctx: LootCtx, doors: Lo
       }
       // MERGE_ROUND_4 item 2: a body's own thing changes hands (the record it is), never a new one
       const fromBody = thing.where.foe && thing.holderId === thing.where.foe && !shadow.partyIds().includes(thing.holderId) ? thing.holderId : null;
+      if (fromBody && thing.itemId && !shadow.snapshot.items?.some((row) => row.id === thing.itemId && row.owner_entity_id === fromBody && row.quantity > 0))
+        fail("That item is no longer on this body.");
       if (fromBody && thing.coins) result = doors.money({ action: "transfer", currency: thing.coins.currency, amount: thing.coins.amount, fromRef: fromBody, toRef: holder, reason: ru ? `с тела: ${thing.where.label}` : `off the body: ${thing.where.label}` });
       else if (fromBody && thing.itemId) result = doors.item({ action: "transfer", itemRef: thing.itemId, ownerRef: holder });
       else if (thing.coins) result = doors.money({ action: "grant", currency: thing.coins.currency, amount: thing.coins.amount, toRef: holder, reason: ru ? `найдено: ${thing.name}` : `found: ${thing.name}`, sourceRef: `loot:${thing.key}` });
@@ -297,7 +324,7 @@ export function namedOps(ledger: Ledger, narration: string, here: string | null,
     .map((row) => ({ key: row.key, set: { status: "found" as const, foundTurn: turn } }));
 }
 
-/** What afterCommit saves: the ledger the turn read and the ledger after its accepted loot calls, the narration's naming,
+/** What the turn commits: the ledger the turn read and the ledger after its accepted loot calls, the narration's naming,
  * the gear of the foes the turn laid (`levels`: the dungeon's levels after the turn; foe-gear.ts), and the places the
  * party has left closed (their unfound things stop holding the budget; null: nothing changed, or the ledger was not read). */
 export function lootSave(base: LootBase | null | undefined, receipts: readonly Receipt[], narration: string,

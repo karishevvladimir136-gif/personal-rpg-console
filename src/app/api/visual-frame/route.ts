@@ -113,7 +113,8 @@ async function picturesAction(action: string, campaignId: string, input: unknown
     case "pictures.fates": return queueFatePortraits(campaignId, input, schedule);
     // VIEWS_1 item 10: the starting set in one batch, once the opening shows.
     // FIX_FROM_FLAGS_1 Part 4: `force` — the owner's «Draw the starting set» button (the autopilot may be off).
-    case "pictures.opening": return queueOpeningBatch(campaignId, schedule, { force: !!input && typeof input === "object" && (input as { force?: unknown }).force === true });
+    case "pictures.opening": return queueOpeningBatch(campaignId, schedule, { force: !!input && typeof input === "object" && (input as { force?: unknown }).force === true,
+      accepted: input && typeof input === "object" && "accepted" in input ? input.accepted : null });
     // MAPS_2 Part 2 item 5: the open fight's foe kinds without a token, at the cheap model, cached by kind.
     case "pictures.kinds": return queueKindTokens(campaignId, schedule);
     case "pictures.restyle": return restyleCampaign(campaignId, input, schedule);

@@ -12,6 +12,8 @@
 import type { RuntimeSource } from "../server-contracts.ts";
 
 export const HIDDEN_LAYER_KEY = "hidden_layer";
+// This timeline marker has one reader (rewoundLine). It must never be a durable fact or a recall hit.
+export const REWOUND_KEY = "rewound";
 export const ARCHIVE_INFIX = "--until-";
 
 export function hiddenLayerOf(source: Pick<RuntimeSource, "privateState">): string {
@@ -68,7 +70,7 @@ export function privateNotes(privateState: Record<string, unknown>, skip: (kind:
   const facts = bucketOf("fact");
   for (const kind of ["fact", "clock", "consequence"] as const) {
     for (const [key, raw] of Object.entries(bucketOf(kind))) {
-      if (skip(kind, key)) continue;
+      if (key === REWOUND_KEY || skip(kind, key)) continue;
       const parsed = parseNoteValue(raw);
       const validity = kind === "clock" && key in facts ? parseNoteValue(facts[key]) : parsed;
       if (!parsed.text.trim()) continue;

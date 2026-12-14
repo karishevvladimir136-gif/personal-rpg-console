@@ -12,7 +12,7 @@ import { fightLines } from "../../fight/layer.ts";
 
 export const LEAN_LAYER_EN = "Write in plain, clear English that anyone can follow on the first read. Use no metaphors, no idioms and no flourishes. Say directly what the hero sees, hears and does. Keep the sentences short. When people speak, they speak in whole sentences, with a subject and a verb. Numbers go on the card, never in the prose.";
 
-export const LEAN_LAYER_RU = "Пиши простым, ясным русским языком, понятным любому с первого прочтения. Без метафор, без идиом и без украшений. Прямо говори, что герой видит, слышит и делает. Предложения короткие. Когда люди говорят, они говорят целыми предложениями, с подлежащим и сказуемым. Числа — на карточке, никогда в прозе.";
+export const LEAN_LAYER_RU = "Пиши простым, ясным русским языком, понятным любому с первого прочтения. Без метафор, без идиом и без украшений. Прямо говори, что герой видит, слышит и делает. Предложения короткие. Пусть люди говорят естественно. Короткая реплика вроде «Слышишь?» может быть законченной. Расчёты оставляй на карточке, а цены, сроки и расстояния сохраняй в речи.";
 
 // CHECK_TURN_1 Part 1 item 4: the check that ends the turn, in the layer's own few words; and DM_PROMPT_DIET_1's line
 // (PLAY_2_FIX_LIST K-add 5, the owner's 17:5x) with its third clause — things after the roll, never instead of it, and no
@@ -74,5 +74,8 @@ export function registerAndVoiceText(source: Pick<RuntimeSource, "promptVariant"
   const given = source.promptVariant?.registerAndVoice?.trim();
   if (given) return given;
   if (legacyVoiceLayer(source)) return "";
-  return parseDmOptions(source.dmOptions).narration === "literary" ? narrationRegister("literary", ru) : leanLayer(language, ru);
+  if (parseDmOptions(source.dmOptions).narration !== "literary") return leanLayer(language, ru);
+  // Literary prose still uses exactly the same player checks, combat and movement boundaries.
+  return [narrationRegister("literary", ru), ru ? CHECK_TURN_LINES_RU : CHECK_TURN_LINES_EN, fightLines(ru),
+    ru ? ORDER_LINE_RU : ORDER_LINE_EN, ru ? PLAYER_LINES_RU : PLAYER_LINES_EN].join(" ");
 }

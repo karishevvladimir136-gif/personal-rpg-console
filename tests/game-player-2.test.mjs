@@ -77,7 +77,10 @@ test("the frame line: present only with the flag, closing the frame, both langua
         assert.ok(!off.includes(line) && !off.includes(other), `${instructions} ${role}: no line without the flag`);
         assert.ok(on.startsWith(`${frame} ${line}\n\n`), `${instructions} ${role}: the line closes the frame`);
         assert.ok(!on.includes(other), `${instructions} ${role}: one language`);
-        assert.equal(on.replace(` ${line}`, ""), off, `${instructions} ${role}: nothing else changes`);
+        assert.match(off, /Mystery and wonder|Тайна и чудо/u);
+        assert.doesNotMatch(on, /Mystery and wonder|Тайна и чудо|Never plant a false trail|Не подбрасывай ложный след/u);
+        assert.match(on, /ask_check/u);
+        assert.match(on, /The hero's will is the player's|Воля героя|Воля персонажа/u);
       }
     }
     const council = buildCouncilContext({ ...source, dmOptions: { instructions: "en", pureSimulation: true } }, { ...input, mode: "companion", companionId: c.npc });

@@ -41,13 +41,29 @@ function currencyOf(coin: string, currencies: readonly string[]): string | null 
 /** Speech removed: the deed is in the player's narration, never in what the hero says («Two shillings against…»). */
 const narration = (text: string) => text.replace(/«[^»]*»|“[^”]*”|"[^"]*"/gu, " ");
 
+/** Counting or moving money is ambiguous. An explicit payment, handover, or an outward
+ * destination is evidence of a spend. Leave ambiguous prose to the normal turn. */
+function handsOverCoin(sentence: string, match: string, language: "ru" | "en"): boolean {
+  const rest = sentence.slice(match.length);
+  if (language === "ru") {
+    if (/(?<!\p{L})(?:себе|(?:в|на)\s+(?:свои?|свою|своём|своем|мой|мою)|обратно|назад|не|позже)(?!\p{L})/iu.test(rest)) return false;
+    return /(?:плачу|заплатил\p{L}*|отдаю|отдал\p{L}*|передаю|передал\p{L}*|даю|дал\p{L}*)$/iu.test(match)
+      || /(?<!\p{L})(?:ему|ей|им|тебе|вам|на\s+(?:стойку|прилавок)|в\s+(?:ладонь|руки|чашу|миску)\s+(?:ему|ей|им|тебе|вам))(?!\p{L})/iu.test(rest);
+  }
+  if (/\b(?:myself|ourselves|(?:in(?:to)?|on(?:to)?|to)\s+(?:my|our)|not|tomorrow|instead|later)\b/iu.test(rest)) return false;
+  return /\b(?:pay|paid|give|gave|hand|handed|tip|tipped)$/iu.test(match)
+    || /\b(?:in(?:to)?|to|on(?:to)?)\s+(?:(?:his|her|their|your|the|[\p{L}’']+['’]s)\s+){1,2}(?:hands?|palm|bowl|counter|till|tray|plate|cup|register)\b/iu.test(rest)
+    || /\b(?:to|towards?)\s+(?:him|her|them|you)\b/iu.test(rest);
+}
+
 /** The payment the player's own deed makes this turn, or null. `people` are the persons present (a named one is paid). */
 export function statedPayment(input: string, options: { language: "ru" | "en"; currencies: readonly string[]; people: readonly PaymentPerson[]; partyIds?: readonly string[] }): StatedPayment | null {
   if (!options.currencies.length) return null;
   const numbers = options.language === "ru" ? NUMBERS_RU : NUMBERS_EN;
   for (const sentence of sentencesOf(narration(input))) {
     const deed = options.language === "ru" ? DEED_RU : DEED_EN;
-    if (!deed.test(sentence.trim()) || NOT_NOW.test(sentence)) continue;
+    const match = deed.exec(sentence.trim());
+    if (!match || NOT_NOW.test(sentence) || !handsOverCoin(sentence.trim(), match[0], options.language)) continue;
     const tokens = words(sentence);
     for (let i = 0; i < tokens.length; i++) {
       const amount = /^\d{1,4}$/u.test(tokens[i]) ? Number(tokens[i]) : numbers[tokens[i]] ?? null;

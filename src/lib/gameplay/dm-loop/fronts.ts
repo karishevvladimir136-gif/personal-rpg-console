@@ -1,9 +1,5 @@
-// DM_LAYER_2 Part 2 item 5 (docs/stages/DM_LAYER_2.md): fronts. Three to five per campaign: a threat, the impending doom
-// (what happens if nobody acts), a clock, three or four grim portents — each a visible sign in the world — and the
-// people behind it. A front's clock advances BETWEEN sessions, by the digest and by nothing else: one segment a session,
-// two when the hero knew of it and left it alone, none while the hero is acting against it — the world moves while the
-// hero sleeps (Iyengar's «here's what you don't see», Apocalypse World's «think off-screen too»). A portent that lands is
-// a line the DM must show within the next three turns. Stored as DM-private facts `cl_front_<key>`. Pure.
+// Fronts have either a dramatic beat at session close or a physical deadline in world minutes.
+// Only portents that landed are offered to the DM. All clocks live in DM-private cl_front_<key> facts.
 import type { RuntimeSource } from "../server-contracts.ts";
 
 export const FRONT_KEY_PREFIX = "cl_front_";
@@ -25,11 +21,19 @@ export type Front = {
   stance: { session: string; against: boolean; touched: boolean } | null;
   /** The last session the clock was advanced for (an advance happens once a session). */
   lastSession: string | null;
+  /** Absent on dramatic and historical fronts. cursor is the minute of the last complete segment. */
+  timed?: { minutesPerSegment: number; cursor: number | null };
   done: boolean;
 };
 
 const flat = (value: unknown, max: number) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "");
 const keyOf = (value: unknown) => flat(value, 40).toLowerCase().replace(/[^a-z0-9_-]+/g, "_").replace(/^_+|_+$/g, "");
+
+function timing(interval: unknown, since: unknown): Pick<Front, "timed"> {
+  if (typeof interval !== "number" || !Number.isSafeInteger(interval) || interval <= 0) return {};
+  const cursor = typeof since === "number" && Number.isSafeInteger(since) && since >= 0 ? since : null;
+  return { timed: { minutesPerSegment: interval, cursor } };
+}
 
 /** The prep's `fronts` (three to five; a clock of 4–8 segments; three or four portents). */
 export function parsePrepFronts(value: unknown): Front[] {
@@ -42,7 +46,7 @@ export function parsePrepFronts(value: unknown): Front[] {
     seen.add(key);
     const segments = Math.min(8, Math.max(4, Math.round(Number(row.segments) || 6)));
     const people = (Array.isArray(row.people) ? row.people : []).map((item) => flat(item, 80)).filter(Boolean).slice(0, 4);
-    return [{ key, threat, doom, people, segments, filled: 0, portents, landed: 0, pending: [], shown: 0, late: 0, stance: null, lastSession: null, done: false }];
+    return [{ key, threat, doom, people, ...timing(row.minutesPerSegment, null), segments, filled: 0, portents, landed: 0, pending: [], shown: 0, late: 0, stance: null, lastSession: null, done: false }];
   }).slice(0, FRONTS_MAX);
 }
 
@@ -52,20 +56,32 @@ export const portentAt = (front: Pick<Front, "segments" | "portents">, index: nu
 /** How far a front moves for the session that just closed: none while the hero acted against it; two when the hero has
  * been shown it and did not touch it this session (ignored); one otherwise. */
 export function frontStep(front: Front, sessionId: string): 0 | 1 | 2 {
-  if (front.done) return 0;
+  if (front.done || front.timed) return 0;
   const stance = front.stance?.session === sessionId ? front.stance : null;
   if (stance?.against) return 0;
   return front.shown > 0 && !stance?.touched ? 2 : 1;
 }
 
 export type FrontMove = { key: string; threat: string; step: number; filled: number; segments: number; landed: string[]; doom: string | null };
-/** Between sessions: every front's clock moves once for the closed session (a second call for the same session moves
- * nothing); the portents whose segment was reached land, and wait to be shown from `nextTurn` on. */
-export function advanceFronts(fronts: readonly Front[], sessionId: string, nextTurn: number): { fronts: Front[]; moves: FrontMove[] } {
+/** Settle elapsed time after a game turn (sessionId null) or at session close. A physical intervention
+ * holds the minutes spent in that turn. Session changes and mere interest cannot speed a deadline up. */
+export function advanceFronts(fronts: readonly Front[], sessionId: string | null, nextTurn: number, worldMinutes?: number, turnStart?: number): { fronts: Front[]; moves: FrontMove[] } {
   const moves: FrontMove[] = [];
   const next = fronts.map((front) => {
-    if (front.lastSession === sessionId) return front;
-    const step = frontStep(front, sessionId);
+    let step: number;
+    if (front.timed) {
+      if (front.done || worldMinutes === undefined || !Number.isSafeInteger(worldMinutes) || worldMinutes < 0) return front;
+      const { minutesPerSegment, cursor } = front.timed;
+      const start = cursor ?? turnStart ?? worldMinutes;
+      const held = front.stance?.against ? Math.max(0, worldMinutes - Math.max(start, turnStart ?? worldMinutes)) : 0;
+      const elapsed = Math.max(0, worldMinutes - start - held);
+      step = Math.min(front.segments - front.filled, Math.floor(elapsed / minutesPerSegment));
+      front = { ...front, timed: { minutesPerSegment, cursor: start + held + step * minutesPerSegment }, stance: null };
+      if (!step) return front;
+    } else {
+      if (sessionId === null || front.lastSession === sessionId) return front;
+      step = frontStep(front, sessionId);
+    }
     const filled = Math.min(front.segments, front.filled + step);
     const landedTexts: string[] = [];
     const pending = [...front.pending];
@@ -76,9 +92,13 @@ export function advanceFronts(fronts: readonly Front[], sessionId: string, nextT
       landed++;
     }
     const done = filled >= front.segments;
-    if (done && !front.done) pending.push({ index: -1, sinceTurn: nextTurn, late: false });
+    if (done && !front.done) {
+      // A long journey may cross the whole deadline. Show the aftermath, never stale warnings.
+      if (front.timed) pending.length = 0;
+      pending.push({ index: -1, sinceTurn: nextTurn, late: false });
+    }
     moves.push({ key: front.key, threat: front.threat, step, filled, segments: front.segments, landed: landedTexts, doom: done && !front.done ? front.doom : null });
-    return { ...front, filled, landed, pending, done, stance: null, lastSession: sessionId };
+    return { ...front, filled, landed, pending, done, stance: null, lastSession: front.timed ? front.lastSession : sessionId };
   });
   return { fronts: next, moves };
 }
@@ -115,6 +135,7 @@ export function parseFront(key: string, raw: unknown): Front | null {
     const segments = Math.min(8, Math.max(4, Math.round(Number(value.segments) || 6)));
     const whole = (n: unknown, max: number) => Math.min(max, Math.max(0, Math.round(Number(n) || 0)));
     return { key, threat, doom: flat(value.doom, 300), people: (Array.isArray(value.people) ? value.people : []).map((item) => flat(item, 80)).filter(Boolean),
+      ...timing(value.timed?.minutesPerSegment, value.timed?.cursor),
       segments, filled: whole(value.filled, segments), portents, landed: whole(value.landed, portents.length),
       pending: (Array.isArray(value.pending) ? value.pending : []).flatMap((row) => (row && Number.isInteger(row.index) ? [{ index: row.index, sinceTurn: whole(row.sinceTurn, 1e6), late: row.late === true }] : [])),
       shown: whole(value.shown, 99), late: whole(value.late, 99),
@@ -148,11 +169,12 @@ export function findFront(fronts: readonly Front[], value: string): Front | null
 export function frontsBlock(fronts: readonly Front[], ru: boolean): string {
   if (!fronts.length) return "";
   const head = ru
-    ? "Фронты (только твои; их часы идут между сессиями, сами, — на одно деление, на два, если герой знал и не тронул, ни на одно, пока он действует против; в ходу ты их не двигаешь):"
-    : "Fronts (yours alone; their clocks move between sessions, by themselves — one segment, two when the hero knew and left it alone, none while he acts against it; you never advance them in a turn):";
+    ? "Фронты (только твои). Часы идут сами. Сроки зависят от времени мира, остальные угрозы меняются между сессиями. Действие против угрозы удерживает её на этот ход или сессию:"
+    : "Fronts (yours alone). Clocks run automatically. Deadlines use world time, other threats change between sessions. Acting against one holds it for that turn or session:";
   const lines = fronts.map((front) => {
     const portents = front.portents.map((text, index) => `${index < front.landed ? (front.pending.some((row) => row.index === index) ? (ru ? "[выпало, покажи]" : "[landed, show it]") : (ru ? "[показано]" : "[shown]")) : `[${ru ? "на делении" : "at segment"} ${portentAt(front, index)}]`} ${text}`).join(" · ");
-    return `- ${front.key}: ${front.threat} — ${ru ? "часы" : "clock"} ${front.filled}/${front.segments}${front.done ? (ru ? " (исполнилось)" : " (the doom has landed)") : ""}. ${ru ? "Если никто не вмешается" : "If nobody acts"}: ${front.doom}`
+    const pace = front.timed ? ` (${front.timed.minutesPerSegment} ${ru ? "мин/деление" : "min/segment"})` : "";
+    return `- ${front.key}: ${front.threat} — ${ru ? "часы" : "clock"} ${front.filled}/${front.segments}${pace}${front.done ? (ru ? " (исполнилось)" : " (the doom has landed)") : ""}. ${ru ? "Если никто не вмешается" : "If nobody acts"}: ${front.doom}`
       + `${front.people.length ? ` ${ru ? "За этим стоят" : "Behind it"}: ${front.people.join(", ")}.` : ""} ${ru ? "Знамения" : "Portents"}: ${portents}`;
   });
   return `${head}\n${lines.join("\n")}`;

@@ -17,7 +17,7 @@ test("decision 1: the lean layer (e) stands in layer 1 in place of the register 
     "the English text is MERGE_ROUND_1's variant (e), word for word");
   assert.ok(LEAN_LAYER_EN.split(/\s+/u).length >= 50 && LEAN_LAYER_EN.split(/\s+/u).length <= 65, "about sixty words");
   assert.match(LEAN_LAYER_RU, /^Пиши простым, ясным русским языком/u);
-  assert.match(LEAN_LAYER_RU, /целыми предложениями, с подлежащим и сказуемым\. Числа — на карточке, никогда в прозе\.$/u);
+  assert.match(LEAN_LAYER_RU, /«Слышишь\?»[\s\S]*Расчёты оставляй на карточке, а цены, сроки и расстояния сохраняй в речи\.$/u);
   // CHECK_TURN_1 Part 1 item 4: the measured words first, then the check-turn lines
   assert.ok(leanLayer("English", false).startsWith(`${LEAN_LAYER_EN} `));
   assert.ok(leanLayer("Russian", true).startsWith(`${LEAN_LAYER_RU} `));

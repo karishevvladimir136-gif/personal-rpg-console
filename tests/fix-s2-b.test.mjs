@@ -174,7 +174,7 @@ test("B4: Russian instructions give a Russian campaign the native role, headers,
     // Code identifiers stay Latin: every tool the DM may call is named in the Russian role.
     for (const name of ["roll", "note_world", "finish_turn", "upsert_character", "recall", "targetRef", "halfOnSave", "npcRefused"]) assert.ok(ru.parts.howToDm.includes(name), name);
     const writer = buildDmLoopContext(ruSource, input, { role: "writer" });
-    assert.match(writer.parts.howToDm, /У тебя два инструмента: roll — кости, и recall/);
+    assert.match(writer.parts.howToDm, /Твои инструменты на этом ходу: roll [^\n]*recall [^\n]*ask_check [^\n]*dungeon/u);
     assert.match(writer.parts.howToDm, /<ledger> … <\/ledger>/);
     // An English campaign ignores the setting.
     const english = { ...ruSource, snapshot: { ...source.snapshot, settings: { ...source.snapshot.settings, values: { ...source.snapshot.settings.values, language: "en" } } } };

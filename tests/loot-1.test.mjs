@@ -203,10 +203,16 @@ test("the loot tool: a search lays out what is seeded, a hidden thing on a passe
   const none = call(base, [], { action: "search", node: "store" });
   assert.deepEqual(none.value.found.map((row) => row.name), ["Strongbox coins"], "no check: the hoard, not the hidden ring");
   assert.match(none.value.said, /end the turn on ask_check/);
-  const failed = call(base, [], { action: "search", node: "store" }, [{ success: false }]);
+  const search = (success) => {
+    const check = { id: "check-1", kind: "skill", actorId: "hero", targetId: null, success };
+    const roll = { call: { name: "roll", arguments: { skill: "Investigation" } }, result: { ok: true,
+      value: { checkId: check.id, search: { actorId: check.actorId, here: L1.locationId, node: "store", foe: null } } } };
+    return call(base, [roll], { action: "search", node: "store" }, [check]);
+  };
+  const failed = search(false);
   assert.deepEqual(failed.value.found.map((row) => row.name), ["Strongbox coins"]);
   assert.match(failed.value.said, /a second try costs something/);
-  const passed = call(base, [], { action: "search", node: "store" }, [{ success: true }]);
+  const passed = search(true);
   assert.deepEqual(passed.value.found.map((row) => row.name).sort(), ["Ring of the Powder Warden", "Strongbox coins"]);
   const ring = passed.value.found.find((row) => row.key === "warden-ring");
   assert.equal(ring.fragment, "The warden wore it the night the kegs went up.", "the first fragment, one piece");

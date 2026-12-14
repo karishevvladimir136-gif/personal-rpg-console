@@ -3,7 +3,7 @@
 // rewards, fixed identities), never plausibility: the model is the DM.
 // A rejected call returns a reason the model can act on; the turn continues.
 import { withinFromWords, type Within } from "../../map/within.ts";
-import { HIDDEN_LAYER_KEY, ARCHIVE_INFIX, archiveKey, parseNoteValue, privateNotes, recallNotes, serializeNote } from "./private-notes.ts";
+import { HIDDEN_LAYER_KEY, REWOUND_KEY, ARCHIVE_INFIX, archiveKey, parseNoteValue, privateNotes, recallNotes, serializeNote } from "./private-notes.ts";
 import { ERRAND_OFFERED_KEY } from "./clock.ts";
 import { randomInt } from "node:crypto";
 import type { JsonObject, TurnInput } from "../contracts.ts";
@@ -14,6 +14,7 @@ import type { CheckAddend, RecordChange, RecordedCheck, RuntimeSource } from "..
 import { recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
 import { basicProfile } from "../mechanics/profile.ts";
 import { settledItemTransfer } from "../../progression/settlement-core.ts";
+import { updateMemories } from "./witnesses.ts";
 import { parseCharacterModel, type CharacterEvidence, type CharacterModel } from "../character-model.ts";
 import { validateToolArguments } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L, PRIVATE_PATCHES_FOR_CALLS, turnCallCap, turnItemCap, type DmLoopTurnLimits } from "./limits.ts";
@@ -46,6 +47,7 @@ import { parseInSight, sightLine } from "../things-in-sight.ts";
 import { namesThread, sameSubject, subjectWords } from "../journal-subject.ts";
 import { dungeonTool, type DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { dungeonFight, placeOnLevel } from "../../live2d/dungeon/fight.ts";
+import { searchRoll } from "../../loot/search.ts";
 import { lootGate, lootTool, partyProgressOf } from "../../loot/tool.ts";
 import type { LootBase } from "../../loot/records.ts";
 import { levelTool, LEVEL_UP_CALL, heroLevelGuard } from "../../leveling/tool.ts";
@@ -54,6 +56,7 @@ import { isLevelingKey } from "../../leveling/record.ts";
 import type { AskedCheck } from "../asked-check.ts";
 import { fightTimeGuard, noteRobbed, withFight, type FightContext } from "../../fight/hooks.ts";
 import { robberyOf } from "../../loot/bodies.ts";
+import { deadInFight, partyHealth, partySave } from "../../fight/vitals.ts";
 import { turnCompanion } from "../../fight/turned.ts";
 
 export type ToolContext = {
@@ -655,7 +658,8 @@ function roll(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptR
     const damage = bundledDamage(shadow, args, ctx, { actor, kind, dc, success: check.success, natural });
     // Fix S4 11v: the table's one Inspiration rule, in code (a roll that spends Heroic Inspiration is a reroll: no award).
     const award = natural === "crit" && !inspired ? inspirationAward(shadow, actor, kind, str(args.skill) || reason, ctx.language) : null;
-    const value: JsonObject = { formula: str(args.formula), reason, actor: actor.name, visibility,
+    const search = searchRoll(ctx, shadow.snapshot.publicState.current_location_id, check, str(args.skill));
+    const value: JsonObject = { formula: str(args.formula), reason, actor: actor.name, visibility, ...(search ? { search } : {}),
       dice: [...check.dice], kept: check.kept, modifier, modifierSource: sourceText, ...(sheetBasis ? { modifierBasis: sheetBasis } : {}), bonuses, advantage, advantageReason,
       difficulty, total: check.total, dc, success: check.success, natural, checkId: check.id, ...bonusLine(check.kept), ...(damage ? { damage: damage.value } : {}),
       ...ammunitionValue(ammunition), ...(award ? { inspirationAward: award.value } : {}) };
@@ -2149,7 +2153,11 @@ function restTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
     if (!safe || entity.max_hp === null || entity.hp === null || fraction === 0) continue;
     const healed = Math.min(entity.max_hp, entity.hp + Math.ceil(entity.max_hp * fraction));
     if (healed !== entity.hp) {
+      const fight = fightRows(shadow);
+      const row = fight.rows().find((r) => r.entity_id === entity.id);
+      if (row && deadInFight(fight.fighterOf(row).combatant)) continue;
       shadow.apply(entityChange(shadow, entity, { hp: healed }));
+      mirrorFightHp(shadow, entity, healed, entity.max_hp, entity.hp - healed, "rest", null, ctx.language);
       recovered.push({ name: entity.name, before: entity.hp, after: healed, max: entity.max_hp });
     }
   }
@@ -2201,7 +2209,14 @@ function mirrorFightHp(shadow: ShadowState, target: Entity, after: number, max: 
   if (!fight.active) return;
   const fighter = fight.rows().map(fight.fighterOf).find((row) => row.entityId === target.id);
   if (!fighter) return;
-  if (!fight.partyIds.has(target.id)) {
+  if (fight.partyIds.has(target.id)) {
+    reject(!(damage < 0 && deadInFight(fighter.combatant)), "Ordinary healing cannot revive a dead participant.");
+    const was = fighter.combatant;
+    if (after === 0 || was.deathSaves || was.conditions.some((word) => /^(?:dying|stable|при смерти)$/iu.test(word))) {
+      partyHealth(was, after, damage > 0);
+      fight.saveFighter(fighter);
+    }
+  } else {
     fighter.combatant.hp = { current: after, max };
     if (after === 0 && !fighter.combatant.conditions.some((c) => c === "dead" || c === "unconscious")) fighter.combatant.conditions = [...fighter.combatant.conditions, "unconscious"].slice(0, 12);
     fight.saveFighter(fighter);
@@ -2520,7 +2535,8 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
     if (!partyIds.has(target.id)) tf.combatant.hp = { current: next, max };
     shadow.apply(entityChange(shadow, target, { hp: next, max_hp: max }));
     if (coupDeGrace) { tf.combatant.conditions = [...new Set([...tf.combatant.conditions.filter((c) => !/unconscious|без сознания|dying|при смерти/iu.test(c)), "dead"])].slice(0, 12); tf.combatant.active = false; }
-    else if (next === 0 && !tf.combatant.conditions.includes("dead") && !tf.combatant.conditions.includes("unconscious")) tf.combatant.conditions = [...tf.combatant.conditions, partyIds.has(target.id) ? "dying" : "unconscious"];
+    else if (partyIds.has(target.id)) partyHealth(tf.combatant, next, totalDamage > 0);
+    else if (next === 0 && !tf.combatant.conditions.includes("dead") && !tf.combatant.conditions.includes("unconscious")) tf.combatant.conditions = [...tf.combatant.conditions, "unconscious"];
     // Fix S3-pre B-17: the band word, so the story tells the wound the hit points left.
     hpLine = ` HP ${current} → ${next}/${max} (${coupDeGrace ? "dead: coup de grâce" : next === 0 && partyIds.has(target.id) ? "down, dying: death saves follow" : hpBand(next, max)})`;
     appliedHp = { target: target.name, before: current, after: next, max, band: coupDeGrace ? "dead" : hpBand(next, max) };
@@ -2764,7 +2780,7 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     }
     for (const row of fighters) if (row.combatant.active && row.participantId !== next.participantId) { row.combatant.active = false; saveFighter(row); }
     next.combatant.active = true;
-    const paralysed = next.combatant.conditions.some((c) => /paralysed|unconscious|stunned|без сознания|парализ/i.test(c));
+    const paralysed = next.combatant.conditions.some((c) => /paralysed|unconscious|stunned|^stable$|без сознания|парализ/i.test(c));
     next.combatant.economy = paralysed ? { ...defaultEconomy(next.combatant.economy.moveMaxFeet), action: false, bonus: false, reaction: false, moveFeet: 0 } : defaultEconomy(next.combatant.economy.moveMaxFeet);
     // Fix S3-accept Г3: Shield lasts until the start of its caster's next turn — the server ends it here (5e).
     if (isFifthEdition(shadow.snapshot.settings.values.rulesSystem)) next.combatant.conditions = next.combatant.conditions.filter((word) => !endsAtOwnTurn(word));
@@ -2803,13 +2819,8 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     const save = str(args.deathSave);
     if (save) {
       reject(partyIds.has(entity.id), "deathSave is for the hero and companions; an enemy at 0 is down or dead by the system's word.");
-      const pips = save === "reset" ? null : { ...(fighter.combatant.deathSaves ?? { success: 0, fail: 0 }) };
-      if (pips) { if (save === "success") pips.success = Math.min(3, pips.success + 1); else pips.fail = Math.min(3, pips.fail + 1); }
-      fighter.combatant.deathSaves = pips;
-      if (pips && !fighter.combatant.conditions.includes("dying") && pips.success < 3 && pips.fail < 3) fighter.combatant.conditions.push("dying");
-      // MERGE_ROUND_3 decision 9: the third failed death save writes «dead» here, wherever the combat tool is called (the
-      // fight hook wrote it only inside its own wrapper); the line the hook adds stays the fight layer's.
-      if (pips && pips.fail >= 3) fighter.combatant.conditions = [...new Set([...fighter.combatant.conditions.filter((c) => c !== "dying" && c !== "unconscious"), "dead"])];
+      reject(save === "reset" || (!deadInFight(fighter.combatant) && !fighter.combatant.conditions.includes("stable")), "Death saves have ended for this participant.");
+      partySave(fighter.combatant, save);
     }
     if (add.includes("dead") || add.includes("unconscious") || fighter.combatant.conditions.includes("dead")) { fighter.combatant.active = false; }
     saveFighter(fighter);
@@ -3003,6 +3014,7 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
   }
   const kind = str(args.kind) as "fact" | "clock" | "faction" | "consequence";
   const key = str(args.key);
+  reject(key !== REWOUND_KEY, "That key is kept by the server.");
   reject(!isContentKey(key), "That key belongs to the content layer (the server keeps it).", "Use kind content with key secret or seed.");
   reject(!key.startsWith("character_") && !key.startsWith("quest_reward_") && !key.startsWith("statblock_") && !key.startsWith("holding_"),
     "That key prefix is reserved by the server.");
@@ -3102,36 +3114,8 @@ function noteCharacter(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoo
     preoccupation: currentArgs.preoccupation !== undefined ? str(currentArgs.preoccupation) || null : existing?.current.preoccupation ?? null,
     obligation: currentArgs.obligation !== undefined ? str(currentArgs.obligation) || null : existing?.current.obligation ?? null,
   };
-  const beliefs = args.beliefs !== undefined
-    ? ((args.beliefs as { text: unknown; confidence: unknown; aboutRef?: unknown }[]).map((b) => ({
-        text: str(b.text), confidence: str(b.confidence) as "tentative" | "supported",
-        aboutActorId: b.aboutRef !== undefined ? entityOf(shadow, b.aboutRef, "beliefs.aboutRef").id : null, evidence })))
-      .slice(-L.characterModel.beliefs)
-    : existing?.beliefs ?? [];
-  const relationships = args.relationships !== undefined
-    ? ((args.relationships as { actorRef: unknown; affection: unknown; trust: unknown; respect: unknown; unresolvedHurt?: unknown }[]).map((r) => {
-        const other = entityOf(shadow, r.actorRef, "relationships.actorRef");
-        reject(other.id !== actor.id, `${actor.name} cannot have a relationship with themselves.`);
-        return { actorId: other.id, affection: str(r.affection) as "distant" | "open" | "close", trust: str(r.trust) as "low" | "guarded" | "earned",
-          respect: str(r.respect) as "low" | "mixed" | "high", unresolvedHurt: r.unresolvedHurt !== undefined ? str(r.unresolvedHurt) || null : null, evidence };
-      })).slice(-L.characterModel.relationships)
-    : existing?.relationships ?? [];
-  // Stage 4: when the list is full the DM folds the oldest episodes into one
-  // summary episode instead of getting a rejection; the new ones are appended.
-  let kept = existing?.episodes ?? [];
-  if (args.foldEpisodes !== undefined) {
-    const fold = args.foldEpisodes as { keep: number; summary: unknown };
-    reject(existing !== null, `${actor.name} has no episodes to fold yet.`);
-    const keep = Math.max(0, Math.min(kept.length, int(fold.keep) ?? 0));
-    const folded = kept.slice(0, kept.length - keep);
-    kept = [...(folded.length ? [{ evidence: folded[0].evidence, meaning: str(fold.summary), cue: null }] : []), ...kept.slice(kept.length - keep)];
-  }
-  const episodes = args.episodes !== undefined
-    ? [...(args.foldEpisodes !== undefined ? kept : []), ...((args.episodes as { meaning: unknown; cue?: unknown }[]).map((e) => ({ evidence, meaning: str(e.meaning), cue: e.cue !== undefined ? str(e.cue) || null : null })))]
-      .slice(-L.characterModel.episodes)
-    : kept;
-  reject(episodes.length <= L.characterModel.episodes, `${actor.name} has ${episodes.length} episodes; the list holds ${L.characterModel.episodes}.`,
-    "Fold the oldest into one summary with foldEpisodes { keep, summary } and append the new ones.");
+  const { beliefs, relationships, episodes } = updateMemories(actor, shadow.isPresent(actor.id), existing, evidence, args,
+    (value, field) => entityOf(shadow, value, field).id);
   // Polish group 7: the speech profile replaces the stored one when given, else stays.
   const speech = args.speech !== undefined
     ? (() => { const s = args.speech as { register: unknown; sentenceLength: unknown; tics: { phrase: unknown; frequency: unknown }[]; neverSays: unknown[]; address: { actorRef: unknown; form: unknown }[] };

@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { createScriptedDmModel } from "../src/lib/gameplay/dm-loop/scripted-model.ts";
-import { estimateTokens, memoryQueryFor, suspectedLiteralLeaks } from "../src/lib/gameplay/dm-loop/context.ts";
+import { buildDmLoopContext, estimateTokens, memoryQueryFor, suspectedLiteralLeaks } from "../src/lib/gameplay/dm-loop/context.ts";
 import { chooseDepth, effortForTension, parseDepthRange } from "../src/lib/gameplay/dm-loop/depth.ts";
 import { advanceLedger, EMPTY_LEDGER } from "../src/lib/gameplay/dm-loop/ledger.ts";
 import { advanceMetrics, EMPTY_METRICS, expectedSuccess, metricsReport } from "../src/lib/gameplay/dm-loop/metrics.ts";
@@ -381,17 +381,31 @@ test("Chat with DM on a loop campaign: the campaign's model answers and may prop
       { name: "upsert_character", arguments: { localKey: "mira", name: "Mira", kind: "npc", present: true } },
       { name: "note_world", arguments: { kind: "fact", key: "mira-secret", operation: "set", value: "Mira hides the stolen ledger under the floor" } },
       finish()] }]);
-    const scripted = createScriptedDmModel([{ text: JSON.stringify({ narration: "Fair point: I will give you more room to talk before the dice come out.", guidanceProposal: "Slower pacing in conversations.",
-      teachingCandidate: { kind: "campaign_style", explanation: "The player asked for slower talks.", styleDelta: { companionAgency: null, descriptionDensity: null, dialogueDensity: "rich", dramaticPace: "measured", mystery: null, failForward: null, tone: null } } }) }]);
+    const answer = { text: JSON.stringify({ narration: "Fair point: I will give you more room to talk before the dice come out.", guidanceProposal: "Slower pacing in conversations.",
+      teachingCandidate: { kind: "campaign_style", explanation: "The player asked for slower talks.", styleDelta: { companionAgency: null, descriptionDensity: null, dialogueDensity: "rich", dramaticPace: "measured", mystery: null, failForward: null, tone: null } } }) };
+    const scripted = createScriptedDmModel([answer, answer]);
     const provider = loopFeedbackProvider(scripted, "medium", { plan: async () => { throw new Error("never"); }, narrate: async () => { throw new Error("never"); }, feedback: async () => { throw new Error("never"); } });
     const source = await (await c.f.one("select rpg_private.runtime_source($1,$2,'feedback') s", [c.cid, c.owner])).s;
-    const result = await provider.feedback(source, { input: "Could you slow the talks down?", companionId: null, mode: "feedback", listenerIds: [], operationId: randomUUID(), campaignId: c.cid, timeline: null, expectedRevision: 0, mechanic: null });
+    source.dmSecrets = { campaign: "CAMPAIGN_CANARY", world: "WORLD_CANARY", wishes: "WISHES_CANARY" };
+    source.privateState = { fact: { secret: "PRIVATE_NOTE_CANARY" } };
+    source.voiceSamples = "PRIVATE_SAMPLE_CANARY";
+    source.voiceMode = "all";
+    const input = { input: "Could you slow the talks down?", companionId: null, mode: "feedback", listenerIds: [], operationId: randomUUID(), campaignId: c.cid, timeline: null, expectedRevision: 0, mechanic: null };
+    const result = await provider.feedback(source, input);
+    await provider.feedback(source, { ...input, mode: "ooc", operationId: randomUUID() });
     assert.match(result.output.narration, /more room to talk/);
     assert.equal(result.output.teachingCandidate.kind, "campaign_style");
-    const request = scripted.requests[0];
-    assert.equal(request.toolset, null);
-    assert.doesNotMatch(request.system.map((b) => b.text).join("\n"), /stolen ledger/, "the feedback source carries no private state");
-    assert.match(request.system.at(-1).text, /out-of-game question/);
+    assert.equal(scripted.requests.length, 2);
+    for (const request of scripted.requests) {
+      assert.equal(request.toolset, null);
+      assert.doesNotMatch(JSON.stringify(request), /stolen ledger|_CANARY/);
+      assert.match(request.system.at(-1).text, /out-of-game question/);
+      assert.match(JSON.stringify(request), /Mira/);
+    }
+    const game = buildDmLoopContext(source, { ...input, mode: "game" }, { role: "writer" });
+    for (const marker of ["CAMPAIGN_CANARY", "WORLD_CANARY", "PRIVATE_NOTE_CANARY"]) {
+      assert.ok(JSON.stringify(game.system).includes(marker));
+    }
   } finally { await c.f.db.close(); }
 });
 

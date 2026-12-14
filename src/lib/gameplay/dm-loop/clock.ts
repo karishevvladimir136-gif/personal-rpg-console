@@ -35,11 +35,12 @@ export function defaultActs(turns: number): Act[] {
 const str = (value: unknown, max: number) => (typeof value === "string" ? value.replace(/\s+/g, " ").trim().slice(0, max) : "");
 
 /** The prep's «length», «errand» and «acts» as a plan; null when the prep gave no length (no plan, no clock line). */
-export function parseActPlan(value: Record<string, unknown>): ActPlan | null {
+export function parseActPlan(value: Record<string, unknown>, absolute = false): ActPlan | null {
   const length = value.length && typeof value.length === "object" ? value.length as Record<string, unknown> : {};
   const hours = Number(length.hours);
   if (!Number.isFinite(hours) || hours <= 0) return null;
-  const turns = Math.min(400, Math.max(5, Math.round(Number(length.turns) > 0 ? Number(length.turns) : hours * TURNS_PER_HOUR)));
+  // The prep cap applies to one arc. Stored deadlines include all preceding arcs.
+  const turns = Math.min(absolute ? Number.MAX_SAFE_INTEGER : 400, Math.max(5, Math.round(Number(length.turns) > 0 ? Number(length.turns) : hours * TURNS_PER_HOUR)));
   const given = (Array.isArray(value.acts) ? value.acts : []).slice(0, 6).flatMap((raw, index) => {
     const row = raw && typeof raw === "object" ? raw as Record<string, unknown> : {};
     const untilTurn = Math.round(Number(row.untilTurn));
@@ -59,7 +60,7 @@ const record = (source: Pick<RuntimeSource, "privateState">, key: string): strin
 export function actPlanOf(source: Pick<RuntimeSource, "privateState">): ActPlan | null {
   const raw = record(source, ACT_PLAN_KEY);
   if (!raw) return null;
-  try { return parseActPlan(JSON.parse(raw) as Record<string, unknown>); } catch { return null; }
+  try { return parseActPlan(JSON.parse(raw) as Record<string, unknown>, true); } catch { return null; }
 }
 export function serializeActPlan(plan: ActPlan): string {
   return JSON.stringify({ length: { hours: plan.hours, turns: plan.turns }, errand: plan.errand, acts: plan.acts });
@@ -124,6 +125,9 @@ export function clockLine(source: RuntimeSource, operationId: string | null, ru 
   const facts = clockFacts(source, operationId, now);
   if (!facts) return "";
   const { turn, plan, act, dueAct, offeredTurn, offered, sessionMinutes, totalMinutes, sessionNumber, lag } = facts;
+  const review = turn >= plan.turns ? (ru
+    ? " Проверь темп. Дай ответ на уже заработанный вопрос. Срок сам по себе не завершает арку. Уважай отказ и передышку."
+    : " Review pacing. Pay off an earned answer. Time alone never ends an arc. Respect a refusal or a quiet scene.") : "";
   const errand = plan.errand ? (ru ? ` («${plan.errand}»)` : ` («${plan.errand}»)`) : "";
   if (ru) {
     const state = offered ? `поручение${errand} предложено${offeredTurn ? ` на ходу ${offeredTurn}` : ""}` : `поручение${errand} ещё не предложено`;
@@ -133,7 +137,7 @@ export function clockLine(source: RuntimeSource, operationId: string | null, ru 
     const tools = lag > LAG_GRACE_TURNS
       ? ` Отставание — твоё дело в этом же ходу, одним из трёх способов и никогда не сокращая день игрока: предложи, а не вручай (поставь поручение перед игроком — кто-то подходит, знак у двери, письмо, ход силы — и он может пройти мимо); сведи, а не соперничай (веди выбранную им нить к поручению);${converge ? converge : ""} спроси о времени («до … больше ничего не случится, если ты сам не захочешь»). Собственные часы мира идут дальше.`
       : ` Ты никогда не подгоняешь игрока: предлагай, своди нити, спрашивай о времени; собственные часы мира идут дальше.${converge}`;
-    return `${head}${tools}`;
+    return `${head}${tools}${review}`;
   }
   const state = offered ? `the errand${errand} was offered${offeredTurn ? ` on turn ${offeredTurn}` : ""}` : `the errand${errand} has not been offered`;
   const due = dueAct ? `; act ${dueAct.act} was due by turn ${dueAct.untilTurn} — ${lag} turn(s) behind` : "";
@@ -142,7 +146,7 @@ export function clockLine(source: RuntimeSource, operationId: string | null, ru 
   const tools = lag > LAG_GRACE_TURNS
     ? ` The lag is yours to answer in this turn, with one of three tools and never by shortening the player's day: offer, do not deliver (put the errand in front of the player — someone approaches, a sign at a door, a letter, a power moves — and let him walk past); converge, do not compete (lead the thread he chose toward the errand);${converge} ask about time («nothing else happens before … unless you want it to»). The world's own clocks keep ticking.`
     : ` You never push the player: offer, converge the threads, ask about time; the world's own clocks keep ticking.${converge}`;
-  return `${head}${tools}`;
+  return `${head}${tools}${review}`;
 }
 
 /** The owner's screen shows only the act number (the plan stays DM-private). */

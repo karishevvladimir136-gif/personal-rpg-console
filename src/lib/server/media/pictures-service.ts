@@ -1,4 +1,5 @@
 import "server-only";
+import { openingReservation } from "./opening-reservation";
 import { readCampaign } from "../repository";
 import { readPresence, readTurn, readWorldClock } from "../gameplay-service";
 import { parseCombatant } from "../../live2d/battle/contracts";
@@ -25,6 +26,9 @@ import {
   maxReferencesFor,
   modelForTier,
   openingBatchPlan,
+  openingBatchQuote,
+  openingRowCost,
+  type OpeningBatchQuote,
   startingSetPlan,
   picturesOf,
   planAutopilot,
@@ -671,7 +675,10 @@ export async function autopilotStepWith(deps: { ctx: PicturesContext; read: () =
  * another in the set's order. Each anchor is queued just before it is drawn, so a figure takes the portrait drawn a
  * moment before as its face reference, and every prompt reads the drafted look. One batch per campaign at a time
  * (the `queueFatePortraits` pattern); the record of the running batch answers a second tab or a reload. */
+const reserveOpening = openingReservation();
+type OpeningOptions = { force?: boolean; accepted?: unknown };
 export type OpeningBatchStatus =
+  | { status: "quote"; quote: OpeningBatchQuote; total: 0; keys: string[] }
   | { status: "off" | "idle" | "cap"; total: 0; keys: string[] }
   | { status: "queued" | "busy"; total: number; keys: string[]; leftOut: number };
 const openingBatches = new Map<string, { keys: string[]; leftOut: number }>();
@@ -684,7 +691,10 @@ export type OpeningBatchDeps = {
   draft?: (subject: { kind: "entity"; id: string }, board: PictureBoard, snapshot: CampaignSnapshot) => Promise<unknown>;
   run?: (pictureId: string) => Promise<unknown>;
 };
-export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedule = detached, options: { force?: boolean } = {}): Promise<OpeningBatchStatus> {
+export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedule = detached, options: OpeningOptions = {}): Promise<OpeningBatchStatus> {
+  return reserveOpening(deps.ctx.campaignId, () => startOpening(deps, schedule, options));
+}
+async function startOpening(deps: OpeningBatchDeps, schedule: Schedule, options: OpeningOptions): Promise<OpeningBatchStatus> {
   const { ctx } = deps;
   const running = openingBatches.get(ctx.campaignId);
   if (running) return { status: "busy", total: running.keys.length, keys: running.keys, leftOut: running.leftOut };
@@ -696,12 +706,18 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
   const planOf = (records: CampaignSnapshot, now: PictureBoard) => (options.force ? startingSetPlan : openingBatchPlan)(records, now, present);
   const { plan, profiles, leftOut } = planOf(snapshot, board);
   if (!plan.length) return { status: leftOut ? "cap" : "idle", total: 0, keys: [] };
+  const quote = openingBatchQuote({ plan, profiles, leftOut }, board, snapshot);
+  // The old automatic caller still relies on the saved autopilot settings. Manual work always
+  // requires the exact set and price the owner saw. Return the changed quote without starting jobs.
+  if ((options.force || options.accepted !== undefined) && options.accepted !== quote.signature)
+    return { status: "quote", quote, total: 0, keys: [] };
   const keys = plan.map(batchKey);
   openingBatches.set(ctx.campaignId, { keys, leftOut });
   log("picture_opening_batch", { campaignId: ctx.campaignId, anchors: plan.length, profiles: profiles.length, leftOut });
   const draft = deps.draft ?? ((subject, b, s) => draftProfileFor(ctx, subject, b, s));
   const run = deps.run ?? ((pictureId) => runPictureJob(ctx, pictureId));
-  schedule(async () => {
+  const draw = async () => {
+    let remaining = quote.estimate.usdMicros;
     try {
       for (const subject of profiles) {
         await draft(subject, board, snapshot).catch((error) =>
@@ -712,17 +728,25 @@ export async function openingBatchWith(deps: OpeningBatchDeps, schedule: Schedul
         if (!capRemaining(now)) break;
         // drawn meanwhile (a second tab, the opening's own frame) or gone from the records: the next one
         if (!planOf(records, now).plan.some((next) => batchKey(next) === batchKey(row))) continue;
+        const cost = openingRowCost(row, board, now, snapshot.timeline, records.timeline);
+        if (cost === null || cost > remaining) break;
         const picture = await queueAnchor(ctx, now, records, row.subject, row.composition, "autopilot", null).catch(() => null);
         if (!picture) continue;
         await run(picture.id);
+        remaining -= cost;
       }
     } finally {
       openingBatches.delete(ctx.campaignId);
     }
-  });
+  };
+  try { schedule(draw); }
+  catch (error) {
+    openingBatches.delete(ctx.campaignId);
+    throw error;
+  }
   return { status: "queued", total: keys.length, keys, leftOut };
 }
-export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached, options: { force?: boolean } = {}) {
+export async function queueOpeningBatch(campaignId: string, schedule: Schedule = detached, options: OpeningOptions = {}) {
   const ctx = await picturesContext(campaignId);
   return openingBatchWith({ ctx, read: () => readCampaign(campaignId), present: () => presentIdsOf(campaignId) }, schedule, options);
 }

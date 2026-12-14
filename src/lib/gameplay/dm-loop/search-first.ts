@@ -13,7 +13,8 @@ import { executeDmLoopTool, type ToolContext } from "./execute.ts";
 import type { ShadowState } from "./shadow.ts";
 import { replayLoot } from "../../loot/tool.ts";
 import type { LootThing } from "../../loot/ledger.ts";
-import { areaCells } from "../../live2d/dungeon/level.ts";
+import { searchCheck, searchRoom } from "../../loot/search.ts";
+export { searchCheck } from "../../loot/search.ts";
 
 export const SEARCH_FIRST_CALL = "loot-search-first";
 export const isSearchFirst = (receipt: Pick<DmLoopReceipt, "call">) => receipt.call.id.startsWith(`${SEARCH_FIRST_CALL}:`);
@@ -21,11 +22,8 @@ export const isSearchFirst = (receipt: Pick<DmLoopReceipt, "call">) => receipt.c
 /** A plain search in the player's words (EN, RU): searching, rummaging, looting a body, going through pockets or a chest.
  * «I look around» is not a search. */
 const SEARCH = /\b(?:search(?:es|ing)?|rummag\w*|ransack\w*|loot(?:s|ing)? (?:the |his |her |their )?(?:bod(?:y|ies)|corpses?|room|chest|camp|pack)|go(?:es)? through (?:his|her|their|its|the) (?:pockets|things|pack|belongings|gear|bags?)|pat(?:s)? (?:him|her|them|it) down|check (?:the |his |her |their )?(?:bod(?:y|ies)|corpses?|pockets|chest|crates?|shelves))\b|обыск\w*|обшари\w*|обшарива\w*|ощупыва\w*|шарю|шарим|роюсь|роемся|ищу (?:в|на|под|среди|по)|ищем (?:в|на|под|среди|по)|проверяю (?:карманы|тело|тела|сундук|ящик)|осматриваю (?:тело|тела|труп|карманы|сундук|ящик|комнату)/iu;
-/** A search check: the skill, or the moment's words, name looking for something. */
-const SEARCH_CHECK = /investigation|perception|search|расслед|анализ|внимат|восприят|обыск|поиск|ищ/iu;
 
 export const plainSearch = (line: string) => SEARCH.test(line);
-export const searchCheck = (ask: { skill: string | null; reason: string }) => SEARCH_CHECK.test(`${ask.skill ?? ""} ${ask.reason}`);
 
 /** Words a body's name and the player's line can share without naming the body (the live proof: «With the two of them
  * dead, I search the scavengers' camp» named «a scavenger with a crossbow» by its «with»). */
@@ -34,14 +32,6 @@ const FILLER = new Set(["with", "from", "that", "this", "them", "they", "their",
   "would", "could", "should", "your", "yours", "mine", "dead",
   "этот", "этого", "эта", "этой", "того", "тот", "чтобы", "потом", "через", "после", "около", "возле", "рядом", "когда", "где", "тоже", "ещё", "уже", "только", "мёртв", "мертвы"]);
 const words = (text: string) => text.toLocaleLowerCase().split(/[^\p{L}\p{N}]+/u).filter((word) => word.length >= 4 && !FILLER.has(word));
-/** The party's room on a dungeon level: the node of the area under the leader's cell. */
-function partyNode(dungeon: ToolContext["dungeon"], here: string): string | null {
-  const level = dungeon?.levels.find((row) => row.locationId === here);
-  const cell = dungeon?.explorations.find((row) => row.locationId === here)?.party[0]?.cell;
-  if (!level || !cell) return null;
-  const area = level.areas.find((row) => areaCells(row, level.grid).some(([x, y]) => x === cell[0] && y === cell[1]));
-  return area?.node ?? null;
-}
 
 /** What to search: the body the line names, else the party's room on a level, else the place (null: nothing seeded here).
  * On a dungeon level (`onLevel`) only the party's own room and the bodies in it: a level is never searched whole (the live
@@ -74,8 +64,8 @@ export async function searchFirst(input: { source: RuntimeSource; turn: TurnInpu
   const place = shadow.snapshot.locations.find((row) => row.id === here);
   const parentId = (place?.detail as { parentId?: unknown } | null | undefined)?.parentId;
   const ledger = replayLoot(ctx.loot, ctx.receipts);
-  const onLevel = !!ctx.dungeon?.levels.some((row) => row.locationId === here);
-  const target = searchTarget(ledger.things, here, typeof parentId === "string" ? parentId : null, turn.input, partyNode(ctx.dungeon, here), onLevel);
+  const { onLevel, node } = searchRoom(ctx, here);
+  const target = searchTarget(ledger.things, here, typeof parentId === "string" ? parentId : null, turn.input, node, onLevel);
   if (!target) return null;
   const call: DmLoopToolCall = { id: `${SEARCH_FIRST_CALL}:${turn.operationId}`, name: "loot", arguments: { action: "search", ...target } };
   const executed = executeDmLoopTool(shadow, call, { ...ctx, toolCalls: loop.receipts.length, receipts: loop.receipts });

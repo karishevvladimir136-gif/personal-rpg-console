@@ -68,7 +68,7 @@ test("item 2: rewind on a synthetic turn 20 — the clock, the journal, the log 
     assert.match(told, /the night march up the Pit Road/);
     assert.match(told, /tell it fresh, in new words/);
     const later = await c.turn("I sleep.", [{ text: "Night. ", toolCalls: [finish] }]);
-    assert.doesNotMatch(JSON.stringify(later.model.requests[0]), /undoneByARewind/, "once a game turn commits after the rewind, the line is gone");
+    assert.doesNotMatch(JSON.stringify(later.model.requests[0]), /undoneByARewind|the night march up the Pit Road/, "once a game turn commits after the rewind, the line is gone");
 
     // Nothing before the first turn to go back to; an ooc turn is never «the turn» taken back.
     const fresh = await c.f.one("select public.rpg_saves($1,$2,'read','{}'::jsonb) result", [c.owner, c.cid]).then((row) => row.result);

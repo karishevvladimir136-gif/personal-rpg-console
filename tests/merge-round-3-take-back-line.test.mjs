@@ -82,10 +82,11 @@ test("decision 10: a take-back leaves one line on the restored timeline — the 
     assert.notEqual(line.id, asked.input.operationId);
     assert.ok(!restored.some((turn) => turn.id === march.input.operationId || turn.id === asked.input.operationId));
     assert.equal(asked.rewinds[0].takenBackLine.line, "Taken back: the night march up the Pit Road");
-    // The answer stays whole where it was written: the vault (the safety save's timeline) holds it word for word.
+    // The safety save predates success. It must not claim the restore has already happened.
     const vaulted = await c.f.query("select payload->>'narration' narration from rpg_private.timeline_versions where campaign_id=$1 and table_name='rpg_private.turns' and row_key=$2",
       [c.cid, asked.input.operationId]);
-    assert.ok(vaulted.some((row) => row.narration === "Of course. We go back to the boat at dusk; the march never happened."));
+    assert.ok(vaulted.some((row) => row.narration.startsWith("Rewind requested.")));
+    assert.equal(asked.result.narration, line.narration);
     // The line carries no cost of its own (the answer's usage is not counted twice).
     const stored = await c.f.one("select checkpoint,status,runtime_identity from rpg_private.turns where id=$1", [line.id]);
     assert.equal(stored.status, "committed");

@@ -124,17 +124,17 @@ test("items 2, 4, 11d, 11f–11j, 11m, 11n, 11p, 11q, 11o: the players' rules cl
     [/end the turn with one line that offers the time \(«Nothing else happens before the lamps unless you want it to\.»\)/, "11f"],
     [/never warn the hero off a road twice/, "11g"], [/watching a table is not playing at it/, "11g"],
     [/you may offer \(«You pay\?», «the card is there»\) and never execute/, "11h"], [/senses are borrowed only when the player says so/, "11h"],
-    [/For every scene that carries a hint, one that carries none[\s\S]*at least one clue a session points the wrong way/, "11i"],
+    [/Let ordinary people give ordinary answers[\s\S]*Never plant a false trail just to delay a solution/, "11i"],
     [/The familiar earns what it knows\. It gives sensations[\s\S]*the player draws the conclusions/, "11j"],
-    [/Every reroll, and every turn where luck visibly turned, carries one small sign[\s\S]*at the moment of temptation, not of comfort/, "11m"],
+    [/Only for a hero with an established patron[\s\S]*follow the patron's motives/, "11m"],
     [/routine work in one's own trade \(a scout reading a road for an ambush/, "11n"],
     [/you can name the source if the player asks «how does he know»[\s\S]*never omniscience/, "11q"],
     [/an ale barely touched stays on the table[\s\S]*money handed to the hero to hold or pass on is kept apart from his own purse/, "11p"],
     [/no tool name or call \(recall, roll, query_state\)[\s\S]*money in the story in words \(«eight silver»\), never in unit codes/, "11o"],
   ];
   const ru = [/Правду не бросают/, /в том же абзаце, что и кубики или карты/, /Заметка вне игры — одна строка/, /До фонарей больше ничего не случится/,
-    /смотреть на стол — не значит за ним играть/, /никогда не исполняешь за него/, /На каждую сцену с намёком — сцена без него/, /Фамильяр зарабатывает то, что знает/,
-    /Покровитель рядом/, /Сложность — по умению/, /никогда — всеведение/, /едва тронутая кружка эля/, /никогда кодами единиц/];
+    /смотреть на стол — не значит за ним играть/, /никогда не исполняешь за него/, /Не подбрасывай ложный след ради задержки/, /Фамильяр зарабатывает то, что знает/,
+    /Только если у героя есть покровитель/, /Сложность — по умению/, /никогда — всеведение/, /едва тронутая кружка эля/, /никогда кодами единиц/];
   for (const [name, text] of Object.entries(roles)) {
     if (name.endsWith("Russian")) for (const rule of ru) assert.match(text, rule, `${name}: ${rule}`);
     else for (const [rule, item] of en) assert.match(text, rule, `${name}: item ${item}`);

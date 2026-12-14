@@ -6,6 +6,7 @@ import type {
   TurnClaim,
   TurnDependencies,
 } from "./server-contracts.ts";
+import { DmError } from "./dm-errors.ts";
 import { isDisplayedCheck, recordServerRoll } from "./dice.ts";
 import { parsePlan } from "./dm-schema.ts";
 import { validateTeachingCandidate } from "../dm-craft/teaching.ts";
@@ -37,12 +38,16 @@ const emptyResolution = (source: RuntimeSource): MechanicsResolution => ({
 });
 
 export function publicSource(source: RuntimeSource, input?: TurnInput): RuntimeSource {
+  // Teaching and table questions have no private planning pass. New server-only fields must stay out by default.
+  if (!input || input.mode === "ooc" || input.mode === "feedback") {
+    const { ownerId, snapshot, runtime, historyComplete, dmOptions } = source;
+    return { ownerId, snapshot, runtime, historyComplete, dmOptions, privateState: {}, checkpoint: null, observableCharacters: [] };
+  }
   return {
     ...source,
     privateState: {},
-    observableCharacters: input && input.mode !== "feedback" && input.mode !== "ooc"
-      ? characterPacket(source, input, "narrate")
-      : [],
+    dmSecrets: undefined,
+    observableCharacters: characterPacket(source, input, "narrate"),
     memory: source.memory
       ? {
           ...source.memory,
@@ -138,15 +143,30 @@ async function execute(
       requireRule(
         command?.action !== "reroll" && command?.action !== "continue",
       );
+      const newAnswer = !checkpoint.feedback;
       if (!checkpoint.feedback) {
-        const response = await provider.feedback(publicSource(source), input);
+        const response = await provider.feedback(publicSource(source, input), input);
         checkpoint.feedback = {
           ...response.output,
           teachingCandidate: validateTeachingCandidate(source, input, response.output.teachingCandidate),
         };
         checkpoint.usage.push(response.usage);
-        await store.checkpoint(lease, checkpoint, "generating");
       }
+      // The answer must be committed before the saves service can restore it.
+      // Its recorded text must remain true if the request fails or is retried.
+      const waiting = source.runtime.turns.some((turn) => turn.id !== input.operationId && turn.status === "awaiting_confirmation");
+      const rewind = input.mode === "ooc" ? checkpoint.feedback.rewind : null;
+      const played = source.runtime.turns.filter((turn) => turn.status === "committed" && (turn.mode === "game" || turn.mode === "companion"));
+      const ru = source.snapshot.settings.values.language === "ru";
+      const noPoint = ru ? "До этого хода нет точки возврата. Ход не отменён." : "There is no restore point before this turn. The turn was not undone.";
+      const unavailable = ru ? "Не удалось подтвердить отмену. Проверьте текущую историю." : "Could not confirm the rewind. Check the current timeline.";
+      if (rewind) {
+        checkpoint.feedback.narration = waiting
+          ? (ru ? "Сначала завершите ожидающий бросок. Ход не отменён." : "Resolve the pending roll first. The turn was not undone.")
+          : played.length < 2 ? noPoint : !dependencies.rewindTurn ? unavailable
+          : (ru ? "Запрос на отмену принят. Подтверждение появится в восстановленной истории." : "Rewind requested. Confirmation appears on the restored timeline.");
+      }
+      if (newAnswer) await store.checkpoint(lease, checkpoint, "generating");
       requireRule(
         typeof checkpoint.feedback.narration === "string" &&
           checkpoint.feedback.narration.length > 0 &&
@@ -172,12 +192,20 @@ async function execute(
       // Game party 2 (issue #1): the pin raises the campaign's revision, so it comes after this answer's commit (before
       // it, the commit failed «conflict»), and never while a game turn waits at a card: that turn's own commit would then
       // fail «conflict» after «Onward». The exchange still reaches the DM through «Agreed at the table».
-      const waiting = source.runtime.turns.some((turn) => turn.id !== input.operationId && turn.status === "awaiting_confirmation");
-      if (input.mode === "ooc" && dependencies.pinTableFact && checkpoint.feedback.tableFact && committed.status === "committed" && !waiting)
+      if (!rewind && input.mode === "ooc" && dependencies.pinTableFact && checkpoint.feedback.tableFact && committed.status === "committed" && !waiting)
         await dependencies.pinTableFact(input, checkpoint.feedback.tableFact).catch(() => {});
       // PLAY_4_FIXES_2 item 2: «take it back» goes through the saves — after the answer, never while a card waits.
-      if (input.mode === "ooc" && dependencies.rewindTurn && checkpoint.feedback.rewind && committed.status === "committed" && !waiting)
-        await dependencies.rewindTurn(input, checkpoint.feedback.rewind).catch(() => {});
+      if (rewind && dependencies.rewindTurn && committed.status === "committed" && !waiting && played.length >= 2) {
+        try {
+          const restored = await dependencies.rewindTurn(input, rewind, played.at(-1)!.id) as { takenBackLine?: { line?: unknown } } | null;
+          const line = restored?.takenBackLine?.line;
+          return { ...committed, narration: typeof line === "string" && line.trim() ? line : unavailable };
+        } catch (error) {
+          const conflict = ru ? "История изменилась. Ход не отменён." : "The timeline changed. The turn was not undone.";
+          const reason = error instanceof DmError ? error.code : null;
+          return { ...committed, narration: reason === "validation" ? noPoint : reason === "conflict" ? conflict : unavailable };
+        }
+      }
       return committed;
     }
     const logic = await dependencies.prepareWorldLogic?.(

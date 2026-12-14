@@ -39,7 +39,7 @@ const coinLine = (currency: string) => `${COIN_WORDS[currency.toLowerCase()] ?? 
 /** What a body carries that the ledger does not hold yet: its items and its coins, as found things (search). */
 export function bodyThings(state: BodyState, personId: string, held: readonly LootThing[], turn: string | null): LootThing[] {
   const person = state.snapshot.entities.find((row) => row.id === personId);
-  if (!person || person.kind === "player" || state.partyIds().includes(personId)) return [];
+  if (!person || !fallen(person) || state.partyIds().includes(personId)) return [];
   const known = new Set(held.map((row) => row.itemId).filter(Boolean));
   const keys = new Set(held.map((row) => row.key));
   const items = state.snapshot.items.filter((row) => row.owner_entity_id === personId && row.quantity > 0 && !known.has(row.id)).map((row) =>

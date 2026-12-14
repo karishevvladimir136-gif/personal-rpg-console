@@ -40,12 +40,12 @@ test("the starting set's plan with the autopilot off: the owner's button counts 
 
 test("the game screen asks whenever the starting set is undrawn — not only before the first committed turn", () => {
   const frames = src("src/components/registry/frames-switch.tsx");
-  assert.match(frames, /const undrawn = useMemo\(\(\) => \(pictures\?\.loaded \? openingBatchPlan\(data, pictures\.board\)\.plan\.length : 0\), \[data, pictures\]\);/);
+  assert.match(frames, /const undrawn = useMemo\(\(\) => \(pictures\?\.loaded \? openingBatchPlan\(data, pictures\.board, present\)\.plan\.length : 0\), \[data, pictures, present\]\);/);
   assert.match(frames, /!!autopilot\.openingBatch && undrawn > 0;/);
   assert.doesNotMatch(frames, /!play\.turns\.some\(\(turn\) => turn\.mode === "game" && turn\.status === "committed"\)/, "the old gate is gone");
   // the button: its count and cost before the click, the forced ask, the progress after
-  assert.match(frames, /export function StartingSetButton\(\{ data \}: \{ data: CampaignSnapshot \}\)/);
-  assert.match(frames, /send\("pictures\.opening", \{ campaignId: data\.campaign\.id, force: true \}\)/);
+  assert.match(frames, /export function StartingSetButton\(\{ data, play \}: \{ data: CampaignSnapshot; play: PlaySnapshot \| null \}\)/);
+  assert.match(frames, /send\("pictures\.opening", \{ campaignId: data\.campaign\.id, force: true, accepted: quote\.signature \}\)/);
   assert.match(frames, /`Draw the starting set · \$\{estimate\.count\} \$\{estimate\.count === 1 \? "picture" : "pictures"\} · \$\$\{usd\}`/);
-  assert.match(src("src/components/registry/routes.tsx"), /<StartingSetButton data=\{data\} \/>\s*<RegistryCharacter /, "on Character and Inventory (one route, two tabs)");
+  assert.match(src("src/components/registry/routes.tsx"), /<StartingSetButton data=\{data\} play=\{runtime\.play\} \/>\s*<RegistryCharacter /, "on Character and Inventory (one route, two tabs)");
 });

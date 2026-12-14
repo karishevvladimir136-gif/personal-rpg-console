@@ -8,9 +8,14 @@ import type { RuntimeSource } from "../../server-contracts.ts";
 import { estimateTokens } from "../tokens.ts";
 import type { Diet } from "./flags.ts";
 
-export type DietPageInput = { diet: Diet; ru: boolean; howToDm: string; world: string; session: string[]; scene: string[]; history: string[]; turn: string[] };
+type PagePart = string | { text: string; dropped: string[] };
+export type DietPageInput = {
+  diet: Diet; ru: boolean; howToDm: string; world: string; session: PagePart[]; scene: PagePart[]; history: string[]; turn: PagePart[];
+  roleDropped?: string[]; worldDropped?: string[]; historyDropped?: string[];
+};
 export type DietLayerReport = { layer: number; budgetTokens: number; usedTokens: number; dropped: string[] };
-const join = (parts: string[]) => parts.map((part) => part.trim()).filter(Boolean).join("\n\n");
+const join = (parts: PagePart[]) => parts.map((part) => (typeof part === "string" ? part : part.text).trim()).filter(Boolean).join("\n\n");
+const omitted = (parts: PagePart[]) => parts.flatMap((part) => typeof part === "string" ? [] : part.dropped);
 
 export function dietPage(input: DietPageInput): { system: DmSystemBlock[]; layers: DietLayerReport[] } {
   const session = join(input.session);
@@ -24,8 +29,14 @@ export function dietPage(input: DietPageInput): { system: DmSystemBlock[]; layer
     { text: turn, cache: false },
   ];
   // The diet's blocks carry their own caps (presence, the digest, the verbatim window): a block's budget is its mass.
-  const report = (layer: number, text: string): DietLayerReport => ({ layer, budgetTokens: estimateTokens(text), usedTokens: estimateTokens(text), dropped: [] });
-  const layers = [report(1, input.howToDm), report(2, system[1].text), ...(session ? [report(7, session)] : []), report(3, system.at(-2)!.text), report(5, turn)];
+  const report = (layer: number, text: string, dropped: string[] = []): DietLayerReport =>
+    ({ layer, budgetTokens: estimateTokens(text), usedTokens: estimateTokens(text), dropped });
+  // Carry omissions from the exact parts on this page, including an entirely dropped session block.
+  const sessionDrops = omitted(input.session);
+  const layers = [report(1, input.howToDm, input.roleDropped), report(2, system[1].text, input.worldDropped),
+    ...(session ? [report(7, session, sessionDrops)] : []),
+    report(3, system.at(-2)!.text, [...(session ? [] : sessionDrops), ...omitted(input.scene)]),
+    report(5, turn, [...(input.historyDropped ?? []), ...omitted(input.turn)])];
   return { system, layers };
 }
 

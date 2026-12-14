@@ -126,7 +126,12 @@ export async function prepHiddenLayer(campaignId: string, ownerId: string, reaso
         console.info(JSON.stringify({ event: "hidden_layer_seed_fill_failed", campaignId, reason, message: error instanceof Error ? error.message.slice(0, 200) : String(error) }));
       }
     }
-    const seedTable = seedPrepWrites(source, seeds.rows, fillText);
+    const seedTable = seedPrepWrites(source, seeds.rows, fillText, seeds.adventure);
+    if (!seedTable.ready) {
+      failedAt.set(campaignId, Date.now());
+      console.info(JSON.stringify({ event: "hidden_layer_prep_incomplete", campaignId, reason, costUsd, fillCostUsd }));
+      return;
+    }
     await dossier.privateNotes({ set: [...prepWrites(prep, source), ...seedTable.writes], remove: [] }, source.timeline);
     known.add(campaignId);
     // The table is DM-only; the log names its counts, never a row.
@@ -189,7 +194,11 @@ export async function prepNextArc(campaignId: string, ownerId: string): Promise<
       fillText = fill?.text ?? null;
       fillCostUsd = fill?.costUsd ?? null;
     }
-    const seedTable = seedPrepWrites(source, writes.rows, fillText);
+    const seedTable = seedPrepWrites(source, writes.rows, fillText, writes.adventure);
+    if (!seedTable.ready) {
+      console.info(JSON.stringify({ event: "arc_prep_incomplete", campaignId, costUsd: first.costUsd, fillCostUsd }));
+      return false;
+    }
     await dossier.privateNotes({ set: [...writes.set, ...seedTable.writes], remove: writes.remove }, source.timeline);
     // The arc is DM-only; the log names its number and its sizes, never its text.
     console.info(JSON.stringify({ event: "arc_prep", campaignId, arc: writes.arc, model: pin.modelId, requestTokens: request.tokens, hasPlan: !!writes.prep.actPlan, forHook: !!writes.prep.forHook,

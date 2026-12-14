@@ -340,14 +340,17 @@ test("Part 2: an arc end triggers exactly one prep — the next arc is born from
   facts[ERRAND_OFFERED_KEY] = JSON.stringify({ operationId: "t3", worldMinutes: 100 });
   const snapshot = { campaign: { id: "c", title: "Low Marrow" }, settings: { values: { language: "en" } }, sessions: [{ id: "s1", title: "The ford", recap: "The hero let Sergeant Voss ride on." }], quests: [], entities: [], locations: [], scenes: [], documents: [], publicState: {} };
   const source = (played, extra = {}) => ({ privateState: { fact: { ...facts, ...extra }, consequence: { voss_spared: "The hero let Sergeant Voss go; Voss told the guild who asked the questions." } }, runtime: turns(played), snapshot });
-  // Not due while the plan runs; due when its turns are played out, or when the DM marked the account given.
+  // The old plan exhausted its budget and the errand was offered, but no ending was recorded.
   assert.equal(actPlanOf(source(12)).turns, 20);
   assert.equal(arcPrepDue(source(12)), false);
-  assert.equal(arcPrepDue(source(20)), true);
-  assert.deepEqual(arcEndOf(source(24)), { turn: 24, how: "the act plan's turns are played out" });
+  assert.equal(arcPrepDue(source(20)), false);
+  assert.equal(arcEndOf(source(24)), null);
+  assert.equal(arcPrepWrites(source(24), JSON.stringify({ arcTruth: "Premature" }), seededRandom("early")), null);
   const marked = source(9, { [ARC_KEY]: serializeArc({ ...arcStateOf(source(9)), ended: { turn: 9, how: "he told the reeve everything" } }) });
   assert.equal(arcEndOf(marked).how, "he told the reeve everything");
   // The brief names what the arc is born from: the consequence, the fronts, the hooks.
+  facts[ARC_KEY] = serializeArc({ ...arcStateOf(source(24)), ended: { turn: 24, how: "the hero returned with proof" } });
+  assert.equal(arcPrepDue(source(24)), true);
   const brief = arcPrepBrief(source(24));
   assert.match(brief, /THE CAMPAIGN'S TRUTH \(fixed\): The reeve sells the valley's water rights to a man who does not exist\./);
   assert.match(brief, /CONSEQUENCES ON RECORD[\s\S]*voss_spared: The hero let Sergeant Voss go/);
@@ -364,7 +367,7 @@ test("Part 2: an arc end triggers exactly one prep — the next arc is born from
   assert.deepEqual([arc.n, arc.forHook, arc.startedTurn, arc.ended], [2, "the brother who vanished", 25, null]);
   assert.deepEqual(arc.hooks, { "the brother who vanished": 1, "the debt to the ferry guild": 1 }, "the spotlight: the least-served hook is served");
   assert.match(arc.bornFrom, /voss_spared/);
-  assert.deepEqual(arc.history.map((row) => [row.n, row.how]), [[1, "the act plan's turns are played out"]]);
+  assert.deepEqual(arc.history.map((row) => [row.n, row.how]), [[1, "the hero returned with proof"]]);
   assert.deepEqual([actPlanOf(next).turns, actPlanOf(next).acts.map((act) => act.untilTurn)], [39, [28, 39]], "the arc's budgets on the campaign's turn count");
   assert.equal(next.privateState.fact[TRUTH_KEY], "The reeve sells the valley's water rights to a man who does not exist.", "the campaign's truth is fixed");
   assert.match(next.privateState.fact.hidden_layer, /Arc 2 \(written between sessions, after arc 1 ended[\s\S]*This arc's truth: Voss sold the hero's questions/);

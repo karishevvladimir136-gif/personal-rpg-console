@@ -13,7 +13,7 @@ const int: DmSchema = { type: "integer" };
 export const LOOT_TOOL: DmToolDefinition = {
   name: "loot",
   strict: { anthropic: false, openai: false },
-  description: "The loot seeded ahead for this place (the ledger; what lies here is in your notes). search: lay out what is here — a level's node, a foe's body (foe), or this place; a hidden thing only after a passed check this turn, a failed check finds the trimmings and the thing stays. "
+  description: "The loot seeded ahead for this place (the ledger; what lies here is in your notes). search: lay out what is here — a level's node, a fallen foe (foe, living handovers use item or money transfer), or this place; a hidden thing only after a party member passes a search check here this turn, a failed check finds the trimmings and the thing stays. "
     + "take: a found thing into a holder's inventory (default the hero; a companion who claims it; a shop's thing is bought, its price paid) — the player's card shows it. lore: the next piece of a thing's story (the hero asks, or an Arcana / History check). "
     + "seed: the story went somewhere unplanned — place new things here within the owed budget, never what the player wished for; an owed boss's or hidden slot always takes its thing (the server sets the rarity). wake: a held thing whose sleeping power opens now. "
     + "Improvise trimmings freely; a thing that changes something comes only from here.",

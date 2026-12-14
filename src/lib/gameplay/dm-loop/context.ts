@@ -55,7 +55,8 @@ import { canonDigest } from "./diet/canon.ts";
 import { dietHistory, FOLD_LINE_EN, FOLD_LINE_RU, FOLD_PREFIX } from "./diet/history.ts";
 import { dietLayerText } from "./diet/layer.ts";
 import { handlesOf, withHandles, HANDLES_PREFIX, type Handles } from "./diet/handles.ts";
-import { dietWriterTools } from "./diet/tools.ts";
+import { dietWriterTools, fightOn, onLevel } from "./diet/tools.ts";
+import { compactLanguage, compactWriter, WRITER_TOOLS } from "./writer-guidance.ts";
 import { dietPage, partyStatus } from "./diet/page.ts";
 import { sceneBase, sceneSplit, SCENE_BASE_KEY, type SceneSplit } from "./diet/scene-base.ts";
 import { fallen } from "../../loot/bodies.ts";
@@ -65,6 +66,7 @@ export function craftCardsBlock(cards: ContextCard[]): string {
   if (!cards.length) return "";
   return `DM Craft cards for this turn (the owner's approved cards chosen for this scene by its words; the doctrine above always applies):\n${cards.map((card) => `## ${card.title}\n${card.guidance}\nAvoid: ${card.avoid}`).join("\n")}`;
 }
+import { beliefHandle } from "./witnesses.ts";
 import { parseCharacterModel, type CharacterModel } from "../character-model.ts";
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
@@ -110,7 +112,9 @@ export const DOSSIER_BUDGETS = {
   // Polish item 12: layer 3 is two blocks — the stable part (cached for an hour)
   // and the session's tail after the breakpoint (Character Models by presence,
   // the open journal, secrets, plans, likes, the ledger), which changes most turns.
-  layer3: { party: 4000, codex: 30000, factions: 1200, journal: 4000, pinned: 800, secrets: 3500, plans: 1500,
+  // The DB admits up to 40 pins and 20,000 UTF-8 bytes including JSON. The worst case at our token rate
+  // is ASCII (5,000 tokens). Reserve a separate allowance with room for all bullet prefixes and rounding.
+  layer3: { party: 4000, codex: 30000, factions: 1200, journal: 4000, pinned: 5200, secrets: 3500, plans: 1500,
     // Fix run F (item 15): the active adventure's whole text, budgeted like a canon document (it was 600 characters).
     notebook: 1500, likes: 300, ledger: 500, adventure: 8000, memory: 4000, models: 16000 },
   layer4: { memory: 6000, scenes: 30000, exchanges: 15000 },
@@ -173,7 +177,16 @@ const profileOf = (entity: Entity): PublicProfile => (entity.public_profile && t
 function modelText(snapshot: RuntimeSource["snapshot"], model: CharacterModel, speechOff = false): string {
   const { schemaVersion: _v, basisOperationId: _b, actorId: _a, ...body } = model;
   void _v; void _b; void _a;
-  const text: Record<string, unknown> = { ...body, relationships: body.relationships.map((r) => ({ ...r, actorId: snapshot.entities.find((e) => e.id === r.actorId)?.name ?? r.actorId })),
+  // Do not spend scene space on internal provenance. Every card carries its own knowledge scope,
+  // including a folded memory's modes of access. Full source refs stay in the private model.
+  const beliefs = model.beliefs.map((b, i) => ({ id: beliefHandle(model.actorId, b, i), text: b.text, confidence: b.confidence,
+    aboutActorId: b.aboutActorId, via: b.via ?? "unspecified" }));
+  const episodes = model.episodes.map((e) => ({ meaning: e.meaning, cue: e.cue,
+    via: e.origins ? [...new Set(e.origins.map((row) => row.via ?? "unspecified"))] : e.via ?? "unspecified" }));
+  const text: Record<string, unknown> = {
+    ...(beliefs.length || episodes.length ? { witness: "Only this person. Hearing or inferring is not seeing. Never share another card's knowledge.", beliefs, episodes } : {}),
+    identity: body.identity, current: body.current,
+    relationships: body.relationships.map((r) => ({ affection: r.affection, trust: r.trust, respect: r.respect, unresolvedHurt: r.unresolvedHurt, actorId: snapshot.entities.find((e) => e.id === r.actorId)?.name ?? r.actorId })),
     ...(body.speech ? { speech: speechText(snapshot, body.speech) } : {}) };
   if (speechOff) delete text.speech;
   return json(text);
@@ -329,19 +342,20 @@ const companySubtitle = (source: RuntimeSource) => companyOn(source.dmOptions) &
 const seatRank = (order: readonly string[] | null, id: string) => { if (!order) return 0; const at = order.indexOf(id); return at < 0 ? order.length : at; };
 /** MERGE_ROUND_4 Part 2 item 3: the turn tier's people — those changed since the scene opened, come into it, or named by the
  * player's line — and the counts of the tics the scene tier's people sounded lately (they change with every narration). */
-function sceneMoves(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence, split: SceneSplit, ru: boolean): string {
+function sceneMoves(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence, split: SceneSplit, ru: boolean): Budgeted {
   const title = ru ? "Люди, изменившиеся или вошедшие с начала сцены (их нынешний вид; он главнее записи выше)" : "People changed or come in since the scene opened (as they are now; this wins over the entry above)";
-  const codex = codexOfPeople(source, input, models, presence, false, { keep: split.turnKeeps, title }).text;
+  const codex = codexOfPeople(source, input, models, presence, false, { keep: split.turnKeeps, title });
   const modelsText = peopleModels(source, input, models, presence, false, { keep: split.turnKeeps, title: `${title} — models:`,
-    statKeep: (id) => split.turnKeeps(id) && !split.sceneKeeps(id) }).text;
+    statKeep: (id) => split.turnKeeps(id) && !split.sceneKeeps(id) });
   const tics = [...models.values()].filter((model) => split.frozen.tierOf(model.actorId) === "scene" && split.sceneKeeps(model.actorId)).map((model) => {
     const uses = recentSignatureUses(source.snapshot.scenes, model);
     const name = source.snapshot.entities.find((row) => row.id === model.actorId)?.name;
     return name && Object.keys(uses).length ? `- ${name}: ${Object.entries(uses).map(([phrase, n]) => `«${phrase}» ×${n}`).join(", ")}` : "";
   }).filter(Boolean);
   const names = (ids: readonly string[]) => ids.map((id) => source.snapshot.entities.find((row) => row.id === id)?.name).filter(Boolean).join(", ");
-  return [codex, modelsText, tics.length ? `${ru ? "Звучало в последних сценах (разнообразь; присказка не чаще раза за сцену)" : "Sounded in the last scenes (vary; a tic once a scene at most)"}:\n${tics.join("\n")}` : "",
+  const text = [codex.text, modelsText.text, tics.length ? `${ru ? "Звучало в последних сценах (разнообразь; присказка не чаще раза за сцену)" : "Sounded in the last scenes (vary; a tic once a scene at most)"}:\n${tics.join("\n")}` : "",
     split.left.length ? `${ru ? "Ушли из сцены с её начала" : "Left the scene since it opened"}: ${names(split.left)}.` : ""].filter(Boolean).join("\n\n");
+  return { text, dropped: [...codex.dropped, ...modelsText.dropped], used: estimateTokens(text) };
 }
 
 /** The session tail's Character Models (polish item 8): people present in the
@@ -647,7 +661,9 @@ function memoryRecent(source: RuntimeSource, inWindow: Set<string> = new Set(), 
   if (historical.length) parts.push(`Retrieved memory (public, quoted; the recent scenes are above):\n${historical.map(memoryLine).join("\n")}`);
   // MERGE_ROUND_1 (b′): a retrieved row quoting a Character Model note carries its speech profile verbatim, so with speech
   // dropped from the models those rows stay out too (MERGE_ROUND_2 decision 1: the default; the models themselves are layer 3)
-  const privateRows = characterSpeechOff(source) ? memory.privateHistorical.filter((row) => !/"key": ?"character_/u.test(row.text)) : memory.privateHistorical;
+  const hideSpeech = characterSpeechOff(source);
+  const privateRows = memory.privateHistorical.filter((row) => !/"key"\s*:\s*"rewound"/u.test(row.text)
+    && !(hideSpeech && /"key"\s*:\s*"character_/u.test(row.text)));
   if (privateRows.length) parts.push(`Recent and retrieved private memory (DM-only):\n${privateRows.map(memoryLine).join("\n")}`);
   if (memory.checkpoint) parts.push(`Resume point: ${json(memory.checkpoint.resume)}`);
   const text = parts.join("\n\n");
@@ -689,6 +705,34 @@ export function conversationHistory(source: RuntimeSource): { blocks: string[]; 
   return { blocks, dropped: start > 0 ? ["older scenes before the window"] : [], used, rows: kept.length, bodies: bodies.slice(start) };
 }
 
+/** A public page for Teach DM and table questions. Select fields even for direct provider calls with an
+ * unprojected source. No game page, hidden rolls, private folds, world packets, models or adventure prep. */
+export function publicTableBlocks(source: RuntimeSource): DmSystemBlock[] {
+  const { snapshot, runtime } = source;
+  const language = snapshot.settings.values.language === "ru" ? "Russian" : "English";
+  const campaign = [
+    `Campaign: ${snapshot.campaign.title}. Campaign language: ${language}.`,
+    `Rules: ${snapshot.settings.values.rulesSystem ?? "campaign rules"}.`,
+    describeStyle((snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null, language === "Russian"),
+    pinnedFacts(source).text,
+    sessionRecaps(source).text,
+  ].filter(Boolean).join("\n\n");
+  const place = snapshot.locations.find((row) => row.id === snapshot.publicState.current_location_id);
+  const here = new Set(runtime.configuration?.presentEntityIds ?? []);
+  const publicNow = [
+    `At the table: ${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}${place ? `, ${place.name}` : ""}.`,
+    `Present: ${snapshot.entities.filter((row) => here.has(row.id)).map((row) => row.name).join(", ")}.`,
+    partyStatus(source),
+    tableNotes(source).text,
+  ].filter(Boolean).join("\n\n");
+  const history = dietHistory({ ...source, privateState: {} }, worldDay);
+  return [
+    { text: campaign, cache: true, ttl: "1h" },
+    ...(history.blocks.length ? [{ text: history.blocks.join("\n"), cache: true, ttl: "5m" as const }] : []),
+    { text: publicNow, cache: false },
+  ];
+}
+
 /** PLAY_4_FIXES_2 item 2: the one line a rewind leaves the DM (`rpg_rewind` writes it into the restored timeline's private
  * facts), shown until a game turn commits after the rewind. */
 export function rewoundLine(source: Pick<RuntimeSource, "privateState" | "runtime">): { undoneByARewind?: string } {
@@ -708,7 +752,7 @@ export function lastInSight(turns: readonly PublicTurn[], operationId: string): 
   return things.length ? { inSightAtTheEndOfLastTurn: things.map(sightLine) } : {};
 }
 
-function currentState(source: RuntimeSource, input: TurnInput, presence: Presence | null = null): { text: string; dropped: string[] } {
+function currentState(source: RuntimeSource, input: TurnInput, presence: Presence | null = null): { text: string; dropped: string[]; corrections: string } {
   const { snapshot, runtime } = source;
   const config = runtime.configuration;
   const present = new Set(config?.presentEntityIds ?? []);
@@ -777,22 +821,25 @@ function currentState(source: RuntimeSource, input: TurnInput, presence: Presenc
   const encounters = runtime.encounters.filter((row) => row.status !== "ended").map((row) => ({ id: row.id, status: row.status,
     round: row.round, summary: row.public_summary,
     participants: runtime.participants.filter((p) => p.encounter_id === row.id).map((p) => ({ entity: p.entity_id, name: p.public_name, position: p.public_position })) }));
+  // The lean writer sees only the current bearings and corrections, without the bookkeeper's inventory or IDs.
+  const unmet = unmetAnnouncements({ turns: runtime.turns, operationId: input.operationId, entities: snapshot.entities,
+    items: snapshot.items, campaignId: snapshot.campaign.id, fifth, language: snapshot.campaign.language });
+  const corrections = {
+    ...(ownerMoves.length ? { ownerMovesSinceYouLastTouchedThem: ownerMoves } : {}),
+    ...lastInSight(runtime.turns, input.operationId),
+    ...rewoundLine(source),
+    ...(unmet.length ? { yourAnnouncedCorrectionDidNotStand: unmet } : {}),
+  };
   const state = { worldMinutes: runtime.worldMinutes, worldDay: worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords)),
     timeOfDay: `${partOfDay(runtime.worldMinutes, snapshot.campaign.language === "ru" ? "ru" : "en")} (check every «morning / evening / since…» against this clock)`, currentPlace: place ? { id: place.id, name: place.name } : null,
-    characters: entities, factions: factionRows, items, storages, ...(ownerMoves.length ? { ownerMovesSinceYouLastTouchedThem: ownerMoves } : {}),
+    characters: entities, factions: factionRows, items, storages,
     places: locations, openJournal: quests, activeEncounters: encounters,
     openRests: runtime.restRecords.filter((row) => row.status === "planned").map((row) => ({ id: row.id, kind: row.kind })),
-    // MAPS_2 Part 3 (SCENE_THINGS): what was in sight at the end of the last turn (finish_turn inSight) — listed again
-    // while still in sight, left out once gone
-    ...lastInSight(runtime.turns, input.operationId),
-    // PLAY_4_FIXES_2 item 2: the turn a rewind took back (the save is loaded; the DM's own memory of it is not the record).
-    ...rewoundLine(source),
-    // PLAY_4_FIXES_2 item 1: an AC the last turn's out-of-game note announced that the record does not count.
-    ...(() => { const unmet = unmetAnnouncements({ turns: runtime.turns, operationId: input.operationId, entities: snapshot.entities, items: snapshot.items,
-      campaignId: snapshot.campaign.id, fifth, language: snapshot.campaign.language }); return unmet.length ? { yourAnnouncedCorrectionDidNotStand: unmet } : {}; })() };
+    ...corrections };
   // Polish 2 §4: the recent scenes and exchanges left this volatile block for the append-only history
   // (conversationHistory); «now» keeps only what changes — the state, the counters, the reminder.
-  return { text: `Current state (before this turn; IDs are the references tools accept):\n${json(state)}${snapshot.scenes.length ? "" : "\n\nThe campaign is just beginning: no scenes yet."}`, dropped: [] };
+  return { corrections: Object.keys(corrections).length ? json(corrections) : "",
+    text: `Current state (before this turn; IDs are the references tools accept):\n${json(state)}${snapshot.scenes.length ? "" : "\n\nThe campaign is just beginning: no scenes yet."}`, dropped: [] };
 }
 
 function rollMode(source: RuntimeSource): string {
@@ -874,25 +921,34 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // The layer variant (L1–L3) stands where the lean layer would (never over a measurement's instruction or «literary»).
   const layerVariant = diet.layer !== "L0" && !source.promptVariant?.registerAndVoice?.trim() && !legacyVoiceLayer(source)
     && parseDmOptions(source.dmOptions).narration !== "literary" ? dietLayerText(diet.layer, ru, language) : "";
-  const replaced = layerVariant || registerAndVoiceText(source, language, ru);
+  const settings = parseDmOptions(source.dmOptions);
+  const writerTools = role === "writer" ? dietWriterTools(source, diet) : null;
+  // Keep the compact experiment out of the single loop and specialist pages.
+  const compact = role === "writer" && settings.dietWriter === "compact" && !settings.company && !settings.pureSimulation
+    && diet.page === "P6" && !diet.tools && diet.layer === "L0" && !source.promptVariant && settings.narration === "plain"
+    && !fightOn(source) && !onLevel(source);
+  const replaced = compact ? compactLanguage(language, ru) : layerVariant || registerAndVoiceText(source, language, ru);
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced,
     // FIX_PLAY_1 item 9: a voice sample in period dialect travels only with the owner's «period British» switch on.
     periodBritish: !!parseDmOptions(source.dmOptions).periodBritish };
   const voiceMode = source.voiceMode ?? (source.voiceExamplesOn ? "five" : "off");
-  const voice = voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
-  const examples = voiceExamplesBlock(source.voiceSamples, voiceOptions.layerOff ? "off" : voiceMode, { ...voiceOptions, language });
-  // Game player 2: «pure simulation» — one line closes the frame (no plan, no secrets); everything else is the same.
-  const roleText = role === "writer" ? writerRoleText(ru) : dmRoleText(ru);
-  const howToDm = [parseDmOptions(source.dmOptions).pureSimulation ? withPureSimulation(roleText, ru) : roleText, role === "writer" ? writerTurnShape(language) : dmTurnShape(language), voice,
+  // An explicit examples choice is independent of the built-in voice prose. Measurement overrides still isolate it.
+  const samplesOff = source.voiceLayerOff || !!source.promptVariant?.registerAndVoice?.trim();
+  const examples = voiceExamplesBlock(source.voiceSamples, samplesOff ? "off" : voiceMode, { ...voiceOptions, language });
+  const voice = voiceOptions.layerOff ? examples.text : voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
+  const tools = writerTools ?? WRITER_TOOLS;
+  const roleText = compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
+  const shape = compact ? "" : role === "writer" ? writerTurnShape(language) : dmTurnShape(language);
+  const howToDm = [settings.pureSimulation ? withPureSimulation(roleText, ru) : roleText, shape, voice,
     // DM_LAYER_2 Part 3: the content block beside the voice layer — only for a campaign whose prep wrote the content layer.
-    parseDmOptions(source.dmOptions).pureSimulation ? "" : contentLayer(source, language),
+    settings.pureSimulation ? "" : contentLayer(source, language),
     ru ? campaignLanguageRu() : `Campaign language: ${language}. Narrate and voice characters in ${language}; keep established names in the campaign's spelling.`,
     craft?.doctrine ? `${ru ? DOCTRINE_HEADER_RU : "DM Craft — how to run (the owner's approved doctrine):"}\n${craft.doctrine.title}\n${craft.doctrine.guidance}\nAvoid: ${craft.doctrine.avoid}` : "",
     describeStyle((craft?.style ?? snapshot.settings.values.dmStyle ?? null) as Record<string, unknown> | null, ru),
     // MERGE_PLAY_2B amendment 14: «Narration: plain · literary» (plain by default).
     replaced || narrationRegister(parseDmOptions(source.dmOptions).narration, ru, { detailRuleOff: !!source.promptVariant?.detailRuleOff }),
     // FIX_PLAY_1 item 9: the dialect axis — neutral English unless the owner's «period British» switch is on.
-    !replaced && language === "English" ? dialectLine(parseDmOptions(source.dmOptions).periodBritish) : ""].filter(Boolean).join("\n\n");
+    language === "English" && (!replaced || (settings.periodBritish && !source.promptVariant?.registerAndVoice)) ? dialectLine(settings.periodBritish) : ""].filter(Boolean).join("\n\n");
   layers.push({ layer: 1, budgetTokens: DOSSIER_BUDGETS.layer1 + (examples.mode === "all" ? Math.min(VOICE_TOKEN_CAP_MAX, Math.max(VOICE_TOKEN_CAP_MIN, source.voiceTokenCap ?? VOICE_TOKEN_CAP_DEFAULT)) : 0),
     usedTokens: estimateTokens(howToDm), dropped: [...(examples.dropped ? [`voice examples: ${examples.dropped} passage(s) beyond the cap`] : []),
       // VOICE_EN_1: what the examples left out on purpose (counted, never silent).
@@ -935,7 +991,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // DM_PROMPT_DIET_1: the bookkeeper reads the whole records (its parts are built without presence); presence trims the writer's page only.
   const named = { party: partyInShort(source, input), codex: codexOfPeople(source, input, models), factions: factions(source), journalStable: journal(source, "stable"),
     pins: pinnedFacts(source), notebook: notebook(source), adventure: adventureGuidance(source), recaps: sessionRecaps(source) };
-  const stableParts = [named.party, named.codex, named.factions, named.journalStable, named.pins, named.notebook, named.adventure, named.recaps];
+  const stableParts = [named.pins, named.party, named.codex, named.factions, named.journalStable, named.notebook, named.adventure, named.recaps];
   // DM_LAYER_2: the content layer's private part (the seed table) follows the hidden layer; none in a pure simulation.
   const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
   const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
@@ -979,11 +1035,12 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   layers.push({ layer: 4, budgetTokens: tailBudget, usedTokens: estimateTokens(tail), dropped: tailParts.flatMap((part) => part.dropped) });
 
   // Layer 5: now — only what changes with the turn.
-  // DM_PROMPT_DIET_1 P4: this session's rows before the verbatim window are the folds' (never retrieved back verbatim).
-  const sessionRows = diet.history ? source.snapshot.scenes.filter((row) => row.session_id === snapshot.publicState.current_session_id).map((row) => row.body.replace(/\s+/g, " ").trim()) : [];
-  const retrieved = memoryRecent(source, new Set([...history.bodies, ...sessionRows]), diet.canonPages);
+  // Retrieval can recover an omitted detail even if the scene has a fold. Only verbatim quotes are duplicates.
+  const retrieved = memoryRecent(source, new Set(history.bodies), diet.canonPages);
+  // The bookkeeper has no verbatim window. A retrieved row already quoted to the writer can be new to it.
+  const recordsMemory = role === "writer" && history.bodies.length ? memoryRecent(source, new Set(), diet.canonPages) : retrieved;
   const state = currentState(source, input);
-  const writerState = presence ? currentState(source, input, presence) : state;
+  const writerState = presence && !diet.twoPages ? currentState(source, input, presence) : state;
   // Voice stage part 4: the speech profiles of the people present next to the reminder, after the state.
   // FIX_S4 11c: the clock line (the act plan's budget, the errand, the real time at the table); none without a plan.
   const clock = parseDmOptions(source.dmOptions).pureSimulation ? "" : clockLine(source, input.operationId, ru);
@@ -997,9 +1054,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const facts = diet.facts ? factsTable(source, ru) : "";
   const speech = speechProfilesBlock(source, input, models, role);
   const reminder = voiceReminder(language, { layerOff: voiceOptions.layerOff });
-  const now = [retrieved.text, state.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
-  const writerNow = presence ? [retrieved.text, writerState.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n") : now;
-  layers.push({ layer: 5, budgetTokens: DOSSIER_BUDGETS.layer4.memory, usedTokens: estimateTokens(now), dropped: [...retrieved.dropped, ...state.dropped] });
+  const now = [recordsMemory.text, state.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
+  const writerNow = [retrieved.text, writerState.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
+  layers.push({ layer: 5, budgetTokens: DOSSIER_BUDGETS.layer4.memory, usedTokens: estimateTokens(writerNow), dropped: [...retrieved.dropped, ...writerState.dropped] });
 
   const addressee = input.mode === "companion" && input.companionId
     ? `The player speaks to ${snapshot.entities.find((e) => e.id === input.companionId)?.name ?? "a companion"} (${input.companionId})${input.listenerIds.length ? `; also listening: ${input.listenerIds.map((id) => snapshot.entities.find((e) => e.id === id)?.name ?? id).join(", ")}` : ""}. The companion answers in their own voice from what they know.`
@@ -1036,20 +1093,25 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     const split = based && presence ? sceneSplit(source, based.base, presence) : null;
     sceneBaseValue = based?.write ?? null;
     const paged = dietPage({ diet, ru, howToDm, world: writerWorld,
-      session: [named.recaps.text, named.notebook.text, likesText, volatile.playerLikes.text],
+      roleDropped: layers[0].dropped,
+      worldDropped: diet.twoPages
+        ? [...(diet.canonPages ? canonText.dropped : []), ...(guide && guideText !== guide.body.trim() ? ["DM guide tail"] : [])]
+        : layers[1].dropped,
+      historyDropped: history.dropped,
+      session: [named.recaps, named.notebook, likesText, volatile.playerLikes],
       scene: split
-        ? [named.party.text, codexOfPeople(source, input, models, split.frozen, false, { keep: split.sceneKeeps }).text,
-          peopleModels(source, input, models, split.frozen, false, { keep: split.sceneKeeps, tics: false }).text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text]
+        ? [named.pins, named.party, codexOfPeople(source, input, models, split.frozen, false, { keep: split.sceneKeeps }),
+          peopleModels(source, input, models, split.frozen, false, { keep: split.sceneKeeps, tics: false }), named.factions, named.journalStable, named.adventure]
         : diet.twoPages
-        ? [named.party.text, partyStatus(source), codexOfPeople(source, input, models, presence, false).text, peopleModels(source, input, models, presence, false).text, named.factions.text, named.journalStable.text, volatile.journalOpen.text, named.pins.text,
-          volatile.secrets.text, volatile.content.text, volatile.plans.text, named.adventure.text, volatile.ledger.text]
-        : [named.party.text, writerCodex.text, named.factions.text, named.journalStable.text, named.pins.text, named.adventure.text, writerModels.text,
-          volatile.journalOpen.text, volatile.secrets.text, volatile.content.text, volatile.plans.text, volatile.ledger.text],
+        ? [named.pins, named.party, partyStatus(source), codexOfPeople(source, input, models, presence, false), peopleModels(source, input, models, presence, false), named.factions, named.journalStable, volatile.journalOpen,
+          volatile.secrets, volatile.content, volatile.plans, named.adventure, volatile.ledger]
+        : [named.pins, named.party, writerCodex, named.factions, named.journalStable, named.adventure, writerModels,
+          volatile.journalOpen, volatile.secrets, volatile.content, volatile.plans, volatile.ledger],
       history: history.blocks,
-      turn: [...(split && presence ? [partyStatus(source), sceneMoves(source, input, models, presence, split, ru), volatile.journalOpen.text, volatile.secrets.text,
-        volatile.content.text, volatile.plans.text, volatile.ledger.text] : []),
-        volatile.tableNotes.text, volatile.battlefield.text, volatile.fight.text, volatile.dungeon.text, volatile.loot.text, volatile.leveling.text, cardsText, timeLine,
-        retrieved.text, diet.twoPages ? "" : writerState.text, clock, content, speech, reminder, card, facts] });
+      turn: [...(split && presence ? [partyStatus(source), sceneMoves(source, input, models, presence, split, ru), volatile.journalOpen, volatile.secrets,
+        volatile.content, volatile.plans, volatile.ledger] : []),
+        volatile.tableNotes, volatile.battlefield, volatile.fight, volatile.dungeon, volatile.loot, volatile.leveling, cardsText, timeLine,
+        retrieved, diet.twoPages ? state.corrections : writerState.text, clock, content, speech, reminder, card, facts] });
     built = { ...built, system: paged.system, layers: paged.layers.length === paged.system.length ? paged.layers : built.layers,
       cachedPrefixBytes: paged.system.filter((block) => block.cache).reduce((sum, block) => sum + bytes(block.text), 0) };
     built.totalBytes = paged.system.reduce((sum, block) => sum + bytes(block.text), 0) + bytes(user);
@@ -1060,7 +1122,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     parts: { ...built.parts, world: withHandles(built.parts.world, handles), history: built.parts.history.map((text) => withHandles(text, handles)),
       living: withHandles(built.parts.living, handles), tail: withHandles(built.parts.tail, handles), tailBase: withHandles(built.parts.tailBase, handles),
       now: withHandles(built.parts.now, handles), card: withHandles(built.parts.card, handles) } };
-  if (role === "writer") built.diet = { settings: diet, handles, writerTools: dietWriterTools(source, diet),
+  if (role === "writer") built.diet = { settings: diet, handles, writerTools,
     bookkeeperLines: diet.history ? (ru ? FOLD_LINE_RU : FOLD_LINE_EN) : "", sceneBase: sceneBaseValue };
   return ru ? localizedContext(built) : built;
 }

@@ -10,7 +10,7 @@ import { patchSheet, type AnySheet } from "../inventory/sheet.ts";
 import { abilityMod, classOf } from "../live2d/battle/rules-5e.ts";
 import { bandLine } from "./bands.ts";
 import { awardCap, paceWord, schedule } from "./pace.ts";
-import { gameTurnOf, levelingOn, liftToFloor, progressOf, settleQuestBeats, xpFor, type LevelProgress } from "./progress.ts";
+import { awardRoom, gameTurnOf, levelingOn, liftToFloor, progressOf, settleQuestBeats, xpFor, type LevelProgress } from "./progress.ts";
 import { LEVELING_KEY, parseRecord, emptyRecord, pushAward, serializeRecord, type LevelingRecord } from "./record.ts";
 import { picksValid } from "./public.ts";
 import { HIT_DIE, MAX_LEVEL } from "./tables.ts";
@@ -86,7 +86,7 @@ export function levelTool(shadow: ShadowState, args: Args, ctx: ToolContext, ser
     // MERGE_ROUND_3: XP counts from the earned level's floor (a hero whose sheet starts at level 3 starts at 900, not 0)
     liftToFloor(record, before);
     // Never more than a level ahead of the earned one: the bar cannot run past the level after next.
-    const room = Math.max(0, xpFor(Math.min(record.cap, before.earned + 2)) - 1 - record.xp);
+    const room = awardRoom(before.earned, record.cap, record.xp);
     const gained = Math.min(xp!, room);
     record.xp += gained;
     pushAward(record, { turn, xp: gained, kind: "award", why: reason });

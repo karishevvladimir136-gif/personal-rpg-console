@@ -13,7 +13,8 @@ import { lootPart } from "../../../loot/context-part.ts";
 import { WORLD_FACT_PREFIX } from "../../../world/digest.ts";
 import type { Diet } from "./flags.ts";
 
-export const WRITER_BASE = ["roll", "recall", "ask_check"] as const;
+import { WRITER_BASE, WRITER_TOOLS } from "../writer-guidance.ts";
+export { WRITER_BASE };
 const hasWorldSheet = (source: RuntimeSource) => {
   const facts = source.privateState.fact;
   return !!facts && typeof facts === "object" && !Array.isArray(facts) && Object.keys(facts).some((key) => key.startsWith(WORLD_FACT_PREFIX));
@@ -26,10 +27,11 @@ const FIGHT_WORDS = /\b(attack|attacks|fight|combat|initiative|ambush|draws? (?:
 /** The writer's tools this turn (null: the toolset as it was). */
 export function dietWriterTools(source: RuntimeSource, diet: Diet): string[] | null {
   if (!diet.tools && !diet.twoPages) return null;
+  if (!diet.tools) return [...WRITER_TOOLS];
   const names: string[] = [...WRITER_BASE];
-  if (!diet.tools || hasWorldSheet(source)) names.push("world_page");
-  if (!diet.tools || onLevel(source)) names.push("dungeon");
-  if (!diet.tools || lootHereOf(source)) names.push("loot");
+  if (hasWorldSheet(source)) names.push("world_page");
+  if (onLevel(source)) names.push("dungeon");
+  if (lootHereOf(source)) names.push("loot");
   return names;
 }
 /** The bookkeeper's tools this turn, chosen on the writer's narration and ledger (null: as it was). */

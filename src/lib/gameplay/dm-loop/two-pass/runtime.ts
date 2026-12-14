@@ -49,14 +49,13 @@ import type { PublicProfile } from "../../../persistence/contracts.ts";
 import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "../limits.ts";
 import { ShadowState } from "../shadow.ts";
 import { dmLoopTools } from "../tools.ts";
-import { dungeonSave } from "../../../live2d/dungeon/tool.ts";
-import { lootSave } from "../../../loot/tool.ts";
+import { WRITER_TOOLS } from "../writer-guidance.ts";
+import { commitDmTurn } from "../turn-records.ts";
 import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
-import { cardLinesOf, combatEnded, combatStarted, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, heroOfSource, joinText, leaseHeartbeat, narrationNames, outcomeCardsOf, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, shiftedOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
+import { cardLinesOf, continuation, declaredLine, dmOutputCap, executeDmLoopTurn, heroIdOf, heroOfSource, joinText, leaseHeartbeat, narrationNames, outcomeCardsOf, pausesForPlayer, plainCutMessage, retriableRejection, retryClaimable, rollTextOffsets, shiftedOffsets, tableCommand, type DmLoopDependencies } from "../loop.ts";
 import { outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame } from "../roll-outcome.ts";
-import { placeThingChanges } from "../place-things.ts";
 
 /** Fix run A6: what the writer is sent after a request the output cap cut (the loop's CUT_BY_CAP, with the ledger). */
 export const WRITER_CUT_BY_CAP = "Your last message ran into the output limit and was cut off. Pick up exactly where it stopped — the text so far has already reached the player, so nothing needs repeating — bring the narration to its end, then close with the ledger. The limit is still close: spend little of it on thinking.";
@@ -72,7 +71,6 @@ import type { OwnRollIds } from "../standing-roll.ts";
 import { dietArguments, dietAfterTurn, dietBookkeeperToolset, dietIntercept, dietMessages, dietWriterToolset } from "../diet/runtime-hooks.ts";
 import { BOOKKEEPER_MARKER, bookkeeperBrief, bookkeeperSystem, createLedgerGate, rejectedCallsMessage, splitLedger, writerSystem } from "./prompts.ts";
 import { CardPressRefused, checkMarks, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "../check-corrections.ts";
-import { recordTurnEffects } from "../fight-effects.ts";
 
 export const TWO_PASS_RUNTIME = "dm-loop-v1/two-pass" as const;
 
@@ -93,8 +91,7 @@ export type TwoPassDependencies = DmLoopDependencies & {
 /** The writer's tools: the dice, and (fix run B2) recall — a read of the private notes, nothing recorded. */
 // DUNGEON_1: and the dungeon walk — what the torch shows decides the next sentence. WORLD_1: and a page of the world sheet.
 // CHECK_TURN_1: and ask_check — the writer ends its story on the player's check (the bookkeeper still records the turn).
-export const isWriterTool = (name: string) =>
-  name === "roll" || name === "recall" || name === "dungeon" || name === "world_page" || name === "ask_check" || name === "loot";
+export const isWriterTool = (name: string) => WRITER_TOOLS.includes(name);
 export const writerToolset = compileToolset(dmLoopTools.filter((tool) => isWriterTool(tool.name)));
 export const bookkeeperToolset = compileToolset(dmLoopTools.filter((tool) => tool.name !== "roll" && tool.name !== "ask_check"));
 
@@ -363,13 +360,21 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       }
       return pause;
     };
-    /** The narration and the ledger the bookkeeper works on (its craft cards are selected on them; polish 3 §7). */
-    const bookkeeperText = () => {
+    /** Recover parser state from durable assistant deltas, including partial tags.
+     * A failed request never poisons its retry. Only join already public text. */
+    const writerTranscript = () => {
+      const gate = createLedgerGate();
       const at = bookkeeperStart(loop.transcript);
-      const writerText = (at >= 0 ? loop.transcript.slice(0, at) : loop.transcript).filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
-      const split = splitLedger(writerText);
-      return { narration: split.narration, ledger: split.ledger };
+      let visible = "";
+      const messages = (at >= 0 ? loop.transcript.slice(0, at) : loop.transcript).map((message) => {
+        if (message.role !== "assistant") return message;
+        const text = gate.push(message.text);
+        visible = joinText(visible, text);
+        return { ...message, text };
+      });
+      return { gate, messages, finish: () => gate.result(visible + gate.flush()) };
     };
+    const bookkeeperText = () => writerTranscript().finish();
     /** One model request of either pass; returns what came back. */
     // Fix run A6: the writer's request after a cut by the output cap thinks one notch lower (as the loop's).
     // Fix run B4: the writer's nudges in the instructions' language (compared by text, so chosen once per turn).
@@ -386,9 +391,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       const writerEffort = !firstRound && pin.continuationEffort && !asksOutcome ? pin.continuationEffort : pin.effort;
       const effort = phase === "writer" ? (writerCut ? lowerEffort(writerEffort) : writerEffort) : pin.bookkeeper!.effort;
       writerCut = false;
-      const system = phase === "writer" ? writerSystem(context) : bookkeeperSystem(context, languageName, bookkeeperText());
       // DM_PROMPT_DIET_1 P5: the bookkeeper's tools are chosen once a turn, on the writer's narration and ledger.
       if (phase === "bookkeeper" && bookkeeperTools === undefined) { const text = bookkeeperText(); bookkeeperTools = dietBookkeeperToolset(context, informed, `${text.narration}\n${text.ledger}`); }
+      const system = phase === "writer" ? writerSystem(context) : bookkeeperSystem(context, languageName, bookkeeperText(), bookkeeperTools?.names);
       const built: DmModelRequest = { system, messages: dietMessages(context, messages),
         toolset: phase === "writer" ? writerTools?.toolset ?? writerToolset : bookkeeperTools?.toolset ?? bookkeeperToolset, effort,
         maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };
@@ -410,7 +415,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       // held from the player; only the ledger of it is kept.
       const askedBefore = phase === "writer" && !!loop.meta?.askedCheck;
       let askAt: number | null = askedBefore ? 0 : null;
-      const gate = createLedgerGate();
+      const gate = phase === "writer" ? writerTranscript().gate : createLedgerGate();
       const toolCalls: DmToolCall[] = [];
       let usage: DmLoopUsageEntry | null = null;
       let stop: Extract<Awaited<ReturnType<DmModel["stream"]>> extends AsyncIterable<infer E> ? E : never, { type: "stop" }> | null = null;
@@ -444,7 +449,6 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             if (visible.trim()) outcomePending = false;
             show(visible);
           } else if (event.type === "tool_call") {
-            if (phase === "writer" && askAt === null) show(gate.flush());
             if (phase === "writer" && event.name === "ask_check" && askAt === null) askAt = roundText.length;
             partStart = true;
             toolCalls.push({ id: event.id, name: event.name, arguments: event.arguments });
@@ -455,7 +459,6 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             stop = event;
           }
         }
-        if (phase === "writer" && askAt === null) show(gate.flush());
       } catch (error) {
         // A broken stream after text reached the player: what was shown stays shown; the retry
         // (below) or the player's «Повторить» continues from the checkpoint.
@@ -495,10 +498,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           diagnostic({ kind: "ask_narrated", chars, refused });
           if (refused) for (const call of toolCalls) if (call.name === "ask_check") askNarrated.set(call.id, chars);
         }
-        if (tail.trim()) {
-          const ledgerAt = tail.search(/<ledger>/iu);
-          roundText = `${kept}${split.found && ledgerAt >= 0 ? `\n\n${tail.slice(ledgerAt).trim()}` : ""}`;
-        }
+        if (tail.trim()) roundText = split.found ? `${kept}\n\n<ledger>${split.ledger}</ledger>` : kept;
       }
       // Fix run A6: a request the cap cut before it wrote anything leaves no (invalid) empty assistant message.
       if (roundText.trim() || toolCalls.length) loop.transcript.push({ role: "assistant", text: roundText, toolCalls, native: stop.native });
@@ -522,8 +522,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     // ---- The writer's pass -------------------------------------------------
     let markerAt = bookkeeperStart(loop.transcript);
     if (markerAt < 0) {
-      // On a resume the shown text so far is the narration without a ledger (a
-      // ledger only comes with the writer's last message).
+      // Live parser state is reconstructed before each continuation, even across a pause.
       for (;;) {
         const part = loop.transcript;
         const last = part.at(-1);
@@ -542,8 +541,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           }
           // CHECK_TURN_1: the story ends on the accepted ask — the writer sends its ledger if it has not, and nothing more.
           if (loop.meta?.askedCheck && last.toolCalls.some((call) => call.name === "ask_check" && loop.receipts.some((row) => row.call.id === call.id && row.result.ok))) {
-            const soFar = loop.transcript.filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
-            if (splitLedger(soFar).found || asked("ledger_asked") || !loop.text.trim()) break;
+            const soFar = bookkeeperText();
+            if (soFar.found || asked("ledger_asked") || !loop.text.trim()) break;
             diagnostic({ kind: "ledger_asked" });
             loop.transcript.push({ role: "user", text: WN.LEDGER });
             await persist("generating");
@@ -591,8 +590,8 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             continue;
           }
           // Polish 3 §2: a missing ledger is asked for once, as the loop asks for finish_turn.
-          const soFar = loop.transcript.filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
-          if (!splitLedger(soFar).found && loop.text.trim() && !asked("ledger_asked") && round.stop.reason !== "max_tokens" && writerRequests + 1 < limits.modelRequestsPerTurn) {
+          const soFar = bookkeeperText();
+          if (!soFar.found && loop.text.trim() && !asked("ledger_asked") && round.stop.reason !== "max_tokens" && writerRequests + 1 < limits.modelRequestsPerTurn) {
             diagnostic({ kind: "ledger_asked" });
             loop.transcript.push({ role: "user", text: WN.LEDGER });
             await persist("generating");
@@ -602,7 +601,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           // gets one continuation carrying the reason (no new ledger); a second miss is the interface line at the commit.
           if (!asked("outcome_retry") && !asked("model_refusal") && writerRequests + 1 < limits.modelRequestsPerTurn) {
             const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
-            const untold = outcomeVerdicts(splitLedger(soFar).narration, cards, language).filter((row) => !row.told);
+            const untold = outcomeVerdicts(soFar.narration, cards, language).filter((row) => !row.told);
             if (untold.length) {
               diagnostic({ kind: "outcome_retry", cards: untold.map((row) => row.checkId), last: untold.filter((row) => row.last).length });
               loop.transcript.push({ role: "user", text: outcomeRetryMessage(instructionsRu(source) ? "ru" : "en", untold.map((row) => lines.get(row.checkId) ?? ""), "writer") });
@@ -613,7 +612,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's blow the story never told (no hit, no miss) gets one
           // continuation (no new ledger); the turn is never refused for it.
           if (!asked("blow_untold") && !asked("model_refusal") && writerRequests + 1 < limits.modelRequestsPerTurn) {
-            const blows = untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), splitLedger(soFar).narration);
+            const blows = untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), soFar.narration);
             if (blows.length) {
               diagnostic({ kind: "blow_untold", blows: blows.map((row) => row.line) });
               loop.transcript.push({ role: "user", text: untoldBlowsAsk(instructionsRu(source) ? "ru" : "en", blows.map((row) => row.line), "writer") });
@@ -629,12 +628,12 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
             const rolls = visibleRolls(standingReceipts(loop.receipts, loop.diagnostics), heroIdOf(source), checkpoint.checks, loop.diagnostics);
             const declared = answer.asked?.answered ? "" : declaredLine(input);
             if (rolls.length || declared) {
-              const check = await deps.rollCheck({ narration: splitLedger(soFar).narration, rolls: rolls.map((roll) => roll.line), language, ...(declared ? { playerInput: declared } : {}),
+              const check = await deps.rollCheck({ narration: soFar.narration, rolls: rolls.map((roll) => roll.line), language, ...(declared ? { playerInput: declared } : {}),
                 heroRolls: rolls.flatMap((roll, index) => (roll.hero ? [index + 1] : [])) })
                 .catch((error: unknown): RollCheckResult => ({ untold: [], undeclared: [], costUsdMicros: 0, error: String((error as Error)?.message ?? error).slice(0, 120) }));
               const undeclared = check.undeclared ?? [];
               const standing = standingReceipts(loop.receipts, loop.diagnostics);
-              const toldIds = new Set(outcomeVerdicts(splitLedger(soFar).narration, outcomeCardsOf(source, loop, checkpoint.checks).cards, language).filter((row) => row.told).map((row) => row.checkId));
+              const toldIds = new Set(outcomeVerdicts(soFar.narration, outcomeCardsOf(source, loop, checkpoint.checks).cards, language).filter((row) => row.told).map((row) => row.checkId));
               const disagreed = check.untold.filter((n) => { const receipt = standing.find((row) => row.position === rolls[n - 1]?.position); return !!receipt && receipt.result.ok && !!receipt.result.check && toldIds.has(receipt.result.check.id); }).length;
               diagnostic({ kind: "rolls_checked", rolls: rolls.length, untold: check.untold.length, undeclared: undeclared.length, costUsd: check.costUsdMicros / 1_000_000, error: check.error,
                 ...(disagreed ? { disagreed } : {}) });
@@ -650,8 +649,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         }
       }
       // The writer's whole text (the narration plus the ledger) is in the assistant messages.
-      const writerText = loop.transcript.filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
-      const split = splitLedger(writerText);
+      const split = bookkeeperText();
       loop.text = split.narration;
       if (split.clipped) diagnostic({ kind: "ledger_clipped", chars: split.ledger.length });
       if (!loop.text.trim()) {
@@ -672,7 +670,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         requests: loop.transcript.slice(0, markerAt).filter((m) => m.role === "assistant").length,
         ledgerFound: split.found, ledgerChars: split.ledger.length, narrationChars: loop.text.length, ledger: split.ledger });
     } else {
-      // A resume inside the bookkeeper's pass: the text was complete before the failure.
+      // Re-project older checkpoints too. A previous version could have saved
+      // a second ledger block as part of the displayed narration.
+      loop.text = bookkeeperText().narration;
       live({ type: "status", status: "recording" });
     }
 
@@ -719,8 +719,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     // Fix run A6: the ledger checker — the story against the records; one correcting bookkeeper call;
     // what still does not match becomes the owner's chip. Never fails the turn.
     if (deps.ledgerCheck && !asked("ledger_checked")) {
-      const writerText = loop.transcript.slice(0, markerAt).filter((m) => m.role === "assistant").reduce((text, m) => joinText(text, m.text), "");
-      const ledgerText = splitLedger(writerText).ledger;
+      const ledgerText = bookkeeperText().ledger;
       const check = () => deps.ledgerCheck!({ narration: loop.text, ledger: ledgerText, receipts: loop.receipts, language,
         state: ledgerCheckState({ snapshot: shadow.snapshot, runtime: shadow.runtime }) }).catch((error: unknown) =>
         ({ misses: [], usage: null, costUsdMicros: 0, elapsedMs: 0, error: String((error as Error)?.message ?? error).slice(0, 120) }));
@@ -785,7 +784,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     }
     // DM_LAYER_2: the content layer's step — the place visited, a new place's kind drawn by the dice, the empty-seed flag
     // (logged, never blocked). A campaign without a seed table, and a pure simulation, has none.
-    const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random });
+    const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random, publicText: narration });
     if (contentReport && (contentReport.doors.length || contentReport.drawn.length || contentReport.violation))
       diagnostic({ kind: "content_layer", doors: contentReport.doors, drawn: contentReport.drawn, violation: contentReport.violation });
     if (pin.depth) shadow.setPrivate("fact", "depth_state", JSON.stringify({ tension: pin.depth.tension, effort: pin.effort, streak: pin.depth.streak ?? 0 }));
@@ -832,7 +831,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     if (settled.things && JSON.stringify(settled.things) !== JSON.stringify(loop.meta?.inSight ?? null))
       loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), inSight: settled.things };
     // Stage C: each of the writer's rolls in its place in the told text (the writer's messages; the ledger comes last).
-    const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), moved ? offTable.shift : null);
+    const textAt = shiftedOffsets(rollTextOffsets(writerTranscript().messages, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
     if (moved) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
@@ -846,33 +845,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const leveling = levelingAtTurnEnd(shadow, operationId);
     if (leveling) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), leveling };
     await persist("generating");
-    // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
-    try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
-    const result = await store.commit(lease, {
-      narration, visualDescription: "",
-      resolution: { changes: shadow.orderedChanges(), worldMinutes: shadow.worldMinutes,
-        configuration: shadow.runtime.configuration, outcomes: [] },
-      privatePatches: shadow.privatePatches, checks: checkpoint.checks, guidanceProposal: null,
-      dmLoop: { receipts: loop.receipts, meta: loop.meta, usage: loop.usage, requests: loop.requests },
-    });
-    live({ type: "status", status: result.status === "committed" ? "committed" : "failed" });
-    if (result.status === "committed") {
-      const inputTokens = loop.usage.reduce((sum, entry) => sum + entry.inputTokens, 0);
-      observe({ type: "turn_finished", operationId, effort: pin.effort, depthReason: pin.depth?.reason ?? null,
-        firstWordMs: loop.usage.find((entry) => entry.firstWordMs != null)?.firstWordMs ?? null,
-        turnMs: Math.max(0, Date.now() - sentAt), requests: loop.requests,
-        cacheReadShare: inputTokens > 0 ? Number((loop.usage.reduce((sum, entry) => sum + entry.cacheReadTokens, 0) / inputTokens).toFixed(3)) : null,
-        costUsd: Number(loop.usage.reduce((sum, entry) => sum + entry.costUsd, 0).toFixed(5)), toolCalls: loop.receipts.length });
-    }
-    if (result.status === "committed" && deps.afterCommit) {
-      const previous = source.runtime.turns.filter((turn) => turn.status === "committed" && turn.id !== operationId)
-        .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
-      const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
-      const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), dungeon: dungeonSave(informed.dungeon, loop.receipts), loot: lootSave(informed.loot, loop.receipts, narration, source.snapshot, operationId, dungeonSave(informed.dungeon, loop.receipts)?.after.levels, source), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
-      catch { /* a note or a flag never fails a committed turn */ }
-    }
-    return result;
+    return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, sentAt });
   } catch (error) {
     // Fix S4 run 1: a refused card press already released the turn unchanged; it answers, it does not fail the turn.
     if (error instanceof CardPressRefused) throw new TurnError("validation");

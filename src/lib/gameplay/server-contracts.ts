@@ -315,6 +315,8 @@ export type TurnClaim = {
 };
 export type RuntimeIdentity = "legacy-v1" | "astra-primary-v1" | "dm-loop-v1";
 export type CommitPacket = {
+  /** Private side effects attached by the loop and stripped by the atomic RPC before the event is stored. */
+  documents?: ReturnType<typeof import("./dm-loop/turn-records.ts").turnRecords>["documents"];
   /** dm-loop-v1 receipts and turn metadata, recorded with the commit event. */
   dmLoop?: {
     receipts: import("./dm-loop/contracts.ts").DmLoopReceipt[];
@@ -431,7 +433,7 @@ export type TurnDependencies = {
   /** FIX_S4 item 1: the fact an out-of-game answer settled, pinned before the answer commits (never fails it). */
   pinTableFact?: (input: TurnInput, fact: string) => Promise<unknown>;
   /** PLAY_4_FIXES_2 item 2: the rewind an out-of-game answer asked for, after the answer commits (never fails it). */
-  rewindTurn?: (input: TurnInput, note: string) => Promise<unknown>;
+  rewindTurn?: (input: TurnInput, note: string, targetTurnId: string) => Promise<unknown>;
 };
 export type ModelBudget = {
   model: string;

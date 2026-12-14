@@ -45,7 +45,7 @@ const factsOf = (request) => { const text = lastBlock(request); const at = text.
 
 test("diet flags: absent keys read as the default; each page variant; the option keys are allowed", () => {
   assert.equal(dietOf({}).page, DIET_DEFAULT_PAGE);
-  assert.deepEqual({ ...dietOf({ dietPage: "P6" }), page: undefined, layer: undefined }, { ...PAGE_VARIANTS.P6, page: undefined, layer: undefined });
+  assert.deepEqual({ ...dietOf({ dietPage: "P6", dietTools: true }), page: undefined, layer: undefined }, { ...PAGE_VARIANTS.P6, page: undefined, layer: undefined });
   assert.equal(dietOf({ dietPage: "P6", dietHandles: false }).handles, false, "a switch overrides its page variant");
   assert.equal(dietOf({ dietPage: "P9" }).page, DIET_DEFAULT_PAGE, "an unknown page reads as the default");
   assert.deepEqual(parseDmOptionsPatch({ dietPage: "P6", dietLayer: "L1", dietFacts: true }), { dietPage: "P6", dietLayer: "L1", dietFacts: true });
@@ -59,7 +59,7 @@ test("the default layer is L0 and the default page keeps every tool; L1 (selecta
   assert.equal(DIET_DEFAULT_PAGE, "P6");
   assert.equal(dietOf({}).tools, false, "the default page: every tool on the list (dietTools false)");
   assert.equal(dietOf({ dietTools: true }).tools, true, "dietTools: true turns the situational tools back on");
-  assert.equal(dietOf({ dietPage: "P6" }).tools, true, "a named page variant is the variant as measured");
+  assert.deepEqual(dietOf({ dietPage: "P6" }), dietOf({}), "naming the default page keeps the same tools at the first descent");
   assert.equal(dietOf({ dietLayer: "L1" }).layer, "L1", "L1 stays selectable");
   assert.deepEqual({ ...dietOf({}), tools: true }, { ...PAGE_VARIANTS.P6, page: "P6", layer: "L0" }, "otherwise the default page is P6");
   const words = (line) => line.split(/\s+/).filter((word) => /[\p{L}\p{N}]/u.test(word)).length;
@@ -157,7 +157,7 @@ test("two pages (P6): the writer reads no canon beyond the digest, nobody outsid
       // as on the page as it was: the bookkeeper gets no craft doctrine (only its own cards), no canon and no history
       const kept = systemOf(fresh.bookkeeper.requests[0]).match(/.{0,60}(?:Canon documents|DM Craft — how to run|Recent scenes and exchanges|Scene folds of this session).{0,60}/su);
       assert.equal(kept?.[0] ?? null, null, "the bookkeeper's page has no craft, canon or history");
-      assert.deepEqual(toolNames(fresh.writer.requests[0]), ["ask_check", "recall", "roll"], "the writer's own tools (world_page joins them with a world sheet)");
+      assert.deepEqual(toolNames(fresh.writer.requests[0]), ["ask_check", "dungeon", "loot", "recall", "roll", "world_page"], "explicit P6 exposes the same fixed writer tools at a fresh location");
     } finally { await solo.f.db.close(); }
     // recall reads the canon's pages
     const found = recallCanon([{ title: CANON[0], body: CANON[1] }], "toll wheel");

@@ -603,6 +603,28 @@ export function openingBatchEstimate(batch: Pick<OpeningBatchPlan, "plan" | "lef
   return { count: batch.plan.length, usdMicros, model, modelLabel: pictureModel(model)?.label ?? model,
     dailyCap: board.settings.dailyCap, usedToday: board.today.count, leftOut: batch.leftOut };
 }
+/** The browser and queue use the same records, including present NPCs. The server derives
+ * its own signature from current state, never the amount or subjects in the request. */
+export type OpeningBatchQuote = { signature: string; estimate: OpeningBatchEstimate };
+export function openingBatchQuote(batch: OpeningBatchPlan, board: PictureBoard, snapshot: CampaignSnapshot): OpeningBatchQuote {
+  const estimate = openingBatchEstimate(batch, board);
+  const signature = JSON.stringify([snapshot.campaign.id, snapshot.timeline?.timelineId, snapshot.timeline?.epoch,
+    snapshot.publicState.revision, board.settings.revision, activeStyle(board)?.id, estimate.model,
+    estimate.usdMicros, batch.plan.map(batchKey), batch.profiles.map((row) => row.id)]);
+  return { signature, estimate };
+}
+
+/** A scheduled row may use a newly drawn portrait. Count its references at queue time.
+ * A new timeline, picture style or quality model requires a fresh batch. */
+export function openingRowCost(row: AnchorPlan[number], initial: PictureBoard, board: PictureBoard,
+  timeline: TimelineFence | undefined, current: TimelineFence | undefined): number | null {
+  const model = modelForTier("quality", board.settings);
+  if (!timeline || timeline.timelineId !== current?.timelineId || timeline.epoch !== current.epoch ||
+    activeStyle(board)?.id !== activeStyle(initial)?.id || model !== modelForTier("quality", initial.settings)) return null;
+  const refs = referencesForAnchor(board, row.subject, row.composition, model);
+  return pictureCostUsdMicros("quality", row.composition, model, refs.length);
+}
+
 /** MERGE_ROUND_1 item 5: the line shown before the batch runs — «drawing the starting set: N pictures ≈ $X at <model>,
  * M of the daily cap» (M: the day's count once the set is drawn). */
 export function openingBatchWords(estimate: OpeningBatchEstimate, ru: boolean): string {

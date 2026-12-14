@@ -1,14 +1,15 @@
 import "server-only";
+import type { worldPublication } from "./publication";
 import { createClient } from "@supabase/supabase-js";
 import { authorizeCampaign } from "../../server/campaign-authorization";
 import { databaseError, PersistenceError } from "../../server/errors";
 import { isUuid } from "../../persistence/validation";
 import { parseSheet, type WorldSheet } from "../sheet";
 
-// WORLD_1 Part 2: the world sheet's store — one RPC (rpg_world_sheet, migration 202612101401) with the owner's service
+// WORLD_1 Part 2: the world sheet's store — one RPC (rpg_world_sheet, migrations 202612101401 and 202612130102) with the owner's service
 // credentials, server-side only. The sheet holds the DM's side too; the client receives publicWorld()'s projection.
 
-export type WorldSheetAction = "read" | "begin" | "save" | "fail";
+export type WorldSheetAction = "read" | "begin" | "publish" | "fail";
 export type WorldSheetContext = { campaignId: string; ownerId: string; rpc: (action: WorldSheetAction, payload?: unknown) => Promise<unknown> };
 export type WorldJob = { ms?: number; costUsdMicros?: number; model?: string | null; rounds?: unknown[]; error?: string | null; issues?: string[]; source?: string; standIn?: boolean; digestTokens?: number };
 export type WorldSheetRecord = {
@@ -51,6 +52,10 @@ export const readWorldRecord = async (ctx: Pick<WorldSheetContext, "rpc">) => pa
 export const WORLD_BUILD_STALE_SECONDS = 15 * 60;
 export const beginWorldBuild = async (ctx: Pick<WorldSheetContext, "rpc">, trigger: "play" | "owner") =>
   parseWorldRecord(await ctx.rpc("begin", { trigger, staleSeconds: WORLD_BUILD_STALE_SECONDS }));
-export const saveWorldSheet = async (ctx: Pick<WorldSheetContext, "rpc">, payload: { version: number; sheet: WorldSheet; job: WorldJob; documentId: string | null }) =>
-  parseWorldRecord(await ctx.rpc("save", payload));
+export async function publishWorldSheet(ctx: Pick<WorldSheetContext, "rpc">, payload: ReturnType<typeof worldPublication>) {
+  const record = parseWorldRecord(await ctx.rpc("publish", payload));
+  if (record.status !== "ready" || record.sheetVersion !== payload.version || !record.documentId || !record.sheet)
+    throw new PersistenceError("conflict");
+  return record;
+}
 export const failWorldBuild = async (ctx: Pick<WorldSheetContext, "rpc">, payload: { version: number; job: WorldJob }) => parseWorldRecord(await ctx.rpc("fail", payload));

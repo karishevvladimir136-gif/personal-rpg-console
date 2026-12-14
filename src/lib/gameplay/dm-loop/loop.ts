@@ -12,7 +12,7 @@
 // transport fail the turn; a rejected tool call just returns its reason.
 import { createHash, randomInt } from "node:crypto";
 import { dropRestatedRollAside, presentable, stripToolMarkup } from "./presentation.ts";
-import { placeThingChanges, type PlaceThingChange } from "./place-things.ts";
+import type { PlaceThingChange } from "./place-things.ts";
 import type { JsonObject as JsonObjectValue, PublicTurn, ResumeInput, TurnInput } from "../contracts.ts";
 import type { RecordedCheck, RuntimeSource, TurnClaim, TurnStore } from "../server-contracts.ts";
 import type { MemoryStore, SummaryProvider } from "../../memory/server-contracts.ts";
@@ -46,8 +46,8 @@ import type { PublicProfile } from "../../persistence/contracts.ts";
 import { dmLoopLimits as L, DM_LOOP_DEFAULT_LIMITS, turnCallCap } from "./limits.ts";
 import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
-import { dungeonSave, type DungeonBase } from "../../live2d/dungeon/tool.ts";
-import { lootSave } from "../../loot/tool.ts";
+import type { DungeonBase } from "../../live2d/dungeon/tool.ts";
+import { commitDmTurn } from "./turn-records.ts";
 import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
 import { isUntoldBlowsAsk, tellsAttack, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
 import type { LootBase } from "../../loot/records.ts";
@@ -56,7 +56,6 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry, type DmRuling } from "./contracts.ts";
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
-import { recordTurnEffects } from "./fight-effects.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
 import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
@@ -197,14 +196,7 @@ export function declaredLine(input: { mode: string; input: string }): string {
   return input.mode === "game" && declaresAction(input.input) ? input.input : "";
 }
 
-const combatAction = (receipts: DmLoopReceipt[], action: string) => receipts.some((receipt) => receipt.call.name === "combat" && receipt.result.ok &&
-  (typeof receipt.call.arguments === "object" && receipt.call.arguments !== null ? (receipt.call.arguments as { action?: unknown }).action === action : false));
-export function combatEnded(receipts: DmLoopReceipt[]): boolean {
-  return combatAction(receipts, "end");
-}
-export function combatStarted(receipts: DmLoopReceipt[]): boolean {
-  return combatAction(receipts, "start");
-}
+export { combatEnded, combatStarted } from "./turn-records.ts";
 
 /** Fix run A3: the limits past which a turn is named as expensive (the owner panel flags it too). */
 export const EXPENSIVE_TURN = { costUsd: 1, requests: 4, outputTokens: 32_000 } as const;
@@ -1055,7 +1047,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     }
     // DM_LAYER_2: the content layer's step — the place visited, a new place's kind drawn by the dice, the empty-seed flag
     // (logged, never blocked). A campaign without a seed table, and a pure simulation, has none.
-    const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random });
+    const contentReport = parseDmOptions(source.dmOptions).pureSimulation ? null : contentAfterTurn({ before: source, store: shadow, operationId, random, publicText: narration });
     if (contentReport && (contentReport.doors.length || contentReport.drawn.length || contentReport.violation))
       diagnostic({ kind: "content_layer", doors: contentReport.doors, drawn: contentReport.drawn, violation: contentReport.violation });
     if (pin.depth) shadow.setPrivate("fact", "depth_state", JSON.stringify({ tension: pin.depth.tension, effort: pin.effort, streak: pin.depth.streak ?? 0 }));
@@ -1126,34 +1118,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     if (expensive) diagnostic(expensive);
     // The commit keeps the checkpoint as last persisted: the leak diagnostics and the people met must be in it.
     if (met.length || sightChanged || expensive || Object.keys(textAt).length || cardLines || loop.meta?.outOfGame || loop.meta?.leveling || loop.diagnostics.some((row) => row.kind === "suspected_leak" || row.kind === "self_disclosure" || row.kind === "time_words" || row.kind === "outcome_untold" || row.kind === "foe_weapon_added")) await persist("generating");
-    // MERGE_PLAY_2B: a fight turn's effects (EFFECTS_1's bridge over the committed records), kept with the encounter
-    try { recordTurnEffects(source, shadow, Date.now()); } catch { /* a drawing never fails a turn */ }
-    const result = await store.commit(lease, {
-      narration, visualDescription: "",
-      resolution: { changes: shadow.orderedChanges(), worldMinutes: shadow.worldMinutes,
-        configuration: shadow.runtime.configuration, outcomes: [] },
-      privatePatches: shadow.privatePatches, checks: checkpoint.checks, guidanceProposal: null,
-      dmLoop: { receipts: loop.receipts, meta: loop.meta, usage: loop.usage, requests: loop.requests },
-    });
-    live({ type: "status", status: result.status === "committed" ? "committed" : "failed" });
-    if (result.status === "committed") {
-      const inputTokens = loop.usage.reduce((sum, entry) => sum + entry.inputTokens, 0);
-      observe({ type: "turn_finished", operationId, effort: pin.effort, depthReason: pin.depth?.reason ?? null,
-        firstWordMs: loop.usage.find((entry) => entry.firstWordMs != null)?.firstWordMs ?? null,
-        turnMs: Math.max(0, Date.now() - sentAt), requests: loop.requests,
-        cacheReadShare: inputTokens > 0 ? Number((loop.usage.reduce((sum, entry) => sum + entry.cacheReadTokens, 0) / inputTokens).toFixed(3)) : null,
-        costUsd: Number(loop.usage.reduce((sum, entry) => sum + entry.costUsd, 0).toFixed(5)), toolCalls: loop.receipts.length });
-    }
-    if (result.status === "committed" && deps.afterCommit) {
-      // Real minutes this turn stands for: since the previous committed turn, at most 30 (a pause is not play).
-      const previous = source.runtime.turns.filter((turn) => turn.status === "committed" && turn.id !== operationId)
-        .map((turn) => Date.parse(turn.updated_at)).filter((ms) => Number.isFinite(ms));
-      const since = previous.length ? Math.max(...previous) : Date.parse(claim.turn.public.created_at) || Date.now();
-      const playMinutes = Math.max(1, Math.min(30, Math.round((Date.now() - since) / 60000)));
-      try { await deps.afterCommit({ operationId, playerLikes: loop.meta?.playerLikes ?? null, ownerRule: loop.meta?.ownerRule ?? null, combatEnded: combatEnded(loop.receipts), combatStarted: combatStarted(loop.receipts), thingChanges: placeThingChanges(loop.receipts), dungeon: dungeonSave(informed.dungeon, loop.receipts), loot: lootSave(informed.loot, loop.receipts, narration, source.snapshot, operationId, dungeonSave(informed.dungeon, loop.receipts)?.after.levels, source), boostUsed: !!pin.depth?.boosted, playMinutes, input, source: claim.source, narration }); }
-      catch { /* a note or a flag never fails a committed turn */ }
-    }
-    return result;
+    return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, sentAt });
   } catch (error) {
     // Fix S4 run 1: a refused card press already released the turn unchanged; it answers, it does not fail the turn.
     if (error instanceof CardPressRefused) throw new TurnError("validation");

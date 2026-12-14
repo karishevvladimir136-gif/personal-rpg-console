@@ -8,7 +8,7 @@ import { stripToolMarkup } from "../presentation.ts";
 import type { DmLoopReceipt } from "../contracts.ts";
 import { craftCardsBlock, type DmLoopContext } from "../context.ts";
 import { cardForRole, selectCraftCards } from "../../dm-craft-context.ts";
-import { BOOKKEEPER_ROLE, LEDGER_CLOSE, LEDGER_OPEN } from "../roles.ts";
+import { bookkeeperRoleText, LEDGER_CLOSE, LEDGER_OPEN } from "../roles.ts";
 
 export { LEDGER_OPEN, LEDGER_CLOSE } from "../roles.ts";
 
@@ -29,8 +29,8 @@ export function writerSystem(context: DmLoopContext): DmSystemBlock[] {
  * narration is its history, which keeps the prompt small and cache-stable. Polish 3 §7:
  * its own craft cards (the bookkeeper's and the shared ones), selected on the narration
  * and the ledger, travel in its tail. */
-export function bookkeeperSystem(context: DmLoopContext, language: "Russian" | "English", text: { narration: string; ledger: string } = { narration: "", ledger: "" }): DmSystemBlock[] {
-  const role = `${BOOKKEEPER_ROLE}\n\nCampaign language: ${language}. Names, item names, place names, currencies and notes are written in ${language}, in the campaign's spelling; the player's chips are built from your records.`;
+export function bookkeeperSystem(context: DmLoopContext, language: "Russian" | "English", text: { narration: string; ledger: string } = { narration: "", ledger: "" }, names?: readonly string[]): DmSystemBlock[] {
+  const role = `${bookkeeperRoleText(names)}\n\nCampaign language: ${language}. Names, item names, place names, currencies and notes are written in ${language}, in the campaign's spelling; the player's chips are built from your records.`;
   const cards = bookkeeperCards(context, text);
   return [
     { text: role, cache: true, ttl: "1h" },
@@ -47,59 +47,62 @@ export function bookkeeperCards(context: DmLoopContext, text: { narration: strin
   return selectCraftCards(eligible, `${text.narration}\n${text.ledger}`);
 }
 
-/** The narration and the ledger of the writer's text. A missing ledger is
- * reported as empty; an unclosed one is taken to the end of the text; a ledger
- * past the budget is clipped (reported through `clipped`). */
-export function splitLedger(text: string): { narration: string; ledger: string; found: boolean; clipped: boolean } {
-  const open = text.toLocaleLowerCase().indexOf(LEDGER_OPEN);
-  if (open < 0) return { narration: stripToolMarkup(text).trim(), ledger: "", found: false, clipped: false };
-  const afterOpen = open + LEDGER_OPEN.length;
-  const close = text.toLocaleLowerCase().indexOf(LEDGER_CLOSE, afterOpen);
-  const raw = (close >= 0 ? text.slice(afterOpen, close) : text.slice(afterOpen)).trim();
-  const clipped = raw.length > LEDGER_MAX_CHARS;
-  const ledger = clipped ? `${raw.slice(0, LEDGER_MAX_CHARS).trimEnd()}\n[… the ledger was longer than the budget and was clipped here …]` : raw;
-  const narration = stripToolMarkup(`${text.slice(0, open)}${close >= 0 ? text.slice(close + LEDGER_CLOSE.length) : ""}`).trim();
-  return { narration, ledger, found: true, clipped };
+/** Consume all complete and incomplete ledger blocks with the same parser for
+ * streaming and persistence. Never insert prose separators into a split tag. */
+export function createLedgerGate() {
+  let pending = "", depth = 0, raw = "", found = false;
+  const keep = (part: string) => {
+    if (depth === 0) return part;
+    raw += part;
+    return "";
+  };
+  return {
+    push(delta: string): string {
+      const text = pending + delta;
+      pending = "";
+      let out = "", start = 0;
+      for (;;) {
+        const at = text.indexOf("<", start);
+        if (at < 0) return out + keep(text.slice(start));
+        out += keep(text.slice(start, at));
+        // Only fold the short ASCII tag. Unicode case conversion of the prose
+        // can change its length, so indices in a lowercased copy are unsafe.
+        const tag = text.slice(at, at + LEDGER_CLOSE.length).toLowerCase();
+        if (tag.startsWith(LEDGER_OPEN)) {
+          if (depth++ === 0 && found) raw += "\n";
+          found = true;
+          start = at + LEDGER_OPEN.length;
+        } else if (tag === LEDGER_CLOSE) {
+          depth = Math.max(0, depth - 1);
+          start = at + LEDGER_CLOSE.length;
+        } else if (LEDGER_OPEN.startsWith(tag) || LEDGER_CLOSE.startsWith(tag)) {
+          pending = text.slice(at);
+          return out;
+        } else {
+          out += keep("<");
+          start = at + 1;
+        }
+      }
+    },
+    /** Only flush when the writer is finished, never on a request or tool boundary. */
+    flush(): string {
+      const tail = pending;
+      pending = "";
+      return keep(tail);
+    },
+    get closed() { return depth > 0; },
+    result(visible: string) {
+      const value = raw.trim();
+      const clipped = value.length > LEDGER_MAX_CHARS;
+      const ledger = clipped ? `${value.slice(0, LEDGER_MAX_CHARS).trimEnd()}\n[… the ledger was longer than the budget and was clipped here …]` : value;
+      return { narration: stripToolMarkup(visible).trim(), ledger, found, clipped };
+    },
+  };
 }
 
-/** A gate for the live stream: everything before the ledger's opening tag reaches
- * the player; the tag and what follows never do. The last characters that could
- * still be the start of the tag are held back until they are known. */
-export function createLedgerGate() {
-  let pending = "";
-  let closed = false;
-  const tag = LEDGER_OPEN;
-  return {
-    /** Returns the text that may be shown now. */
-    push(delta: string): string {
-      if (closed) return "";
-      pending += delta;
-      const lower = pending.toLocaleLowerCase();
-      const at = lower.indexOf(tag);
-      if (at >= 0) {
-        closed = true;
-        const out = pending.slice(0, at);
-        pending = "";
-        return out;
-      }
-      // Hold back a suffix that is a prefix of the tag.
-      let hold = 0;
-      for (let length = Math.min(tag.length - 1, lower.length); length > 0; length--) {
-        if (tag.startsWith(lower.slice(lower.length - length))) { hold = length; break; }
-      }
-      const out = pending.slice(0, pending.length - hold);
-      pending = pending.slice(pending.length - hold);
-      return out;
-    },
-    /** The held text at the end of a request (no tag came). */
-    flush(): string {
-      if (closed) return "";
-      const out = pending;
-      pending = "";
-      return out;
-    },
-    get closed() { return closed; },
-  };
+export function splitLedger(text: string) {
+  const gate = createLedgerGate();
+  return gate.result(gate.push(text) + gate.flush());
 }
 
 /** The bookkeeper's first user message: the player's input, the canon

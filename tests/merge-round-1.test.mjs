@@ -80,7 +80,8 @@ test("item 4: the frames setting applies in every layout; the button draws one f
   assert.match(surface, /useLiveFrameTrigger\(liveView, play, pictures\);/, "the surface draws per turn by the setting, as Classic does");
   assert.match(surface, /<DrawFrameButton turnId=\{frameTurnId\}/, "the button on the surface");
   assert.match(surface, /<FramesSwitch \/>/, "the setting beside it");
-  assert.match(surface, /inputTools=\{<>\s*\{story && <StoryTools/, "in every surface layout, Story's toolbar included");
+  assert.match(surface, /inputTools=\{<>\s*\{theatre && <>[\s\S]*?aria-expanded=\{tableTools\}[\s\S]*?setTableTools\(!tableTools\)/, "Theatre exposes the table tools");
+  assert.match(surface, /\{\(!theatre \|\| tableTools\) && <>\s*\{story && <StoryTools[^\n]*\n\s*<span [^\n]*<DrawFrameButton [^\n]*<FramesSwitch \/>/, "frame controls are in every surface layout, including Story and Theatre's table tools");
   assert.doesNotMatch(read("src/components/play-surface/ribbon.tsx"), /frame=\{false\}/, "the ribbon's turns show their frames");
   assert.doesNotMatch(read("src/components/play-surface/surface-box.tsx"), /turnFrames=\{false\}/, "the live turn shows its frame");
   const classic = read("src/components/registry/game-screen.tsx");
@@ -120,7 +121,8 @@ test("item 5: the opening batch stays on; its line shows the count and the cost 
   // the line: the estimate is set before the request that starts the batch
   const hook = read("src/components/registry/frames-switch.tsx");
   const body = hook.slice(hook.indexOf("export function useOpeningBatch"), hook.indexOf("/** The panel line of the batch"));
-  assert.ok(body.indexOf("setEstimate(openingBatchEstimate(planned, board))") < body.indexOf('send("pictures.opening"'), "the count and the cost first");
+  const estimateIndex = body.indexOf("setEstimate(quote.estimate)");
+  assert.ok(estimateIndex !== -1 && estimateIndex < body.indexOf('send("pictures.opening"'), "the count and the cost first");
   assert.match(hook, /batch\.estimate \? openingBatchWords\(batch\.estimate, ru\)/);
 });
 

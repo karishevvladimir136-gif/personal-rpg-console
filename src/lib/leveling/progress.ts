@@ -72,6 +72,13 @@ export function beatReached(beat: BeatRecord, quests: readonly Pick<Quest, "id" 
   return beat.reachedTurn !== null || (!!beat.questId && quests.some((quest) => quest.id === beat.questId && quest.status === "complete"));
 }
 export const xpFor = (level: number) => XP_FOR_LEVEL[Math.max(1, Math.min(MAX_LEVEL, level))];
+/** Credit enough to earn one level. The final threshold is reachable, even with a custom cap.
+ * A pending beat can still hold the visible bar and defer the earned level in progressOf. */
+export function awardRoom(earned: number, cap: number, xp: number): number {
+  if (earned >= cap) return 0;
+  const ceiling = earned + 2 <= cap ? xpFor(earned + 2) - 1 : xpFor(cap);
+  return Math.max(0, ceiling - xp);
+}
 /** A beat reached through its quest (completed) and not yet marked: marked now on `turn`, the XP lifted to its level's
  * floor and the lift logged — so the XP after it counts from there (true when the record changed). */
 export function settleQuestBeats(record: LevelingRecord, quests: readonly Pick<Quest, "id" | "status">[], turn: number): boolean {

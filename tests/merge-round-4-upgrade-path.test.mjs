@@ -12,7 +12,7 @@ import { attachLoop } from "./dm-loop-fixture.mjs";
 import { PLAY_2B, SINCE_PLAY_2B } from "./merge-round-3-migration-list.mjs";
 import { chaosParty, combat, fightOne } from "./merge-round-4-fixture.mjs";
 
-test("the upgrade path to play-6: play-2b's 103 → the same nineteen (play-6 adds none) → the chaos fight plays on the fixes, and the save from before loads", async () => {
+test("the upgrade path to play-6: play-2b's 103 → the nineteen and atomic turn and world changes → the chaos fight plays on the fixes, and the save from before loads", async () => {
   const f = await setup(undefined, "en", PLAY_2B.count);
   try {
     await f.create();
@@ -20,11 +20,11 @@ test("the upgrade path to play-6: play-2b's 103 → the same nineteen (play-6 ad
     const saveId = (await f.saves(f.cid, "create", await f.command(f.cid, { kind: "manual", name: "Before play-6" }))).saveId;
     assert.ok(saveId);
 
-    // ---- the upgrade: every later migration, in file order; this branch's folder holds no more than play-5's ----
+    // ---- the upgrade: every later migration, in file order; including the atomic turn and world changes ----
     const all = (await readdir(f.folder)).filter((name) => name.endsWith(".sql")).sort();
     const later = all.slice(PLAY_2B.count);
-    assert.deepEqual(later, SINCE_PLAY_2B, "the nineteen, in the order supabase migration up lands them");
-    assert.equal(all.length, PLAY_2B.count + 19, "play-6 adds no migration: 122 files");
+    assert.deepEqual(later, SINCE_PLAY_2B, "all later files, in the order supabase migration up lands them");
+    assert.equal(all.length, PLAY_2B.count + 21, "play-6 plus atomic turn and world changes: 124 files");
     for (const file of later) await f.db.exec(await readFile(new URL(file, f.folder), "utf8"));
 
     // ---- the chaos party's first fight on play-6's code ----

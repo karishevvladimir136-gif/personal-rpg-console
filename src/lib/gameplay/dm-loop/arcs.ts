@@ -1,6 +1,6 @@
 // DM_LAYER_2 Part 2 items 6–9 (docs/stages/DM_LAYER_2.md): arcs, the spotlight, the villain and dispositions.
 // - The campaign's truth is fixed at the first prep (`cl_truth`); the act plan is one ARC. An arc's end is an event: the
-//   act plan completes, or the hero gives the account (the DM's mark). The digest then runs the prep AGAIN — exactly once
+//   hero wins, loses or leaves with consequences (the DM's mark). The digest then runs the prep AGAIN — exactly once
 //   per arc end — with the consequences on record, the fronts' state, the returned seeds and the hooks not yet bitten, and
 //   the next arc's truth, errand and acts come from the campaign's truth and from play (Mercer: «pulling in the
 //   consequences for what has already transpired»).
@@ -10,7 +10,7 @@
 // - Disposition: every named NPC on record has one of five, with a reason line; it lives across sessions.
 // All DM-private facts (`cl_arc`, `cl_truth`, `cl_villain`, `cl_disp_<entity>`). Pure: no server imports.
 import type { RuntimeSource } from "../server-contracts.ts";
-import { actPlanOf, parseActPlan, type ActPlan } from "./clock.ts";
+import { parseActPlan, type ActPlan } from "./clock.ts";
 
 export const ARC_KEY = "cl_arc";
 export const TRUTH_KEY = "cl_truth";
@@ -79,13 +79,9 @@ export function firstArc(prep: { truth: string; heroHooks: readonly string[]; fo
 /** Committed game turns so far. */
 export const gameTurns = (source: Pick<RuntimeSource, "runtime">) => source.runtime.turns.filter((turn) => turn.mode === "game" && turn.status === "committed").length;
 
-/** Whether the arc has ended: the DM marked the account given (`ended`), or the act plan's turns are played out. */
+/** A turn budget requests a pacing review. Only an outcome recorded in play ends an arc. */
 export function arcEndOf(source: Pick<RuntimeSource, "privateState" | "runtime">): ArcEnd | null {
-  const arc = arcStateOf(source);
-  if (!arc) return null;
-  if (arc.ended) return arc.ended;
-  const plan = actPlanOf(source), turns = gameTurns(source);
-  return plan && turns >= plan.turns ? { turn: turns, how: "the act plan's turns are played out" } : null;
+  return arcStateOf(source)?.ended ?? null;
 }
 /** An arc end asks for exactly one prep: due while the arc on record has ended and the next is not written. */
 export const arcPrepDue = (source: Pick<RuntimeSource, "privateState" | "runtime">) => arcEndOf(source) !== null;
@@ -137,12 +133,12 @@ export function arcBlock(source: Pick<RuntimeSource, "privateState">, ru: boolea
     truth ? `Правда кампании (не меняется; арки растут из неё и из игры): ${truth}` : "",
     hooks ? `Зацепки героя и сколько арок каждой служило: ${hooks}.` : "",
     arc.history.length ? `Прошлые арки: ${arc.history.map((row) => `${row.n} — ${row.how}`).join("; ")}.` : "",
-    arc.ended ? `Арка окончена (${arc.ended.how}); следующую ты напишешь между сессиями.` : "Когда поручение исполнено или провалено и герой дал отчёт — отметь конец арки (note_world kind content, key arc_end, value — чем кончилось)."].filter(Boolean).join("\n");
+    arc.ended ? `Арка окончена (${arc.ended.how}); следующую ты напишешь между сессиями.` : "После успеха, провала или сознательного ухода с последствиями — отметь конец арки (note_world kind content, key arc_end, value — чем кончилось)."].filter(Boolean).join("\n");
   return [`Arc ${arc.n}${arc.forHook ? ` (for the hero's hook: ${arc.forHook})` : ""}.${arc.n > 1 && arc.truth ? ` The arc's truth: ${arc.truth}` : ""}${arc.bornFrom ? ` Born from: ${arc.bornFrom}` : ""}`,
     truth ? `The campaign's truth (fixed; arcs are born from it and from play): ${truth}` : "",
     hooks ? `The hero's hooks and how many arcs have served each: ${hooks}.` : "",
     arc.history.length ? `Arcs before: ${arc.history.map((row) => `${row.n} — ${row.how}`).join("; ")}.` : "",
-    arc.ended ? `The arc has ended (${arc.ended.how}); you write the next one between sessions.` : "When the errand is done or lost and the hero has given the account, mark the arc's end (note_world kind content, key arc_end, value: how it ended)."].filter(Boolean).join("\n");
+    arc.ended ? `The arc has ended (${arc.ended.how}); you write the next one between sessions.` : "After a win, loss or deliberate departure with consequences, mark the arc's end (note_world kind content, key arc_end, value: how it ended)."].filter(Boolean).join("\n");
 }
 
 // --- the villain --------------------------------------------------------------------------------------------------------
@@ -169,15 +165,17 @@ export function parseVillain(input: unknown): Villain | null {
 }
 export const villainOf = (source: Pick<RuntimeSource, "privateState">) => parseVillain(fact(source, VILLAIN_KEY));
 export const serializeVillain = (villain: Villain) => JSON.stringify({ ...villain, reveal: { truth: villain.reveal, clues: villain.clues } });
-/** The clue an arc peppers in: the one the arc's prep chose, else the first not yet given. */
-export function pepperClue(villain: Villain, arc: number, chosen: number | null): Villain {
+/** Assignment schedules a clue. Only verified public evidence records its delivery. */
+export function pepperClue(villain: Villain, arc: number, chosen: number | null, shown: ReadonlySet<number> = new Set()): Villain {
   if (villain.clues.some((clue) => clue.arc === arc)) return villain;
-  const at = chosen !== null && villain.clues[chosen - 1] && villain.clues[chosen - 1].arc === null ? chosen - 1 : villain.clues.findIndex((clue) => clue.arc === null);
+  const fresh = villain.clues.findIndex((clue, index) => clue.arc === null && !shown.has(index + 1));
+  const at = chosen !== null && villain.clues[chosen - 1] && !shown.has(chosen) ? chosen - 1
+    : fresh >= 0 ? fresh : villain.clues.findIndex((_, index) => !shown.has(index + 1));
   return at < 0 ? villain : { ...villain, clues: villain.clues.map((clue, index) => (index === at ? { ...clue, arc } : clue)) };
 }
-export function villainBlock(villain: Villain | null, arc: number, ru: boolean): string {
+export function villainBlock(villain: Villain | null, arc: number, ru: boolean, shown: ReadonlySet<number> = new Set()): string {
   if (!villain) return "";
-  const clues = villain.clues.map((clue, index) => `${index + 1}) ${clue.text}${clue.arc === null ? "" : clue.arc === arc ? (ru ? " [эта арка]" : " [this arc]") : (ru ? ` [арка ${clue.arc}]` : ` [arc ${clue.arc}]`)}`).join(" ");
+  const clues = villain.clues.map((clue, index) => `v${index + 1}) ${clue.text}${shown.has(index + 1) ? (ru ? " [показано]" : " [shown]") : clue.arc === null ? "" : clue.arc === arc ? (ru ? " [эта арка]" : " [this arc]") : (ru ? ` [арка ${clue.arc}]` : ` [arc ${clue.arc}]`)}`).join(" ");
   const network = villain.network.map((person) => `${person.name}${person.role ? ` (${person.role})` : ""}`).join(", ");
   if (ru) return `Злодей кампании (один на всю кампанию; живёт сквозь арки; может умереть, когда так скажут кубы): ${villain.name} — ${villain.archetype}.${villain.alive ? "" : ` МЁРТВ: ${villain.fate || "—"}.`} Как он сам себя видит: ${villain.selfView || "—"}. Сеть: ${network || "—"}. Раскрытие (долгое, по уликам; не раньше, чем герой сложит их сам): ${villain.reveal || "—"}. Улики: ${clues || "—"}`;
   return `The campaign's villain (one for the whole campaign; lives across arcs; may die when the dice say): ${villain.name} — ${villain.archetype}.${villain.alive ? "" : ` DEAD: ${villain.fate || "—"}.`} How he sees himself: ${villain.selfView || "—"}. Network: ${network || "—"}. The reveal (long, by clues; never before the hero puts them together): ${villain.reveal || "—"}. Clues: ${clues || "—"}`;

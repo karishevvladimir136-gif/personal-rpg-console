@@ -3,6 +3,7 @@
 // the server's own step after the turn (the place visited, a new place's kind drawn, the empty-seed flag). The layer is
 // DM-private: it travels only in the private tail and «now», and a pure-simulation campaign has none of it.
 // The rule over everything: the DM decides at prep, reads at the door. Pure: no server imports.
+import { ROUTES_KEY, confirmEvidence, queueEvidence, routesBlock, shownVillainClues, wonderNow } from "./adventure.ts";
 import type { RuntimeSource } from "../server-contracts.ts";
 import type { CampaignSnapshot } from "../../persistence/contracts.ts";
 import { ARC_KEY, VILLAIN_KEY, arcBlock, arcStateOf, dispositionFact, dispositionOf, dispositionsLine, gameTurns, parseDispositionLine, serializeArc, serializeVillain, villainBlock, villainOf } from "./arcs.ts";
@@ -85,7 +86,7 @@ export function contentLogOf(source: Pick<RuntimeSource, "privateState">): Conte
 const serializeLog = (log: ContentLog) => JSON.stringify({ ...log, violations: log.violations.slice(-VIOLATIONS_KEPT) });
 
 /** A campaign has the layer once its prep drew a seed table. */
-export const hasContentLayer = (source: Pick<RuntimeSource, "privateState">) => seedTableOf(source).length > 0 || frontsOf(source).length > 0 || arcStateOf(source) !== null;
+export const hasContentLayer = (source: Pick<RuntimeSource, "privateState">) => !!fact(source, ROUTES_KEY) || seedTableOf(source).length > 0 || frontsOf(source).length > 0 || arcStateOf(source) !== null;
 
 const placeName = (snapshot: CampaignSnapshot, id: string | null | undefined) => (id ? snapshot.locations.find((row) => row.id === id)?.name ?? null : null);
 const sessionOf = (snapshot: CampaignSnapshot) => snapshot.publicState.current_session_id ?? "none";
@@ -94,14 +95,14 @@ const sessionOf = (snapshot: CampaignSnapshot) => snapshot.publicState.current_s
 
 /** How the DM marks the layer (one tool, one kind): read by the single DM and by the bookkeeper; the writer puts the same
  * lines into its ledger as «content: key — value». */
-export const CONTENT_MARKS_HELP = `Marks on the content layer — note_world kind content, operation set (a writer's ledger carries each as a line «content: key — value»): secret — a floating secret was revealed (value: which); portent — a landed portent was shown in the world (value: the front's key); against / touched — the hero acted against a front / asked after it or followed its trail (value: the front's key); disposition — a person's disposition toward the hero changed or was set (value «Name: hostile | wary | indifferent | friendly | devoted — why»); arc_end — the errand is done or lost and the hero gave the account (value: how it ended); villain — the villain died (value: how); seed — what a place drawn after prep holds (value «place: what»).`;
+export const CONTENT_MARKS_HELP = `Marks on the content layer — note_world kind content, operation set (a writer's ledger carries each as a line «content: key — value»): secret — a floating secret was revealed (value: which); portent — a landed portent was shown in the world (value: the front's key); against / touched — the hero acted against a front / asked after it or followed its trail (value: the front's key); disposition — a person's disposition toward the hero changed or was set (value «Name: hostile | wary | indifferent | friendly | devoted — why»); evidence — mark only a clue or wonder shown this turn (value «ID: 8–120 exact characters of public narration», ID a1_1 etc., v1 etc., or wonder). Shown does not mean understood. arc_end — a win, loss or deliberate departure with consequences (value: how it ended); villain — the villain died (value: how); seed — what a place drawn after prep holds (value «place: what»).`;
 
 /** The private tail's part: the seed table, the fronts, the villain, the arc and how to mark them (the DM foreshadows
  * from it; the player never sees it). */
 export function contentTail(source: RuntimeSource, ru: boolean): string {
   if (!hasContentLayer(source)) return "";
   const arc = arcStateOf(source);
-  return [seedTableBlock(seedTableOf(source), ru), frontsBlock(frontsOf(source), ru), villainBlock(villainOf(source), arc?.n ?? 1, ru), arcBlock(source, ru), CONTENT_MARKS_HELP].filter(Boolean).join("\n\n");
+  return [seedTableBlock(seedTableOf(source), ru), frontsBlock(frontsOf(source), ru), villainBlock(villainOf(source), arc?.n ?? 1, ru, shownVillainClues(source)), arcBlock(source, ru), routesBlock(source, ru), CONTENT_MARKS_HELP].filter(Boolean).join("\n\n");
 }
 
 /** The rows «at the door» this turn: the place the hero is at, and any seeded place the player's message names. */
@@ -126,7 +127,7 @@ export function contentNow(source: RuntimeSource, playerInput: string, ru: boole
     : `Floating secrets (not tied to a place): ${revealed} of ${cap} revealed this session.${revealed >= cap ? " The session's cap is reached: no more until the next one." : ""} When one is revealed, mark it (note_world kind content, key secret, value: which).`;
   const presentIds = new Set(source.runtime.configuration?.presentEntityIds ?? []);
   const present = source.snapshot.entities.filter((row) => presentIds.has(row.id) && row.kind === "npc").map((row) => ({ id: row.id, name: row.name }));
-  return [...doors, secrets, dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
+  return [...doors, secrets, wonderNow(source, ru), dispositionsLine(source, present, ru)].filter(Boolean).join("\n");
 }
 
 // --- in the turn: the DM's marks (note_world kind «content») ------------------------------------------------------------
@@ -138,14 +139,15 @@ export type ContentStore = {
   setPrivate(kind: "fact", key: string, value: string): void;
 };
 export type ContentMark = { ok: true; summary: string; value: Record<string, unknown> } | { ok: false; reason: string; hint: string | null };
-export const CONTENT_MARKS = ["secret", "seed", "portent", "against", "touched", "disposition", "arc_end", "villain"] as const;
+export const CONTENT_MARKS = ["evidence", "secret", "seed", "portent", "against", "touched", "disposition", "arc_end", "villain"] as const;
 
 /** One mark of the DM. `secret`: a floating secret was revealed this turn (counted against the session's cap; counted even
  * past it — the measure reads the excess). `seed`: what a place the table drew AFTER prep holds — once, never for an empty
  * place, never over what is already written. `portent`: a landed portent was shown. `against` / `touched`: the hero's
- * stance toward a front this session (the clock itself moves only between sessions). `disposition`: a person's
+ * stance toward a front this turn or session. `disposition`: a person's
  * disposition toward the hero. `arc_end`: the account was given. `villain`: the villain died. */
 export function applyContentMark(store: ContentStore, key: string, value: string): ContentMark {
+  if (key === "evidence") return queueEvidence(store, value);
   if (key === "secret") {
     const log = contentLogOf(store.source), session = sessionOf(store.source.snapshot as CampaignSnapshot);
     const count = (log.reveals[session] ?? 0) + 1;
@@ -171,14 +173,14 @@ export function applyContentMark(store: ContentStore, key: string, value: string
     if (key === "portent") {
       const turn = store.turn ?? gameTurns(store.source as RuntimeSource) + 1;
       const marked = markPortentShown(front, turn);
-      if (!marked.shown) return { ok: false, reason: `No portent of ${front.key} is waiting to be shown.`, hint: "A front's portents land between sessions, by its clock." };
+      if (!marked.shown) return { ok: false, reason: `No portent of ${front.key} is waiting to be shown.`, hint: "A front’s clock determines when portents land." };
       for (const change of changedFrontFacts(fronts, fronts.map((row) => (row === front ? marked.front : row)))) store.setPrivate("fact", change.key, change.value);
       const log = contentLogOf(store.source);
       store.setPrivate("fact", CONTENT_LOG_KEY, serializeLog({ ...log, portents: { ...log.portents, [session]: (log.portents[session] ?? 0) + 1 } }));
       return { ok: true, summary: "portent shown", value: { front: front.key, late: marked.front.late > front.late } };
     }
     for (const change of changedFrontFacts(fronts, fronts.map((row) => (row === front ? markFrontStance(front, session, key) : row)))) store.setPrivate("fact", change.key, change.value);
-    return { ok: true, summary: key === "against" ? "the hero acts against the front: its clock holds this session" : "the hero touched the front", value: { front: front.key, clock: `${front.filled}/${front.segments}` } };
+    return { ok: true, summary: key === "against" ? front.timed ? "the hero holds the deadline this turn" : "the hero acts against the front: its clock holds this session" : "the hero touched the front", value: { front: front.key, clock: `${front.filled}/${front.segments}` } };
   }
   if (key === "disposition") {
     const parsed = parseDispositionLine(value);
@@ -198,6 +200,7 @@ export function applyContentMark(store: ContentStore, key: string, value: string
     return { ok: true, summary: "disposition recorded", value: { person: person.name, disposition: parsed.disposition, was: before?.disposition ?? null } };
   }
   if (key === "arc_end") {
+    if (!value.trim()) return { ok: false, reason: "Describe the outcome that ended the arc.", hint: null };
     const arc = arcStateOf(store.source);
     if (!arc) return { ok: false, reason: "This campaign has no arc on record.", hint: null };
     if (arc.ended) return { ok: false, reason: "The arc's end is already marked; the next arc is written between sessions.", hint: null };
@@ -240,11 +243,12 @@ export function turnAdditions(before: CampaignSnapshot, after: CampaignSnapshot)
  * when the hero is at its door); and a turn that began or ended at an EMPTY place and added an item, a lead or a person
  * there, or counted a floating secret there, is flagged — logged for the measure, never blocked.
  */
-export function contentAfterTurn(args: { before: RuntimeSource; store: ContentStore; operationId: string; random: Dice }): ContentTurnReport | null {
+export function contentAfterTurn(args: { before: RuntimeSource; store: ContentStore; operationId: string; random: Dice; publicText?: string }): ContentTurnReport | null {
   const { before, store, random } = args;
   if (!hasContentLayer(before)) return null;
   const started = seedTableOf(before);
   const turn = gameTurnNumber(before, args.operationId);
+  confirmEvidence(store, args.operationId, turn, args.publicText ?? "");
   const after = store.source.snapshot as CampaignSnapshot;
   let rows = seedTableOf(store.source);
   const report: ContentTurnReport = { doors: [], drawn: [], violation: null };
@@ -279,7 +283,8 @@ export function contentAfterTurn(args: { before: RuntimeSource; store: ContentSt
   log = { ...log, doors: log.doors + report.doors.length };
   // A portent still waiting when its three turns are over is counted late.
   const fronts = frontsOf(store.source);
-  for (const change of changedFrontFacts(fronts, fronts.map((front) => agePortents(front, turn)))) store.setPrivate("fact", change.key, change.value);
+  const elapsed = advanceFronts(fronts, null, turn + 1, store.source.runtime?.worldMinutes, before.runtime.worldMinutes);
+  for (const change of changedFrontFacts(fronts, elapsed.fronts.map((front) => agePortents(front, turn)))) store.setPrivate("fact", change.key, change.value);
   for (const change of changedSeedFacts(seedTableOf(store.source), rows)) store.setPrivate("fact", change.key, change.value);
   if (serializeLog(log) !== serializeLog(contentLogOf(store.source))) store.setPrivate("fact", CONTENT_LOG_KEY, serializeLog(log));
   return report;
@@ -287,10 +292,9 @@ export function contentAfterTurn(args: { before: RuntimeSource; store: ContentSt
 
 // --- between sessions: the fronts move ------------------------------------------------------------------------------------
 
-/** The fronts after the session that just closed: every clock advanced once for it (none in a turn, none twice for one
- * session), the portents that landed waiting from the next game turn on. Returns the facts to write and what moved. */
+/** Session beats run once per closed session. Physical deadlines use the same clock as in play. */
 export function frontsBetweenSessions(source: Pick<RuntimeSource, "privateState" | "runtime">, sessionId: string): { writes: { kind: "fact"; key: string; value: string }[]; moves: FrontMove[] } {
   const fronts = frontsOf(source);
-  const advanced = advanceFronts(fronts, sessionId, gameTurns(source) + 1);
+  const advanced = advanceFronts(fronts, sessionId, gameTurns(source) + 1, source.runtime.worldMinutes);
   return { writes: changedFrontFacts(fronts, advanced.fronts).map((row) => ({ kind: "fact" as const, ...row })), moves: advanced.moves };
 }

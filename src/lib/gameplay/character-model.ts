@@ -7,6 +7,10 @@ import { isUuid } from "../persistence/validation.ts";
 // A compact, server-private value in dm_state.contents.npc.character_<actor UUID>.
 // This is interpretation and fictional state, never Canon or positive knowledge.
 export type CharacterEvidence = Pick<MemorySourceRef, "kind" | "id" | "version" | "part" | "visibility">;
+/** Optional fields keep historical notes valid without assigning them a new scene or a guessed witness. */
+export type WitnessMode = "seen" | "heard" | "inferred";
+export type MemoryOrigin = { evidence: CharacterEvidence; via?: WitnessMode };
+export type CharacterEpisode = MemoryOrigin & { id?: string; meaning: string; cue: string | null; origins?: MemoryOrigin[] };
 /** How the person talks (polish group 7): register and vocabulary, sentence length, verbal tics with how
  * often each may sound, what they never say, and ты/вы towards each person. The DM keeps it up to date. */
 export type SpeechProfile = {
@@ -35,9 +39,9 @@ export type CharacterModel = {
     preoccupation: string | null;
     obligation: string | null;
   };
-  beliefs: { text: string; confidence: "tentative" | "supported"; aboutActorId: string | null; evidence: CharacterEvidence }[];
+  beliefs: { id?: string; via?: WitnessMode; text: string; confidence: "tentative" | "supported"; aboutActorId: string | null; evidence: CharacterEvidence }[];
   relationships: { actorId: string; affection: "distant" | "open" | "close"; trust: "low" | "guarded" | "earned"; respect: "low" | "mixed" | "high"; unresolvedHurt: string | null; evidence: CharacterEvidence }[];
-  episodes: { evidence: CharacterEvidence; meaning: string; cue: string | null }[];
+  episodes: CharacterEpisode[];
   /** Absent on models stored before the polish stage; null until the DM writes it. */
   speech?: SpeechProfile | null;
 };
@@ -109,6 +113,15 @@ function evidence(value: unknown): CharacterEvidence {
     visibility: choice(v.visibility, ["public", "private"] as const) };
 }
 
+function memoryFields(entry: unknown, required: string[], optional: string[]) {
+  return object(entry, [...required, ...optional.filter((key) => !!entry && Object.hasOwn(entry as object, key))]);
+}
+function memoryMeta(row: Record<string, unknown>): { id?: string; via?: WitnessMode } {
+  const id = row.id === undefined ? undefined : short(row.id, 80);
+  if (id && !/^[a-zA-Z0-9_-]+$/.test(id)) throw new DmError("validation");
+  return { ...(id ? { id } : {}), ...(row.via === undefined ? {} : { via: choice(row.via, ["seen", "heard", "inferred"] as const) }) };
+}
+
 export function parseSpeechProfile(value: unknown): SpeechProfile {
   const s = object(value, ["register", "sentenceLength", "tics", "neverSays", "address"]);
   if (!Array.isArray(s.tics) || s.tics.length > B.speechItems || !Array.isArray(s.address) || s.address.length > B.speechItems) throw new DmError("validation");
@@ -138,9 +151,9 @@ export function parseCharacterModel(value: unknown): CharacterModel {
     current: { goal: maybe(current.goal), stress: choice(current.stress, ["settled", "strained", "acute"] as const),
       preoccupation: maybe(current.preoccupation), obligation: maybe(current.obligation) },
     beliefs: v.beliefs.map((entry) => {
-      const b = object(entry, ["text", "confidence", "aboutActorId", "evidence"]);
+      const b = memoryFields(entry, ["text", "confidence", "aboutActorId", "evidence"], ["id", "via"]);
       if (b.aboutActorId !== null && !isUuid(b.aboutActorId)) throw new DmError("validation");
-      return { text: short(b.text, B.longText), confidence: choice(b.confidence, ["tentative", "supported"] as const),
+      return { ...memoryMeta(b), text: short(b.text, B.longText), confidence: choice(b.confidence, ["tentative", "supported"] as const),
         aboutActorId: b.aboutActorId as string | null, evidence: evidence(b.evidence) };
     }),
     relationships: v.relationships.map((entry) => {
@@ -151,11 +164,22 @@ export function parseCharacterModel(value: unknown): CharacterModel {
         unresolvedHurt: maybe(r.unresolvedHurt, B.listText), evidence: evidence(r.evidence) };
     }),
     episodes: v.episodes.map((entry) => {
-      const e = object(entry, ["evidence", "meaning", "cue"]);
-      return { evidence: evidence(e.evidence), meaning: short(e.meaning, B.longText), cue: maybe(e.cue, B.cue) };
+      const e = memoryFields(entry, ["evidence", "meaning", "cue"], ["id", "via", "origins"]);
+      if (e.origins !== undefined && (!Array.isArray(e.origins) || !e.origins.length || e.origins.length > B.chars / 80))
+        throw new DmError("validation");
+      const origins = Array.isArray(e.origins) ? e.origins.map((item) => {
+        const row = memoryFields(item, ["evidence"], ["via"]);
+        return { evidence: evidence(row.evidence), ...memoryMeta(row) };
+      }) : undefined;
+      return { ...memoryMeta(e), evidence: evidence(e.evidence), meaning: short(e.meaning, B.longText),
+        cue: maybe(e.cue, B.cue), ...(origins ? { origins } : {}) };
     }),
     ...(hasSpeech ? { speech: v.speech === null ? null : parseSpeechProfile(v.speech) } : {}),
   };
+  for (const rows of [model.beliefs, model.episodes]) {
+    const ids = rows.flatMap((row) => row.id ? [row.id] : []);
+    if (new Set(ids).size !== ids.length) throw new DmError("validation");
+  }
   if (model.speech?.address.some((a) => a.actorId === model.actorId)) throw new DmError("validation");
   if (new Set(model.relationships.map((r) => r.actorId)).size !== model.relationships.length ||
       JSON.stringify(model).length > MAX_VALUE_CHARS) throw new DmError("validation");
@@ -203,7 +227,7 @@ export function validateCharacterPatches(source: RuntimeSource, input: TurnInput
     try { next = parseCharacterModel(JSON.parse(patch.value)); } catch { throw new DmError("validation"); }
     if (next.actorId !== actorId || next.basisOperationId !== input.operationId ||
         JSON.stringify(old.identity) !== JSON.stringify(next.identity) ||
-        [...next.beliefs.map((v) => v.evidence), ...next.relationships.map((v) => v.evidence), ...next.episodes.map((v) => v.evidence)]
+        [...next.beliefs.map((v) => v.evidence), ...next.relationships.map((v) => v.evidence), ...next.episodes.flatMap((v) => [v.evidence, ...(v.origins ?? []).map((origin) => origin.evidence)])]
           .some((ref) => !authorizedEvidence(source, actorId, ref)) ||
         [...next.beliefs.map((v) => v.aboutActorId), ...next.relationships.map((v) => v.actorId)]
           .some((id) => id !== null && !source.snapshot.entities.some((row) => row.id === id && row.campaign_id === input.campaignId)))
@@ -259,7 +283,8 @@ export function characterPacket(source: RuntimeSource, input: TurnInput, audienc
     }
     const filter = <T extends { evidence: CharacterEvidence }>(items: T[]) => items.filter((item) => authorizedEvidence(source, actor.id, item.evidence));
     rows.push({ actorId: actor.id, identity: model.identity, current: model.current,
-      beliefs: filter(model.beliefs), relationships: filter(model.relationships), episodes: filter(model.episodes) });
+      beliefs: filter(model.beliefs), relationships: filter(model.relationships), episodes: filter(model.episodes)
+        .filter((episode) => episode.origins?.every((row) => authorizedEvidence(source, actor.id, row.evidence)) ?? true) });
   }
   if (Buffer.byteLength(JSON.stringify(rows), "utf8") > MAX_PACKET_BYTES) throw new DmError("context");
   return rows;
