@@ -18,10 +18,12 @@ export function followCamera(view: DungeonView, size: Size): Camera {
   if (!leader) return { x: cols / 2, y: rows / 2, cell: overview };
   const visible = (row: Point) => view.fog[row.y * cols + row.x] === "2";
   const distance = (p: Point) => Math.hypot(p.x - leader.x, p.y - leader.y);
-  const nearest = [...view.foes, ...(view.people ?? []), ...view.doors, ...view.things, ...view.exits]
+  // A closer door must not pull the encounter named in the readout off a narrow screen.
+  const encounter = view.lastWalk?.stop === "foes" ? view.foes.find(visible) : undefined;
+  const focus = encounter ?? [...view.foes, ...(view.people ?? []), ...view.doors, ...view.things, ...view.exits]
     .filter((p) => visible(p) && distance(p) > 0 && distance(p) <= 8)
     .sort((a, b) => distance(a) - distance(b))[0];
-  const group: Point[] = nearest ? [...view.party, nearest] : view.party;
+  const group: Point[] = focus ? [...view.party, focus] : view.party;
   const xs = group.map((p) => p.x), ys = group.map((p) => p.y);
   const left = Math.min(...xs), right = Math.max(...xs), top = Math.min(...ys), bottom = Math.max(...ys);
   const fit = Math.min(width / (right - left + 3), height / (bottom - top + 3));

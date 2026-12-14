@@ -34,6 +34,8 @@ export type DungeonShadow = {
     participants: readonly { encounter_id: string; entity_id: string | null; public_position: unknown }[] };
   resolve(value: unknown, families: ("locations" | "entities")[], what: string): { id: string };
   partyIds(): string[];
+  /** All controlled companions are player characters at a company table. */
+  readonly company?: boolean;
 };
 
 export { DUNGEON_ACTIONS, DUNGEON_TOOL } from "./tool-schema.ts";
@@ -198,8 +200,15 @@ export function dungeonTool(shadow: DungeonShadow, args: Args, ctx: { dungeon?: 
     const ids = shadow.partyIds();
     resolved.walkers = ids.map((id, i) => {
       const entity = shadow.snapshot.entities.find((row) => row.id === id);
-      const had = state.explorations[levelId!]?.party.find((row) => row.ref === id) ?? Object.values(state.explorations).flatMap((row) => row.party).find((row) => row.ref === id);
-      return { ref: id, name: entity?.name ?? id, hero: i === 0, light: had?.light ?? (i === 0 ? carried("torch") : null) };
+      // The carried lamp belongs to the walker. Leave old visits and their fog unchanged.
+      // Ties on legacy records prefer this floor, as there is no reliable cross-floor ordering.
+      let had = state.explorations[levelId!]?.party.find((row) => row.ref === id);
+      for (const exploration of Object.values(state.explorations)) {
+        const row = exploration.party.find((entry) => entry.ref === id);
+        if (row && (!had || (row.lightRevision ?? 0) > (had.lightRevision ?? 0))) had = row;
+      }
+      return { ref: id, name: entity?.name ?? id, hero: i === 0 || shadow.company === true,
+        light: had ? had.light : (i === 0 ? carried("torch") : null), ...(had?.lightRevision ? { lightRevision: had.lightRevision } : {}) };
     });
   }
   if (args.action === "door") resolved.checked = ctx.checks.some((row) => row.success);
