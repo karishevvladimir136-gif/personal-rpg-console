@@ -1,10 +1,10 @@
 # Play 7 · acceptance of Second shift
 
-**State** · Planned. No release or paid run has been approved by this document. Astra coordinates the stage and records the decision.
+**State** · Offline acceptance complete on `89ad8615`. [Run report and remaining risks](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/d0f3d34c9af7e4bb7c8304d2beb29c81d1066480/docs/runs/play-7-acceptance-report.md). The installed game is unchanged.
 
 **Question** · Can the same party leave an unfinished job, follow a lead on its own terms, and return to a world that remembers the cost?
 
-## Revisions
+## Original revisions
 
 - Candidate `astra/second-shift` at `3adece57ae0a75d261e1fcc4894783295c3d7fbd`. Resolve the tip before testing. Inspect changes since that checkpoint, including any planning pointers.
 - App base `claude/fix-from-flags-1` at `c7e7dbff8b91e8f9e78f607058802efa15b3c04b`. Compare with the last documented play build `b7b5b24c` before proposing integration.
@@ -35,3 +35,12 @@ Give a reader just the public exchange at the first decision and on return. Ask 
 ## Decision
 
 Write `docs/runs/play-7-acceptance-report.md` on the tested app branch. Include commit IDs, synthetic setup, checks, evidence, unknowns, the most important failure and a recommendation. A leaked secret, duplicated reward, wrong restore, or decision taken away from the player blocks promotion. Separate missing evidence from defects. Update [the plan](../../README.md) with the next action. Never overwrite a player's campaign to demonstrate a fix.
+
+## Remaining work
+
+Start at `astra/second-shift` revision `d0f3d34c9af7e4bb7c8304d2beb29c81d1066480`. The last code change is `89ad8615`. The later checkpoint adds a separate four-way trial and the evidence. Recheck the remote heads before working.
+
+1. Use the [sandbox instructions](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/d0f3d34c9af7e4bb7c8304d2beb29c81d1066480/docs/SANDBOX.md) with Docker and Playwright. Apply all 126 migrations in a clean disposable database. Run the explicitly opted-in Supabase persistence suite. Keep owner data and keys out of the test.
+2. Start the development sandbox with the stand-in on 127.0.0.1 port 3100. Confirm its health response identifies the trusted sandbox owner and stand-in before creating campaigns. Run the empty and wizard campaign screen check. Record time to a usable input after reopening. Check the unresolved roll line.
+3. In the wizard select Second shift. Compare a turn in Story with the same pending roll in Classic. Leave a half-written sentence. Switch back after the roll. Restore while the DM records a different action. Reject an extra send, a second die, a duplicated item or a leaked private observation.
+4. Reproduce the first break and fix it on the working branch. Keep the plan and branch heads current. A release recommendation requires separate evidence about unscripted play. No paid model calls or owner installation changes follow from this document.
