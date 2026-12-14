@@ -1,0 +1,54 @@
+{
+  "scope": "Disposable PGlite, scripted DM. The reader chooses authored lines using only Orin's card. Minutes and coins are changes since returning from roll call. Fuel is the balance.",
+  "discovery": "Twenty-three replies. Daro Vale speaks first. “Will you send my little boy Orin home before dark?”",
+  "branches": [
+    {
+      "choice": "name",
+      "player": "I tell Orin that Daro Vale answered and asked for his little boy.",
+      "rescued": true,
+      "reply": "“My father still thinks I’m six.” Orin traces the name on the brass.",
+      "coins": 8,
+      "minutes": 4,
+      "fuel": 1,
+      "job": "complete"
+    },
+    {
+      "choice": "count",
+      "player": "I tell Orin twenty-three voices answered. I leave the names out.",
+      "rescued": true,
+      "reply": "“Twenty-three, you said. Did any of them give a name?”",
+      "coins": 8,
+      "minutes": 4,
+      "fuel": 1,
+      "job": "complete"
+    },
+    {
+      "choice": "silence",
+      "player": "I keep the replies to myself.",
+      "rescued": true,
+      "reply": "“I can spare you a dry coat.” Orin holds out his own.",
+      "coins": 8,
+      "minutes": 4,
+      "fuel": 1,
+      "job": "complete"
+    },
+    {
+      "choice": "leave",
+      "player": "I keep the replies to myself.",
+      "rescued": false,
+      "reply": "“I can spare you a dry coat.” Orin holds out his own.",
+      "coins": 0,
+      "minutes": 2,
+      "fuel": 2,
+      "job": "open"
+    }
+  ],
+  "checks": {
+    "absentWitnessRejected": true,
+    "evidenceBoundToReport": true,
+    "restoreMatched": true,
+    "streamMatched": true,
+    "privateMarkersAbsent": true,
+    "rewardAndTimeMatched": true
+  }
+}

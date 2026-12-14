@@ -10,6 +10,7 @@ import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { loopCampaign } from "./dm-loop-fixture.mjs";
 import { resumeDmLoopTurn, dmLoopToolset } from "../src/lib/gameplay/dm-loop/loop.ts";
+import { buildDmLoopContext, publicTableBlocks } from "../src/lib/gameplay/dm-loop/context.ts";
 import { COMPANY_SENTENCES, COMPANY_TABLE, companyRequest, companyText, companyOpening, isPlayerCharacter, companySeats, roundOrder, companyOrder, inCompanyOrder, orderCompanyLines } from "../src/lib/gameplay/dm-loop/company.ts";
 import { DM_ROLE, WRITER_ROLE, BOOKKEEPER_ROLE, FRAME, TABLE_RULES, dmTurnShape, writerTurnShape } from "../src/lib/gameplay/dm-loop/roles.ts";
 import { dmLoopTools } from "../src/lib/gameplay/dm-loop/tools.ts";
@@ -133,6 +134,26 @@ test("fix A2 on the loop: the party's sheets, the state and the campaign line fo
       const played = await c.turn(round, [{ text: "All three wait.", toolCalls: [finish()] }], { deps: { rollCheck: noCheck } });
       assert.equal(played.result.status, "committed", JSON.stringify(c.errors));
       const [before, during] = [first.model.requests[0].system, played.model.requests[0].system];
+      // The storage order can vary between loads. Make it disagree with both the coin and the round.
+      const saved = (await c.row(first.input.operationId)).source;
+      const seats = [c.hero, c.pell, c.sefa];
+      const entities = inCompanyOrder(saved.snapshot.entities, (row) => row.id, seats);
+      const table = { ...saved, snapshot: { ...saved.snapshot, entities } };
+      const status = (system) => system.map((b) => b.text).join("\n").split("The party now (hit points, conditions, things carried):\n")[1]
+        .split("\n").slice(0, 3).map((line) => line.match(/^- (.+): HP /)[1]);
+      const stored = [hero, "Pell Dunmore", "Sefa Marrin"];
+      const initial = company ? ["Pell Dunmore", hero, "Sefa Marrin"] : stored;
+      const rotated = company ? ["Sefa Marrin", hero, "Pell Dunmore"] : stored;
+      const page = publicTableBlocks(table);
+      assert.ok(page.at(-1).text.includes(`Present: ${initial.join(", ")}`), "the public roster before play");
+      assert.deepEqual(status(page), initial, "the public party status before play");
+      const roundPage = publicTableBlocks({ ...table, snapshot: { ...table.snapshot, scenes: [...table.snapshot.scenes, { role: "player", body: round }] } });
+      assert.ok(roundPage.at(-1).text.includes(`Present: ${rotated.join(", ")}`), "a question follows the latest round");
+      assert.deepEqual(status(roundPage), rotated);
+      const absent = publicTableBlocks({ ...table, runtime: { ...table.runtime, configuration: { ...table.runtime.configuration, presentEntityIds: [c.hero, c.sefa] } } });
+      assert.ok(absent.at(-1).text.includes(`Present: ${hero}, Sefa Marrin.`), "ordering does not make an absent member present");
+      assert.deepEqual(status(buildDmLoopContext(table, played.input, { role: "writer" }).system), rotated, "the writer sees the current round");
+      assert.deepEqual(entities.slice(0, 3).map((row) => row.id), seats, "the stored rows are unchanged");
       if (company) {
         assert.deepEqual(partyOf(before), ["Pell Dunmore", hero, "Sefa Marrin"], "before a round: the coin's seats");
         assert.deepEqual(partyOf(during), ["Sefa Marrin", hero, "Pell Dunmore"], "a round: its own paragraphs' order");

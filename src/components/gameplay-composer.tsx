@@ -179,11 +179,12 @@ export function GameplayComposer({
   const [observed, setObserved] = useState<{ scope: string; trace: LiveTrace } | null>(null);
   const traceRef = useRef<LiveTrace | null>(null);
   const followed = useRef<string | null>(null);
-  const activation = JSON.stringify([campaignId, timelineKey(play.timeline)]);
+  const activation = JSON.stringify([campaignId, timelineKey(play.timeline), mode, companionId]);
   const active = useRef<string | null>(activation);
   const trace = observed?.scope === activation ? observed.trace : null;
   const setTrace = (value: LiveTrace | null) => setObserved(value ? { scope: activation, trace: value } : null);
-  const traceKey = (id: string) => JSON.stringify([activation, id]);
+  // A companion's told turn also appears in Story, but their draft stays in its own channel.
+  const traceKey = (id: string) => JSON.stringify([campaignId, timelineKey(play.timeline), id]);
   const stopLive = useRef<() => void>(() => {});
   const liveListener = useRef(onLiveView);
   useEffect(() => {
@@ -325,11 +326,20 @@ export function GameplayComposer({
   }, [knownAttempt, key, scope.stale, activation]);
   // Polish 3 §2: while the bookkeeper records («recording»), the composer is open for the next
   // action; a send is held and goes the moment the turn commits (no two-commit turn).
-  const [held, setHeld] = useState<{ text: string; send: boolean }>({ text: "", send: false });
-  const heldRef = useRef(held);
-  useEffect(() => { heldRef.current = held; }, [held]);
+  type HeldAction = { text: string; send: boolean; activation: string; operationId: string };
+  const [holding, setHolding] = useState<HeldAction | null>(null);
+  const heldRef = useRef(holding);
+  const held = holding?.activation === activation && holding.operationId === live?.operationId
+    ? holding : { text: "", send: false };
+  const setHeld = (next: Pick<HeldAction, "text" | "send"> | null) => {
+    // The response can arrive before the next render. Record a click immediately and
+    // bind it to the operation that was recording, even if a restore reuses its id.
+    const value = next && live ? { ...next, activation, operationId: live.operationId } : null;
+    heldRef.current = value;
+    setHolding(value);
+  };
   const sendRef = useRef<() => Promise<void>>(async () => {});
-  const recording = busy && live?.status === "recording" && !journal.rollFor;
+  const recording = busy && live?.status === "recording" && !journal.rollFor && live.operationId === journal.attempt?.operationId;
   // Stage C: the turn just sent is shown (its stream tells it) before its record reaches this screen.
   const sent = journal.attempt;
   const pendingTurn = busy && sent && (sent.mode === "game" || sent.mode === "companion") &&
@@ -379,17 +389,15 @@ export function GameplayComposer({
     await onSaved();
     if (active.current !== activation) return;
     const next = heldRef.current;
-    if (next.text.trim() && turn.status === "committed" && next.send) {
-      write({ ...current.current, text: next.text });
-      setHeld({ text: "", send: false });
+    if (next?.activation !== activation || next.operationId !== turn.id) return;
+    setHeld(null);
+    if (!next.text.trim()) return;
+    write({ ...current.current, text: next.text });
+    if (turn.status === "committed" && next.send && !current.current.attempt && !current.current.command) {
       const queued = current.current;
       window.setTimeout(() => {
         if (active.current === activation && current.current === queued) void sendRef.current();
       }, 0);
-    } else if (next.text.trim()) {
-      // A typed draft that was not sent stays in the composer.
-      write({ ...current.current, text: next.text });
-      setHeld({ text: "", send: false });
     }
   };
   /** Sends a stored command; one the server refused leaves the journal (dropRefusedCommand). */
@@ -528,7 +536,7 @@ export function GameplayComposer({
         throw cause;
       }
     });
-  useEffect(() => { sendRef.current = send; });
+  useLayoutEffect(() => { sendRef.current = send; });
   /** Fix run A1: a failed move that cannot be retried goes again as a new move with the same text. */
   const resendFailed = (turn: PublicTurn) => {
     if (turn.status !== "failed" || turn.canRetry || current.current.attempt || current.current.command) return;

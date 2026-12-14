@@ -19,6 +19,17 @@ const samples = {
   en: "A thumbprint on the glass. The wet sleeve left another.",
   ru: "Стекло запотело. Десятник протёр его рукавом, и стали видны буквы.",
 };
+// A roll belongs on its card. The foreman's price and the time left still belong in the story.
+const quantities = {
+  en: {
+    full: /Here “numbers” means dice and modifiers\. Keep actual counts, prices, distances and deadlines/u,
+    compact: /Keep game math on the cards\. Preserve prices, quantities and deadlines/u,
+  },
+  ru: {
+    full: /Расчёты оставляй на карточке, а цены, сроки и расстояния сохраняй в речи/u,
+    compact: /Числа из расчётов остаются на карточках\. Сохраняй названные в разговоре суммы, меры и сроки/u,
+  },
+};
 const pin = "The maker's sign reads exactly\nAvoid: North Road";
 const ownWords = "Avoid: North Road";
 const measurement = (request) => {
@@ -100,7 +111,7 @@ for (const language of ["ru", "en"]) test("Play 7 / " + language + " / full and 
       assert.ok(role.includes(samples[language]) && !role.includes(samples[ru ? "en" : "ru"]));
       assert.match(role, /privateHandoff/);
       assert.match(role, /- tone: warm/);
-      if (!ru && variant === "full") assert.match(role, /Keep actual counts, prices, distances and deadlines/);
+      assert.match(role, quantities[language][variant]);
       assert.ok(body.toolset.anthropic.find((tool) => tool.name === "ask_check").input_schema.properties.privateHandoff);
       assert.equal(role.includes(ru ? "Вслушайся в намерение" : "Run a long campaign"), variant === "compact");
       for (const expected of [actual.snapshot.campaign.player_likes, premise.premise, secret, pin, "Later actions and corrections supersede it."]) assert.ok(world.includes(expected), expected);
@@ -112,6 +123,7 @@ for (const language of ["ru", "en"]) test("Play 7 / " + language + " / full and 
       if (ru) assert.ok(single.parts.now.includes("Текущее состояние (до этого хода"));
       assert.equal(single.user, "Player: " + request);
       assert.ok(single.system.some((block) => block.text.includes(pin)));
+      assert.match(single.system[0].text, quantities[language].full, "the compact option only changes the split writer");
       assert.match(single.system[0].text, ru ? /Если путь свободен, «иду к шахте»/u : /On a clear route, ‘I go to the mine’/);
       assert.doesNotMatch(single.system[0].text, /privateHandoff/u);
       // Retrieving an absent witness by name is not an arrival. The writer still needs their own past.

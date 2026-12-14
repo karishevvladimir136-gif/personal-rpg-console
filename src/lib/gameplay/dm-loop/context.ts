@@ -200,6 +200,14 @@ export function companyOrderOf(source: RuntimeSource, input: Pick<TurnInput, "in
   return companyOrder(source.snapshot.entities, source.runtime.configuration?.controlledEntityIds ?? [], parseDmOptions(source.dmOptions).companyStart ?? 0, rounds);
 }
 
+/** Present the same seats on public and writer pages without reordering the stored rows or changing who is present. */
+function rosterView(source: RuntimeSource, input: Pick<TurnInput, "input"> | null): RuntimeSource {
+  const order = companyOrderOf(source, input);
+  if (!order) return source;
+  const entities = inCompanyOrder(source.snapshot.entities, (row) => row.id, order);
+  return { ...source, snapshot: { ...source.snapshot, entities } };
+}
+
 function partyInShort(source: RuntimeSource, input: Pick<TurnInput, "input"> | null = null): Budgeted {
   const { snapshot, runtime } = source;
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
@@ -755,7 +763,8 @@ export function conversationHistory(source: RuntimeSource): { blocks: string[]; 
 /** A public page for Teach DM and table questions. Select fields even for direct provider calls with an
  * unprojected source. No game page, hidden rolls, private folds, world packets, models or adventure prep. */
 export function publicTableBlocks(source: RuntimeSource): DmSystemBlock[] {
-  const { snapshot, runtime } = source;
+  const roster = rosterView(source, null);
+  const { snapshot, runtime } = roster;
   const language = snapshot.settings.values.language === "ru" ? "Russian" : "English";
   const campaign = [
     `Campaign: ${snapshot.campaign.title}. Campaign language: ${language}.`,
@@ -769,7 +778,7 @@ export function publicTableBlocks(source: RuntimeSource): DmSystemBlock[] {
   const publicNow = [
     `At the table: ${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}${place ? `, ${place.name}` : ""}.`,
     `Present: ${snapshot.entities.filter((row) => here.has(row.id)).map((row) => row.name).join(", ")}.`,
-    partyStatus(source),
+    partyStatus(roster),
     tableNotes(source).text,
   ].filter(Boolean).join("\n\n");
   const history = dietHistory({ ...source, privateState: {} }, worldDay);
@@ -1138,6 +1147,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     // the people changed or come in, the tic counts — is the turn tier's, so the scene tier is read from the cache.
     const based = diet.twoPages && presence ? sceneBase(source, presence) : null;
     const split = based && presence ? sceneSplit(source, based.base, presence) : null;
+    const partyNow = diet.twoPages ? partyStatus(rosterView(source, input)) : "";
     sceneBaseValue = based?.write ?? null;
     const paged = dietPage({ diet, ru, howToDm, world: writerWorld,
       roleDropped: layers[0].dropped,
@@ -1150,12 +1160,12 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
         ? [named.pins, named.party, codexOfPeople(source, input, models, split.frozen, false, { keep: split.sceneKeeps }),
           peopleModels(source, input, models, split.frozen, false, { keep: split.sceneKeeps, tics: false }), named.factions, named.journalStable, named.adventure]
         : diet.twoPages
-        ? [named.pins, named.party, partyStatus(source), codexOfPeople(source, input, models, presence, false), peopleModels(source, input, models, presence, false), named.factions, named.journalStable, volatile.journalOpen,
+        ? [named.pins, named.party, partyNow, codexOfPeople(source, input, models, presence, false), peopleModels(source, input, models, presence, false), named.factions, named.journalStable, volatile.journalOpen,
           volatile.secrets, volatile.content, volatile.plans, named.adventure, volatile.ledger]
         : [named.pins, named.party, writerCodex, named.factions, named.journalStable, named.adventure, writerModels,
           volatile.journalOpen, volatile.secrets, volatile.content, volatile.plans, volatile.ledger],
       history: history.blocks,
-      turn: [...(split && presence ? [partyStatus(source), sceneMoves(source, input, models, presence, split, ru), volatile.journalOpen, volatile.secrets,
+      turn: [...(split && presence ? [partyNow, sceneMoves(source, input, models, presence, split, ru), volatile.journalOpen, volatile.secrets,
         volatile.content, volatile.plans, volatile.ledger] : []),
         volatile.tableNotes, volatile.battlefield, volatile.fight, volatile.dungeon, volatile.loot, volatile.leveling, cardsText, timeLine,
         retrieved, diet.twoPages ? state.corrections : writerState.text, clock, content, speech, reminder, card, facts] });
@@ -1220,7 +1230,7 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const journalTitles = snapshot.quests.filter((row) => row.status === "open").map((row) => `${row.kind ?? "quest"}: ${row.title}`).slice(0, 12);
   // Fix run B4: the council's own lines in Russian with «Инструкции ведущего: русские».
   const ru = instructionsRu(source);
-  const presentNames = snapshot.entities.filter((row) => present.has(row.id)).map((row) => row.name).join(", ");
+  const presentNames = rosterView(source, input).snapshot.entities.filter((row) => present.has(row.id)).map((row) => row.name).join(", ");
   const sceneLine = ru
     ? `Сцена: ${place ? `${place.name}. ` : ""}${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}, ${partOfDay(runtime.worldMinutes, "ru")}. Здесь: ${presentNames || "отряд"}.`
     : `The scene: ${place ? `${place.name}. ` : ""}${worldDay(runtime.worldMinutes, longRestEnds(runtime.restRecords))}, ${partOfDay(runtime.worldMinutes, snapshot.campaign.language === "ru" ? "ru" : "en")}. Present: ${presentNames || "the party"}.`;

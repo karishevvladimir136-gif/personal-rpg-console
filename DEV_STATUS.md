@@ -1,3 +1,13 @@
+# Play 7 · acceptance checkpoint
+
+**Candidate** [89ad8615](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/89ad8615049334841227236c73edd933b442b408) on `astra/second-shift`. [Run report](docs/runs/play-7-acceptance-report.md) · [Browser evidence](docs/runs/play-7/browser.md) · [Four choices at the gate](docs/runs/play-7/choices.json) · [Plan](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/plan).
+
+The same save now covers a shortcut, an early discovery and a refusal. Replayed tool responses keep the accepted state. A queued action stays with the turn that was recording it. The offline suite and HTTP follow-up passed 3,967 distinct checks with two opt-in tests outstanding. The build and both scripted tables passed.
+
+Apply migrations 123–126 together in the isolated sandbox. The next step is the authenticated wizard and real disposable Supabase persistence check. Investigate a development browser timeout there. Keep the full writer default. The installed game has not changed.
+
+---
+
 # Second shift · integration branch
 
 [Run report and verification](docs/runs/second-shift-report.md) · [Review](docs/runs/astra-review-1.md) · [Resume with Codex](AGENTS.md)
