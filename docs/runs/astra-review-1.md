@@ -21,6 +21,8 @@ Paths below refer to [app c7e7dbff](https://github.com/karishevvladimir136-gif/p
 
 [Architecture follow-up](astra-review-1/architecture.md) · The same search in both DM modes, what Marta remembers after loading, and the order I would change the code.
 
+[DM design](astra-review-1/dm-design.md) · What the writer actually reads, what the harness should take over and [a bilingual trial with six scenes](astra-review-1/writer-trial.md).
+
 ## The one change I would play first
 
 **Let me change my mind before the die falls, then let me see what I changed.** The engine already supports interrupting an asked check with a different action. Make that freedom visible.
