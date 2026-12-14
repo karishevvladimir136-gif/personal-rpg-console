@@ -1,3 +1,13 @@
+# Play 7 · The wire
+
+[13-turn dialogue](docs/runs/play-7/wire.md) · [Trial and repeat instructions](docs/runs/play-7-wire.md)
+
+One unscripted turn committed on disposable PGlite at `d0f3d34c`. Two independent agents continued directly after the Windows connection dropped. Turns 2–13 are story evidence only. The improvised gate solution worked. The inscription moved between rows and the player could not estimate the water risk. No provider request, owner database change or migration.
+
+The isolated OpenRouter runner has five partial guard checks in JavaScript. Run `node --experimental-transform-types --test tests/openrouter-table.test.mjs` on Node 24 before any paid repeat. Check the branch in a connected workspace and keep the previous sandbox checks open.
+
+---
+
 # Play 7 · acceptance checkpoint
 
 **Candidate** [89ad8615](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/89ad8615049334841227236c73edd933b442b408) on `astra/second-shift`. [Run report](docs/runs/play-7-acceptance-report.md) · [Browser evidence](docs/runs/play-7/browser.md) · [Four choices at the gate](docs/runs/play-7/choices.json) · [Plan](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/plan).
