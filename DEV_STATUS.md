@@ -1,3 +1,11 @@
+# Second shift · integration branch
+
+[Run report and verification](docs/runs/second-shift-report.md) · [Review](docs/runs/astra-review-1.md) · [Resume with Codex](AGENTS.md)
+
+`astra/second-shift` follows `astra/review-1` on `claude/fix-from-flags-1`. Story now connects its text, illustration, tactical plan and visit history. The experimental writer can be enabled in split mode. The commit path, public discoveries and private memory have new replay checks. Apply the three forward migrations with the code in a disposable sandbox first. Integration remains with the planner. No change to the owner's running game.
+
+---
+
 # Researcher handoff audit — 28 November 2026 (PST)
 
 The dedicated handoff branch now supplies a complete offline `pnpm check:researcher` command: dependency/package integrity preflight, 112 focused harness tests, strict company and solo checks. The portable package includes the three exact historical JSON records needed by replication tests and presents researcher-specific scripts and documentation. Source-export integrity and failure cases have regression coverage. No application rules, experiment prompts, migrations or historical records changed.

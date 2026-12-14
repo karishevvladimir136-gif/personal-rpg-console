@@ -1,5 +1,16 @@
 # Astra review 1 · The mine
 
+## Implementation follow-up
+
+The original review below describes the reviewed build. On `astra/second-shift` the [implementation register and checks](second-shift-report.md) track what changed, why, evidence and limits. See [Story on desktop](second-shift/desktop.png) and [on a phone](second-shift/phone.png) using synthetic data.
+
+| Changes in this branch | Why | Evidence |
+|---|---|---|
+| Shared commit, checkpoint, disclosure, undo, guarded entry, world and digest transactions | Keep records and the visible outcome in agreement | PGlite conflict, rollback, interrupted response, restored seed, flute and stale job tests |
+| Actor memory, timed threats, action windows, adventure sources, optional Second shift opening | Preserve earned answers, witnesses and the player's next choice | Scripted role requests, an early intervention at the quay, adventure receipts and a saved promise |
+| Writer controls, terminal checks and company wording | Reduce unnecessary instructions and prevent a premature handoff | Scripted split and single requests, private sentinel checks and public replay |
+| Story, visit journal, carried light, camera, combat, payments and estimates | Make a selection safe and consequences legible | Edge fixtures, movement, recovery, draft, queue and price tests |
+
 ## Findings
 
 **Fix what survives a turn first.** In a scripted game I picked up one brass tag. It appeared in my inventory and remained available in the room. The best part of this project is that I can reason about a world that keeps its own records. I need to trust them.
