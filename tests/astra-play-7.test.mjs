@@ -13,7 +13,8 @@ test("Second shift on one save: both writer modes preserve the paid rescue, cost
   assert.match(rescue.narration, /pump falls silent.*keeps tapping/);
   assert.match(test.player, /copy the names.*follow the tapping wire.*call the roll/);
   assert.match(test.narration, /Daro Vale, here![\s\S]*Kit Fenn. Here.*twenty-three replies/);
-  assert.match(cost.narration, /last tin keeps the five above water/);
+  assert.match(cost.narration, /intake stays shut.*last tin keeps the five above water for about four minutes/);
+  assert.match(back.narration, /unopened tin/);
   assert.match(declined.player, /last tin for the five/);
   assert.match(back.narration, /Nia sleeps.*lamp is still dark/);
   for (const packet of Object.values(packets)) assert.doesNotMatch(JSON.stringify(packet), /SHIFT_PRIVATE|cl_routes|cl_evidence|layerChars|<ledger>/);

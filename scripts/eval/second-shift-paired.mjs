@@ -164,13 +164,13 @@ async function run(c, variant) {
       spendFuel(), time(2, "A short lift")], { replay: true });
   assert.deepEqual([trace[1].coins - initial.coins, trace[1].tins, trace[1].paid], [8, 2, true]);
   await play("I think the old crew survived. I copy the names, follow the tapping wire and call the roll if I can reach them.",
-    "The wire ends at the old intake. Knuckles rap the grille from below. At the first name a man calls up, “Daro Vale, here! Will you send my little Orin home before dark?”\n\nEach name gets a reply. The last voice is a rasp. “Kit Fenn. Here.” Twenty-three names, twenty-three replies.",
+    "The wire ends at the old intake. Up at the gate Orin is too far away to hear. At the grille, a faint rap of knuckles answers from below. At the first name a man calls up, “Daro Vale, here! Will you send my little Orin home before dark?”\n\nEach name gets a reply. The last voice is a rasp. “Kit Fenn. Here.” Twenty-three names, twenty-three replies.",
     [evidence("a1_3: The wire ends at the old intake."), evidence("a1_2: " + secret)]);
   assert.deepEqual(trace[2].evidence, ["a1_3", "wonder"]);
   const asked = await play("I try to open the intake by hand and save both tins.", "The lever sticks halfway. Water climbs the gauge. The pump kicks in. One hard pull might save the spare tin.", [], { ask: true });
   c.forceDice([3]);
   const failure = await play(askAnswerLine(asked.askedCheck),
-    "The lever jams. In the four minutes it takes Nia to clear the strainer, the pump burns through the spare tin. “That last tin keeps the five above water,” Orin says. “Will you take the next shift at the intake?”",
+    "The lever jams. The intake stays shut. In the four minutes it takes Nia to clear the strainer, the pump burns through the spare tin. “That last tin keeps the five above water for about four minutes at this rate,” Orin says. “Will you take the next shift at the intake?”",
     [spendFuel(), time(4, "Clear the strainer")]);
   assert.deepEqual([failure.checks[0].dice[0], failure.checks[0].success], [3, false]);
   assert.deepEqual([trace[4].tins, trace[4].minutes - trace[3].minutes, trace[4].water], [1, 4, 1]);
@@ -178,7 +178,7 @@ async function run(c, variant) {
     "Orin takes the last tin. “I’ll mind the pump.” Nia waves from the gate. The hut is dry.",
     [call("item", { action: "transfer", itemRef: fuel, ownerRef: "Foreman Orin", quantity: 1 }), move("Pump hut")]);
   await play("I return to the gate. I want a quiet moment.",
-    "Rain ticks on the six hooks. Nia sleeps by the pump. Her lamp is still dark.",
+    "Rain ticks on the six hooks. Orin sits with the unopened tin between his boots. Nia sleeps by the pump. Her lamp is still dark.",
     [move(gate)], { quiet: true });
   assert.deepEqual([trace[6].place, trace[6].paid, trace[6].handedOver, trace[6].coins, trace[6].evidence],
     [gate, true, 1, initial.coins + 8, trace[2].evidence]);
