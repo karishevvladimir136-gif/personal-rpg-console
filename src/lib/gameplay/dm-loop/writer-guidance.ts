@@ -6,14 +6,14 @@ export const WRITER_TOOLS: readonly string[] = [...WRITER_BASE, "world_page", "d
 export function writerToolGuide(names: readonly string[], ru: boolean): string {
   const description: Record<string, string> = ru ? {
     roll: "атаки, урон, броски мира и персонажей ведущего",
-    recall: "поиск по приватным записям",
+    recall: "только если нужного факта нет в досье",
     ask_check: "проверка игрока завершает ход",
     world_page: "страница из листа мира",
     dungeon: "план уровня и исследование",
     loot: "поиск и добыча по записям",
   } : {
     roll: "attacks, damage, world rolls and NPC rolls",
-    recall: "search private records",
+    recall: "only for relevant history missing from the dossier",
     ask_check: "a player check ends the turn",
     world_page: "read a page of the world sheet",
     dungeon: "plan or explore a level",
@@ -27,8 +27,8 @@ export function writerToolGuide(names: readonly string[], ru: boolean): string {
 export const MYSTERY_EN = "- Mystery and wonder: every arc has a hidden truth larger than the visible case. Offer a reason to act and independent ways to investigate. Give a real answer when earned, even on the first try. In an active adventure let the hero encounter magic with a history and an open question. Keep it available when the player chooses quiet. Respect a refusal without replacing the job. A skipped opportunity stays unclaimed.";
 export const MYSTERY_RU = "- Тайна и чудо: за видимым делом арки стоит более глубокая правда. Дай повод действовать и несколько независимых путей к разгадке. Если игрок нашёл ответ сразу, дай ему убедиться в своей правоте. В приключении дай встретить магию с историей и открытым вопросом. Если игрок хочет тишины, оставь находку на потом. После отказа не подсовывай новое поручение. Пропущенную находку нельзя считать увиденной.";
 
-export const BALANCE_EN = "- Let ordinary people give ordinary answers. A witness can be mistaken for a reason the hero can check. A single decisive observation can verify a correct guess. Show exactly what it proves, even if nobody volunteers the answer. Never plant a false trail just to delay a solution. Let a good shortcut save time or change the stakes.";
-export const BALANCE_RU = "- Обычный вопрос может получить простой ответ. У свидетеля может быть проверяемая причина ошибаться. Одного решающего наблюдения достаточно, чтобы проверить верную догадку. Покажи, что оно доказывает, даже если никто не сознался. Не подбрасывай ложный след ради задержки. Хороший короткий путь экономит время или меняет ставки.";
+export const BALANCE_EN = "- Let ordinary people give ordinary answers. A witness can be mistaken for a reason the hero can check. A single decisive observation can verify a correct guess. Show the visible detail now if the player’s action exposes it. Leave the inference to the player. Quote inscriptions exactly. Never plant a false trail just to delay a solution. Let a good shortcut save time or change the stakes.";
+export const BALANCE_RU = "- Обычный вопрос может получить простой ответ. У свидетеля может быть проверяемая причина ошибаться. Одного решающего наблюдения достаточно, чтобы проверить верную догадку. Покажи доступную деталь сразу, если действие игрока её открывает. Вывод оставь игроку. Надписи цитируй точно. Не подбрасывай ложный след ради задержки. Хороший короткий путь экономит время или меняет ставки.";
 
 // A threshold marks an unmade decision. The same test applies to both writers and the single DM.
 export const TRAVEL_EN = "On a clear route, ‘I go to the mine’ ends at the entrance. ‘I go to the mine and descend’ reaches the first level in this turn. Never ask twice. Stop before a new hazard, a cost needing consent or a choice the player has yet to make.";

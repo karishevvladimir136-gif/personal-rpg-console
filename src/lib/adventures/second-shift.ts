@@ -1,6 +1,6 @@
 // Wizard copy only. Private prep stays on the server. No model runs when the suggestion is picked.
 const memorial = {
-  ru: "Под лампами латунная табличка с именами шахтёров, погибших при давнем обвале. ",
+  ru: "Под лампами латунная табличка с именами шахтёров, пропавших при давнем обвале. ",
   en: "A brass memorial below them names the miners lost in the old cave-in. ",
 } as const;
 
@@ -23,7 +23,10 @@ export function shiftRequested(premise: unknown, wishes: string) {
   const request = wishes.split(/\r?\n/, 1)[0].trim();
   return (["ru", "en"] as const).some((lang) => {
     const preset = secondShift[lang];
-    // The previous wizard saved the same premise without the memorial sentence.
-    return request === preset.wishes && (text.startsWith(preset.premise) || text.startsWith(preset.premise.replace(memorial[lang], "")));
+    // Preserve both earlier wizard openings without broadening recognition to edited settings.
+    if (request !== preset.wishes) return false;
+    const originals = [preset.premise, preset.premise.replace(memorial[lang], "")];
+    if (lang === "ru") originals.push(preset.premise.replace("пропавших при давнем", "погибших при давнем"));
+    return originals.some((opening) => text.startsWith(opening));
   });
 }

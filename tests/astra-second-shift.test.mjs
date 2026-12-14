@@ -7,6 +7,9 @@ import { buildPrepRequest } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
 import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
 
 test("Second shift requires both owner fields and preserves appended companions and wishes", () => {
+  const ru = secondShift.ru;
+  assert.match(ru.premise, /пропавших при давнем/);
+  assert.ok(shiftRequested(ru.premise.replace("пропавших при давнем", "погибших при давнем"), ru.wishes));
   for (const { premise, wishes } of Object.values(secondShift)) {
     assert.equal(shiftRequested(premise + "\n\nGoing with the hero: Rose", wishes + "\nStormy weather."), true);
     assert.match(premise, /brass memorial|латунная табличка/);

@@ -94,6 +94,8 @@ for (const language of ["ru", "en"]) test("Play 7 / " + language + " / full and 
       const world = body.system.slice(1).map((b) => b.text).join("\n");
       assert.match(role, ru ? /Если путь свободен, «иду к шахте»/u : /On a clear route, ‘I go to the mine’/);
       assert.match(role, ru ? /Одного решающего наблюдения/u : /single decisive observation/);
+      assert.match(role, ru ? /Покажи доступную деталь сразу.*Надписи цитируй точно/u : /Show the visible detail now.*Quote inscriptions exactly/);
+      assert.match(role, ru ? /recall \(только если .*нет в досье/u : /recall \(only for .*missing from the dossier/);
       assert.doesNotMatch(role, /Show what is at the threshold and ask|Покажи, что у порога, и спроси/u);
       assert.ok(role.includes(samples[language]) && !role.includes(samples[ru ? "en" : "ru"]));
       assert.match(role, /privateHandoff/);
