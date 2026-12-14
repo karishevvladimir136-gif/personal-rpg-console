@@ -19,6 +19,8 @@ Paths below refer to [app c7e7dbff](https://github.com/karishevvladimir136-gif/p
 | 2 | **Classic has no pending Roll control** in the render path I traced. Typing “I roll” instead withdraws the check. `src/components/play-surface/play-surface.tsx:105–113,420–424`, `src/lib/gameplay/asked-check.ts:44–50` | Mount the same pending controls in every layout. Reload and roll once on the same ask. |
 | 2 | **The picture button can underquote.** One present NPC changed the estimate from two images at $0.09 to three at $0.13. `src/components/registry/frames-switch.tsx:146–147`, `src/lib/server/media/pictures-service.ts:691–700` | Quote and queue the same subjects. Ask again if the set grows. |
 
+[Architecture follow-up](astra-review-1/architecture.md) · The same search in both DM modes, what Marta remembers after loading, and the order I would change the code.
+
 ## The one change I would play first
 
 **Let me change my mind before the die falls, then let me see what I changed.** The engine already supports interrupting an asked check with a different action. Make that freedom visible.
