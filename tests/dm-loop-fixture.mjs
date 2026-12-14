@@ -52,7 +52,18 @@ export async function attachLoop(f, pins = {}) {
   const hero = foundation.world.actors.find((actor) => actor.control === "player").entityId;
   const npc = foundation.world.actors.find((actor) => actor.control === "autonomous")?.entityId ?? null;
   const errors = [];
+  // The frozen upgrade fixtures also play turns on the older RPC before
+  // migration. Send the original four-argument receipt shape there only.
+  let atomicTools;
   const rpc = async (args) => {
+    if (args.p_action === "dm_tool" && args.p_payload?.afterTool) {
+      atomicTools ??= (await f.one("select to_regprocedure('public.rpg_runtime_before_tool_checkpoint(uuid,uuid,text,jsonb,jsonb)') is not null as ready")).ready;
+      if (!atomicTools) {
+        const payload = { ...args.p_payload };
+        delete payload.afterTool;
+        args = { ...args, p_payload: payload };
+      }
+    }
     try { return { data: await f.runtime(args.p_campaign_id, args.p_action, args.p_payload, args.p_timeline) }; }
     catch (error) {
       errors.push({ action: args.p_action, code: error.code ?? null, message: String(error.message).slice(0, 300) });

@@ -5,6 +5,7 @@ import dynamic from "next/dynamic";
 import { paintingBand, placeDiscPx, type PlaceTopDown } from "@/lib/live2d-gl/place-top-down";
 import { battleFieldKey, withBattlePainting, type BattlePainting } from "@/lib/live2d/engine/battle-state";
 import { plateName } from "@/lib/map/plates";
+import { lightBearer } from "@/lib/gameplay/things-in-sight";
 import type { PlaceThing } from "@/lib/live2d-gl/sight-things";
 import { battleCellAt, battleWalkCells, startWalk, walkAt, type Walk } from "@/lib/live2d/engine/walk";
 import type { BattleHover, MapDisc, MapHotspot } from "./gl-battle-map";
@@ -97,7 +98,7 @@ function usePaintingUnder(picture: { url: string; width: number; height: number 
   return made && made.for === want ? made.painting : null;
 }
 
-export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null, painting = null, inspect, highlight, onFocusCell }: {
+export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things: observations = null, painting = null, inspect, highlight, onFocusCell }: {
   inspect?: (key: string | null) => void;
   highlight?: string | null;
   onFocusCell?: (key: string | null) => void;
@@ -116,7 +117,18 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
 }) {
   const ru = place.state.language === "ru";
   const [hover, setHover] = useState<BattleHover | null>(null);
-  const discs = useDiscWalks(place);
+  const standing = useDiscWalks(place);
+  // In Story the public bearer already has a token. The plan should not invent a second
+  // pool of light on the nearest free cell. A dropped lamp uses its own bearing again.
+  const carried = new Map<string, string>();
+  for (const thing of observations ?? []) {
+    if (!inspect || thing.kind !== "light" || !thing.carriedBy) continue;
+    const bearer = lightBearer(place.tokens, thing.carriedBy);
+    if (bearer?.entityId) carried.set(thing.key, bearer.ref);
+  }
+  const lit = new Set(carried.values());
+  const discs = lit.size ? standing.map((disc) => lit.has(disc.ref) ? { ...disc, lit: true } : disc) : standing;
+  const things = lit.size ? observations?.filter((thing) => !carried.has(thing.key)) : observations;
   const hotspots: MapHotspot[] = place.hotspots;
   const [overlap, setOverlap] = useState<{ place: string; keys: string[] } | null>(null);
   const targets = [
@@ -125,7 +137,8 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
     ...hotspots.map((t) => ({ key: t.key, name: t.label, cells: t.cells })),
   ];
   const at = (x: number, y: number) => [...new Set(targets.filter((t) => t.cells.some(([a,b]) => a === x && b === y)).map((t) => t.key))];
-  const chosen = targets.find((t) => t.key === highlight)?.cells[0];
+  const holder = highlight ? place.tokens.find((t) => t.ref === carried.get(highlight)) : undefined;
+  const chosen = holder ? [holder.x, holder.y] : targets.find((t) => t.key === highlight)?.cells[0];
   const options = overlap?.place === place.key ? targets.filter((t, i) => overlap.keys.includes(t.key) && targets.findIndex((a) => a.key === t.key) === i) : [];
   const under = usePaintingUnder(painting, place);
   const state = useMemo(() => withBattlePainting(place.state, under), [place.state, under]);
@@ -141,7 +154,7 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
   return (
     // one row (no initiative row above, no bar below): the grid takes the whole pane
     <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-under={under ? "painting" : "board"} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}
-      data-in-sight={JSON.stringify((things ?? []).map((row) => [row.name, row.kind, row.x, row.y]))}>
+      data-in-sight={JSON.stringify((observations ?? []).map((row) => [row.name, row.kind, row.x, row.y]))}>
       <div className={s.stage}>
         <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={(row) => { setHover(row); onFocusCell?.(row ? at(row.x, row.y)[0] ?? null : null); }}
           markedCell={chosen ? { x: chosen[0], y: chosen[1] } : null}
@@ -157,7 +170,7 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
         </div>}
         {hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
         {!place.tokens.length && <div className={s.splitNote} role="status">{ru ? "Здесь никого нет." : "Nobody here."}</div>}
-        {named.length > 0 && (
+        {!inspect && named.length > 0 && (
           <div className={s.thingList} data-open={listOpen ? "1" : "0"} data-testid="place-things">
             <button type="button" className={s.thingListToggle} aria-expanded={listOpen} onClick={() => setListOpen((open) => !open)}
               title={ru ? "Всё названное здесь" : "Everything named here"}>{ru ? "Здесь" : "Here"} · {named.length}</button>

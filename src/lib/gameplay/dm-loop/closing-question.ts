@@ -30,7 +30,9 @@ export function closingQuestionStream(send: (text: string) => void) {
     },
     finish() {
       const { text } = splitClosingQuestion(pending);
-      emit(text);
+      // joinText trims the end of a completed request before adding the
+      // next separator. A newline before a private ledger is not public text.
+      emit(text.trimEnd());
       pending = "";
     },
   };

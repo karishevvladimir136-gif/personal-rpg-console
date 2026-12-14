@@ -9,7 +9,10 @@ export function insertSceneWord(text: string, start: number, end: number, word: 
   return next.length > limit ? null : { text: next, caret: left.length + addition.length };
 }
 
-export type SceneEdit = { insert: (word: string) => boolean };
+export type SceneEdit = {
+  insert: (word: string) => boolean;
+  roll: (id: string, line: string) => Promise<void>;
+};
 export type SceneName = { key: string; name: string; entityId?: string | null };
 
 /** An ambiguous label cannot identify an object without the player choosing one. */

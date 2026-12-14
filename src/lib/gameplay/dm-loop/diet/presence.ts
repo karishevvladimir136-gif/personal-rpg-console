@@ -15,10 +15,29 @@ export const PRESENCE_CAP = 8000;
 export const PRESENCE_CODEX = 3200;
 export const PRESENCE_MODELS = PRESENCE_CAP - PRESENCE_CODEX;
 
-/** A name is named in a text by any of its words of four letters or more (a stem for the longer ones: «Марте» names «Марта»). */
-export function namedIn(name: string, lowerText: string): boolean {
-  return name.toLocaleLowerCase().split(/[\s,.\-–'’]+/u).filter((word) => word.length >= 4)
-    .some((word) => lowerText.includes(word.length > 6 ? word.slice(0, -2) : word));
+// Relevance for retrieval only. A match never proves identity or presence. Compare whole words so
+// Joanna does not retrieve Anna. Allow short standalone names and common Russian case endings.
+const wordsOf = (text: string) => text.normalize("NFC").toLocaleLowerCase().replace(/ё/g, "е").match(/[\p{L}\p{N}]+/gu) ?? [];
+export function nameLookup(text: string) {
+  const words = new Set(wordsOf(text));
+  return (name: string) => {
+    const parts = wordsOf(name);
+    return parts.some((word) => {
+      if (word.length < (parts.length === 1 ? 2 : 4)) return false;
+      if (words.has(word)) return true;
+      if (!/^[а-я]{4,}$/u.test(word)) return false;
+      const stem = word.replace(/[аяьй]$/u, "");
+      const endings = word.endsWith("а") ? ["ы", "и", "е", "у", "ой", "ою"]
+        : word.endsWith("я") ? ["и", "е", "ю", "ей", "ею"]
+        : /[йь]$/u.test(word) ? ["я", "ю", "ем", "е", "и"]
+        : /[бвгджзклмнпрстфхцчшщ]$/u.test(word) ? ["а", "у", "ом", "е"] : [];
+      return endings.some((ending) => words.has(stem + ending));
+    });
+  };
+}
+
+export function namedIn(name: string, text: string): boolean {
+  return nameLookup(text)(name);
 }
 
 export function presenceOf(source: RuntimeSource, input: { input: string; companionId?: string | null }): Presence {
@@ -27,12 +46,12 @@ export function presenceOf(source: RuntimeSource, input: { input: string; compan
   if (input.companionId) scene.add(input.companionId);
   const people = snapshot.entities.filter((row: Entity) => row.kind === "npc" || row.kind === "companion" || row.kind === "player");
   for (const row of people) if (row.kind === "player") scene.add(row.id);
-  const lowerInput = input.input.toLocaleLowerCase();
-  for (const row of people) if (!scene.has(row.id) && namedIn(row.name, lowerInput)) scene.add(row.id);
+  const inInput = nameLookup(input.input);
+  for (const row of people) if (!scene.has(row.id) && inInput(row.name)) scene.add(row.id);
   const sessionId = snapshot.publicState.current_session_id;
-  const sessionText = snapshot.scenes.filter((row) => row.session_id === sessionId).map((row) => row.body).join("\n").toLocaleLowerCase();
+  const inSession = nameLookup(snapshot.scenes.filter((row) => row.session_id === sessionId).map((row) => row.body).join("\n"));
   const session = new Set<string>();
-  for (const row of people) if (!scene.has(row.id) && sessionText && namedIn(row.name, sessionText)) session.add(row.id);
+  for (const row of people) if (!scene.has(row.id) && inSession(row.name)) session.add(row.id);
   for (const id of parseLedger(source.privateState).seenThisSession) if (!scene.has(id) && snapshot.entities.some((row) => row.id === id)) session.add(id);
   const here = snapshot.publicState.current_location_id;
   const places = new Set<string>();
@@ -42,6 +61,6 @@ export function presenceOf(source: RuntimeSource, input: { input: string; compan
     if (current?.detail?.parentId) places.add(current.detail.parentId);
     for (const row of snapshot.locations) if (row.detail?.parentId === here) places.add(row.id);
   }
-  for (const row of snapshot.locations) if (namedIn(row.name, lowerInput) || (sessionText && namedIn(row.name, sessionText))) places.add(row.id);
+  for (const row of snapshot.locations) if (inInput(row.name) || inSession(row.name)) places.add(row.id);
   return { scene, session, places, tierOf: (id) => (scene.has(id) ? "scene" : session.has(id) ? "session" : "other") };
 }

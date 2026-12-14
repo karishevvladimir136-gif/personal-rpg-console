@@ -52,7 +52,7 @@ import { ShadowState } from "../shadow.ts";
 import { dmLoopTools } from "../tools.ts";
 import { WRITER_TOOLS } from "../writer-guidance.ts";
 import { closingQuestionStream, splitClosingQuestion } from "../closing-question.ts";
-import { commitDmTurn } from "../turn-records.ts";
+import { checkpointTool, commitDmTurn, UnconfirmedCommit } from "../turn-records.ts";
 import type { DmSplit } from "../settings.ts";
 import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, type DmLoopMeta, type DmLoopObservation,
   type DmLoopPin, type DmLoopReceipt, type DmLoopUsageEntry } from "../contracts.ts";
@@ -63,7 +63,7 @@ import { outcomeRetryMessage, outcomeVerdicts, withoutOutOfGame } from "../roll-
 export const WRITER_CUT_BY_CAP = "Your last message ran into the output limit and was cut off. Pick up exactly where it stopped — the text so far has already reached the player, so nothing needs repeating — bring the narration to its end, then close with the ledger. The limit is still close: spend little of it on thinking.";
 import { parseTimeCheckNote, timeCheckNote, timeWordsAgainstClock, TIME_CHECK_KEY } from "../time-words.ts";
 import { companyOn, companyRequest } from "../company.ts";
-import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askTail, askUntoldRefusal, mergeMeta, tailNarrates } from "../check-turn.ts";
+import { answerAskedCheck, interruptedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askTail, askUntoldRefusal, mergeMeta, tailNarrates } from "../check-turn.ts";
 import { answerLevelUp, levelUpOpening } from "../../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "../search-first.ts";
 import { levelingAtTurnEnd } from "../../../leveling/turn.ts";
@@ -162,7 +162,6 @@ export function writerEffort(modelId: string, chosen: DmEffort): DmEffort {
 export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependencies, command: ResumeInput | null): Promise<PublicTurn> {
   const { store, memory } = deps;
   requireRule(typeof store.recordDmTool === "function");
-  const recordDmTool = store.recordDmTool;
   const { source, lease } = claim;
   const input = claim.turn.input;
   const operationId = input.operationId;
@@ -257,6 +256,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const narrationSceneId = stableGameplayId(operationId, "scene:narration");
     const sentAt = Date.parse(claim.turn.public.created_at) || Date.now();
     const shadow = ShadowState.restore(source, operationId, loop.shadow);
+    const recordDmTool = checkpointTool(store.recordDmTool, loop, shadow);
     // Polish 3 §2: the writer's layers are the loop's own with the writer role (the voice slot,
     // the doctrine, the style, the approved cards and the append-only history included).
     const context = buildDmLoopContext(informed, input, { role: "writer" });
@@ -300,8 +300,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const levelUp = await answerLevelUp({ turn: input, loop, shadow, lease, recordDmTool, live: (summary) => live({ type: "tool", name: "level", ok: true, summary }),
       ctx: stepCtx() });
     // MERGE_ROUND_3 decision 8: a search (the answer to a search check, or a plain search) is laid out by the server here.
+    const beforeSearch = loop.receipts.length;
     const searched = await searchFirst({ source, turn: input, loop, shadow, lease, recordDmTool, answer, ctx: { ...stepCtx(), loot: informed.loot } });
-    if (searched?.result.ok) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
+    if (searched?.result.ok && searched.position === beforeSearch) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
     const answered = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
     // MERGE_ROUND_3: the companion's and the payment's lines, then the level taken on the card (or the player's line), then
     // what the server's search laid out.
@@ -322,7 +323,15 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       const work = phase === "writer" ? workOf(calls.filter((call) => !loop.receipts.some((row) => row.call.id === call.id)).map((call) => call.name)) : [];
       if (work.length) live({ type: "working", tools: work });
       for (const call of askLast(recordOrder(calls))) {
-        if (loop.receipts.some((row) => row.call.id === call.id)) continue;
+        const prior = loop.receipts.find((row) => row.call.id === call.id);
+        if (prior) {
+          const check = command?.action === "retry" ? interruptedCheck(loop, prior, checkpoint.checks) : null;
+          if (check && isDisplayedCheck(source, check)) {
+            outcomePending = true;
+            if (pausesForPlayer(source, check)) pause = true;
+          }
+          continue;
+        }
         // DM_PROMPT_DIET_1 item 6: a handle in a reference field is resolved to its record's ID before the call runs.
         const toolCall = { id: call.id, name: call.name, arguments: dietArguments(context, parseArguments(call), shadow) as DmLoopReceipt["call"]["arguments"] };
         // The writer may only roll; the bookkeeper never rolls (their toolsets say so; this guards a stray call).
@@ -340,6 +349,9 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
+        if ("meta" in executed && executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
+        // The writer's ask ends the story, not the turn: the bookkeeper still records it and closes it.
+        if (phase === "writer" && call.name === "ask_check") shadow.finished = false;
         const receipt = await recordDmTool(lease, loop.receipts.length, toolCall, executed.result);
         loop.receipts.push(receipt);
         if (executed.result.ok && executed.result.check) {
@@ -351,9 +363,6 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
           // never waits at a pause, never takes a reroll)
           else if (isShownCheck(source, check)) diagnostic({ kind: "checks_resolved", ids: [check.id] });
         }
-        if ("meta" in executed && executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
-        // The writer's ask ends the story, not the turn: the bookkeeper still records it and closes it.
-        if (phase === "writer" && call.name === "ask_check") shadow.finished = false;
         if (loop.receipts.length === limits.toolCallsPerTurn) diagnostic({ kind: "record_batch", calls: loop.receipts.length });
         if (loop.receipts.length === turnCallCap(limits)) diagnostic({ kind: "tool_cap_reached", calls: loop.receipts.length });
         observe({ type: "tool_receipt", operationId, receipt });
@@ -881,6 +890,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, question: writerTranscript().question, sentAt });
   } catch (error) {
     // Fix S4 run 1: a refused card press already released the turn unchanged; it answers, it does not fail the turn.
+    if (error instanceof UnconfirmedCommit) throw error;
     if (error instanceof CardPressRefused) throw new TurnError("validation");
     const safe = safeTurnFailure(error);
     observe({ type: "failure", operationId, code: safe.code, retryable: safe.retryable,

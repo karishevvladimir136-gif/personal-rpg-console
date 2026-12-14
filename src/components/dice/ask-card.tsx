@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { askAnswerLine, type AskedCheck } from "@/lib/gameplay/asked-check";
 import { DifficultyBlock } from "../gameplay-dice";
 import { useCopy } from "../registry/primitives";
@@ -19,17 +19,25 @@ export function AskCard({ ask, busy, rolling = false, onRoll }: {
   ask: AskedCheck; busy: boolean;
   /** The Roll button's turn is on its way (also after a reload): the dice turn until the outcome turn is saved. */
   rolling?: boolean;
-  onRoll: (line: string) => void;
+  onRoll: (line: string) => Promise<void> | void;
 }) {
   const c = useCopy();
   const [thrown, setThrown] = useState<string | null>(null);
   const waiting = rolling || thrown === ask.id;
   const two = ask.advantage !== "normal";
   const kind = ask.kind === "save" ? c("Спасбросок", "Saving throw") : c("Проверка", "Check");
-  const roll = () => {
-    if (busy || waiting) return;
+  const sending = useRef(false);
+  const roll = async () => {
+    if (busy || waiting || sending.current) return;
+    sending.current = true;
     setThrown(ask.id);
-    onRoll(askAnswerLine(ask));
+    try {
+      await onRoll(askAnswerLine(ask));
+    } finally {
+      // A rejected, stale or unstarted action must leave a usable button. Server state keeps real rolls spinning.
+      sending.current = false;
+      setThrown(null);
+    }
   };
   return (
     <section className={a.card} data-testid="ask-card" data-ask={ask.id} data-waiting={waiting ? "1" : undefined} aria-label={`${kind}: ${ask.reason}`}>
@@ -58,7 +66,7 @@ export function AskCard({ ask, busy, rolling = false, onRoll }: {
       <button type="button" className={a.roll} data-testid="ask-roll" disabled={busy || waiting} onClick={roll}>
         {waiting ? c("Куб летит…", "The die is rolling…") : c("Бросить", "Roll")}
       </button>
-      {!waiting && <small className={a.note}>{c("Или напиши другое — тогда проверка снимется.", "Or write something else — the check is withdrawn.")}</small>}
+      {!waiting && <small className={a.note}>{c("Бросок сохранит черновик. Если отправишь другое действие, проверка снимется.", "Rolling keeps your draft. Sending another action withdraws the check.")}</small>}
     </section>
   );
 }

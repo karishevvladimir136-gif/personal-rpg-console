@@ -1,7 +1,7 @@
 // Synthetic level fixtures. No network, model calls or database.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { buildMine, mineLevel, MINE_PARTY, resolvedFor } from "../src/lib/live2d/dungeon/mine-fixture.ts";
+import { buildMine, mineLevel, MINE_PARTY, MINE_IDS, MINE_PLACES, resolvedFor } from "../src/lib/live2d/dungeon/mine-fixture.ts";
 import { whatTheySee } from "../src/lib/live2d/dungeon/words.ts";
 import { applyPlace, applyRoom } from "../src/lib/live2d/dungeon/plan.ts";
 import { parseLevel, levelJson } from "../src/lib/live2d/dungeon/level.ts";
@@ -9,7 +9,7 @@ import { levelSketch } from "../src/lib/live2d/dungeon/sketch.ts";
 import { runMineWalk } from "../src/lib/live2d/dungeon/mine-walk.ts";
 import { dungeonView, dungeonLevelsView, viewWalkable } from "../src/lib/live2d/dungeon/view.ts";
 import { enterLevel, walkParty, parseExploration, explorationJson } from "../src/lib/live2d/dungeon/explore.ts";
-import { replayDungeon, dungeonAfter } from "../src/lib/live2d/dungeon/tool.ts";
+import { replayDungeon, dungeonAfter, dungeonTool } from "../src/lib/live2d/dungeon/tool.ts";
 import { cameraFrame, followCamera, panCamera, pictureKey, inspectCell } from "../src/components/live2d/dungeon/camera.ts";
 import { cellAt } from "../src/components/live2d/dungeon/draw.ts";
 import { walkFrames, sampleWalk } from "../src/components/live2d/dungeon/trail.ts";
@@ -80,6 +80,23 @@ test("a close view, pan and overview retain accurate targeting on desktop and ph
       const shifted = cameraFrame(first, size, panCamera(frame, -14, 15));
       assert.deepEqual(cellAt(first, shifted, x - 14, y + 15), [person.x, person.y]);
     }
+  }
+});
+
+test("when a sighting stops the walk, the party and reported foe fit even with a nearer door", () => {
+  const view = runMineWalk()[6].views.here;
+  assert.equal(view.lastWalk.stop, "foes");
+  const foe = view.foes[0];
+  for (const size of [{ width: 388, height: 760 }, { width: 388, height: 176 }, { width: 2558, height: 1356 }]) {
+    const frame = cameraFrame(view, size, followCamera(view, size));
+    for (const point of [...view.party, foe]) {
+      const x = frame.x0 + point.x * frame.cell, y = frame.y0 + point.y * frame.cell;
+      assert.ok(x >= 0 && x + frame.cell <= size.width && y >= 0 && y + frame.cell <= size.height);
+    }
+    const fog = [...view.fog];
+    fog[foe.y * view.grid.cols + foe.x] = "0";
+    const hidden = { ...view, fog: fog.join("") };
+    assert.deepEqual(followCamera(hidden, size), followCamera({ ...hidden, foes: [] }, size));
   }
 });
 
@@ -157,4 +174,37 @@ test("old ambiguous false stays private through room updates, and known props ca
   assert.ok(after.thingsSeen.includes(rope.key));
   const moved = applyPlace(restored, { content: rope.key, cell: [5, 15] });
   assert.doesNotMatch(JSON.stringify(dungeonView(moved, { ...after, party: [] }, "en")), /winch-rope/);
+});
+
+test("returning to a floor retains the most recent carried light without brightening an old visit", () => {
+  const levels = Object.values(buildMine().levels);
+  const { level1, level2, hero, corwin } = MINE_IDS;
+  let records = { levels, explorations: [] };
+  const execute = (id, args) => {
+    const snapshot = {
+      publicState: { current_location_id: id },
+      locations: MINE_PLACES.map(({ id, name, parentId }) => ({ id, name, detail: { parentId } })),
+      entities: MINE_PARTY.map(({ ref, name }) => ({ id: ref, name })),
+    };
+    const shadow = { snapshot, partyIds: () => [hero, corwin], resolve: (ref) => ({ id: ref }) };
+    const { value } = dungeonTool(shadow, args, { dungeon: records, receipts: [], checks: [] });
+    const replay = replayDungeon(records, [{ call: { name: "dungeon", arguments: args }, result: { ok: true, value } }]);
+    records = { levels, explorations: Object.values(replay.explorations).map((row) => parseExploration(explorationJson(row))) };
+    return dungeonLevelsView(records, id, "en");
+  };
+  const enter1 = { action: "enter", cell: [4, 15] };
+  const enter2 = { action: "enter", cell: [4, 4] };
+  const start = execute(level1, enter1);
+  assert.deepEqual(start.here.party.map((row) => row.hero), [true, false], "a solo companion stays a companion");
+  assert.deepEqual(start.here.party.map((row) => row.light), ["torch", null]);
+  execute(level2, enter2);
+  execute(level2, { action: "light", actorRef: hero, lit: false });
+  const handoff = execute(level2, { action: "light", actorRef: corwin, kind: "torch", lit: true });
+  const memory = handoff.levels.find((row) => row.locationId === level1).view;
+  assert.equal(memory.fog, start.here.fog.replaceAll("2", "1"));
+  assert.equal(memory.lamps.length, 0);
+  assert.deepEqual(execute(level1, enter1).here.party.map((row) => row.light), [null, "torch"]);
+  execute(level1, { action: "light", actorRef: corwin, lit: false });
+  const back = execute(level2, enter2);
+  assert.deepEqual(back.here.party.map((row) => row.light), [null, null], "darkness is a state, not a missing value");
 });

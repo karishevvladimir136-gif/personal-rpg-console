@@ -350,6 +350,7 @@ export interface TurnStore {
   recordDmTool?(lease: TurnLease, position: number,
     call: import("./dm-loop/contracts.ts").DmLoopToolCall,
     result: import("./dm-loop/contracts.ts").DmLoopReceiptResult,
+    afterTool?: Pick<import("./dm-loop/contracts.ts").DmLoopCheckpoint, "shadow" | "meta" | "diagnostics" | "pin">,
   ): Promise<import("./dm-loop/contracts.ts").DmLoopReceipt>;
   astraResponseContract?(campaignId: string, operationId: string):
     Promise<"legacy-two-stage" | "unified-v1" | null>;

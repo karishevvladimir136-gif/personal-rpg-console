@@ -1067,3 +1067,126 @@ test("Game restores a reader's scroll position after switching input modes", () 
   for (const effect of effects) effect();
   assert.equal(dom.scrollTop, 1800);
 });
+
+// Drive the actual composer callbacks with deterministic React slots, stream events and a paused timer.
+test("Composer sends a held action only after its own commit in the same timeline", async () => {
+  const state = sample();
+  const storage = new Map(), timers = [], requests = [];
+  const priorWindow = globalThis.window;
+  const slots = [], effects = [];
+  let cursor = 0;
+  function effect(run, deps) {
+    const i = cursor++, prev = slots[i];
+    if (deps && prev && deps.every((value, j) => Object.is(value, prev.deps[j]))) return;
+    effects.push(() => {
+      prev?.cleanup?.();
+      slots[i] = { deps, cleanup: run() };
+    });
+  }
+  const load = renderer({ ...state, react: {
+    useState(initial) {
+      const i = cursor++;
+      if (!(i in slots)) slots[i] = typeof initial === "function" ? initial() : initial;
+      return [slots[i], value => { slots[i] = typeof value === "function" ? value(slots[i]) : value; }];
+    },
+    useRef(initial) { return slots[cursor++] ??= { current: initial }; },
+    useLayoutEffect: effect, useEffect: effect,
+  } });
+  const { GameplayComposer } = load("src/components/gameplay-composer.tsx");
+  load("src/lib/gameplay/client.ts").sendTurn = input => new Promise(resolve => {
+    requests.push({ input, finish(status = "committed") {
+      resolve(turn(state.data, { timeline: input.timeline, id: input.operationId, input: input.input, status }));
+    } });
+  });
+  load("src/lib/gameplay/live-turn-client.ts").followLiveTurn = (_, operationId, onView) => {
+    onView({ operationId, text: "The quay falls quiet.", changes: [], status: "recording" });
+    return () => {};
+  };
+  function renderBox() {
+    cursor = 0;
+    const tree = GameplayComposer({ play: state.play, onSaved: async () => {} });
+    for (const run of effects.splice(0)) run();
+    function find(node, type) {
+      if (!node?.props) return null;
+      if (node.type === type) return node.props;
+      for (const child of [node.props.children].flat()) {
+        const found = find(child, type);
+        if (found) return found;
+      }
+    }
+    const box = find(tree, "textarea");
+    return {
+      value: box.value,
+      write(value) { assert.equal(box.disabled, false); box.onChange({ target: { value } }); },
+      send() { find(tree, "form").onSubmit({ preventDefault() {} }); },
+    };
+  }
+  const flush = () => new Promise(resolve => setImmediate(resolve));
+  const restore = async () => {
+    state.data.timeline = state.play.timeline = { ...state.play.timeline, epoch: state.play.timeline.epoch + 1 };
+    storage.clear();
+    renderBox();
+    await flush();
+  };
+  const start = (queue = true) => {
+    renderBox().write("I step ashore.");
+    renderBox().send();
+    renderBox().write("I follow the cart.");
+    if (queue) renderBox().send();
+    return requests.at(-1);
+  };
+  const fire = () => { for (const run of timers.splice(0)) run(); };
+  try {
+    globalThis.window = {
+      sessionStorage: { setItem: (k, v) => storage.set(k, v), getItem: k => storage.get(k) },
+      setTimeout: callback => timers.push(callback),
+    };
+    renderBox();
+    await flush();
+    const interrupted = start();
+    renderBox();
+    assert.equal(requests.length, 1);
+    await restore();
+    interrupted.finish();
+    await flush();
+    renderBox().write("I wait.");
+    renderBox().send();
+    assert.equal(renderBox().value, "", "another turn cannot inherit the old timeline's queued words");
+    requests.at(-1).finish();
+    await flush();
+    renderBox();
+    fire();
+    assert.equal(requests.length, 2, "a later commit cannot send an abandoned action");
+    start().finish();
+    await flush();
+    assert.equal(renderBox().value, "I follow the cart.");
+    await restore();
+    fire();
+    assert.equal(requests.length, 3, "restore after commit cancels the deferred send");
+    start().finish();
+    await flush();
+    renderBox().write("I follow the cart."); // A replacement with equal text is still a new draft.
+    fire();
+    assert.equal(requests.length, 4, "editing the draft cancels the deferred send");
+    start(false).finish();
+    await flush();
+    assert.equal(renderBox().value, "I follow the cart.");
+    fire();
+    assert.equal(requests.length, 5, "typing alone never queues an action");
+    start().finish("failed");
+    await flush();
+    renderBox();
+    fire();
+    assert.equal(requests.length, 6, "a failure never releases a queued action");
+    const last = start();
+    assert.equal(requests.length, 7, "the next action waits");
+    last.finish(); // Commit races the click, before another render.
+    await flush();
+    renderBox();
+    fire();
+    assert.deepEqual(requests.slice(6).map(r => r.input.input), ["I step ashore.", "I follow the cart."]);
+  } finally {
+    if (priorWindow === undefined) delete globalThis.window;
+    else globalThis.window = priorWindow;
+  }
+});

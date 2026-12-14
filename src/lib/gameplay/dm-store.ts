@@ -100,8 +100,8 @@ export function createRpcTurnStore(
       rpc(campaignId, "astra_runtime", { operationId }),
     recordAstraTool: (lease, position, call, result) =>
       rpc(lease.campaignId, "astra_tool", { ...lease, position, call, result }),
-    recordDmTool: (lease, position, call, result) =>
-      rpc(lease.campaignId, "dm_tool", { ...lease, position, call, result }),
+    recordDmTool: (lease, position, call, result, afterTool) =>
+      rpc(lease.campaignId, "dm_tool", { ...lease, position, call, result, ...(afterTool ? { afterTool } : {}) }),
     renewLease: async (lease) =>
       (await rpc<{ renewed?: boolean } | null>(lease.campaignId, "lease_heartbeat", { operationId: lease.operationId, token: lease.token }))?.renewed === true,
     ...(astraDiagnostics ? { recordAstraStage: (lease: import("./server-contracts.ts").TurnLease,

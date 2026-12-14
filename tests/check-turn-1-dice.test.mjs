@@ -73,7 +73,9 @@ test("the screen holds the asked check open until a game turn closes it; the Rol
 test("the wiring: the Ask card in the ribbon sends the answer line; the cards take the campaign's palette; the Story keeps the asked line", () => {
   const surface = read("src/components/play-surface/play-surface.tsx");
   assert.match(surface, /openAskOf\(turns\)/);
-  assert.match(surface, /<AskCard [^>]*onRoll=\{sendSentence\}/);
+  assert.match(surface, /<AskCard [^>]*onRoll=\{rollHere\}/);
+  assert.match(surface, /return editor\.current\.roll\(openAsk\.ask\.id, line\)/);
+  assert.doesNotMatch(surface, /<AskCard [^>]*onRoll=\{sendSentence\}/, "the answer must bypass the draft");
   // (LEVELING_1 puts the Level up card after the Ask card)
   assert.match(surface, /lead=\{<>\{initiativeCard\}\{askCard\}(\{levelCard\})?\{turnChoice\.chips\}<\/>\}/);
   assert.match(surface, /"--card-accent": accent/);

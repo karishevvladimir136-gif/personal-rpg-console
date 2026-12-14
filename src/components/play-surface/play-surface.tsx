@@ -44,6 +44,7 @@ import { addressIntent } from "@/lib/live2d/engine/cell-address";
 import { InitiativeCard } from "./initiative-card";
 import type { BattleRoom } from "../live2d/engine/gl-battle-views";
 import { defaultProjection, roomPeopleOf } from "@/lib/live2d-gl/room-people";
+import { sameTimeline, timelineKey } from "@/lib/saves/client-state";
 import { SurfaceBox, writeSentence } from "./surface-box";
 import { usePlaceLifecycle } from "./use-place-lifecycle";
 import { useWalk } from "./use-walk";
@@ -94,7 +95,7 @@ const GlBattleViews = dynamic(() => import("../live2d/engine/gl-battle-views").t
 /** The «Game» route: the surface in the 2D or hybrid position, or — the slider's classic position, remembered per campaign
  * on this device (MERGE_PLAY_2 amendment 7; TWO_HANDS_1's «Text only» became this stop) — the classic screen. */
 export function PlaySurfaceRoute() {
-  return <RecordBoundary>{(data) => <SurfaceOrText key={data.campaign.id} data={data} />}</RecordBoundary>;
+  return <RecordBoundary>{(data) => <SurfaceOrText key={JSON.stringify([data.campaign.id, timelineKey(data.timeline)])} data={data} />}</RecordBoundary>;
 }
 
 function SurfaceOrText({ data }: { data: CampaignSnapshot }) {
@@ -201,13 +202,23 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const [board, setBoard] = useState<Live2dBoard>(() => emptyLive2dBoard(campaignId));
   const [placements, setPlacements] = useState<MapPlacement[]>([]);
   const [boardLoaded, setBoardLoaded] = useState(false);
+  const [boardRevision, setBoardRevision] = useState<number | null>(null);
+  const requestId = useRef(0);
+  const revision = data.publicState.revision;
   const refreshBoard = useCallback(async () => {
-    try { setBoard(await defaultLive2dTransport.board(campaignId)); setBoardLoaded(true); } catch { /* the last board stays */ }
-  }, [campaignId]);
+    const id = ++requestId.current;
+    try {
+      const next = await defaultLive2dTransport.board(campaignId);
+      if (id !== requestId.current) return;
+      setBoard(next);
+      setBoardLoaded(true);
+      setBoardRevision(revision);
+    } catch { /* keep the last board on screen, but don't save it as a new visit */ }
+  }, [campaignId, revision]);
   useEffect(() => {
     let alive = true;
     void loadMapLayout(campaignId).then((layout) => { if (alive) setPlacements(layout.placements); }, () => {});
-    queueMicrotask(() => void refreshBoard());
+    queueMicrotask(() => { if (alive) void refreshBoard(); });
     return () => { alive = false; };
   }, [campaignId, refreshBoard, data.publicState.revision, data.timeline?.epoch]);
 
@@ -398,15 +409,15 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     setPicked(null);
     // a sentence written from the opened scene goes to the box under the story: the scene closes to show it
     setSceneOpen(false);
-    if (busy || !writeSentence({ campaignId, timeline: data.timeline, text })) {
-      setNote(c("Ведущий ещё пишет: фраза не вставлена, нажми ещё раз, когда ход закончится.", "The DM is still writing: the sentence was not put in; click again when the turn is done."));
+    if (busy || !play || !sameTimeline(data.timeline, play.timeline) || !writeSentence({ campaignId, timeline: data.timeline, text, expectedText: draftText })) {
+      setNote(c("Не удалось вставить фразу. Проверь текущий ход и черновик.", "Could not insert the sentence. Check the current turn and draft."));
       return false;
     }
     setNote(null);
     setNonce((value) => value + 1);
     setFocusNonce((value) => value + 1);
     return true;
-  }, [busy, campaignId, data.timeline, c, draftText]);
+  }, [busy, campaignId, data.timeline, play, c, draftText]);
   const onIntent = useCallback((message: { key: string; text: string }) => {
     const state = currentRef.current;
     const text = state ? acceptIntent(state, message) : null;
@@ -444,12 +455,23 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const narration = savedTop?.narration ?? null;
   // MERGE_PLAY_2B amendment 11: the choice the top turn ends on — chips in the ribbon; a split is also clicked on the grid,
   // and Enter (or «Send») sends it as the sentence.
-  const [sendRequest, setSendRequest] = useState<{ text: string; n: number } | null>(null);
-  const sendSentence = useCallback((text: string) => { if (write(text, true)) setSendRequest((prior) => ({ text, n: (prior?.n ?? 0) + 1 })); }, [write]);
+  const [sendRequest, setSendRequest] = useState<{ text: string; revision: number } | null>(null);
+  const consumeSend = useCallback(() => setSendRequest(null), []);
+  const sendSentence = useCallback((text: string) => {
+    if (play && write(text, true)) setSendRequest({ text, revision: play.revision });
+  }, [play, write]);
   const turnChoice = useTurnChoice(savedTop, write, sendSentence, c.language === "ru");
   // CHECK_TURN_1 Part 1: the turn ended on the hero's check — its card waits in the ribbon for the player's Roll.
   const openAsk = useMemo(() => openAskOf(turns), [turns]);
-  const askCard = openAsk ? <AskCard key={openAsk.ask.id} ask={openAsk.ask} busy={busy} rolling={openAsk.state === "rolling"} onRoll={sendSentence} /> : null;
+  const rollHere = (line: string) => {
+    if (!openAsk || openAsk.state !== "open") return;
+    if (!editor.current) {
+      setNote(c("Бросок пока недоступен. Проверка и черновик сохранены.", "Roll unavailable. The check and draft are still here."));
+      return;
+    }
+    return editor.current.roll(openAsk.ask.id, line);
+  };
+  const askCard = openAsk ? <AskCard key={openAsk.ask.id} ask={openAsk.ask} busy={busy || sessionClosed || !!play?.startupPending} rolling={openAsk.state === "rolling"} onRoll={rollHere} /> : null;
   // LEVELING_1 Part 2: the level bar, and the «Level up» card waiting for the player's moment (never mid-turn).
   const level = useMemo(() => levelingOf(turns), [turns]);
   const levelCard = level ? <>{level.leveling.card && <LevelUpCard key={`${level.leveling.heroId}:${level.leveling.card.level}`} leveling={level.leveling} busy={busy} taking={level.taking} onTake={sendSentence} />}<LevelBar leveling={level.leveling} /></> : null;
@@ -670,7 +692,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             {play && !play.startupPending && !sessionClosed && (
               <SurfaceBox play={play} sceneEdit={editor} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
                 beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
-                sendRequest={sendRequest}
+                sendRequest={sendRequest} consumeSend={consumeSend}
                 inputTools={<>
                   {theatre && <>
                     {(toolsFit || tableTools) && storyComposer}
@@ -712,9 +734,11 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             <StoryPartyCards data={data} play={play} portraitOf={portraitOf}
               onFocusPerson={illustrated ? (id) => select(sceneTokens.find((t) => t.entityId === id)?.hotspot ?? id) : undefined} />
             {theatre && play && <SceneJournal key={JSON.stringify([campaignId, data.timeline?.timelineId, data.timeline?.epoch])} campaignId={campaignId} timeline={data.timeline?.timelineId}
-              epoch={data.timeline?.epoch} turns={turns} locationId={viewPlaceId} title={title}
-              pictureId={illustrated ? viewPictureId : null} pictureOf={pictureOf} tokens={illustrated ? sceneTokens : []}
-              capture={illustrated && viewPlaceId === currentId && !!savedTop && savedTop.mode === "game" && !busy && boardLoaded} ru={language === "ru"} />}
+              epoch={data.timeline?.epoch} turns={turns} locationId={currentId} title={data.locations.find((row) => row.id === currentId)?.name ?? title}
+              pictureId={illustrated && scene?.state.picture && boardRevision === revision ? viewPictureId : null} pictureOf={pictureOf} tokens={illustrated ? sceneTokens : []}
+              capture={viewPlaceId === currentId && !!savedTop && savedTop.mode === "game" && !busy && !!savedTop.narration?.trim() &&
+                sameTimeline(play.timeline, data.timeline) && play.revision === revision && savedTop.committedRevision === revision &&
+                (!!dungeon.here || boardRevision === revision)} ru={language === "ru"} />}
           </aside>
         )}
       </section>

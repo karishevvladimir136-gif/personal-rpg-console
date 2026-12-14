@@ -417,7 +417,9 @@ test("§2 §5 the wiring: the service routes by the campaign's choice, the compo
   // FIX_S4 item 6: the box's text is one expression (empty once a turn is sent, the held text while recording).
   assert.match(composer, /const boxText = recording \? held\.text : turnSentAway\(journal, knownAttempt, busy, error\) \? "" : journal\.text;/, "the composer opens for the next action while recording");
   assert.match(composer, /value=\{boxText\}/);
-  assert.match(composer, /window\.setTimeout\(\(\) => \{ void sendRef\.current\(\); \}, 0\)/, "the held send goes at the commit");
+  // Exercise the commit, edit and restore races in playtest-game-character-ui.test.mjs.
+  assert.match(composer, /if \(active\.current === activation && current\.current === queued\) void sendRef\.current\(\);/,
+    "a queued send cannot cross a restore or submit a replacement draft");
   // Fix run after session 2, stage C: the turn names its own pause («Ведущий записывает…») inside its timeline.
   const turn = src("src/components/gameplay-turn.tsx");
   assert.match(turn, /recording=\{recording\}/);

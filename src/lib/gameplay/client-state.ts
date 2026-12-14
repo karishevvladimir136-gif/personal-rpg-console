@@ -15,6 +15,8 @@ export type DraftJournal = {
   command: ResumeInput | null;
   // A recovered public turn lacks the original mechanic proposal; resume it, never POST an invented replacement.
   recovered?: boolean;
+  /** The Roll button uses a game attempt while text keeps the player's separate draft. */
+  rollFor?: string;
 };
 export type DraftStorage = Pick<Storage, "getItem" | "setItem" | "removeItem">;
 export const emptyJournal = (): DraftJournal => ({
@@ -82,6 +84,7 @@ export function loadJournal(
           ? command
           : null,
       ...(value.recovered === true ? { recovered: true } : {}),
+      ...(attempt?.mode === "game" && typeof value.rollFor === "string" && value.rollFor ? { rollFor: value.rollFor } : {}),
     };
   } catch {
     return emptyJournal();
@@ -116,7 +119,7 @@ export function reconcileJournal(
   if (turn.status === "committed")
     return {
       ...(journal.timeline ? { timeline: journal.timeline } : {}),
-      text: journal.text === turn.input ? "" : journal.text,
+      text: !journal.rollFor && journal.text === turn.input ? "" : journal.text,
       attempt: null,
       command: null,
     };
@@ -126,7 +129,7 @@ export function reconcileJournal(
   )
     return {
       ...(journal.timeline ? { timeline: journal.timeline } : {}),
-      text: journal.text || turn.input,
+      text: journal.rollFor ? journal.text : journal.text || turn.input,
       attempt: null,
       command: null,
     };

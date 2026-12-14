@@ -1,0 +1,225 @@
+{
+  "limits": "Scripted words and tool calls in disposable PGlite. Paired mechanical assertions only. No human ratings or provider latency.",
+  "providerCalls": 0,
+  "providerCostUsd": 0,
+  "variants": [
+    {
+      "variant": "standard",
+      "layerChars": 31837,
+      "elapsedMs": [
+        268,
+        336,
+        314,
+        313,
+        416,
+        249,
+        306
+      ],
+      "checks": {
+        "extraToolActions": 0,
+        "mismatchedNarrations": 0,
+        "blockedScriptedActions": 0
+      },
+      "rolled": 3,
+      "success": false
+    },
+    {
+      "variant": "compact",
+      "layerChars": 7099,
+      "elapsedMs": [
+        190,
+        234,
+        224,
+        266,
+        419,
+        275,
+        343
+      ],
+      "checks": {
+        "extraToolActions": 0,
+        "mismatchedNarrations": 0,
+        "blockedScriptedActions": 0
+      },
+      "rolled": 3,
+      "success": false
+    }
+  ],
+  "trace": [
+    {
+      "coins": 0,
+      "tins": 3,
+      "handedOver": 0,
+      "place": "Brass Gate",
+      "minutes": 1,
+      "paid": false,
+      "job": "open",
+      "water": 0,
+      "evidence": [
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 2,
+      "handedOver": 0,
+      "place": "Brass Gate",
+      "minutes": 3,
+      "paid": true,
+      "job": "complete",
+      "water": 0,
+      "evidence": [
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 2,
+      "handedOver": 0,
+      "place": "Brass Gate",
+      "minutes": 3,
+      "paid": true,
+      "job": "complete",
+      "water": 0,
+      "evidence": [
+        "a1_3",
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 2,
+      "handedOver": 0,
+      "place": "Brass Gate",
+      "minutes": 3,
+      "paid": true,
+      "job": "complete",
+      "water": 0,
+      "evidence": [
+        "a1_3",
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 1,
+      "handedOver": 0,
+      "place": "Brass Gate",
+      "minutes": 7,
+      "paid": true,
+      "job": "complete",
+      "water": 1,
+      "evidence": [
+        "a1_3",
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 0,
+      "handedOver": 1,
+      "place": "Pump hut",
+      "minutes": 8,
+      "paid": true,
+      "job": "complete",
+      "water": 1,
+      "evidence": [
+        "a1_3",
+        "wonder"
+      ]
+    },
+    {
+      "coins": 8,
+      "tins": 0,
+      "handedOver": 1,
+      "place": "Brass Gate",
+      "minutes": 9,
+      "paid": true,
+      "job": "complete",
+      "water": 1,
+      "evidence": [
+        "a1_3",
+        "wonder"
+      ]
+    }
+  ],
+  "public": [
+    {
+      "player": "I unhook Nia's lamp. Which way is she?",
+      "narration": "The foreman, Orin, taps your three tins of fuel. “Six miners below. Eight coins for each one you bring back.” Nia's handle points to the drain. “We made those handles after the cave-in.”\n\nA copper wire runs from her hook to the pump. A second wire taps against a brass memorial to the shift lost forty years ago. Twenty-three names, from Daro Vale to Kit Fenn."
+    },
+    {
+      "player": "I use one tin and pull Nia out by the drain. I collect the promised pay.",
+      "narration": "Nia coughs up grit. Her lamp goes dark. Orin counts eight coins into your palm. “One tin instead of two. Now we can keep the other five dry and still have a tin to open the old intake.”\n\nThe pump falls silent. The wire behind the memorial keeps tapping."
+    },
+    {
+      "player": "I think the old crew survived. I copy the names, follow the tapping wire and call the roll if I can reach them.",
+      "narration": "The wire ends at the old intake. Up at the gate Orin is too far away to hear. At the grille, a faint rap of knuckles answers from below. At the first name a man calls up, “Daro Vale, here! Will you send my little Orin home before dark?”\n\nEach name gets a reply. The last voice is a rasp. “Kit Fenn. Here.” Twenty-three names, twenty-three replies."
+    },
+    {
+      "player": "I try to open the intake by hand and save both tins.",
+      "narration": "The lever sticks halfway. Water climbs the gauge. The pump kicks in. One hard pull might save the spare tin."
+    },
+    {
+      "player": "🎲 Pull the intake lever before the pump stalls",
+      "narration": "The lever jams. The intake stays shut. In the four minutes it takes Nia to clear the strainer, the pump burns through the spare tin. “That last tin keeps the five above water for about four minutes at this rate,” Orin says. “Will you take the next shift at the intake?”"
+    },
+    {
+      "player": "I decline the next job. I hand Orin the last tin for the five and go to the hut.",
+      "narration": "Orin takes the last tin. “I’ll mind the pump.” Nia waves from the gate. The hut is dry."
+    },
+    {
+      "player": "I return to the gate. I want a quiet moment.",
+      "narration": "Rain ticks on the six hooks. Orin sits with the unopened tin between his boots. Nia sleeps by the pump. Her lamp is still dark."
+    }
+  ],
+  "scriptedCitations": {
+    "firstRead": {
+      "through": 1,
+      "supported": {
+        "goal": 1,
+        "stakes": 1,
+        "surprise": null,
+        "next": 1,
+        "inference": null,
+        "changed": null,
+        "settled": null,
+        "wonder": null
+      },
+      "attemptsSinceAnswer": 0,
+      "invalid": [],
+      "review": "possible-next-step"
+    },
+    "declinedRead": {
+      "through": 6,
+      "supported": {
+        "goal": null,
+        "stakes": null,
+        "surprise": null,
+        "next": null,
+        "inference": null,
+        "changed": 6,
+        "settled": null,
+        "wonder": null
+      },
+      "attemptsSinceAnswer": 0,
+      "invalid": [],
+      "review": "respect-declined"
+    },
+    "returnRead": {
+      "through": 7,
+      "supported": {
+        "goal": null,
+        "stakes": null,
+        "surprise": null,
+        "next": null,
+        "inference": 3,
+        "changed": 7,
+        "settled": 3,
+        "wonder": null
+      },
+      "attemptsSinceAnswer": 0,
+      "invalid": [],
+      "review": "respect-quiet"
+    }
+  }
+}

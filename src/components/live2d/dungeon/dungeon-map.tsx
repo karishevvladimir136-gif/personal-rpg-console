@@ -63,14 +63,18 @@ function useWalk(view: DungeonView) {
 }
 
 export default function DungeonMap(props: Props) {
+  // A remembered floor is a choice for this visit. Follow the party on both descent and return.
+  return <FloorPicker key={props.levels.here?.locationId} {...props} />;
+}
+
+function FloorPicker(props: Props) {
   const { levels, initialLevel = null } = props;
-  const [chosen, setChosen] = useState({ id: initialLevel, from: levels.here?.locationId });
-  const preferred = chosen.from === levels.here?.locationId ? chosen.id : null;
+  const [preferred, choose] = useState(initialLevel);
   const shown = levels.levels.find((row) => row.locationId === preferred)?.view ?? levels.here ?? levels.levels.at(-1)?.view;
   if (!shown) return null;
   const live = shown.locationId === levels.here?.locationId;
   return <Board key={shown.locationId + (live ? "-live" : "-memory")} {...props} shown={shown} live={live}
-    choose={(id) => setChosen({ id, from: levels.here?.locationId })} />;
+    choose={choose} />;
 }
 
 function Board({ levels, shown, live, choose, paintingUrl, onDraft, onReady, onDrawn }: Props & {

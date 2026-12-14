@@ -7,6 +7,7 @@ import { pathToFileURL } from "node:url";
 
 const questions = {
   goal: "What did the player set out to do?",
+  stakes: "What person or outcome do you care about, and what made it matter?",
   surprise: "What observation invites investigation?",
   next: "Which observable fact gives the player a way to test a theory?",
   inference: "What did the player work out independently?",

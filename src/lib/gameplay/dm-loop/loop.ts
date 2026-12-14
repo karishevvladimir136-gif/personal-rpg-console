@@ -48,7 +48,7 @@ import { ShadowState } from "./shadow.ts";
 import { dmLoopTools } from "./tools.ts";
 import type { DungeonBase } from "../../live2d/dungeon/tool.ts";
 import { closingQuestionStream, splitClosingQuestion } from "./closing-question.ts";
-import { commitDmTurn } from "./turn-records.ts";
+import { checkpointTool, commitDmTurn, UnconfirmedCommit } from "./turn-records.ts";
 import { isUntoldFindsAsk, untoldFinds, untoldFindsAsk, untoldFindsRefusal } from "../../loot/told.ts";
 import { isUntoldBlowsAsk, tellsAttack, untoldBlowsAsk, untoldBlowsOf, untoldBlowsRefusal } from "../../fight/told.ts";
 import type { LootBase } from "../../loot/records.ts";
@@ -60,7 +60,7 @@ import { rerollableCards } from "../card-state.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
 import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
-import { answerAskedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
+import { answerAskedCheck, interruptedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
 import { answerLevelUp, levelUpOpening } from "../../leveling/level-up.ts";
 import { searchFirst, searchFirstLine } from "./search-first.ts";
 import { levelingAtTurnEnd } from "../../leveling/turn.ts";
@@ -486,7 +486,6 @@ function parseArguments(call: DmToolCall): Record<string, unknown> {
 export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependencies, command: ResumeInput | null): Promise<PublicTurn> {
   const { store, memory } = deps;
   requireRule(typeof store.recordDmTool === "function");
-  const recordDmTool = store.recordDmTool;
   const { source, lease } = claim;
   const input = claim.turn.input;
   const operationId = input.operationId;
@@ -583,6 +582,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     // Polish item 14: the first word is measured from the player's send (the durable begin), whatever request it comes in.
     const sentAt = Date.parse(claim.turn.public.created_at) || Date.now();
     const shadow = ShadowState.restore(source, operationId, loop.shadow);
+    const recordDmTool = checkpointTool(store.recordDmTool, loop, shadow);
     const council = input.mode === "companion";
     const context = council ? buildCouncilContext(informed, input) : buildDmLoopContext(informed, input);
     const language: "ru" | "en" = source.snapshot.settings.values.language === "ru" ? "ru" : "en";
@@ -642,9 +642,10 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const levelUp = await answerLevelUp({ turn: input, loop, shadow, lease, recordDmTool, live: (summary) => live({ type: "tool", name: "level", ok: true, summary }),
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon } });
     // MERGE_ROUND_3 decision 8: a search (the answer to a search check, or a plain search) is laid out by the server here.
+    const beforeSearch = loop.receipts.length;
     const searched = await searchFirst({ source, turn: input, loop, shadow, lease, recordDmTool, answer,
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot } });
-    if (searched?.result.ok) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
+    if (searched?.result.ok && searched.position === beforeSearch) live({ type: "tool", name: "loot", ok: true, summary: searched.result.summary });
     const answered = answerUserText(answer, context.user, checkpoint.checks, loop.diagnostics, heroIdOf(source), ru, language) ?? context.user;
     // MERGE_ROUND_3: the server steps before the DM's first word, in order — the stated payment, the wizard's companion, the
     // level taken on the card, the search; the opening carries each one's line around the player's (or the card's) line.
@@ -669,7 +670,15 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       const work = workOf(calls.filter((call) => !loop.receipts.some((row) => row.call.id === call.id)).map((call) => call.name));
       if (work.length) live({ type: "working", tools: work });
       for (const call of askLast(recordOrder(calls))) {
-        if (loop.receipts.some((row) => row.call.id === call.id)) continue;
+        const prior = loop.receipts.find((row) => row.call.id === call.id);
+        if (prior) {
+          const check = command?.action === "retry" ? interruptedCheck(loop, prior, checkpoint.checks) : null;
+          if (check && isDisplayedCheck(source, check)) {
+            outcomePending = true;
+            if (pausesForPlayer(source, check)) pause = true;
+          }
+          continue;
+        }
         const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
@@ -702,6 +711,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
         shadow.recordAt = null;
+        if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
         const receipt = await recordDmTool(lease, loop.receipts.length, toolCall, executed.result);
         loop.receipts.push(receipt);
         if (executed.result.ok && executed.result.check) {
@@ -713,7 +723,6 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           // never waits at a pause, never takes a reroll)
           else if (isShownCheck(source, check)) diagnostic({ kind: "checks_resolved", ids: [check.id] });
         }
-        if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
         if (loop.receipts.length === limits.toolCallsPerTurn) diagnostic({ kind: "record_batch", calls: loop.receipts.length });
         if (loop.receipts.length === turnCallCap(limits)) diagnostic({ kind: "tool_cap_reached", calls: loop.receipts.length });
         observe({ type: "tool_receipt", operationId, receipt });
@@ -1125,6 +1134,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     return await commitDmTurn({ claim, deps, informed, shadow, loop, checks: checkpoint.checks, pin, narration, question, sentAt });
   } catch (error) {
     // Fix S4 run 1: a refused card press already released the turn unchanged; it answers, it does not fail the turn.
+    if (error instanceof UnconfirmedCommit) throw error;
     if (error instanceof CardPressRefused) throw new TurnError("validation");
     const safe = safeTurnFailure(error);
     observe({ type: "failure", operationId, code: safe.code, retryable: safe.retryable,

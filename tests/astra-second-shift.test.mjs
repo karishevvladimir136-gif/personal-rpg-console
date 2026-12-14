@@ -7,8 +7,15 @@ import { buildPrepRequest } from "../src/lib/gameplay/dm-loop/hidden-layer.ts";
 import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
 
 test("Second shift requires both owner fields and preserves appended companions and wishes", () => {
+  const ru = secondShift.ru;
+  assert.match(ru.premise, /пропавших при давнем/);
+  assert.ok(shiftRequested(ru.premise.replace("пропавших при давнем", "погибших при давнем"), ru.wishes));
   for (const { premise, wishes } of Object.values(secondShift)) {
     assert.equal(shiftRequested(premise + "\n\nGoing with the hero: Rose", wishes + "\nStormy weather."), true);
+    assert.match(premise, /brass memorial|латунная табличка/);
+    const prior = premise.replace(/(?:A brass memorial|Под лампами латунная табличка)[^.]+\. /u, "");
+    assert.notEqual(prior, premise);
+    assert.equal(shiftRequested(prior, wishes), true);
     assert.equal(shiftRequested("Another campaign", wishes), false);
     assert.equal(shiftRequested(premise, "Something else"), false);
     assert.equal(shiftPrep({ adventureContext: { premise }, dmOptions: { pureSimulation: true } }, wishes), "");
@@ -26,6 +33,8 @@ test("The hidden rescue arrives in the first prep only, outside the player-facin
       const prep = JSON.stringify(buildPrepRequest(source, "medium"));
       assert.match(prep, /Twenty-three more miners/);
       assert.match(prep, /any one suffice/);
+      assert.match(prep, /a few names before the reveal/);
+      assert.match(prep, /named roll call get individual replies/);
       assert.match(prep, /Respect a refusal/);
       assert.doesNotMatch(JSON.stringify(buildPrepRequest(source, "medium", true)), /Twenty-three more miners/);
       const writer = buildDmLoopContext(source, input, { role:"writer" });

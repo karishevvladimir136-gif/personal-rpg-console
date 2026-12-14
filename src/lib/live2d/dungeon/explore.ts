@@ -11,7 +11,9 @@ import { cellIndex, isDoorCode, lampOf, lightGrid, packCells, rasterOf, seenGrid
 
 export type CarriedLight = { kind: LightKind; radiusFeet: number; dimRadiusFeet: number; lit: boolean };
 /** A hero on the level: the person's record (entity id), the cell, the light in hand. The first is the leader. */
-export type Walker = { ref: string; name: string; hero: boolean; cell: Cell; light: CarriedLight | null };
+export type Walker = { ref: string; name: string; hero: boolean; cell: Cell; light: CarriedLight | null;
+  /** Per walker, independent of the level. A later handoff supersedes the lamp in an old marching order. */
+  lightRevision?: number };
 export type StopReason = "arrived" | "foes" | "no-way" | "not-known" | "blocked";
 export type Exploration = {
   version: 1;
@@ -49,7 +51,8 @@ function parseCarried(raw: unknown): CarriedLight | null {
 export function parseExploration(raw: unknown): Exploration | null {
   if (!isRecord(raw) || typeof raw.locationId !== "string") return null;
   const party = Array.isArray(raw.party) ? raw.party.flatMap((row): Walker[] => (isRecord(row) && typeof row.ref === "string" && isCell(row.cell)
-    ? [{ ref: row.ref, name: typeof row.name === "string" ? row.name.slice(0, 80) : row.ref, hero: row.hero === true, cell: [row.cell[0], row.cell[1]], light: parseCarried(row.light) }] : [])).slice(0, 8) : [];
+    ? [{ ref: row.ref, name: typeof row.name === "string" ? row.name.slice(0, 80) : row.ref, hero: row.hero === true, cell: [row.cell[0], row.cell[1]], light: parseCarried(row.light),
+      ...(typeof row.lightRevision === "number" && Number.isSafeInteger(row.lightRevision) && row.lightRevision > 0 ? { lightRevision: row.lightRevision } : {}) }] : [])).slice(0, 8) : [];
   const doorsSeen: Record<string, DoorState> = {};
   if (isRecord(raw.doorsSeen)) for (const [k, v] of Object.entries(raw.doorsSeen)) if (v === "open" || v === "closed" || v === "locked" || v === "secret") doorsSeen[k] = v;
   const strings = (v: unknown) => (Array.isArray(v) ? v.filter((row): row is string => typeof row === "string").slice(0, 200) : []);
@@ -255,7 +258,7 @@ export function doorAct(level: Level, exploration: Exploration, doorKey: string,
 /** The party's lights: a hero lights or puts out what they carry. */
 export function setCarried(level: Level, exploration: Exploration, ref: string, light: CarriedLight | null): Exploration | null {
   if (!exploration.party.some((row) => row.ref === ref)) return null;
-  const next = { ...exploration, party: exploration.party.map((row) => (row.ref === ref ? { ...row, light } : row)) };
+  const next = { ...exploration, party: exploration.party.map((row) => (row.ref === ref ? { ...row, light, lightRevision: (row.lightRevision ?? 0) + 1 } : row)) };
   return remember(level, next);
 }
 

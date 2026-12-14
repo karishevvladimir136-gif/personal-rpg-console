@@ -96,7 +96,9 @@ test("the tool: beside roll, last before finish_turn; the layer's lines in both 
   // FIGHT_FEEL_1 Part 3 item 16: the fight's lines follow the check-turn lines (src/lib/fight/layer.ts); PLAY_4_FIXES_2
   // item 9's two lines close the layer (MERGE_ROUND_3); DM_PROMPT_DIET_1 D′ fix 2's order line stands just before them
   // (pinned again on purpose).
-  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
+  // The measured voice stays intact. Clarify the distinction between game math and facts before checks.
+  const quantities = "Here “numbers” means dice and modifiers. Keep actual counts, prices, distances and deadlines in the story.";
+  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${quantities} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
   assert.equal(leanLayer("Russian", true), `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${FIGHT_LINES_RU} ${ORDER_LINE_RU} ${PLAYER_LINES_RU}`);
   assert.match(CHECK_TURN_LINES_EN, /^When the outcome is uncertain and failure would matter, ask for the check and stop/);
   assert.match(CHECK_TURN_LINES_EN, /What is in view, say in things: material, size, mark; what needs a roll, say after the roll\. No intensifiers, no dressed tails: a fact stands by itself\.$/);

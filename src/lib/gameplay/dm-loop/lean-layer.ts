@@ -53,7 +53,7 @@ export const ORDER_LINE_RU = "Ясно заявленное действие р�
  * two lines (PLAY_4_FIXES_2 item 9) last (MERGE_ROUND_3: the fight lines sit beside the player's, which keep the end). */
 export function leanLayer(language: "Russian" | "English", ru: boolean): string {
   if (ru) return `${LEAN_LAYER_RU} ${CHECK_TURN_LINES_RU} ${fightLines(true)} ${ORDER_LINE_RU} ${PLAYER_LINES_RU}`;
-  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} ${CHECK_TURN_LINES_EN} ${fightLines(false)} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`;
+  return `${language === "English" ? LEAN_LAYER_EN : LEAN_LAYER_EN.replace("plain, clear English", `plain, clear ${language}`)} Here “numbers” means dice and modifiers. Keep actual counts, prices, distances and deadlines in the story. ${CHECK_TURN_LINES_EN} ${fightLines(false)} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`;
 }
 
 /** The measurement's way back to the layer as it was before decision 1 (the register block, the voice layer, the speech
