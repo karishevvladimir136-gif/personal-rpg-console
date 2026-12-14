@@ -299,3 +299,16 @@
 .pastVisit { margin:12px 0; padding:10px 14px; border-radius:8px; background:#213332; font:16px/1.55 var(--f-ui,system-ui); }
 .pastVisit summary { cursor:pointer; color:#f3d596; }
 .memoryAction { margin:14px 0; padding-left:14px; border-left:2px solid #caac65; color:#f0d394; font:16px/1.5 var(--f-ui,system-ui); }
+
+/* A wide Story table has room for a full reading measure at a larger type size.
+   Keep the narrow plan, the ordinary ribbon and the Reading layout independent. */
+@media (min-width: 1660px) {
+  .surface[data-table="1"] .ribbon { --story-col: clamp(540px, 26vw, 660px); }
+  .surface[data-table="1"] .opening,
+  .surface[data-table="1"] .ribbon :global(.gameplay-narration .prose),
+  .surface[data-table="1"] .ribbon textarea { font-size: clamp(17px, .88vw, 21px); line-height: 1.55; }
+  .surface[data-table="1"] .clock { font-size: 17px; }
+  .surface[data-table="1"] .partyBody,
+  .surface[data-table="1"] .slider button,
+  .surface[data-table="1"] .toolChip { font-size: 15px; }
+}

@@ -95,3 +95,46 @@
 .cutoutShadow { position: absolute; left: 50%; bottom: -4px; width: 70%; height: 10px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(closest-side, #000a, #0000); }
 .cutoutPlate { position: absolute; left: 50%; top: calc(100% + 6px); transform: translateX(-50%); padding: 1px 7px; border: 1px solid #6b553599; border-radius: 4px;
   background: #14110ed9; color: #f3ead8; font-size: 13px; line-height: 17px; white-space: nowrap; }
+
+/* Only Story uses the inspection overlay. Battle still owns its canvas input. */
+.inspect {
+  position: absolute;
+  inset: 0;
+  display: block;
+  border: none;
+  padding: 0;
+  border-radius: 4px;
+  cursor: pointer;
+  background: transparent;
+  pointer-events: auto;
+  z-index: 1;
+}
+.inspect[aria-pressed="true"] { outline: 2px solid #edc678; outline-offset: 1px; }
+.inspect:hover, .inspect:focus-visible { box-shadow: inset 0 0 0 1px #fff1b2; }
+.overlay[data-inspect="true"] .cutout .inspect { min-width: 24px; left: 50%; transform: translateX(-50%); }
+.overlay[data-inspect="true"] .cutout img { pointer-events: none; user-select: none; }
+.overlay[data-inspect="true"] .label { padding-inline: 1px; }
+.overlay[data-inspect="true"] .label .inspect[aria-pressed="true"] { outline-offset: -2px; }
+.overlay[data-inspect="true"] .sightLabel { padding-inline: 2px; }
+.cutout[data-lamp="true"]::before, .disc[data-lamp="true"]::before {
+  content: "";
+  position: absolute;
+  width: 84px;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(ellipse, #ffefae, #ffc961a6 17%, #f6822f3d 44%, transparent 70%);
+  pointer-events: none;
+}
+
+
+.cellFocus {
+  position: absolute;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  background: #f7cc6933;
+  border: 2px solid #ffe3a3;
+  box-shadow: 0 0 0 1px #301e11, 0 0 13px #dead56aa;
+  border-radius: 3px;
+}

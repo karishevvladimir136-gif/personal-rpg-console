@@ -34,7 +34,7 @@ export const RULER_PX = 18;
  * colour), drawn over the canvas so it follows the zoom; `walking` while TWO_HANDS_1's walk carries it cell by cell. */
 export type MapDisc = { ref: string; name: string; initials: string; side: "party" | "other" | "foe"; hero: boolean; x: number; y: number; portrait: string | null; walking?: boolean;
   /** FIX_FROM_FLAGS_1 Part 2 (flag 1b): the person's cut-out figure, standing on the cell (else the disc with the face). */
-  cutout?: string | null };
+  cutout?: string | null; lit?: boolean };
 /** VIEWS_1 Part 1: a hotspot of the place on the grid — the cells a click on it takes and the scene's own words for it. */
 export type MapHotspot = { key: string; label: string; intent: string; cells: readonly (readonly [number, number])[] };
 const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
@@ -82,6 +82,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   const ruler = bare ? 0 : RULER_PX;
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<BattleRenderer | null>(null);
+  const requestedKey = useRef(state.key);
   const callbacks = useRef({ onReady, onDrawn, onIntent });
   const pointer = useRef<{ hover: { x: number; y: number } | null; picked: { x: number; y: number } | null }>({ hover: null, picked: null });
   const [size, setSize] = useState<{ w: number; h: number; dpr: number } | null>(null);
@@ -133,6 +134,9 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       frame = requestAnimationFrame(tick);
       if (now - last < 32) return; // ~30 frames a second is enough for water and fire (the renderer skips a frame while the last is still being drawn)
       last = now;
+      // Story leaves the plan mounted for zoom and state acknowledgements. Draw one
+      // frame per new state behind the painting, then pause its hidden shader passes.
+      if (acked === requestedKey.current && wrap.current?.closest("[inert]")) return;
       const key = made.frame((now - start) / 1000);
       if (key && key !== acked) { acked = key; if (wrap.current) { wrap.current.dataset.look = made.look(); wrap.current.dataset.pictured = String(made.pictured()); wrap.current.dataset.px = String(made.px()); } callbacks.current.onDrawn(key); }
       const fx = made.effects(), marks = fx.waitingMarks.join(" ");
@@ -150,6 +154,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
 
   useEffect(() => {
     pointer.current = { hover: null, picked: null };
+    requestedKey.current = state.key;
     renderer.current?.setState(state);
     renderer.current?.setPointer(null, null);
   }, [state]);
@@ -197,6 +202,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     return { kind: feature ? "feature" : "cell", name: feature?.label ?? null, x: cell.x, y: cell.y, tokenId: null };
   };
 
+  const inspected = onMapCell && layout && markedCell ? cellCentreCss(layout, markedCell.x, markedCell.y) : null;
   const labelled = new Set<string>();
   const features = [...state.features.filter((row) => row.kind !== "light" && row.cells.length > 0 && row.label), ...(extraLabels ?? []).map((row) => ({ key: row.key, label: row.text, cells: row.cells }))].filter((row) => {
     const at = `${row.cells[0][0]},${row.cells[0][1]}`;
@@ -236,9 +242,25 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   // VIEWS_1 Part 1: each disc on its cell — the cell's size, a little inset; never under a name
   const discBoxes = layout && discs ? discs.map((row) => {
     const at = cellCentreCss(layout, row.x, row.y), size = discPx ? Math.round(discPx(at.size)) : Math.max(14, Math.round(at.size * 0.84));
-    return { ...row, left: at.left - size / 2, top: at.top - size / 2, size };
+    // The plan shares a shallow pane with the illustration on a phone. A large
+    // upright cutout must still be distinguishable from the person one cell over.
+    const visible = onMapCell ? Math.min(size, Math.max(20, Math.round(at.size * 1.15))) : size;
+    return { ...row, left: at.left - visible / 2, top: at.top - visible / 2, size: visible };
   }) : [];
-  for (const row of discBoxes) tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top, width: row.size, height: row.size });
+  for (const row of discBoxes) {
+    const upright = row.cutout && onMapCell;
+    const rise = upright ? row.size * 1.05 : 0;
+    const caption = upright && row.size >= 28 ? 26 : 0;
+    tokenBoxes.push({ key: `disc-${row.ref}`, left: row.left, top: row.top - rise, width: row.size, height: row.size + rise + caption });
+  }
+  // The DOM figure can extend well above its logical cell. Use the same inspection
+  // path as a grid click, including the chooser when several objects share the cell.
+  const inspectAt = (x: number, y: number, name: string) => onMapCell && (
+    <button type="button" className={s.inspect} aria-label={name} aria-pressed={markedCell?.x === x && markedCell?.y === y}
+      onClick={() => onMapCell(x, y)}
+      onPointerEnter={() => onHover?.(thingAt({ x, y }))} onPointerLeave={() => onHover?.(null)}
+      onFocus={() => onHover?.(thingAt({ x, y }))} onBlur={() => onHover?.(null)} />
+  );
   // MAPS_2 Part 3: each thing in sight on its cell — a marker of its kind (a boat on water), its name under it, and for a
   // thing past the grid's edge the arrow and the distance; never under a feature's name
   // Each thing's name under its marker; things side by side (a boat and the people aboard) take turns above and below,
@@ -251,7 +273,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
     });
     type Box = { left: number; top: number; width: number; height: number };
     const hit = (a: Box, b: Box) => a.left < b.left + b.width && b.left < a.left + a.width && a.top < b.top + b.height && b.top < a.top + a.height;
-    const taken: Box[] = [];
+    const taken: Box[] = onMapCell ? [...tokenBoxes] : [];
     return marks.map(({ row, at, px, box }) => {
       const text = row.beyond ? `${row.name} · ${COMPASS_ARROW[row.beyond.direction]} ${row.beyond.feet} ${state.language === "ru" ? "фт" : "ft"}` : row.name;
       const width = Math.min(260, Math.max(px, Math.round(text.length * 7.2 + 12))), height = 18;
@@ -271,7 +293,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   // (plates.ts), the full line on hover (and in the place's list beside the map).
   const fullOf = new Map(features.map((row) => [row.key, row.label]));
   const labels = layout && size && gridButtonBox ? placeFeatureLabels(features.map((row) => ({
-    key: row.key, text: plateName(row.label, state.language === "ru" ? "ru" : "en"),
+    key: row.key, text: plateName(row.label, state.language === "ru" ? "ru" : "en"), fontPx: onMapCell ? 15 : undefined,
     blocks: cellBlocks(row.cells).map((block) => { const box = blockBox(block), a = cellCentreCss(layout, box.x0, box.y0); return { left: a.left - a.size / 2, top: a.top - a.size / 2, width: (box.x1 - box.x0) * a.size, height: (box.y1 - box.y0) * a.size }; }),
   })), [...tokenBoxes, zoomButtonsBox({ width: size.w, height: size.h }), gridButtonBox], { width: size.w, height: size.h }) : [];
 
@@ -284,7 +306,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
       data-picks={layout ? JSON.stringify(state.reach.map((row) => { const at = cellCentreCss(layout, row.x, row.y); return [Math.round(at.left + ruler), Math.round(at.top + ruler), row.intent]; })) : "[]"}>
       {ruler > 0 && layout && size && <Rulers layout={layout} size={size} ruler={ruler} cols={state.grid.cols} rows={state.grid.rows} />}
       <div ref={field} className={s.field} style={{ left: ruler, top: ruler }}>
-      <canvas ref={canvas} className={s.canvas} aria-label={state.language === "ru" ? "Карта боя" : "Battle map"} data-zoomed={panZoom.view.zoom > 1.001}
+      <canvas ref={canvas} className={s.canvas} aria-label={onMapCell ? (state.language === "ru" ? "План места" : "Place plan") : (state.language === "ru" ? "Карта боя" : "Battle map")} data-zoomed={panZoom.view.zoom > 1.001}
         onPointerDown={panZoom.handlers.onPointerDown} onPointerUp={panZoom.handlers.onPointerUp} onPointerCancel={panZoom.handlers.onPointerCancel}
         onPointerMove={(event) => {
           panZoom.handlers.onPointerMove(event);
@@ -322,33 +344,43 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
           callbacks.current.onIntent({ key: state.key, text: move.intent });
         }} />
       {layout && (
-        <div className={s.overlay} aria-hidden="true">
+        <div className={s.overlay} aria-hidden={!onMapCell} data-inspect={!!onMapCell}>
+          {inspected && <span className={s.cellFocus} aria-hidden="true"
+            style={{ left: inspected.left, top: inspected.top, width: inspected.size, height: inspected.size }} />}
           {thingBoxes.map((row) => (
             <span key={row.key} className={s.sight} data-thing={row.key} data-kind={row.kind} data-moving={row.moving ? "1" : "0"} data-water={row.water ?? ""} data-beyond={row.beyond ? `${row.beyond.direction} ${row.beyond.feet}` : ""} data-heard={row.heard ?? undefined}
               data-cell={`${row.x},${row.y}`} title={row.text} style={{ left: row.left, top: row.top, width: row.size, height: row.size }}>
               {row.water === "own" && <span className={s.sightWater} />}
+              {inspectAt(row.x, row.y, row.text)}
               <SightGlyph kind={row.kind} size={Math.round(row.size * (row.heard ? 0.9 : 0.72))} turn={row.heard ? COMPASS_DEGREES[row.heard] : 0} />
             </span>
           ))}
           {thingBoxes.map((row) => <span key={`label-${row.key}`} className={s.sightLabel} data-thing-label={row.key} style={{ left: row.label.left, top: row.label.top, width: row.label.width, height: row.label.height, lineHeight: `${row.label.height}px` }}>{row.text}</span>)}
           {discBoxes.map((row) => row.cutout ? (
-            <span key={`disc-${row.ref}`} className={s.cutout} data-disc={row.ref} data-cutout="1" data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
+            <span key={`disc-${row.ref}`} className={s.cutout} data-disc={row.ref} data-lamp={row.lit || undefined} data-cutout="1" data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
               style={{ left: row.left + row.size / 2, top: row.top + row.size * 0.85, height: Math.round(row.size * 1.9) }}>
               <span className={s.cutoutShadow} aria-hidden="true" />
+              {inspectAt(row.x, row.y, row.name)}
               {/* eslint-disable-next-line @next/next/no-img-element -- the cut-out through the pictures' own door */}
               <img src={row.cutout} alt="" draggable={false} />
               {row.size >= 28 && <span className={s.cutoutPlate}>{plateName(row.name, state.language === "ru" ? "ru" : "en")}</span>}
             </span>
           ) : (
-            <span key={`disc-${row.ref}`} className={s.disc} data-disc={row.ref} data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
+            <span key={`disc-${row.ref}`} className={s.disc} data-disc={row.ref} data-lamp={row.lit || undefined} data-side={row.side} data-hero={row.hero ? "1" : "0"} data-walking={row.walking ? "1" : "0"} title={row.name}
               style={{ left: row.left, top: row.top, width: row.size, height: row.size, fontSize: Math.max(13, Math.round(row.size * 0.5)),
                 borderColor: row.hero ? "#d9b45a" : row.side === "party" || row.side === "foe" ? (state.sideColors ?? DEFAULT_SIDE_COLORS)[row.side] : DISC_COLOUR.other,
                 background: row.portrait ? `center / cover no-repeat url(${JSON.stringify(row.portrait)})` : DISC_COLOUR[row.side] }}>
+              {inspectAt(row.x, row.y, row.name)}
               {!row.portrait && row.initials}
             </span>
           ))}
-          {labels.map((row) => <span key={row.key} className={s.label} data-label={row.key} data-full={fullOf.get(row.key) ?? row.text} title={fullOf.get(row.key) ?? row.text}
-            style={{ left: row.left, top: row.top, width: row.width, height: row.height, fontSize: row.fontPx, lineHeight: `${row.height - 2}px` }}>{row.text}</span>)}
+          {labels.map((row) => {
+            const cell = onMapCell && features.find((feature) => feature.key === row.key)?.cells[0];
+            return <span key={row.key} className={s.label} data-label={row.key} data-full={fullOf.get(row.key) ?? row.text} title={fullOf.get(row.key) ?? row.text}
+            style={{ left: row.left, top: row.top, width: row.width, height: row.height, fontSize: onMapCell ? 13 : row.fontPx, lineHeight: `${row.height - 2}px` }}>
+              {row.text}{cell && hotspotAt({ x: cell[0], y: cell[1] }) && inspectAt(cell[0], cell[1], fullOf.get(row.key) ?? row.text)}
+            </span>;
+          })}
           {darts && marks.map((row) => darts[row.id] ? (
             <span key={`dart-${row.id}`} className={s.dart} data-dart-of={row.id} data-lit={darts[row.id].lit ? "1" : "0"} data-count={darts[row.id].count}
               style={{ left: row.left + row.width + 2, top: row.top - 2 }}>{darts[row.id].count > 0 ? darts[row.id].count : ""}</span>) : null)}
