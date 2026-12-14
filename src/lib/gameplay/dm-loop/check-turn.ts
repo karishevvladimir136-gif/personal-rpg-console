@@ -6,6 +6,7 @@
 //     result («Persuasion 23 against hard: success; natural 20») instead of the player's line; any other game line
 //     withdraws the check and the DM is told so before the line.
 // Shared by the single loop (loop.ts) and the writer/bookkeeper split (two-pass/runtime.ts).
+import { checkMarks, closedCheck } from "./check-corrections.ts";
 import type { RecordedCheck, RuntimeSource, TurnLease } from "../server-contracts.ts";
 import type { TurnInput, VisibleCheck } from "../contracts.ts";
 import { askBefore, askResultLine, type AskedCheck } from "../asked-check.ts";
@@ -93,6 +94,16 @@ export type AnswerStep = {
   pause: boolean;
 };
 
+/** A batch may stop after the die is durable but before the tool results and
+ * the confirmation pause are checkpointed. Never re-execute that die. */
+export function interruptedCheck(loop: DmLoopCheckpoint, receipt: DmLoopReceipt, checks: RecordedCheck[]) {
+  const id = receipt.result.ok ? receipt.result.check?.id : null;
+  if (!id || closedCheck(checkMarks(loop.diagnostics), id)) return null;
+  if (loop.transcript.some((message) => message.role === "tool_results" &&
+      message.results.some((result) => result.callId === receipt.call.id))) return null;
+  return checks.find((check) => check.id === id) ?? null;
+}
+
 /** The answer turn's first step: roll the asked check (once — a resume finds its receipt) through the real `roll`, as
  * receipt 0; record the check; say whether it pauses for the player. A withdrawal records its mark. */
 export async function answerAskedCheck(input: {
@@ -109,7 +120,20 @@ export async function answerAskedCheck(input: {
     if (!loop.diagnostics.some((row) => row.kind === "ask_withdrawn")) input.diagnostic({ kind: "ask_withdrawn", askingTurnId: asked.askingTurnId });
     return { asked, receipt: null, pause: false };
   }
-  if (recorded) return { asked, receipt: recorded, pause: false };
+  if (recorded) {
+    // The die and its receipt are durable before the pause is acknowledged.
+    // On a lost RPC response, recover the actual die and offer that same card.
+    const result = recorded.result;
+    if (result.ok && result.check && !loop.diagnostics.some((row) => row.kind === "ask_answered")) {
+      const check = input.checks.find((row) => row.id === result.check?.id);
+      if (!check) throw new Error("Missing recorded answer check");
+      input.diagnostic({ kind: "ask_answered", askingTurnId: asked.askingTurnId, checkId: check.id });
+      const confirmed = closedCheck(checkMarks(loop.diagnostics), check.id);
+      if (!confirmed && result.player) input.live(liveCheckOf(source, check), result.player);
+      return { asked, receipt: recorded, pause: !confirmed && input.pauses(check) };
+    }
+    return { asked, receipt: recorded, pause: false };
+  }
   const hidden = Number(input.shadow.privateValue("fact", hiddenDcKey(asked.ask.id)));
   const call = answerRollCall(asked.ask, Number.isInteger(hidden) && hidden > 0 ? hidden : null);
   const executed = executeDmLoopTool(input.shadow, call, input.ctx);

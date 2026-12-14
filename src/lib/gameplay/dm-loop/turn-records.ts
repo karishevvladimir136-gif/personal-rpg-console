@@ -1,6 +1,6 @@
 // Compute the private documents before commit. The SQL transaction checks revisions
 // and updates both automatic save points before anyone can see the new inventory.
-import type { RuntimeSource, TurnClaim, RecordedCheck } from "../server-contracts.ts";
+import type { RuntimeSource, TurnClaim, RecordedCheck, TurnStore } from "../server-contracts.ts";
 import type { DmLoopDependencies } from "./loop.ts";
 import type { ShadowState } from "./shadow.ts";
 import { placeThingChanges } from "./place-things.ts";
@@ -12,7 +12,18 @@ import { dmLoopLimits } from "./limits.ts";
 import { publicFinds } from "../../loot/told.ts";
 import { lootSave } from "../../loot/tool.ts";
 import { lootSavePayload } from "../../loot/records.ts";
+import { TurnError, safeTurnFailure } from "../turn-errors.ts";
+import { requireTurnTimeline } from "../timeline.ts";
 import { DmError } from "../dm-errors.ts";
+
+/** Keep the materialized result of a call alongside its durable receipt. A
+ * retry skips that call even if the RPC never returned to this process. */
+type RecordTool = NonNullable<TurnStore["recordDmTool"]>;
+export function checkpointTool(record: RecordTool, loop: DmLoopCheckpoint, shadow: ShadowState): RecordTool {
+  return (lease, position, call, result) => record(lease, position, call, result, {
+    shadow: shadow.delta(), meta: loop.meta, diagnostics: loop.diagnostics, pin: loop.pin,
+  });
+}
 
 export function turnRecords(informed: RuntimeSource, source: RuntimeSource, operationId: string, receipts: DmLoopReceipt[], narration: string, deferred: ReturnType<typeof publicFinds>["deferred"]) {
   // A store might be unavailable when resuming a paused turn. Never commit the
@@ -52,6 +63,8 @@ export function combatStarted(receipts: DmLoopReceipt[]): boolean {
   return combatAction(receipts, "start");
 }
 
+export class UnconfirmedCommit extends TurnError {}
+
 /** The two DM modes share a single commit boundary. Effects are projected before
  * the write, the live status and best-effort consumers only see the result. */
 export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks, pin, narration, question, sentAt }: {
@@ -81,6 +94,21 @@ export async function commitDmTurn({ claim, deps, informed, shadow, loop, checks
     privatePatches: shadow.privatePatches, checks, guidanceProposal: null,
     dmLoop: { receipts: loop.receipts, meta: loop.meta, usage: loop.usage, requests: loop.requests },
   });
+  // A load can land after SQL commits but before its reply arrives. Check the
+  // current public projection under the original fence before acknowledging
+  // success or scheduling side effects. A committed lease cannot be failed.
+  if (result.status === "committed" && input.timeline) {
+    try {
+      requireTurnTimeline(result, input.campaignId, operationId, input.timeline);
+      const published = requireTurnTimeline(await store.getPublic(input.campaignId, operationId),
+        input.campaignId, operationId, input.timeline);
+      if (published.status !== "committed" || published.committedRevision !== result.committedRevision)
+        throw new TurnError("conflict");
+    } catch (error) {
+      const safe = safeTurnFailure(error);
+      throw new UnconfirmedCommit(safe.code, safe.retryable);
+    }
+  }
   if (result.status === "committed" && tail) observe({ type: "live", operationId, event: { type: "text", text: tail } });
   observe({ type: "live", operationId, event: { type: "status", status: result.status === "committed" ? "committed" : "failed" } });
   if (result.status === "committed") {
