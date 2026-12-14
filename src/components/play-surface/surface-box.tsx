@@ -23,8 +23,9 @@ export function writeSentence(input: { campaignId: string; timeline: TimelineFen
   return saveJournal(storage, journalKey(input.campaignId, "game", null, input.timeline), { ...journal, timeline: input.timeline, text: input.text });
 }
 
-export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null, inputTools }: {
+export function SurfaceBox({ play, sceneEdit, nonce, onSaved, onLiveView, beforeInput, resolveSend, onDraftText, focusNonce, onSend, companionRolls = "dm", sendRequest = null, inputTools }: {
   play: PlaySnapshot;
+  sceneEdit?: import("react").Ref<import("@/lib/ui/scene-action").SceneEdit>;
   nonce: number;
   onSaved: () => Promise<void>;
   onLiveView: (view: LiveTurnView) => void;
@@ -78,7 +79,7 @@ export function SurfaceBox({ play, nonce, onSaved, onLiveView, beforeInput, reso
         event.preventDefault();
         (target as HTMLTextAreaElement).form?.requestSubmit();
       }}>
-      <GameplayComposer key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
+      <GameplayComposer sceneEdit={sceneEdit} key={`surface:${nonce}`} play={play} mode="game" companionId={null} compact followLatest onSaved={onSaved}
         onLiveView={onLiveView} showLiveView={false} beforeInput={beforeInput} resolveSend={resolveSend} onDraftText={onDraftText}
         companionRolls={companionRolls} inputTools={inputTools} />
     </div>

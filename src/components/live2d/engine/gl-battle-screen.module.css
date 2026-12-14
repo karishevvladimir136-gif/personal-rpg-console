@@ -32,3 +32,6 @@
 .thingList li + li { margin-top: 4px; }
 .thingList b { color: #f3ead8; font-weight: 600; }
 .thingList span { color: #cbbfa6; }
+
+.targetPicker { position:absolute; z-index:20; top:25%; left:50%; transform:translateX(-50%); max-width:90%; background:#151b1c; padding:8px; display:flex; flex-wrap:wrap; gap:6px; border:1px solid #ba975a; border-radius:8px; }
+.targetPicker button { background:#293335; color:#f6daa5; padding:8px 12px; border-radius:5px; cursor:pointer; }

@@ -59,7 +59,13 @@ export function applyRoom(level: Level, args: Args): Level {
   const doors = Array.isArray(args.doors) ? args.doors.map((row) => (isRecord(row) ? parseDoor({ ...row, cell: cellArg(row.cell) ?? cellArg(row) }) : null)).filter((row) => row !== null) : [];
   const lights = Array.isArray(args.lights) ? args.lights.map((row) => (isRecord(row) ? parseLight({ ...row, cell: cellArg(row.cell) ?? cellArg(row) }) : null)).filter((row) => row !== null) : [];
   const features = Array.isArray(args.features) ? args.features.map((row) => (isRecord(row) ? parseFeature({ ...row, cells: cellsArg(row.cells) }) : null)).filter((row): row is Feature => row !== null) : [];
-  const contents = Array.isArray(args.contents) ? args.contents.map((row) => (isRecord(row) ? parseContent({ ...row, node: row.node ?? node, cell: cellArg(row.cell) ?? cellArg(row) }) : null)).filter((row) => row !== null) : [];
+  const contents = Array.isArray(args.contents) ? args.contents.map((row) => {
+    if (!isRecord(row)) return null;
+    // Re-describing a room must not silently place an explicitly hidden prop.
+    const old = level.contents.find((entry) => entry.key === row.key && entry.kind === row.kind);
+    return parseContent({ ...row, node: row.node ?? node, cell: cellArg(row.cell) ?? cellArg(row),
+      placed: row.placed === undefined ? old?.placed : row.placed });
+  }).filter((row) => row !== null) : [];
   const exitCells = new Map<string, { cell: Cell | null; arrival: Cell | null }>();
   if (Array.isArray(args.exitCells)) for (const row of args.exitCells) if (isRecord(row) && typeof row.key === "string") exitCells.set(row.key, { cell: cellArg(row.cell) ?? cellArg(row), arrival: cellArg(row.arrival) });
   return {

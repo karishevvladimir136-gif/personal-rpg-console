@@ -10,7 +10,8 @@ type Layer = { trackId: string; gain: GainNode; sources: AudioBufferSourceNode[]
 /** Independent channels: the music, the place's sound and the weather, each with its own gain and crossfades. */
 export type Channel = "music" | "place" | "weather";
 export const CHANNELS: readonly Channel[] = ["music", "place", "weather"];
-type ChannelState = { gain: GainNode | null; target: number; layers: Layer[] };
+type ChannelState = { gain: GainNode | null; target: number; layers: Layer[]; request: number };
+const channelState = (target: number): ChannelState => ({ gain: null, target, layers: [], request: 0 });
 
 /** Where a decoded track effectively ends: the last 50 ms window still within 24 dB of the track's
  * loudest windows (models fade out; a loop seam placed inside the fade is a dip). */
@@ -48,7 +49,7 @@ export function makeupGain(buffer: { length: number; sampleRate: number; getChan
 export class WebMusicPlayer {
   private context: AudioContext | null = null;
   private duckGain: GainNode | null = null;
-  private channels: Record<Channel, ChannelState> = { music: { gain: null, target: 0.5, layers: [] }, place: { gain: null, target: 0.4, layers: [] }, weather: { gain: null, target: 0.4, layers: [] } };
+  private channels: Record<Channel, ChannelState> = { music: channelState(0.5), place: channelState(0.4), weather: channelState(0.4) };
   private buffers = new Map<string, AudioBuffer>();
   private pending = new Map<string, Promise<AudioBuffer>>();
   private ducked = false;
@@ -116,7 +117,7 @@ export class WebMusicPlayer {
     const promise = (async () => {
       const bytes = await this.fetchTrack(trackId);
       const decoded = await this.context!.decodeAudioData(bytes.slice(0));
-      // At most three decoded tracks stay in memory (phones): the oldest goes.
+      // Retain five decoded tracks. Evict the oldest idle buffer first.
       if (this.buffers.size >= 5) {
         const playing = new Set(CHANNELS.flatMap((name) => this.channels[name].layers.filter((layer) => !layer.stopped).map((layer) => layer.trackId)));
         for (const key of this.buffers.keys()) if (!playing.has(key)) { this.buffers.delete(key); break; }
@@ -128,13 +129,20 @@ export class WebMusicPlayer {
     try { return await promise; } finally { this.pending.delete(trackId); }
   }
 
-  /** Crossfade a channel to a track; a second call for the same track does nothing. Resolves once it plays. */
+  /** A newer choice or stop supersedes this request, independently for each channel. Superseded plays resolve false. */
   async play(trackId: string, channel: Channel = "music") {
     const state = this.channels[channel];
+    // Even picking the track already playing must cancel a switch that is still decoding.
+    const request = ++state.request;
     if (!this.context || !state.gain) return false;
     if (this.current(channel) === trackId) return true;
-    const buffer = await this.buffer(trackId);
-    if (!this.context || this.current(channel) === trackId) return true;
+    let buffer: AudioBuffer;
+    try { buffer = await this.buffer(trackId); }
+    catch (error) {
+      if (request !== state.request) return false;
+      throw error;
+    }
+    if (request !== state.request) return false;
     const now = this.context.currentTime;
     for (const layer of state.layers) this.fadeOut(channel, layer, FADE.switchSeconds);
     const gain = this.context.createGain();
@@ -186,6 +194,7 @@ export class WebMusicPlayer {
   }
 
   stop(channel: Channel = "music", seconds = 1.5) {
+    this.channels[channel].request += 1;
     const had = this.current(channel) !== null;
     for (const layer of this.channels[channel].layers) this.fadeOut(channel, layer, seconds);
     if (had) this.notify(channel);

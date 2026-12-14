@@ -8,8 +8,8 @@ import type { MusicState, MusicTrack, SceneSignalView } from "@/lib/audio/contra
 import { chooseMood, initialMoodState, stepMood, type MoodState } from "@/lib/audio/mood-select";
 import { ambientLabel, chooseAmbient, initialAmbientState, stepAmbient, type AmbientId, type AmbientState } from "@/lib/audio/ambient";
 import { isMoodId, moodLabel, type MoodId } from "@/lib/audio/moods";
-import { ambientGain, clampVolume, DEFAULT_PREFS, pickAmbientTrack, pickTrack, targetGain, type PlayableTrack, type PlayerPrefs } from "@/lib/audio/player-engine";
-import { WebMusicPlayer, type Channel } from "@/lib/audio/web-player";
+import { ambientGain, clampVolume, DEFAULT_PREFS, pickAmbientTrack, pickTrack, targetGain, tracksForMood, type PlayableTrack, type PlayerPrefs } from "@/lib/audio/player-engine";
+import { WebMusicPlayer } from "@/lib/audio/web-player";
 import { registry as r, useCopy } from "./primitives";
 import { useChrome, type CampaignScreenId } from "./shell";
 import m from "./music.module.css";
@@ -145,23 +145,36 @@ export function MusicProvider({ campaignId, children }: { campaignId: string; ch
     return () => { live = false; };
   }, [campaignId, setState]);
 
+  // Track the requested entry separately from the one audible during decoding. An
+  // older A must not clear the last A when the user picks A, B, A in quick succession.
+  const playMusic = useCallback((entry: NowPlaying) => {
+    nowRef.current = entry;
+    const release = () => { if (nowRef.current === entry) nowRef.current = null; };
+    void player.play(entry.track.id, "music").then((ok) => { if (!ok) release(); }, release);
+  }, [player]);
+  const stopMusic = useCallback(() => {
+    // A stop before the first source starts does not emit a track-change event.
+    nowRef.current = null;
+    player.stop("music");
+  }, [player]);
+
   // What plays for a mood: the pinned track, else a take of the mood (a stand-in mood when the pack lacks one).
   const sync = useCallback(() => {
     const current = stateRef.current;
     const tracks = playable(current);
     const wantedMood = moodRef.current;
-    if (!player.unlocked || !enabledRef.current) { player.stop("music"); return; }
+    if (!player.unlocked || !enabledRef.current) return stopMusic();
     const pinnedTrack = pinnedRef.current ? tracks.find((row) => row.id === pinnedRef.current && !row.hidden) ?? null : null;
+    // A pack refresh or the unlock effect should not reshuffle a valid pending choice.
+    if (!pinnedTrack && wantedMood && nowRef.current?.mood === wantedMood
+      && tracksForMood(tracks, wantedMood).tracks.some((row) => row.id === nowRef.current?.track.id)) return;
     const pick = pinnedTrack ? { track: pinnedTrack, moodUsed: pinnedTrack.moods.find(isMoodId) ?? wantedMood } : wantedMood ? pickTrack(tracks, wantedMood, nowRef.current?.track.id ?? null) : { track: null, moodUsed: null };
-    if (!pick.track) { player.stop("music"); return; }
+    if (!pick.track) return stopMusic();
     if (nowRef.current?.track.id === pick.track.id) return;
     const track = current?.tracks.find((row) => row.id === pick.track!.id);
     if (!track) return;
-    const chosen = pick.track.id;
-    const entry: NowPlaying = { track, mood: wantedMood ?? pick.moodUsed!, moodUsed: pick.moodUsed!, reason: pinnedTrack ? "pinned" : "", since: Date.now() };
-    nowRef.current = entry;
-    void player.play(chosen, "music").then((ok) => { if (!ok && nowRef.current?.track.id === chosen) nowRef.current = null; }).catch(() => { if (nowRef.current?.track.id === chosen) nowRef.current = null; });
-  }, [player]);
+    playMusic({ track, mood: wantedMood ?? pick.moodUsed!, moodUsed: pick.moodUsed!, reason: pinnedTrack ? "pinned" : "", since: Date.now() });
+  }, [player, playMusic, stopMusic]);
 
   // The ambient layer: the place's sound and the weather on their own channels, lower under playing music.
   const syncAmbient = useCallback(() => {
@@ -171,12 +184,10 @@ export function MusicProvider({ campaignId, children }: { campaignId: string; ch
     if (!player.unlocked || !ambientOnRef.current) { player.stop("place"); player.stop("weather"); return; }
     for (const [channel, id, key] of [["place", wanted.place, "placeTrack"], ["weather", wanted.weather, "weatherTrack"]] as const) {
       const last = ambientRef.current[key];
-      const pick = id ? pickAmbientTrack(tracks, id, null) : null;
-      if (!pick) { if (last) { ambientRef.current = { ...ambientRef.current, [key]: null }; } player.stop(channel as Channel, 3); continue; }
-      if (last?.id === pick.id) continue;
-      const track = current?.tracks.find((row) => row.id === pick.id) ?? null;
-      ambientRef.current = { ...ambientRef.current, [key]: track };
-      void player.play(pick.id, channel as Channel).catch(() => {});
+      const pick = id ? tracks.find((row) => row.id === last?.id && !row.hidden && row.moods.includes(id)) ?? pickAmbientTrack(tracks, id, null) : null;
+      if (!pick) { player.stop(channel, 3); continue; }
+      // Re-selecting a live loop also cancels an in-flight change on that channel.
+      void player.play(pick.id, channel).catch(() => {});
     }
   }, [player]);
 
@@ -189,14 +200,25 @@ export function MusicProvider({ campaignId, children }: { campaignId: string; ch
       return;
     }
     const key = channel === "place" ? "placeTrack" : "weatherTrack";
-    const track = trackId === null ? null : ambientRef.current[key]?.id === trackId ? ambientRef.current[key] : null;
+    const track = trackId === null ? null : stateRef.current?.tracks.find((row) => row.id === trackId) ?? null;
     ambientRef.current = { ...ambientRef.current, [key]: track };
     setAmbientNow({ ...ambientRef.current });
   }), [player]);
 
+  const livePlayer = useRef<WebMusicPlayer | null>(null);
+  useEffect(() => {
+    livePlayer.current = player;
+    return () => {
+      livePlayer.current = null;
+      nowRef.current = null;
+      player.stopAll(0.1);
+    };
+  }, [player]);
+
   // The first gesture anywhere unlocks the audio context (browsers forbid autoplay).
   const unlock = useCallback(async () => {
     const ok = await player.unlock();
+    if (livePlayer.current !== player) return;
     setUnlocked(ok);
     if (ok) { sync(); syncAmbient(); }
   }, [player, sync, syncAmbient]);
@@ -239,22 +261,23 @@ export function MusicProvider({ campaignId, children }: { campaignId: string; ch
     // The ambient layer: the place's sound from the public place, the weather from the public text.
     const ambient = chooseAmbient(signal);
     const nextAmbient = stepAmbient(ambientState.current, ambient);
-    const changed = nextAmbient.place !== ambientState.current.place || nextAmbient.weather !== ambientState.current.weather;
+    const changed = nextAmbient.place !== ambientState.current.place || nextAmbient.weather !== ambientState.current.weather || ambientRef.current.reason !== ambient.reason;
     ambientState.current = nextAmbient;
     ambientRef.current = { ...ambientRef.current, place: nextAmbient.place, weather: nextAmbient.weather, reason: ambient.reason };
-    if (changed || ambientRef.current.reason !== ambient.reason) setAmbientNow({ ...ambientRef.current });
+    if (changed) setAmbientNow({ ...ambientRef.current });
   }, []);
 
   // The scene signal: polled between turns (faster while a turn is in flight), at once after a commit.
   useEffect(() => {
     if (!enabled) return;
-    let live = true, timer = 0;
+    let live = true, timer = 0, request = 0;
     const poll = async () => {
       if (!live) return;
+      const ticket = ++request;
       if (document.visibilityState === "visible") {
-        try { const next = await loadSceneSignal(campaignId); if (live) applySignal(next); } catch { /* the previous signal holds */ }
+        try { const next = await loadSceneSignal(campaignId); if (live && ticket === request) applySignal(next); } catch { /* the previous signal holds */ }
       }
-      if (live) timer = window.setTimeout(poll, turnPending.current ? 3000 : 8000);
+      if (live && ticket === request) timer = window.setTimeout(poll, turnPending.current ? 3000 : 8000);
     };
     void poll();
     const changed = () => { window.clearTimeout(timer); void poll(); };
@@ -266,14 +289,13 @@ export function MusicProvider({ campaignId, children }: { campaignId: string; ch
   const pin = useCallback((trackId: string | null) => { pinnedRef.current = trackId; setPinned(trackId); }, []);
   const skip = useCallback(() => {
     const wantedMood = moodRef.current;
-    if (!wantedMood) return;
+    if (!wantedMood || !enabledRef.current || !player.unlocked) return;
     pin(null);
     const pick = pickTrack(playable(stateRef.current), wantedMood, nowRef.current?.track.id ?? null);
     const track = pick.track ? stateRef.current?.tracks.find((row) => row.id === pick.track!.id) : null;
     if (!track || track.id === nowRef.current?.track.id) return;
-    nowRef.current = { track, mood: wantedMood, moodUsed: pick.moodUsed!, reason: "skipped by hand", since: Date.now() };
-    void player.play(track.id).catch(() => {});
-  }, [pin, player]);
+    playMusic({ track, mood: wantedMood, moodUsed: pick.moodUsed!, reason: "skipped by hand", since: Date.now() });
+  }, [pin, player, playMusic]);
 
   const act = useCallback(async (action: "music.generate" | "music.cancel", input: unknown = {}) => {
     try { setState(await musicAction(campaignId, action, input)); setError(""); }

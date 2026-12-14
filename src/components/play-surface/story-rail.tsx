@@ -50,7 +50,7 @@ type PartyCard = { entity: Entity; portrait: string | null; hero: boolean };
 
 /** The party's cards: the hero, then the companions present — the portrait, the hit points, and the companion's state
  * (the conditions on record and the attitude the hero has noticed). */
-export function StoryPartyCards({ data, play, portraitOf }: { data: CampaignSnapshot; play: PlaySnapshot | null; portraitOf: (entityId: string) => string | null }) {
+export function StoryPartyCards({ data, play, portraitOf, onFocusPerson }: { onFocusPerson?: (id: string) => void; data: CampaignSnapshot; play: PlaySnapshot | null; portraitOf: (entityId: string) => string | null }) {
   const c = useCopy();
   const hero = heroOf(data, play);
   const cards: PartyCard[] = [
@@ -68,7 +68,7 @@ export function StoryPartyCards({ data, play, portraitOf }: { data: CampaignSnap
             <span className={s.partyDisc} data-hero={isHero ? "1" : "0"} aria-hidden="true"
               style={portrait ? { background: `center / cover no-repeat url(${JSON.stringify(portrait)})` } : undefined}>{!portrait && (entity.name.trim()[0] ?? "?").toLocaleUpperCase()}</span>
             <div className={s.partyBody}>
-              <b>{entity.name}</b>
+              {onFocusPerson ? <button type="button" className={s.focusWord} onClick={() => onFocusPerson(entity.id)}>{entity.name}</button> : <b>{entity.name}</b>}
               {entity.hp !== null && <Gauge label={c("Хиты", "Hit points")} value={entity.hp} max={entity.max_hp} />}
               {entity.conditions.length > 0 && <span className={s.partyConditions}>{entity.conditions.join(" · ")}</span>}
               {attitude?.text && <span className={s.partyState} data-testid="companion-state">{attitude.text}</span>}

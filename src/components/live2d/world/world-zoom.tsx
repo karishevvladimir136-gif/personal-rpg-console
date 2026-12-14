@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useContext, useEffect, useMemo, useRef, useState } from "react";
+import { approachScale, partyFocus } from "./party-focus";
+import { PartyScene, PlaceLayer } from "./place-layer";
 import type { EngineRegionState } from "@/lib/live2d/engine/region-state";
 import type { PublicWorld } from "@/lib/world/sheet-public";
 import { placeIntent } from "@/lib/live2d/intents";
@@ -58,8 +60,18 @@ export default function WorldZoom({ world, region, town, language, start = "worl
     if (!region || !town) return null;
     return townLot(region.marks.find((row) => row.locationId === town.anchorId) ?? region.marks.find((row) => row.party) ?? { x: 0.5, y: 0.5 });
   }, [region, town]);
-  const live = useRef({ world, region, town, lens, size, box, lot, max, hover, picked, onLevel });
-  useEffect(() => { live.current = { world, region, town, lens, size, box, lot, max, hover, picked, onLevel }; });
+  const place = useContext(PartyScene);
+  const focus = useMemo(() => partyFocus(region, town), [region, town]);
+  const [opened, setOpened] = useState<{ key: string; at: ZoomLevel; from: ZoomLevel } | null>(null);
+  const [locating, setLocating] = useState(false);
+  const [back, setBack] = useState<{ level: ZoomLevel; picked: string | null } | null>(null);
+  const enter = useRef<HTMLButtonElement>(null);
+  const locate = useRef<HTMLButtonElement>(null);
+  const placeOpen = opened !== null && opened.key === place?.key && focus?.canEnter === true &&
+    opened.from === start && opened.at === focus.level && settled && z === zoomOf(opened.at) && !!size;
+  useEffect(() => { target.current = zoomOf(start); }, [start]);
+  const live = useRef({ world, region, town, lens, size, box, lot, max, hover, picked, onLevel, placeOpen });
+  useEffect(() => { live.current = { world, region, town, lens, size, box, lot, max, hover, picked, onLevel, placeOpen }; });
 
   useEffect(() => {
     const element = wrap.current;
@@ -111,12 +123,13 @@ export default function WorldZoom({ world, region, town, language, start = "worl
     const tick = (now: number) => {
       frame = requestAnimationFrame(tick);
       const at = live.current, root = wrap.current;
-      if (!at.size || !root) return;
+      if (!at.size || !root || at.placeOpen) return;
       target.current = clamp(target.current, 0, at.max);
       const gap = target.current - zNow.current, moving = Math.abs(gap) > 0.002;
       if (!moving && now - last < 48) return;
+      const dt = last === 0 ? 16 : now - last;
       last = now;
-      zNow.current = moving && !motion?.matches ? zNow.current + gap * 0.16 : target.current;
+      zNow.current = approachScale(zNow.current, target.current, dt, !!motion?.matches);
       const layout = zoomLayout(at.size, ASPECT, at.box, at.lot, zNow.current);
       // the maps below are made after the world's first picture: the region, then (once it links) the town
       if (at.region && (worldDrawn || target.current > 0)) lower("region");
@@ -250,7 +263,28 @@ export default function WorldZoom({ world, region, town, language, start = "worl
       }), [...picks, ...edges(size)], { width: size.w, height: size.h });
     }
   }
-  const go = (next: number) => { target.current = clamp(next, 0, max); setPicked(null); setHover(null); };
+  const go = (next: number) => {
+    target.current = clamp(next, 0, max);
+    setPicked(null);
+    setHover(null);
+    setLocating(false);
+    setBack(null);
+  };
+  const findParty = () => {
+    if (!focus) return;
+    if (level !== focus.level) setBack({ level, picked });
+    target.current = zoomOf(focus.level);
+    setHover(null);
+    setPicked(focus.mark ? `${focus.level}:${focus.mark}` : null);
+    setLocating(true);
+  };
+  const origin = focus && level === focus.level && layout && settled
+    ? placeToCss(layout.rects[level], focus.point.x, focus.point.y) : null;
+  const closePlace = () => {
+    setOpened(null);
+    setLocating(true);
+    requestAnimationFrame(() => enter.current?.focus({ preventScroll: true }));
+  };
   const at = (event: React.PointerEvent | React.MouseEvent) => {
     const bounds = event.currentTarget.getBoundingClientRect();
     return pickAt(picks, event.clientX - bounds.left, event.clientY - bounds.top);
@@ -286,6 +320,7 @@ export default function WorldZoom({ world, region, town, language, start = "worl
   return (
     <div ref={wrap} className={s.wrap} data-testid="world-zoom" data-level={level} data-z={z.toFixed(2)} data-settled={settled ? "1" : "0"} data-max={max} data-lens={lens} data-labels={labels.length + realms.length} data-probe={probe}
       data-picks={JSON.stringify(picks.map((row) => { const mark = markOf.get(row.key); return [Math.round(row.left + row.width / 2), Math.round(row.top + row.height / 2), row.key, level === "world" ? mark?.knowledge ?? "" : placeOf.get(row.key)?.knowledge ?? "", level === "world" ? mark?.rank ?? -1 : -1]; }))}>
+      <div inert={placeOpen} className={s.layers}>
       <canvas ref={worldCanvas} className={s.layer} data-layer="world" aria-label={levelWord.world} />
       <canvas ref={regionCanvas} className={s.layer} data-layer="region" style={{ opacity: 0 }} aria-hidden="true" />
       <canvas ref={townCanvas} className={s.layer} data-layer="town" style={{ opacity: 0 }} aria-hidden="true" />
@@ -305,6 +340,9 @@ export default function WorldZoom({ world, region, town, language, start = "worl
         }}
         onPointerUp={release} onPointerCancel={release} onPointerLeave={() => setHover(null)}
         onClick={(event) => {
+          if (!settled) return;
+          setLocating(false);
+          setBack(null);
           if (pinch.current?.moved) { pinch.current = null; return; }
           const key = at(event);
           if (!key) { setPicked(null); return; }
@@ -315,6 +353,7 @@ export default function WorldZoom({ world, region, town, language, start = "worl
           onIntent(text);
         }} />
       <div className={s.overlay} aria-hidden="true">
+        {origin && locating && <span aria-hidden="true" className={s.partyFocus} style={{ left: origin.left, top: origin.top }} />}
         {realms.map((row) => <span key={row.key} className={s.realm} data-realm={row.key} style={{ left: row.left, top: row.top, fontSize: row.fontPx }}>{row.text}</span>)}
         {labels.map((row) => {
           const mark = level === "world" ? markOf.get(row.key) : undefined;
@@ -326,6 +365,15 @@ export default function WorldZoom({ world, region, town, language, start = "worl
       {opens && <button type="button" className={s.open} data-open-town="1" style={{ left: opens.left + opens.width / 2, top: opens.top - 6 }} onClick={() => go(2)}>{ru ? "Карта поселения" : "Settlement map"} ⌂</button>}
       <nav className={s.levels} aria-label={ru ? "Уровни карты" : "Map levels"}>
         {ZOOM_LEVELS.filter((row) => zoomOf(row) <= max).map((row) => <button key={row} type="button" data-level-go={row} aria-pressed={level === row} onClick={() => go(zoomOf(row))}>{levelWord[row]}</button>)}
+        {focus && <button type="button" ref={locate} data-find-party="" disabled={!settled} onClick={findParty}>
+          ◎ {ru ? "Отряд" : "Party"}
+        </button>}
+        {origin && focus?.canEnter && place && <button type="button" ref={enter} data-open-place="" onClick={() => setOpened({ key: place.key, at: level, from: start })}>
+          {ru ? "Осмотреться" : "Look around"}
+        </button>}
+        {back && origin && <button type="button" data-return-level={back.level} onClick={() => {
+          go(zoomOf(back.level)); setPicked(back.picked); locate.current?.focus({ preventScroll: true });
+        }}>← {levelWord[back.level]}</button>}
         {level === "world" && <span className={s.gap} aria-hidden="true" />}
         {level === "world" && WORLD_LENSES.map((row) => <button key={row} type="button" data-lens-go={row} aria-pressed={lens === row} onClick={() => setLens(row)}>{lensWord[row]}</button>)}
       </nav>
@@ -340,6 +388,8 @@ export default function WorldZoom({ world, region, town, language, start = "worl
       </div>
       {note === "webgl" && <div className={s.failed}>{ru ? "WebGL2 в этом браузере недоступен." : "WebGL2 is not available in this browser."}</div>}
       {note === "link" && <div className={s.failed} data-fallback="link">{linkFallbackNote(ru)}</div>}
+      </div>
+      {placeOpen && origin && place && <PlaceLayer scene={place} origin={origin} back={levelWord[level]} close={closePlace} onIntent={onIntent} />}
     </div>
   );
 }

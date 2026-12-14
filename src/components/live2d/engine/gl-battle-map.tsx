@@ -40,7 +40,7 @@ export type MapHotspot = { key: string; label: string; intent: string; cells: re
 const DISC_COLOUR = { party: "#3a9b93", foe: "#c0452f", other: "#a08a5e" } as const;
 
 export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover, onPick, aim = null, aiming = false, effectClock = null, reducedMotion = null, bare = false, markedCell = null, darts = null,
-  discs = null, discPx = null, hotspots = null, onHotspot, extraLabels = null, things = null }: {
+  discs = null, discPx = null, hotspots = null, onHotspot, onMapCell, extraLabels = null, things = null }: {
   state: EngineBattleState;
   onReady: (renderer: string) => void;
   onDrawn: (key: string) => void;
@@ -70,6 +70,7 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
   /** VIEWS_1 Part 1: the place's hotspots on their cells — a click on one is the scene's own intent (`onHotspot`). */
   hotspots?: readonly MapHotspot[] | null;
   onHotspot?: (hotspot: MapHotspot) => void;
+  onMapCell?: (x: number, y: number) => void;
   /** VIEWS_1 Part 1: names of things with no feature of their own on the grid (an opening in a wall), beside their cells. */
   extraLabels?: readonly { key: string; text: string; cells: readonly (readonly [number, number])[] }[] | null;
   /** MAPS_2 Part 3: the things in sight (the latest turn's finish_turn inSight) as transient markers on their cells. */
@@ -297,13 +298,14 @@ export default function GlBattleMap({ state, onReady, onDrawn, onIntent, onHover
             pointer.current = { ...pointer.current, hover };
             renderer.current?.setPointer(hover, pointer.current.picked);
           }
-          event.currentTarget.style.cursor = move || (aiming && thing) || (!aiming && hotspotAt(at)) ? "pointer" : "default";
+          event.currentTarget.style.cursor = move || (aiming && thing) || (onMapCell && thing && thing.kind !== "cell") || (!aiming && hotspotAt(at)) ? "pointer" : "default";
         }}
         onPointerLeave={() => { if (hoverRef.current) { hoverRef.current = ""; onHover?.(null); } }}
         onClick={(event) => {
           if (panZoom.consumeDrag()) return;
           if (aiming) { const thing = thingAt(cellOf(event)); if (thing) onPick?.(thing); return; }
           const cell = cellOf(event);
+          if (onMapCell && cell) { onMapCell(cell.x, cell.y); return; }
           const move = legal(cell);
           if (!move) {
             // VIEWS_1: a hotspot's cell is the hotspot — the same words as a click on it in the scene

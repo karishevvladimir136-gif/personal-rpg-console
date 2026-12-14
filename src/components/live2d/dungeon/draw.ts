@@ -22,7 +22,7 @@ const INK = {
 
 /** Where the level sits in a box of `width` × `height` CSS pixels. */
 export function frameFor(view: Pick<DungeonView, "grid">, width: number, height: number): DungeonFrame {
-  const cell = Math.max(4, Math.floor(Math.min(width / view.grid.cols, height / view.grid.rows)));
+  const cell = Math.min(width / view.grid.cols, height / view.grid.rows);
   return { cell, x0: Math.floor((width - cell * view.grid.cols) / 2), y0: Math.floor((height - cell * view.grid.rows) / 2), width, height };
 }
 export function cellAt(view: Pick<DungeonView, "grid">, frame: DungeonFrame, px: number, py: number): [number, number] | null {
@@ -41,7 +41,16 @@ export function drawDungeon(ctx: CanvasRenderingContext2D, view: DungeonView, fr
   ctx.fillRect(0, 0, frame.width, frame.height);
   const { cols, rows } = view.grid;
   // 1. The ground: the painting where there is one (already cut to the known cells), else ink by kind.
-  if (options.painting) ctx.drawImage(options.painting, px(0), py(0), cols * cell, rows * cell);
+  if (options.painting) {
+    // The delivered picture is cut to the end of a walk. Earlier steps can know fewer cells.
+    const known = new Path2D();
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
+      if (view.fog[y * cols + x] !== "0") known.rect(px(x), py(y), cell, cell);
+    }
+    ctx.save(); ctx.clip(known);
+    ctx.drawImage(options.painting, px(0), py(0), cols * cell, rows * cell);
+    ctx.restore();
+  }
   for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
     const ch = at(view, view.cells, x, y), fog = at(view, view.fog, x, y);
     if (ch === " " || fog === "0") continue;
@@ -152,11 +161,28 @@ export function drawDungeon(ctx: CanvasRenderingContext2D, view: DungeonView, fr
   // 9. People: the party where they stand, the foes in sight (no one stands on a remembered cell).
   const disc = (x: number, y: number, initials: string, fill: string, ring: string) => {
     const cx = px(x) + cell / 2, cy = py(y) + cell / 2, r = cell * 0.4;
-    ctx.fillStyle = fill; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    const tone = ctx.createLinearGradient(cx, cy - r, cx, cy + r);
+    tone.addColorStop(0, ring + "bf"); tone.addColorStop(0.36, fill); tone.addColorStop(1, "#100f0e");
+    ctx.save(); ctx.shadowColor = "#0a0908"; ctx.shadowBlur = Math.min(8, r * 0.45); ctx.shadowOffsetY = 2;
+    ctx.fillStyle = tone; ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
     ctx.strokeStyle = ring; ctx.lineWidth = Math.max(1.5, cell * 0.08); ctx.stroke();
     ctx.fillStyle = "#f4ead8"; ctx.font = `600 ${Math.round(cell * 0.36)}px system-ui, sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
-    ctx.fillText(initials, cx, cy + cell * 0.02);
+    if (cell >= 18) ctx.fillText(initials, cx, cy + cell * 0.02, cell * 0.68);
   };
+  // A pearl and a shoulder line mark a potential conversation, distinct in both colour and silhouette.
+  for (const person of view.people ?? []) {
+    const cx = px(person.x) + cell / 2, cy = py(person.y) + cell / 2;
+    ctx.save(); ctx.translate(cx, cy); ctx.scale(cell, cell);
+    ctx.lineWidth = 0.05;
+    ctx.beginPath(); ctx.arc(0, 0, 0.4, 0, Math.PI * 2);
+    ctx.fillStyle = "#192632"; ctx.fill(); ctx.strokeStyle = "#c1d3dc"; ctx.stroke();
+    ctx.fillStyle = "#e7ebec";
+    ctx.beginPath(); ctx.arc(0, -0.105, 0.109, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.moveTo(-0.225, 0.19); ctx.quadraticCurveTo(0, -0.13, 0.225, 0.19);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
   for (const foe of view.foes) disc(foe.x, foe.y, foe.initials, "#3a1712", INK.foe);
   for (const person of [...view.party].reverse()) {
     disc(person.x, person.y, person.initials, "#1d1a16", person.hero ? INK.hero : INK.friend);

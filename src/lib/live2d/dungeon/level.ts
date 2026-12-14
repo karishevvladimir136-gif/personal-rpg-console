@@ -62,8 +62,15 @@ export type Content = { key: string; node: string; kind: ContentKind; name: stri
   /** DM-only words. */
   note: string };
 
+/** Only placed props can be described, painted or remembered. Occupants have separate rules. */
+export function placedProp(row: Content): row is Content & { cell: Cell } {
+  return row.placed === true && row.cell !== null && (row.kind === "thing" || row.kind === "hazard" || row.kind === "puzzle");
+}
+
 export type Level = {
   version: 1;
+  /** v1 collapsed omitted placement and explicit false. Never promote either in an old save. */
+  placementVersion?: 2;
   /** The level's own location record (a child location of the mine, or of the level above). */
   locationId: string;
   /** Where the level hangs: the mine's entrance or the level above. */
@@ -140,11 +147,12 @@ export function parseLight(raw: unknown): LightSource | null {
   return { key: raw.key as string, cell: [raw.cell[0], raw.cell[1]], kind, radiusFeet: radius, dimRadiusFeet: Math.max(radius, Math.min(240, int(raw.dimRadiusFeet, LIGHT_REACH[kind][1]))),
     lit: raw.lit !== false, label: str(raw.label, 80) };
 }
-export function parseContent(raw: unknown): Content | null {
+export function parseContent(raw: unknown, placementVersion: 1 | 2 = 2): Content | null {
   if (!isRecord(raw) || !key(raw.key) || !key(raw.node)) return null;
   const hp = isRecord(raw.hp) && typeof raw.hp.current === "number" && typeof raw.hp.max === "number" ? { current: Math.round(raw.hp.current), max: Math.max(1, Math.round(raw.hp.max)) } : null;
   return { key: raw.key as string, node: raw.node as string, kind: oneOf(["foe", "thing", "hazard", "puzzle", "person"] as const, raw.kind, "thing"), name: str(raw.name, 80) || (raw.key as string),
-    cell: isCell(raw.cell) ? [raw.cell[0], raw.cell[1]] : null, placed: raw.placed === true, hp, ac: typeof raw.ac === "number" ? Math.round(raw.ac) : null, note: str(raw.note, 400) };
+    cell: isCell(raw.cell) ? [raw.cell[0], raw.cell[1]] : null, placed: raw.placed === true ||
+      (placementVersion === 2 && raw.placed === undefined && raw.kind === "thing" && isCell(raw.cell)), hp, ac: typeof raw.ac === "number" ? Math.round(raw.ac) : null, note: str(raw.note, 400) };
 }
 const list = <T>(v: unknown, parse: (row: unknown) => T | null, max: number): T[] => (Array.isArray(v) ? v.map(parse).filter((row): row is T => row !== null).slice(0, max) : []);
 
@@ -153,13 +161,13 @@ export function parseLevel(raw: unknown): Level | null {
   if (!isRecord(raw) || typeof raw.locationId !== "string" || !raw.locationId) return null;
   const grid = isRecord(raw.grid) ? raw.grid : {};
   return {
-    version: 1, locationId: raw.locationId, parentLocationId: typeof raw.parentLocationId === "string" ? raw.parentLocationId : null,
+    version: 1, placementVersion: 2, locationId: raw.locationId, parentLocationId: typeof raw.parentLocationId === "string" ? raw.parentLocationId : null,
     name: str(raw.name, 80), depth: Math.max(1, int(raw.depth, 1)),
     grid: { cols: Math.min(MAX_GRID, Math.max(4, int(grid.cols, 40))), rows: Math.min(MAX_GRID, Math.max(4, int(grid.rows, 40))), feetPerCell: 5 },
     reason: str(raw.reason, 240), dial: raw.dial === "whole" ? "whole" : "growing", ambient: oneOf(["bright", "dim", "dark"] as const, raw.ambient, "dark"),
     nodes: list(raw.nodes, parseNode, 40), links: list(raw.links, parseLink, 80), exits: list(raw.exits, parseExit, 12), promises: list(raw.promises, parsePromise, 60),
     areas: list(raw.areas, parseArea, 120), doors: list(raw.doors, parseDoor, 80), lights: list(raw.lights, parseLight, 40),
-    features: list(raw.features, parseFeature, 120), contents: list(raw.contents, parseContent, 120),
+    features: list(raw.features, parseFeature, 120), contents: list(raw.contents, (row) => parseContent(row, raw.placementVersion === 2 ? 2 : 1), 120),
     entrance: key(raw.entrance), revision: Math.max(0, int(raw.revision, 0)),
   };
 }
@@ -171,7 +179,7 @@ export const levelJson = (level: Level) => structuredClone(level) as unknown as 
 
 /** An empty level for a location: no graph yet (the DM lays it at the first step down). */
 export function emptyLevel(input: { locationId: string; parentLocationId: string | null; name: string; depth: number; cols?: number; rows?: number }): Level {
-  return { version: 1, locationId: input.locationId, parentLocationId: input.parentLocationId, name: input.name, depth: input.depth,
+  return { version: 1, placementVersion: 2, locationId: input.locationId, parentLocationId: input.parentLocationId, name: input.name, depth: input.depth,
     grid: { cols: Math.min(MAX_GRID, input.cols ?? 40), rows: Math.min(MAX_GRID, input.rows ?? 40), feetPerCell: 5 }, reason: "", dial: "growing", ambient: "dark",
     nodes: [], links: [], exits: [], promises: [], areas: [], doors: [], lights: [], features: [], contents: [], entrance: null, revision: 0 };
 }

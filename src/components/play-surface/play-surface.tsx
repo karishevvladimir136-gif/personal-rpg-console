@@ -57,7 +57,10 @@ import { LevelBar, LevelUpCard } from "../leveling/level-up-card";
 import { levelingOf } from "@/lib/leveling/view";
 import { arrivedOnPage } from "../dice/die-roll";
 import { openAskOf } from "@/lib/gameplay/asked-check";
-import { NarrationNamesProvider, StoryText } from "../narration-names";
+import { NarrationNamesProvider, StoryFocus, StoryText } from "../narration-names";
+import { distinctSceneNames, type SceneEdit } from "@/lib/ui/scene-action";
+import { IllustratedStage } from "./illustrated-stage";
+import { SceneJournal } from "./scene-journal";
 import { LayoutSlider, Ribbon } from "./ribbon";
 import { SceneThumb, StoryPartyCards, StoryTools } from "./story-rail";
 import { STORY_SPLIT_FROM, TurnLayoutProvider, useMinWidth } from "../turn-layout";
@@ -172,7 +175,17 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const story = layout === "story";
   // FIX_FROM_FLAGS_1 Part 1 (flag 2): Story takes the window's width — two columns from 1800 px (the picture and the card
   // beside the prose), one column with the picture above the prose below that.
-  const storyWide = useMinWidth(STORY_SPLIT_FROM) && story;
+  const [reading, setReading] = useState(false);
+  const [tableTools, setTableTools] = useState(false);
+  useEffect(() => {
+    try { if (window.localStorage.getItem("rpg-story-reading") === "1") queueMicrotask(() => setReading(true)); } catch { /* local preference */ }
+  }, []);
+  const turnPage = () => {
+    setReading(!reading);
+    try { window.localStorage.setItem("rpg-story-reading", reading ? "0" : "1"); } catch { /* this session */ }
+  };
+  const theatre = story && !reading;
+  const storyWide = useMinWidth(STORY_SPLIT_FROM) && story && !theatre;
   const turnLayout = useMemo(() => ({ split: storyWide, pictureFirst: story && !storyWide }), [story, storyWide]);
   const href = (screen: CampaignScreenId) => chrome?.href?.(screen) ?? `/campaigns/${encodeURIComponent(campaignId)}/${screen}`;
   // MERGE_PLAY_2 contract 4: Settings → World style on this device (the grade's strength, «Show all hotspots», N).
@@ -281,6 +294,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   const { resolveSend, chip: addresseeChip, setDraft } = useAddressee({ present: present.map((row) => row.entity), combat: inCombat(play) });
   // MERGE_PLAY_2B: the words in the box — «go to (7, 3)» names a cell, marked on the grid as a click would mark it
   const [draftText, setDraftText] = useState("");
+  const editor = useRef<SceneEdit | null>(null);
+  const [focus, setFocus] = useState<{ scope: string; key: string | null; hover: string | null } | null>(null);
   const onDraftText = useCallback((text: string) => { setDraft(text); setDraftText(text); }, [setDraft]);
   const [liveView, setLiveView] = useState<LiveTurnView | null>(null);
   const { liveBlock, moment } = useTurnAftermath({ play, live: liveView, mode: "game", dmSettings });
@@ -364,18 +379,32 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
     return () => clearTimeout(timer);
   }, [scene]);
 
-  const write = useCallback((text: string) => {
+  const insertNoun = (word: string) => {
+    const edited = editor.current?.insert(word);
+    setNote(edited ? null : c("Не удалось вставить слово. Черновик сохранён.", "Could not insert the word. Your draft is unchanged."));
+  };
+  const write = useCallback((text: string, submit = false) => {
+    if (draftText.trim() && draftText.trim() !== text.trim()) {
+      if (!submit) {
+        const edited = editor.current?.insert(text);
+        setNote(edited ? null : c("Черновик оставлен без изменений.", "Draft left unchanged."));
+        if (edited) { setPicked(null); setSceneOpen(false); }
+        return false;
+      }
+      if (!window.confirm(c("Заменить черновик и отправить это действие?", "Replace your draft and submit this action?"))) return false;
+    }
     setPicked(null);
     // a sentence written from the opened scene goes to the box under the story: the scene closes to show it
     setSceneOpen(false);
     if (busy || !writeSentence({ campaignId, timeline: data.timeline, text })) {
       setNote(c("Ведущий ещё пишет: фраза не вставлена, нажми ещё раз, когда ход закончится.", "The DM is still writing: the sentence was not put in; click again when the turn is done."));
-      return;
+      return false;
     }
     setNote(null);
     setNonce((value) => value + 1);
     setFocusNonce((value) => value + 1);
-  }, [busy, campaignId, data.timeline, c]);
+    return true;
+  }, [busy, campaignId, data.timeline, c, draftText]);
   const onIntent = useCallback((message: { key: string; text: string }) => {
     const state = currentRef.current;
     const text = state ? acceptIntent(state, message) : null;
@@ -414,7 +443,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
   // MERGE_PLAY_2B amendment 11: the choice the top turn ends on — chips in the ribbon; a split is also clicked on the grid,
   // and Enter (or «Send») sends it as the sentence.
   const [sendRequest, setSendRequest] = useState<{ text: string; n: number } | null>(null);
-  const sendSentence = useCallback((text: string) => { write(text); setSendRequest((prior) => ({ text, n: (prior?.n ?? 0) + 1 })); }, [write]);
+  const sendSentence = useCallback((text: string) => { if (write(text, true)) setSendRequest((prior) => ({ text, n: (prior?.n ?? 0) + 1 })); }, [write]);
   const turnChoice = useTurnChoice(savedTop, write, sendSentence, c.language === "ru");
   // CHECK_TURN_1 Part 1: the turn ended on the hero's check — its card waits in the ribbon for the player's Roll.
   const openAsk = useMemo(() => openAskOf(turns), [turns]);
@@ -502,6 +531,20 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       <button type="button" className={s.close} aria-label={c("Закрыть", "Close")} onClick={() => setPicked(null)}>×</button>
     </div>
   );
+  const illustrated = theatre && view.kind === "place" && !dungeon.here && !!scene && !!topDown;
+  const focusScope = JSON.stringify([campaignId, data.timeline?.epoch, currentId, scene?.revision]);
+  const selection = focus?.scope === focusScope ? focus : null;
+  const select = (key: string | null) => setFocus({ scope: focusScope, key, hover: null });
+  const hover = (key: string | null) => setFocus((old) => ({
+    scope: focusScope, key: old?.scope === focusScope ? old.key : null, hover: key,
+  }));
+  const focused = selection?.hover ?? selection?.key ?? null;
+  const names = useMemo(() => distinctSceneNames([
+    ...(scene?.state.hotspots ?? []).map((t) => ({ key: t.key, name: t.label })),
+    ...sceneTokens.map((t) => ({ key: t.hotspot ?? t.entityId ?? t.ref, name: t.name, entityId: t.entityId })),
+    ...placeThings.map((t) => ({ key: t.key, name: t.name })),
+  ]), [scene, sceneTokens, placeThings]);
+  const ownedKeys = useMemo(() => board.pois.filter((p) => p.locationId === currentId && p.source === "owner" && !p.hidden).map((p) => p.key), [board, currentId]);
   const pictureBox = (
     <div className={s.picture} ref={pictureRef} data-testid="surface-picture">
       {scene && view.kind === "scene" && fading && <div className={s.gl} aria-hidden="true" inert><GlScene state={fading.sketch} variant="b" onReady={() => {}} onDrawn={() => {}} onIntent={() => {}} {...quietProps} /></div>}
@@ -511,7 +554,8 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
         : <div className={s.gl}><GlScene state={scene.state} variant="b" onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} pulse={pulse} {...quietProps} /></div>)}
       {/* VIEWS_1 Part 1: the Map tab — the place from above, everyone present on their cells */}
       {view.kind === "place" && dungeon.here && <div className={s.gl}><DungeonMap levels={dungeon} onDraft={write} onReady={setReady} onDrawn={onDrawn} paintingUrl={dungeonPainting} /></div>}
-      {scene && topDown && view.kind === "place" && !dungeon.here && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story} painting={scene.state.picture ?? null} things={placeThings} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
+      {scene && topDown && view.kind === "place" && !dungeon.here && <div className={s.gl}><GlPlaceMap place={topDown} sceneKey={scene.state.key} compact={story && !theatre} painting={illustrated ? null : scene.state.picture ?? null}
+        inspect={illustrated ? select : undefined} highlight={illustrated ? focused : null} onFocusCell={illustrated ? hover : undefined} things={placeThings} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} /></div>}
       {region && <div className={s.gl}><GlRegion state={region} fill hero={heroDisc} companions={companionDiscs} sideColor={sides?.party ?? null} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onOpen={(anchorId) => choose({ kind: "map", scale: "town", anchorId })} /></div>}
       {battle && <div className={s.gl}><GlBattleViews battle={battle} room={room} onReady={setReady} onDrawn={onDrawn} onIntent={onIntent} onDraft={write} markedCell={markedCell} split={turnChoice.split} /></div>}
       {scene && view.kind === "scene" && !pageOpen && <SpeechLines lines={speech} place={placeLine} turnKey={savedTop?.id ?? ""} />}
@@ -574,7 +618,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
       data-location={view.kind === "scene" || view.kind === "place" ? view.locationId : view.kind === "map" ? view.anchorId ?? "" : ""} data-place-stage={placeStage?.stage ?? ""} data-painting={placeStage?.painting ?? ""}
       data-picture={scene?.state.picture ? "yes" : "no"} data-map-stage={mapStage} data-map-painting={region?.painting ? "yes" : "no"} data-toward={toward ?? ""} data-lookahead={lifecycle.targets.join(",")}
       data-walk={walk.phase ?? ""} data-walk-share={walk.share === null ? "" : walk.share.toFixed(3)} data-walk-to={walk.destination ?? ""} data-scene-open={story && sceneOpen ? "1" : "0"}
-      data-split={storyWide ? "1" : "0"}>
+      data-split={storyWide ? "1" : "0"} data-table={theatre ? "1" : "0"}>
       <section className={s.stage} aria-label={c("Поверхность игры", "Play surface")} style={{ "--surface-columns": layoutColumns(layout), "--card-accent": accent } as CSSProperties}>
         {!story && pictureBox}
         {!story && (
@@ -582,6 +626,7 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
           <EdgeCards cards={shownCards} accent={accent} sides={sides} onClose={topTurn ? () => setCardsGone(topTurn.id) : undefined} data={data} worldMinutes={play?.worldMinutes ?? 0} />
         </div>
         )}
+        <StoryFocus.Provider value={illustrated ? { names, active: focused, hover, select } : null}>
         <TurnLayoutProvider value={turnLayout}>
         <NarrationNamesProvider data={data} heroId={hero?.id ?? null} companionIds={play?.configuration?.controlledEntityIds ?? []}>
         <Ribbon clock={clock} history={history} campaignId={campaignId} companionRolls={companionRolls} topKey={topId} lead={<>{initiativeCard}{askCard}{levelCard}{turnChoice.chips}</>}
@@ -594,6 +639,9 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
                   {pageOpen ? c("Картина", "Picture") : c("Страница", "Page")} <kbd>F</kbd>
                 </button>
               )}
+              {story && <button type="button" className={s.viewToggle} onClick={turnPage} aria-pressed={theatre} data-testid="story-reading-mode">
+                {reading ? c("Сцена", "Scene") : c("Читать", "Read")}
+              </button>}
               <LayoutSlider layout={layout} onChange={onLayout} />
             </>
           )}>
@@ -616,18 +664,27 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
             )}
             {play && !play.startupPending && sessionClosed && <SessionEnd sessionId={session?.id ?? null} />}
             {play && !play.startupPending && !sessionClosed && (
-              <SurfaceBox play={play} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
+              <SurfaceBox play={play} sceneEdit={editor} nonce={nonce} focusNonce={focusNonce} onSaved={runtime.afterMutation} onLiveView={setLiveView} onSend={(text) => { if (toward && sentFor.current?.id === toward && text.trim() === sentFor.current.text.trim()) walk.start(toward); }}
                 beforeInput={<><div className={s.afterTurn}>{liveBlock}{moment}</div>{addresseeChip}</>} resolveSend={resolveSend} onDraftText={onDraftText} companionRolls={companionRolls}
                 sendRequest={sendRequest}
                 inputTools={<>
-                  {story && <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} savesHref={href("saves")} composer={storyComposer} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} />}
+                  {theatre && <>
+                    {storyComposer}
+                    <button type="button" className={s.toolChip} aria-expanded={tableTools} onClick={() => setTableTools(!tableTools)}>
+                      {c("За столом", "Table tools")} {tableTools ? "−" : "+"}
+                    </button>
+                  </>}
+                  {(!theatre || tableTools) && <>
+                  {story && <StoryTools campaignId={campaignId} dmSettings={dmSettings} settingsHref={href("settings")} savesHref={href("saves")} composer={theatre ? undefined : storyComposer} canSend={!busy} onContinue={() => sendSentence(c("Продолжай.", "Continue."))} />}
                   <span className={s.frameTools} data-testid="surface-frame-tools"><DrawFrameButton turnId={frameTurnId} className={s.toolChip} /><FramesSwitch /></span>
+                  </>}
                 </>} />
             )}
           </div>
         </Ribbon>
         </NarrationNamesProvider>
         </TurnLayoutProvider>
+        </StoryFocus.Provider>
         {story && (
           <aside className={s.rail} data-testid="story-rail" aria-label={c("Карта, сцена и отряд", "Map, scene and party")}>
             {/* MERGE_ROUND_1 item 7: the shell's header is gone in Story — its breadcrumb (and the music) head the rail */}
@@ -640,10 +697,20 @@ function PlaySurface({ data, layout, onLayout }: { data: CampaignSnapshot; layou
               {placeStage && placeStage.painting === "asked" && <span className={s.stageBadge}>{c("рисуется…", "painting…")}</span>}
               {region?.painting?.seam && <span className={s.stageBadge} data-seam="1">{c(SEAM_LINE.ru, SEAM_LINE.en)}</span>}
             </h3>
-            {pictureBox}
-            {scene && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)}
+            {illustrated && scene
+              ? <div className={s.illustration}><IllustratedStage key={JSON.stringify([campaignId, currentId, data.timeline?.epoch])}
+                  state={scene.state} tokens={sceneTokens} things={placeThings} plan={pictureBox}
+                  selectedKey={selection?.key ?? null} hoverKey={selection?.hover ?? null} onSelect={select} onHover={hover}
+                  onInsert={insertNoun} eventId={savedTop?.id ?? null} pinsChecked={!!scene.pins} exactKeys={ownedKeys} /></div>
+              : pictureBox}
+            {scene && !theatre && <SceneThumb picture={scene.state.picture ?? null} title={scene.state.title} painting={placeStage?.painting === "asked"} disabled={false} onOpen={() => setSceneOpen(true)}
               markers={scene.state.picture ? scene.state.hotspots.filter((row) => row.kind !== "person").map((row) => ({ key: row.key, label: row.label, x: row.x, y: row.y, approximate: row.approximate })) : []} />}
-            <StoryPartyCards data={data} play={play} portraitOf={portraitOf} />
+            <StoryPartyCards data={data} play={play} portraitOf={portraitOf}
+              onFocusPerson={illustrated ? (id) => select(sceneTokens.find((t) => t.entityId === id)?.hotspot ?? id) : undefined} />
+            {theatre && play && <SceneJournal key={JSON.stringify([campaignId, data.timeline?.timelineId, data.timeline?.epoch])} campaignId={campaignId} timeline={data.timeline?.timelineId}
+              epoch={data.timeline?.epoch} turns={turns} locationId={currentId} title={title}
+              pictureId={illustrated ? viewPictureId : null} pictureOf={pictureOf} tokens={illustrated ? sceneTokens : []}
+              capture={illustrated && !!savedTop && savedTop.mode === "game" && !busy && boardLoaded} ru={language === "ru"} />}
           </aside>
         )}
       </section>

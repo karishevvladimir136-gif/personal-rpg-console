@@ -5,7 +5,7 @@
 // lines are notes for the DM's layer — how a good DM thinks about a place — never rules that score or refuse a plan;
 // they appear only while the graph is being laid. Pure; DM-private (never sent to the client).
 import type { Cell, Level } from "./level.ts";
-import { fogOf, foesInSight, type Exploration, type Fog } from "./explore.ts";
+import { fogOf, foesInSight, peopleInSight, propsInSight, type Exploration, type Fog } from "./explore.ts";
 import { cellIndex, passable, T } from "./sight.ts";
 import { sideLaid } from "./plan.ts";
 
@@ -61,7 +61,7 @@ export function whatTheySee(level: Level, exploration: Exploration, fog: Fog = f
     parts.push(`a door ${compass(door.cell[0] - leader.cell[0], door.cell[1] - leader.cell[1])} at (${door.cell[0]}, ${door.cell[1]}), ${door.state === "locked" ? "shut (locked — they do not know until they try)" : door.state}${glow ? ", light under it" : ""}${door.label ? ` — ${door.label}` : ""}`);
   }
   for (const exit of level.exits) if (exit.cell && fog.seen[cellIndex(raster, exit.cell[0], exit.cell[1])]) parts.push(`${exit.kind} ${exit.direction} at (${exit.cell[0]}, ${exit.cell[1]})${exit.label ? ` — ${exit.label}` : ""}`);
-  for (const row of level.contents) if (row.kind !== "foe" && row.cell && row.placed !== false && fog.seen[cellIndex(raster, row.cell[0], row.cell[1])]) parts.push(`${row.name} at (${row.cell[0]}, ${row.cell[1]})`);
+  for (const row of [...propsInSight(level, fog), ...peopleInSight(level, fog)]) parts.push(`${row.name} at (${row.cell![0]}, ${row.cell![1]})`);
   for (const light of level.lights) if (light.lit && fog.seen[cellIndex(raster, light.cell[0], light.cell[1])]) parts.push(`${light.label || light.kind} burning at (${light.cell[0]}, ${light.cell[1]})`);
   const inSight = foesInSight(level, fog);
   for (const foe of inSight) parts.push(`${foe.name} at (${foe.cell![0]}, ${foe.cell![1]}), ${feet(foe.cell!, leader.cell, per)} ft ${compass(foe.cell![0] - leader.cell[0], foe.cell![1] - leader.cell[1])}, ${fog.light[cellIndex(raster, foe.cell![0], foe.cell![1])] === 2 ? "in the light" : "in dim light"}`);

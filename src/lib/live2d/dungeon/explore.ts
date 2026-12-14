@@ -5,7 +5,7 @@
 // grid. Doors open by intent; a locked one needs a check that succeeded this turn; a secret one is found the same way.
 // Pure; no I/O.
 import { gridPath } from "../engine/walk.ts";
-import { type Cell, type Content, type DoorState, type Level, LIGHT_REACH, type LightKind } from "./level.ts";
+import { type Cell, type Content, type DoorState, type Level, placedProp, LIGHT_REACH, type LightKind } from "./level.ts";
 import { doorOpensOnto, sideLaid } from "./plan.ts";
 import { cellIndex, isDoorCode, lampOf, lightGrid, packCells, rasterOf, seenGrid, unpackCells, walkable, type Lamp, type Raster } from "./sight.ts";
 
@@ -26,7 +26,9 @@ export type Exploration = {
   lockedKnown: string[];
   /** Contents (things, hazards, puzzle parts) ever seen — a remembered room shows its furniture. */
   thingsSeen: string[];
-  lastWalk: { cells: Cell[]; stop: StopReason } | null;
+  /** Keys alone must not reveal where a prop moved in the dark. */
+  thingsSeenAt?: Record<string, Cell>;
+  lastWalk: { cells: Cell[]; stop: StopReason; /** Packed sight after each step, for playing a confirmed walk. */ seen?: string[] } | null;
   revision: number;
   /** The last fight on this level whose end positions the walkers took (a fight is synced once). */
   fightSynced?: string;
@@ -51,8 +53,11 @@ export function parseExploration(raw: unknown): Exploration | null {
   const doorsSeen: Record<string, DoorState> = {};
   if (isRecord(raw.doorsSeen)) for (const [k, v] of Object.entries(raw.doorsSeen)) if (v === "open" || v === "closed" || v === "locked" || v === "secret") doorsSeen[k] = v;
   const strings = (v: unknown) => (Array.isArray(v) ? v.filter((row): row is string => typeof row === "string").slice(0, 200) : []);
-  const last = isRecord(raw.lastWalk) && Array.isArray(raw.lastWalk.cells) ? { cells: raw.lastWalk.cells.filter(isCell).slice(0, 200) as Cell[], stop: (["arrived", "foes", "no-way", "not-known", "blocked"].includes(raw.lastWalk.stop as string) ? raw.lastWalk.stop : "arrived") as StopReason } : null;
+  const seen = isRecord(raw.lastWalk) && Array.isArray(raw.lastWalk.seen) && raw.lastWalk.seen.length <= 48
+    && raw.lastWalk.seen.every((bits) => typeof bits === "string" && bits.length <= 600) ? raw.lastWalk.seen as string[] : null;
+  const last = isRecord(raw.lastWalk) && Array.isArray(raw.lastWalk.cells) ? { cells: raw.lastWalk.cells.filter(isCell).slice(0, 200) as Cell[], ...(seen ? { seen } : {}), stop: (["arrived", "foes", "no-way", "not-known", "blocked"].includes(raw.lastWalk.stop as string) ? raw.lastWalk.stop : "arrived") as StopReason } : null;
   return { version: 1, locationId: raw.locationId, party, known: typeof raw.known === "string" ? raw.known : "", doorsSeen, lockedKnown: strings(raw.lockedKnown), thingsSeen: strings(raw.thingsSeen),
+    ...(isRecord(raw.thingsSeenAt) ? { thingsSeenAt: Object.fromEntries(Object.entries(raw.thingsSeenAt).filter(([, v]) => isCell(v)).slice(0, 120)) as Record<string, Cell> } : {}),
     lastWalk: last, revision: typeof raw.revision === "number" ? Math.max(0, Math.round(raw.revision)) : 0,
     ...(typeof raw.fightSynced === "string" ? { fightSynced: raw.fightSynced.slice(0, 80) } : {}) };
 }
@@ -77,17 +82,47 @@ export function fogOf(level: Level, exploration: Pick<Exploration, "party" | "kn
   return { raster, light, seen, known };
 }
 const at = (fog: Pick<Fog, "raster">, cell: Cell) => cellIndex(fog.raster, cell[0], cell[1]);
+/** Memory is indexed by x + y * cols. Preserve the coordinates when a plan grows sideways. */
+export function reframeExploration(exploration: Exploration, before: Level["grid"], after: Level["grid"]): Exploration {
+  if (before.cols === after.cols && before.rows === after.rows) return exploration;
+  const previous = unpackCells(exploration.known, before.cols * before.rows);
+  const moved = new Uint8Array(after.cols * after.rows);
+  const width = Math.min(before.cols, after.cols);
+  for (let y = 0; y < Math.min(before.rows, after.rows); y++) {
+    const start = y * before.cols;
+    moved.set(previous.subarray(start, start + width), y * after.cols);
+  }
+  // Never play a trail on a grid with a different stride.
+  return { ...exploration, known: packCells(moved), lastWalk: null };
+}
+
 /** The placed, standing foes in cells the party sees now. */
 export function foesInSight(level: Level, fog: Pick<Fog, "raster" | "seen">): Content[] {
   return level.contents.filter((row) => row.kind === "foe" && row.placed && row.cell && !(row.hp && row.hp.current <= 0) && fog.seen[at(fog, row.cell)] === 1);
+}
+/** A bystander can occupy a square without starting combat. */
+export function peopleInSight(level: Level, fog: Pick<Fog, "raster" | "seen">): Content[] {
+  return level.contents.filter((row) => row.kind === "person" && row.placed && row.cell && fog.seen[at(fog, row.cell)] === 1);
+}
+export function propsInSight(level: Level, fog: Pick<Fog, "raster" | "seen">) {
+  return level.contents.filter(placedProp).filter((row) => fog.seen[at(fog, row.cell)] === 1);
+}
+function occupiedCells(level: Level, raster: Raster): Set<number> {
+  return new Set(level.contents.flatMap((row) => row.cell && row.placed &&
+    (row.kind === "person" || (row.kind === "foe" && !(row.hp && row.hp.current <= 0)))
+    ? [cellIndex(raster, row.cell[0], row.cell[1])] : []));
 }
 /** The exploration with what is seen now remembered: known cells, doors as seen, things seen. */
 export function remember(level: Level, exploration: Exploration, fog = fogOf(level, exploration)): Exploration {
   const doorsSeen = { ...exploration.doorsSeen };
   for (const door of level.doors) if (fog.seen[at(fog, door.cell)]) doorsSeen[door.key] = door.state;
-  const things = new Set(exploration.thingsSeen);
-  for (const row of level.contents) if (row.kind !== "foe" && row.kind !== "person" && row.cell && fog.seen[at(fog, row.cell)]) things.add(row.key);
-  return { ...exploration, known: packCells(fog.known), doorsSeen, thingsSeen: [...things] };
+  const thingsSeenAt: Record<string, Cell> = {};
+  for (const row of level.contents.filter(placedProp)) {
+    const prior = exploration.thingsSeenAt?.[row.key];
+    if (prior && prior[0] === row.cell[0] && prior[1] === row.cell[1]) thingsSeenAt[row.key] = prior;
+  }
+  for (const row of propsInSight(level, fog)) thingsSeenAt[row.key] = [...row.cell];
+  return { ...exploration, known: packCells(fog.known), doorsSeen, thingsSeen: Object.keys(thingsSeenAt), thingsSeenAt };
 }
 
 /** Free cells round a cell for the followers (nearest first, never a wall, never another hero's cell). */
@@ -108,8 +143,12 @@ export function enterLevel(level: Level, exploration: Exploration | null, people
   const raster = rasterOf(level);
   if (!walkable(raster, cellIndex(raster, cell[0], cell[1]))) return { error: `(${cell[0]}, ${cell[1]}) is not floor of a laid room on this level.` };
   if (!people.length) return { error: "Nobody to place: the party is empty." };
-  const taken = new Set([cellIndex(raster, cell[0], cell[1])]);
+  const taken = occupiedCells(level, raster);
+  const first = cellIndex(raster, cell[0], cell[1]);
+  if (taken.has(first)) return { error: "The entry is occupied. Choose a free square beside it." };
+  taken.add(first);
   const rest = freeAround(raster, cell, taken, people.length - 1);
+  if (rest.length < people.length - 1) return { error: "There is too little free space for the party here." };
   const party: Walker[] = people.map((row, i) => ({ ...row, cell: i === 0 ? cell : rest[i - 1] ?? cell }));
   const base = exploration ?? emptyExploration(level.locationId);
   return { exploration: remember(level, { ...base, locationId: level.locationId, party, lastWalk: null }) };
@@ -132,27 +171,39 @@ export function walkParty(level: Level, exploration: Exploration, to: Cell): Wal
   const leader = exploration.party[0];
   const others = new Set(exploration.party.slice(1).map((row) => cellIndex(raster, row.cell[0], row.cell[1])));
   if (others.has(goal)) return stay("blocked", `(${to[0]}, ${to[1]}) is where a companion stands.`);
-  const foeCells = new Set(foesInSight(level, fog0).map((row) => cellIndex(raster, row.cell![0], row.cell![1])));
+  const occupied = occupiedCells(level, raster);
+  const visible = new Set([...occupied].filter((i) => fog0.seen[i]));
+  // The shared pathfinder permits a blocked goal for interactions. This command actually walks onto it.
+  if (visible.has(goal)) return stay("blocked", "That square is occupied. Choose a free square beside it.");
   const path = gridPath({ cols: raster.cols, rows: raster.rows }, (x, y) => {
     const i = cellIndex(raster, x, y);
-    return !fog0.known[i] || !walkable(raster, i) || foeCells.has(i) || others.has(i);
+    return !fog0.known[i] || !walkable(raster, i) || visible.has(i) || others.has(i);
   }, { x: leader.cell[0], y: leader.cell[1] }, { x: to[0], y: to[1] });
   if (!path) return stay("no-way", `No known way from (${leader.cell[0]}, ${leader.cell[1]}) to (${to[0]}, ${to[1]}): a shut door, a wall or a foe is in the way.`);
   const cells: Cell[] = path.map((row) => [row.x, row.y]);
   const already = new Set(foesInSight(level, fog0).map((row) => row.key));
   const knownBefore = fog0.known.reduce((sum, v) => sum + v, 0);
+  // Bound replay data to 48 steps (at most 29 KiB on a 60 by 60 floor). Longer walks still resolve in full.
+  const seen: string[] = [];
   let current = exploration, stop: StopReason = "arrived", foes: Content[] = [], steps = 0;
   for (let step = 1; step < cells.length; step++) {
+    // Never route around a hidden occupant. Stop only on bumping into the obstruction.
+    if (occupied.has(cellIndex(raster, cells[step][0], cells[step][1]))) {
+      if (step === 1) return stay("blocked", "Something blocks the way.");
+      stop = "blocked";
+      break;
+    }
     steps = step;
     current = { ...current, party: follow(current.party, cells.slice(0, step + 1)) };
     const fog = fogOf(level, current);
     current = remember(level, current, fog);
+    if (step <= 48) seen.push(packCells(fog.seen));
     const fresh = foesInSight(level, fog).filter((row) => !already.has(row.key));
     if (fresh.length) { stop = "foes"; foes = fresh; break; }
   }
   const walked = cells.slice(0, steps + 1);
   const knownAfter = unpackCells(current.known, raster.cols * raster.rows).reduce((sum, v) => sum + v, 0);
-  return { exploration: { ...current, lastWalk: { cells: walked, stop } }, walked, stop, foes, revealed: knownAfter - knownBefore, reason: null };
+  return { exploration: { ...current, lastWalk: { cells: walked, stop, ...(steps && seen.length === steps ? { seen } : {}) } }, walked, stop, foes, revealed: knownAfter - knownBefore, reason: null };
 }
 /** The party after the leader stepped along `trail` (its last cell is where the leader is now): follower i stands on the
  * cell the leader stood on i steps ago — or stays put while the trail is shorter than that. */

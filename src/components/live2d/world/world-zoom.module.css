@@ -32,3 +32,35 @@
   background: #ffffff05; color: var(--muted); font-size: 15px; }
 .worldLine b { color: var(--brass-hi, #e7c47d); font-family: var(--f-display); font-weight: 600; }
 .worldLine a { color: var(--brass); }
+
+/* Party navigation never triggers a travel order. The current scene grows from the
+   renderer's marker, so zooming out leaves the player at the same map and focus. */
+.layers { display: contents; }
+.partyFocus {
+  position: absolute; transform: translate(-50%, -50%); width: 37px; height: 37px;
+  border-radius: 50%; border: 2px solid #ffe29a; box-shadow: 0 0 0 1px #3a291c, 0 0 15px #f4bd5e;
+  animation: partyRing 800ms ease-out;
+}
+.place {
+  position: absolute; inset: 0; background: #151511; overflow: hidden;
+  animation: enterPlace 340ms cubic-bezier(.16,.8,.28,1);
+}
+.placeNav { position: absolute; top: 8px; left: 8px; display: flex; align-items: center; gap: 10px; max-width: calc(100% - 16px); }
+.placeNav button, .placeNav span {
+  max-width: 46%; padding: 7px 11px; border-radius: 5px; background: #15130fe8; color: #eed8ae;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.placeNav button { border: 1px solid #c8a667; cursor: pointer; font: inherit; }
+.placeNav span { font: 16px Georgia, serif; pointer-events: none; }
+.placeNav { pointer-events: none; }
+.placeNav button { pointer-events: auto; }
+@keyframes enterPlace { from { opacity: 0; transform: scale(.19); } to { opacity: 1; transform: scale(1); } }
+@keyframes partyRing { from { opacity: .1; transform: translate(-50%, -50%) scale(2.1); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .place, .partyFocus { animation: none; }
+}
+@media (max-width: 700px) {
+  .levels { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; }
+  .levels button { flex-shrink: 0; padding: 0 9px; }
+  .inset { display: none; }
+}

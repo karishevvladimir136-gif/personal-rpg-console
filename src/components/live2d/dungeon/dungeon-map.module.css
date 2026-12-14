@@ -1,0 +1,106 @@
+.board {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
+  background: #0b0a09;
+  color: #dfd4bf;
+  font: 13px/1.3 system-ui, sans-serif;
+  container-type: inline-size;
+}
+
+.header, .controls, .floors {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
+}
+
+.header, .controls {
+  background: linear-gradient(100deg, #22221f, #171614);
+  padding: 5px 9px;
+}
+
+.header {
+  border-bottom: 1px solid #564634;
+  justify-content: space-between;
+}
+
+.floors, .controls {
+  overflow-x: auto;
+  scrollbar-width: thin;
+}
+
+.title {
+  color: #ead19f;
+  font: 17px Georgia, serif;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.controls {
+  justify-content: safe center;
+  border-top: 1px solid #564634;
+}
+
+.board button {
+  flex-shrink: 0;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #54483b;
+  padding: 5px 11px;
+  min-width: 33px;
+  min-height: 30px;
+  background: #191815;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.board button[aria-pressed="true"] {
+  background: #403426;
+  border-color: #a78a55;
+  color: #ffe2a7;
+}
+
+.board button:hover, .board button:focus-visible {
+  background: #53412b;
+  border-color: #d6ad69;
+}
+
+.viewport {
+  position: relative;
+  overflow: hidden;
+  touch-action: none;
+}
+
+.viewport canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  outline-offset: -3px;
+}
+
+.readout {
+  position: absolute;
+  bottom: 8px;
+  left: 10px;
+  max-width: calc(100% - 20px);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  padding: 4px 8px;
+  color: #eddec4;
+  background: #0e0e0bdf;
+  border-radius: 4px;
+  border-left: 2px solid #ba9659;
+  pointer-events: none;
+}
+
+@container (max-width: 480px) {
+  .title { display: none; }
+  .header, .controls { padding: 4px; }
+  .board button { padding: 4px 7px; font-size: 12px; min-height: 27px; min-width: 28px; }
+  .readout { font-size: 11px; bottom: 3px; left: 4px; padding: 2px 5px; }
+}

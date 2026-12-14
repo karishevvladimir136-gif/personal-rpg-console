@@ -7,6 +7,27 @@ import { codexAnchor, linkNames, type NamedThing } from "@/lib/ui/link-names";
 import { speakerOf } from "./play-surface/ribbon-model";
 import { useSubjectImage } from "./registry/primitives";
 import s from "./play-surface/play-surface.module.css";
+import type { SceneName } from "@/lib/ui/scene-action";
+
+export interface SceneFocus {
+  names: readonly SceneName[];
+  active: string | null;
+  select: (key: string) => void;
+  hover: (key: string | null) => void;
+}
+export const StoryFocus = createContext<SceneFocus | null>(null);
+
+/** Only the scene's published names are eligible. Leave codex links in other layouts intact. */
+function InScene({ text }: { text: string }) {
+  const focus = useContext(StoryFocus);
+  const candidates = useMemo(() => focus?.names.map((row) => ({ kind: "item" as const, id: row.key, name: row.name })) ?? [], [focus?.names]);
+  if (!focus || !candidates.length) return text;
+  return <>{linkNames(text, candidates).map(({ text: value, link }, i) => link ?
+    <button key={i} type="button" className={s.focusWord} aria-pressed={focus.active === link.id}
+      onPointerEnter={() => focus.hover(link.id)} onPointerLeave={() => focus.hover(null)}
+      onFocus={() => focus.hover(link.id)} onBlur={() => focus.hover(null)}
+      onClick={() => focus.select(link.id)}>{value}</button> : value)}</>;
+}
 
 // MERGE_PLAY_2B amendments 12 and 14: in the play surface's ribbon, the names in the narration link to their records (a
 // person's, a place's or a named thing's name → its codex card) and a companion's spoken line carries the companion's
@@ -52,6 +73,7 @@ export function NarrationNamesValue({ value, children }: { value: NarrationNames
  * plain otherwise. */
 export function StoryText({ text }: { text: string }) {
   const names = useContext(NamesContext);
+  const focus = useContext(StoryFocus);
   if (!names) return <>{text}</>;
   return (
     <>
@@ -60,10 +82,17 @@ export function StoryText({ text }: { text: string }) {
         return (
           <span key={index} data-testid="story-paragraph" data-speaker={speaker?.id ?? undefined}>
             {speaker && <SpeakerChip id={speaker.id} name={speaker.name} />}
-            {linkNames(piece, names.things).map((segment, at) => segment.link
+            {linkNames(piece, names.things).map((segment, at) => {
+              const target = segment.link?.kind === "entity" ? focus?.names.find((row) => row.entityId === segment.link?.id) : null;
+              if (focus && target) return <button key={at} type="button" className={s.focusWord}
+                aria-pressed={focus.active === target.key} onClick={() => focus.select(target.key)}
+                onPointerEnter={() => focus.hover(target.key)} onPointerLeave={() => focus.hover(null)}
+                onFocus={() => focus.hover(target.key)} onBlur={() => focus.hover(null)}>{segment.text}</button>;
+              return segment.link
               ? <Link key={at} className={s.nameLink} data-testid="name-link" data-link={`${segment.link.kind}:${segment.link.id}`}
                 href={`/campaigns/${encodeURIComponent(names.campaignId)}/codex#${codexAnchor(segment.link)}`}>{segment.text}</Link>
-              : segment.text)}
+              : <InScene key={at} text={segment.text} />;
+            })}
           </span>
         );
       })}

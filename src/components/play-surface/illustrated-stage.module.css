@@ -1,0 +1,270 @@
+/* The painted surface and the plan always occupy the same frame. Only the selected
+   side takes input. The footer never changes height when the player makes a selection. */
+.stage {
+  --ink: #10191c;
+  --amber: var(--gold, #efd29b);
+  --edge: #c5a27749;
+  --mist: #b9d9d2;
+  container: stage / size;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  background: radial-gradient(ellipse at top left, #273537, var(--ink) 66%);
+  font: 14px/1.35 var(--f-ui, "Segoe UI", sans-serif);
+  color: #eee7d8;
+}
+.bar, .footer, .switch, .bar button, .footer button, .list button {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 8px;
+}
+.bar, .footer {
+  padding: 9px 14px;
+  border-bottom: 1px solid var(--edge);
+}
+.bar { justify-content: space-between; }
+.bar button, .footer button, .list button {
+  justify-content: center;
+  appearance: none;
+  cursor: pointer;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  color: inherit;
+  background: transparent;
+  min-height: 34px;
+  padding: 0 11px;
+  font: inherit;
+  white-space: nowrap;
+}
+.stage button:focus-visible {
+  outline: 2px solid var(--mist);
+  outline-offset: -2px;
+}
+.bar button:hover:enabled, .list button:hover, .footer button:hover { background-color: #ffffff11; }
+.bar button:disabled { opacity: .47; cursor: default; }
+.bar svg, .footer svg, .list svg { flex-shrink: 0; }
+.switch { gap: 2px; border: 1px solid var(--edge); background: #0d1619bf; border-radius: 7px; padding: 3px; }
+.switch button[aria-pressed="true"] {
+  border-radius: 4px;
+  background: linear-gradient(125deg, #f1d79f, #d2a664);
+  color: #25221b;
+  font-weight: 600;
+}
+.bar .menu, .footer .insert { border-color: var(--edge); }
+.menu span { color: var(--amber); font-variant-numeric: tabular-nums; }
+.menu[aria-expanded="true"], .footer button[aria-pressed="true"] { background: #cbb07728; color: var(--amber); }
+.bar .cue { color: var(--amber); min-width: 48px; animation: listen 1.2s ease-out 2; }
+.bar .cue[data-heard="true"] { color: var(--mist); }
+.bar .cue span, .caption strong, .caption span { overflow: hidden; text-overflow: ellipsis; }
+.cue b { font-size: 19px; line-height: 1; }
+@keyframes listen { from { box-shadow: 0 0 0 0 #f7d99077; } to { box-shadow: 0 0 0 9px #f7d99000; } }
+
+.viewport { min-height: 0; position: relative; overflow: hidden; }
+.illustration, .plan, .art, .air {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.plan[data-hidden="true"], .illustration[data-hidden="true"] {
+  visibility: hidden;
+  pointer-events: none;
+}
+.plan > :first-child { width: 100%; height: 100%; max-height: none; }
+.illustration { isolation: isolate; }
+.art { touch-action: pan-y; user-select: none; overflow: clip; background: #0c1418; }
+.art[data-zoomed="true"] { touch-action: none; cursor: grab; }
+.art[data-marking="true"], .art[data-marking="true"] .hit { cursor: crosshair; }
+.field { position: absolute; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 420ms ease; }
+.field[data-loaded="true"] { opacity: 1; }
+.picture { display: block; width: 100%; height: 100%; }
+.air { background: radial-gradient(ellipse, transparent 46%, #07111c36 100%); }
+.field[data-time="night"] .air { background: linear-gradient(#0b213e55, #18213429 62%, #07112056); }
+.field[data-time="dusk"] .air { background: linear-gradient(#331f3666, #da863313 45%, #2b16173a); }
+.field[data-time="dawn"] .air { background: linear-gradient(#f6d39047, #f7c1870a 63%, #00344829); }
+.field[data-weather="overcast"] .picture { filter: saturate(.88); }
+.field[data-weather="rain"] .air::after, .field[data-weather="snow"] .air::after, .field[data-weather="fog"] .air::after {
+  content: "";
+  position: absolute;
+  inset: -50px -100px -80px;
+  opacity: .26;
+}
+.field[data-weather="rain"] .air::after {
+  background: linear-gradient(106deg, transparent 47%, #dff2ff 49%, transparent 51%) 0 0 / 44px 24px,
+              linear-gradient(106deg, transparent 48%, #dff2ff 49%, transparent 50%) 9px 4px / 67px 48px;
+  animation: rain 430ms linear infinite;
+}
+.field[data-weather="snow"] .air::after {
+  opacity: .75;
+  background: radial-gradient(circle at 25% 25%, #f1f6fa 1px, transparent 2px) 0 0 / 56px 42px,
+              radial-gradient(circle at 55% 75%, #fafaffbc 1px, transparent 1.6px) 0 0 / 74px 51px;
+  animation: snow 3.8s linear infinite;
+}
+.field[data-weather="fog"] .air::after {
+  background: radial-gradient(ellipse at 22% 65%, #fff, transparent 34%), radial-gradient(ellipse at 78% 55%, #def3f8, transparent 45%);
+  animation: fog 24s ease-in-out infinite alternate;
+}
+@keyframes rain { to { background-position: -14px 48px, -5px 52px; } }
+@keyframes snow { to { background-position: 0 84px, 0 51px; } 50% { background-position: 13px 42px, -12px 25.5px; } }
+@keyframes fog { from { transform: translateX(-4%); } to { transform: translateX(5%); } }
+.glow {
+  position: absolute;
+  width: 28%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: screen;
+  background: radial-gradient(ellipse, #ffefae 0%, #f8b14699 8%, #f6822f38 29%, transparent 67%);
+  animation: flicker 3.4s infinite ease-in-out;
+}
+@keyframes flicker { 0%, 100% { opacity: .68; } 40%, 52% { opacity: 1; } 44%, 80% { opacity: .81; } }
+
+.hit {
+  position: absolute;
+  display: grid;
+  place-items: end center;
+  border: none;
+  border-radius: 14%;
+  outline-offset: -2px;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  color: #f6eddb;
+  /* Hit resolution and hover both use the same list of rectangles. */
+}
+.hit[data-active="true"] { z-index: 2; }
+.hit[data-active="true"]::before {
+  position: absolute;
+  content: "";
+  inset: -38%;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #ffcf833d, transparent 69%);
+}
+.ring {
+  align-self: center;
+  opacity: 0;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: #f7da9c;
+  border: 1px solid #482e17;
+  box-shadow: 0 0 0 2px #1321269c, 0 0 12px #fccc61;
+  transition: opacity 120ms;
+}
+.hit:focus-visible .ring, .hit[data-active="true"] .ring, .hit[data-mark="true"] .ring { opacity: 1; }
+.hit[data-active="true"] .ring { animation: found 680ms ease-out; }
+@keyframes found { from { transform: scale(1.7) rotate(45deg); } to { transform: scale(1) rotate(45deg); } }
+.figure {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(2px 3px 2px #101010c4);
+}
+.hit[data-active="true"] .figure {
+  filter: drop-shadow(0 0 1px #fff1d3) drop-shadow(0 0 5px #ebb867);
+}
+.disc {
+  display: grid;
+  place-items: center;
+  position: relative;
+  border-radius: 50%;
+  overflow: hidden;
+  width: clamp(27px, 4.5cqw, 42px);
+  aspect-ratio: 1;
+  background: #675341;
+  color: #fff4d7;
+  border: 2px solid #c3a780;
+  font-weight: 600;
+  box-shadow: 0 2px 6px #0d1316b3;
+}
+.disc[data-side="party"] { background: #265b55; border-color: #91cbc3; }
+.disc[data-hero="true"] { border-color: #efce81; }
+.disc img { width: 100%; height: 100%; position: absolute; object-fit: cover; }
+.hit[data-active="true"] .disc { box-shadow: 0 0 0 3px #ffffffaf, 0 0 16px #efbb72; }
+.plate {
+  position: absolute;
+  z-index: 3;
+  font: 13px/1.25 var(--f-ui, "Segoe UI", sans-serif);
+  padding: 0 3px;
+  text-align: center;
+  pointer-events: none;
+  color: #fff4da;
+  border: 1px solid #d6be8e70;
+  border-radius: 4px;
+  background: #0e161cf2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.plate[data-active="true"] { color: #ffe0a2; border-color: #e8c281; }
+
+
+.list {
+  position: absolute;
+  z-index: 5;
+  top: 5px;
+  right: 8px;
+  width: min(285px, 82%);
+  max-height: calc(100% - 10px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 6px;
+  background: #131f22f7;
+  border: 1px solid var(--edge);
+  box-shadow: 0 5px 25px #0006;
+  border-radius: 8px;
+}
+.list[hidden] { display: none; }
+.list button { width: 100%; text-align: left; padding: 7px; justify-content: flex-start; white-space: normal; }
+.list button span { flex: 1; overflow-wrap: anywhere; }
+.list button[aria-pressed="true"] { background: #d9bc8d25; color: var(--amber); }
+.list svg { color: var(--amber); }
+.list small { color: var(--mist); font-size: 12px; }
+.footer { border-top: 1px solid var(--edge); border-bottom: 0; min-height: 55px; padding-block: 6px; }
+.caption { min-width: 0; margin-right: auto; }
+.caption strong, .caption span { display: block; white-space: nowrap; }
+.caption strong { font: 18px/1.3 var(--f-display, Georgia, serif); font-weight: normal; color: #f9ecd5; }
+.footer[data-picked="true"] .caption strong { color: var(--amber); }
+.caption span { font-size: 12px; color: #bdc9c4; }
+.footer button { color: var(--mist); padding-inline: 8px; }
+
+@container stage (max-width: 560px) {
+  .bar, .footer { gap: 4px; padding: 5px 7px; font-size: 13px; }
+  .bar button, .footer button { padding-inline: 6px; gap: 5px; min-height: 30px; }
+  .switch { padding: 2px; }
+  .cue span { display: none; }
+  .footer { min-height: 44px; }
+  .caption strong { font-size: 16px; }
+  .caption span { display: none; }
+}
+@container stage (max-width: 395px) {
+  .switch svg, .menu span, .insert span { display: none; }
+  .footer button { min-width: 30px; }
+}
+@container stage (max-height: 272px) {
+  .bar { padding-block: 3px; }
+  .bar button { min-height: 28px; }
+  .footer { padding-block: 2px; min-height: 38px; }
+  .caption span { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage *, .stage *::before, .stage *::after { animation: none !important; transition: none !important; }
+}
+
+.plate { pointer-events: auto; cursor: pointer; }
+.art[data-marking="true"] .plate { pointer-events: none; }
+.look {
+  position: absolute; left: 8px; bottom: 8px;
+  width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; cursor: pointer;
+  background: #10191ee0; color: var(--amber); border-radius: 8px; border: 1px solid var(--edge);
+}
+.look[aria-pressed="true"] { color: var(--ink); background: var(--amber); }
+.footer[data-aligning="true"] strong { white-space: normal; font: 13px/1.28 var(--f-ui, "Segoe UI", sans-serif); }

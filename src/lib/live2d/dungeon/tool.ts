@@ -6,7 +6,7 @@
 // goes on (CLAUDE.md principle 3). Pure, apart from the shadow's references.
 import { ToolReject } from "../../gameplay/dm-loop/shadow.ts";
 import { emptyLevel, type Cell, type Level, type LightKind } from "./level.ts";
-import { carried, doorAct, enterLevel, remember, setCarried, walkParty, type DoorAct, type Exploration, type Walker } from "./explore.ts";
+import { carried, doorAct, enterLevel, remember, reframeExploration, setCarried, walkParty, type DoorAct, type Exploration, type Walker } from "./explore.ts";
 import { applyPlace, applyPlan, applyPromise, applyRoom, cellArg, levelProblems, type Locations } from "./plan.ts";
 import { whatTheySee } from "./words.ts";
 import { parseField, parsePlacement } from "../battle/contracts.ts";
@@ -89,7 +89,9 @@ export function applyDungeon(state: DungeonState, args: Args, resolved: Resolved
       const end = walked.walked[walked.walked.length - 1];
       said = walked.stop === "foes"
         ? `They walked ${(walked.walked.length - 1) * before.grid.feetPerCell} ft and stopped at (${end[0]}, ${end[1]}): ${walked.foes.map((row) => row.name).join(", ")} came into sight. Start the fight here, on this grid.`
-        : `They walked ${(walked.walked.length - 1) * before.grid.feetPerCell} ft to (${end[0]}, ${end[1]}); ${walked.revealed} new cells seen.`;
+        : walked.stop === "blocked"
+          ? `They stopped at (${end[0]}, ${end[1]}). Something blocks the way.`
+          : `They walked ${(walked.walked.length - 1) * before.grid.feetPerCell} ft to (${end[0]}, ${end[1]}); ${walked.revealed} new cells seen.`;
       break;
     }
     case "door": {
@@ -118,7 +120,7 @@ export function applyDungeon(state: DungeonState, args: Args, resolved: Resolved
     }
     default: fail(`Unknown dungeon action "${String(args.action)}".`);
   }
-  if (exploration && level !== before) exploration = remember(level, exploration);
+  if (exploration && level !== before) exploration = remember(level, reframeExploration(exploration, before.grid, level.grid));
   next.levels[resolved.level] = level;
   if (exploration) next.explorations[resolved.level] = exploration;
   return { state: next, level, said };

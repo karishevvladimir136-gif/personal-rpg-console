@@ -9,7 +9,9 @@ import { live2dCrumbs, regionAnchorOf, type Live2dCrumb } from "@/lib/live2d/hie
 import { buildWorld, readWorld } from "@/lib/world/client";
 import type { PublicWorld, WorldView } from "@/lib/world/sheet-public";
 import { registry as r, useCopy } from "../../registry/primitives";
-import { regionBaseOf } from "../../play-surface/surface-states";
+import { regionBaseOf, sceneStateOf } from "../../play-surface/surface-states";
+import { usePictures } from "../../registry/live-frames";
+import { PartyScene } from "./place-layer";
 import s from "./world-zoom.module.css";
 
 const WorldZoom = dynamic(() => import("./world-zoom"), { ssr: false });
@@ -102,10 +104,28 @@ export function WorldLevel({ world, tree, placements, board, currentId, language
     const anchorId = live2dCrumbs(tree, placements, currentId).filter((row) => row.level === "town" || row.level === "district").at(-1)?.anchorId ?? null;
     return region && anchorId ? regionBaseOf({ tree, placements, board, scale: "town", anchorId, language }) : null;
   }, [tree, placements, board, currentId, language, region]);
+  const pictures = usePictures();
+  const place = useMemo(() => {
+    if (!currentId || currentId !== tree.publicState.current_location_id || board.campaignId !== tree.campaign.id) return null;
+    return sceneStateOf({
+      snapshot: tree, board, locationId: currentId, language, presentIds: null,
+      picture: (id) => {
+        const row = pictures?.board.pictures.find((p) => p.id === id && p.status === "ready");
+        if (!row || !pictures) return null;
+        const url = pictures.urlFor(row);
+        if (!url) return null;
+        return { url, width: row.width ?? 1376, height: row.height ?? 768, pins: row.review?.pins ?? null };
+      },
+    })?.state ?? null;
+  }, [tree, board, currentId, language, pictures]);
   const ru = language === "ru";
   return (
     <>
-      <div className={s.stage} data-testid="world-level"><WorldZoom world={world} region={region} town={town} language={language} onIntent={onIntent} start={start} /></div>
+      <div className={s.stage} data-testid="world-level">
+        <PartyScene.Provider value={place}>
+          <WorldZoom world={world} region={region} town={town} language={language} onIntent={onIntent} start={start} />
+        </PartyScene.Provider>
+      </div>
       <ul className={s.realms} aria-label={ru ? "Державы" : "Realms"}>
         {world.realms.map((realm) => <li key={realm.id}><b>{realm.name}</b> — {ru ? "столица" : "capital"} {realm.capital}{realm.knownFor ? ` · ${realm.knownFor}` : ""}</li>)}
       </ul>

@@ -1,6 +1,9 @@
 "use client";
 
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, useImperativeHandle, type Ref, type ReactNode } from "react";
+import { insertSceneWord, type SceneEdit } from "@/lib/ui/scene-action";
+import { openAskOf } from "@/lib/gameplay/asked-check";
+import { AskCard } from "./dice/ask-card";
 import Link from "next/link";
 import { useLanguage } from "./language-context";
 import {
@@ -113,6 +116,7 @@ export function GameplayComposer({
   historyPosition,
   onHistoryPositionChange,
   beforeInput,
+  sceneEdit, classicChecks = false,
   inputTools,
   followLatest = false,
   onLiveView,
@@ -135,6 +139,8 @@ export function GameplayComposer({
   historyPosition?: StoryHistoryPosition;
   onHistoryPositionChange?: (position: StoryHistoryPosition) => void;
   beforeInput?: ReactNode;
+  sceneEdit?: Ref<SceneEdit>;
+  classicChecks?: boolean;
   inputTools?: ReactNode;
   followLatest?: boolean;
   /** Each update of the streamed turn in flight (Stage 5 renders it in the game screen). */
@@ -314,6 +320,24 @@ export function GameplayComposer({
   // FIX_S4 item 6: once the turn is sent the box is empty — the words are in the story (the turn being told) and kept in
   // the journal; they come back to the box only when the send failed and «Try again» will send them. (Before, the box
   // showed the sent words, greyed, until the turn's final commit — through the whole telling and any roll card.)
+  const classicAsk = classicChecks && !historyOnly && mode === "game" ? openAskOf(play.turns) : null;
+  useImperativeHandle(sceneEdit, () => ({
+    insert(word: string) {
+      const area = areaRef.current, d = current.current;
+      if (!area || area.disabled || !ready || busy || d.attempt || d.command || scope.stale ||
+          journalNeedsTimelineReview(d, play.timeline) || !sameTimeline(data?.timeline, play.timeline) || area.value !== d.text) return false;
+      const edit = insertSceneWord(d.text, area.selectionStart, area.selectionEnd, word, actionMaxCharacters);
+      if (!edit) return false;
+      write({ ...d, text: edit.text });
+      requestAnimationFrame(() => {
+        if (area.isConnected && area.value === edit.text) {
+          area.focus();
+          area.setSelectionRange(edit.caret, edit.caret);
+        }
+      });
+      return true;
+    },
+  }));
   const boxText = recording ? held.text : turnSentAway(journal, knownAttempt, busy, error) ? "" : journal.text;
   useLayoutEffect(() => growToText(areaRef.current), [boxText]);
   const accept = async (turn: PublicTurn) => {
@@ -708,6 +732,14 @@ export function GameplayComposer({
         </p>
       )}
       {!historyOnly && beforeInput}
+      {classicAsk && <AskCard key={classicAsk.ask.id} ask={classicAsk.ask} rolling={classicAsk.state === "rolling"}
+        busy={!ready || busy || !!unresolved || !!journal.attempt || !!journal.command || scope.stale}
+        onRoll={(text) => {
+          if (busyRef.current || current.current.command || current.current.attempt || classicAsk.state !== "open") return;
+          if (current.current.text.trim() && !window.confirm(c("Заменить черновик броском?", "Replace this draft with a roll?"))) return;
+          write({ ...current.current, text });
+          void send();
+        }} />}
       {!historyOnly && mode !== "feedback" && !currentSession && (
         <p className="muted">
           {t("Choose an open resume session before sending an action.")}

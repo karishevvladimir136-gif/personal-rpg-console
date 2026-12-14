@@ -282,6 +282,7 @@ export function RegistryGame({ data, preview }: { data: CampaignSnapshot; previe
             onSaved={runtime.afterMutation}
             followLatest
             historyIntro={opening}
+            classicChecks
             beforeInput={<>{liveBlock}{moment}{addresseeChip}</>}
             inputTools={tools}
             onLiveView={setLiveView}

@@ -5,8 +5,8 @@
 // when placed and standing in a cell the party sees now. Pure.
 import { engineHash, engineInitials, type EngineLanguage } from "../engine/battle-state.ts";
 import type { FeatureKind } from "../battle/contracts.ts";
-import type { Cell, Level, LightKind } from "./level.ts";
-import { fogCounts, fogOf, foesInSight, type Exploration } from "./explore.ts";
+import { placedProp, type Cell, type Level, type LightKind } from "./level.ts";
+import { fogCounts, fogOf, foesInSight, peopleInSight, type Exploration } from "./explore.ts";
 import { cellIndex, T } from "./sight.ts";
 import { shown } from "./plan.ts";
 
@@ -18,6 +18,7 @@ export type ViewDoor = { key: string; x: number; y: number; state: "open" | "clo
 export type ViewExit = { key: string; x: number; y: number; direction: "up" | "down"; kind: string; label: string; intent: string };
 export type ViewThing = { key: string; name: string; kind: string; x: number; y: number; seen: boolean; intent: string };
 export type ViewPerson = { ref: string; name: string; initials: string; hero: boolean; x: number; y: number; light: LightKind | null };
+export type ViewBystander = { key: string; name: string; initials: string; x: number; y: number; intent: string };
 export type ViewFoe = { key: string; name: string; initials: string; x: number; y: number; hp: { current: number; max: number } | null };
 export type ViewLamp = { x: number; y: number; kind: LightKind; radiusFeet: number; dimRadiusFeet: number; carried: boolean };
 export type DungeonView = {
@@ -44,8 +45,9 @@ export type DungeonView = {
   things: ViewThing[];
   party: ViewPerson[];
   foes: ViewFoe[];
+  people?: ViewBystander[];
   counts: { seen: number; remembered: number; known: number };
-  lastWalk: { cells: [number, number][]; stop: string } | null;
+  lastWalk: { cells: [number, number][]; stop: string; seen?: string[] } | null;
 };
 
 const say = (language: EngineLanguage, ru: string, en: string) => (language === "ru" ? ru : en);
@@ -94,10 +96,17 @@ export function dungeonView(level: Level, exploration: Exploration, language: En
   });
   const exits: ViewExit[] = level.exits.flatMap((exit) => (exit.cell && knownAt(exit.cell)
     ? [{ key: exit.key, x: exit.cell[0], y: exit.cell[1], direction: exit.direction, kind: exit.kind, label: exit.label, intent: exitIntent(exit.label, exit.direction, language) }] : []));
-  const things: ViewThing[] = level.contents.flatMap((row) => (row.kind !== "foe" && row.kind !== "person" && row.cell && (seenAt(row.cell) || (exploration.thingsSeen.includes(row.key) && knownAt(row.cell)))
-    ? [{ key: row.key, name: row.name, kind: row.kind, x: row.cell[0], y: row.cell[1], seen: seenAt(row.cell), intent: say(language, `Осматриваю: ${row.name}.`, `I look at ${row.name}.`) }] : []));
-  const people = level.contents.filter((row) => row.kind === "person" && row.placed && row.cell && seenAt(row.cell));
-  const foes: ViewFoe[] = [...foesInSight(level, fog), ...people].map((row) => ({ key: row.key, name: row.name, initials: engineInitials(row.name), x: row.cell![0], y: row.cell![1], hp: row.kind === "foe" ? row.hp : null }));
+  const things: ViewThing[] = level.contents.filter(placedProp).flatMap((row) => {
+    const prior = exploration.thingsSeenAt?.[row.key];
+    const seen = seenAt(row.cell);
+    return seen || (prior && prior[0] === row.cell[0] && prior[1] === row.cell[1] && knownAt(row.cell))
+    ? [{ key: row.key, name: row.name, kind: row.kind, x: row.cell[0], y: row.cell[1], seen, intent: say(language, `Осматриваю: ${row.name}.`, `I look at ${row.name}.`) }] : [];
+  });
+  const people: ViewBystander[] = peopleInSight(level, fog).map((row) => ({
+    key: row.key, name: row.name, initials: engineInitials(row.name), x: row.cell![0], y: row.cell![1],
+    intent: say(language, `Обращаюсь к собеседнику (${row.name}).`, `I speak to ${row.name}.`),
+  }));
+  const foes: ViewFoe[] = foesInSight(level, fog).map((row) => ({ key: row.key, name: row.name, initials: engineInitials(row.name), x: row.cell![0], y: row.cell![1], hp: row.kind === "foe" ? row.hp : null }));
   const party: ViewPerson[] = exploration.party.map((row) => ({ ref: row.ref, name: row.name, initials: engineInitials(row.name), hero: row.hero, x: row.cell[0], y: row.cell[1], light: row.light?.lit ? row.light.kind : null }));
   const lamps: ViewLamp[] = [
     ...level.lights.filter((row) => row.lit && seenAt(row.cell)).map((row) => ({ x: row.cell[0], y: row.cell[1], kind: row.kind, radiusFeet: row.radiusFeet, dimRadiusFeet: row.dimRadiusFeet, carried: false })),
@@ -110,16 +119,16 @@ export function dungeonView(level: Level, exploration: Exploration, language: En
   });
   const body = {
     kind: "dungeon-level" as const, version: 1 as const, language, locationId: level.locationId, title: level.name, depth: level.depth,
-    grid: { ...level.grid }, cells, fog: fogText, light: lightText, lamps, features, doors, exits, things, party, foes,
-    counts: fogCounts(fog), lastWalk: exploration.lastWalk ? { cells: exploration.lastWalk.cells.map(([x, y]) => [x, y] as [number, number]), stop: exploration.lastWalk.stop } : null,
+    grid: { ...level.grid }, cells, fog: fogText, light: lightText, lamps, features, doors, exits, things, party, foes, people,
+    counts: fogCounts(fog), lastWalk: exploration.lastWalk ? { cells: exploration.lastWalk.cells.map(([x, y]) => [x, y] as [number, number]), stop: exploration.lastWalk.stop, ...(exploration.lastWalk.seen ? { seen: [...exploration.lastWalk.seen] } : {}) } : null,
   };
   return { ...body, key: engineHash(JSON.stringify(body)) };
 }
 
 /** Cells the client can walk to now and their cost, from the payload alone (no level): known open floor reached over
  * known open floor, never through a shut door, another hero or a foe in sight. Shared by the client and the tests. */
-export function viewWalkable(view: Pick<DungeonView, "grid" | "cells" | "party" | "foes">): (x: number, y: number) => boolean {
-  const taken = new Set([...view.party.slice(1), ...view.foes].map((row) => `${row.x},${row.y}`));
+export function viewWalkable(view: Pick<DungeonView, "grid" | "cells" | "party" | "foes" | "people">): (x: number, y: number) => boolean {
+  const taken = new Set([...view.party.slice(1), ...view.foes, ...(view.people ?? [])].map((row) => `${row.x},${row.y}`));
   return (x, y) => {
     if (x < 0 || y < 0 || x >= view.grid.cols || y >= view.grid.rows) return false;
     const ch = view.cells[y * view.grid.cols + x];
@@ -134,7 +143,8 @@ export function dungeonLevelsView(base: { levels: readonly Level[]; explorations
   const levels = base.explorations.flatMap((exploration) => {
     const level = base.levels.find((row) => row.locationId === exploration.locationId);
     if (!level || !exploration.known) return [];
-    const view = dungeonView(level, exploration, language);
+    // An old marching order is not a live observer once the party has left.
+    const view = dungeonView(level, exploration.locationId === locationId ? exploration : { ...exploration, party: [] }, language);
     // a level the party has left keeps its map, not its people: nobody stands on a remembered level, nothing is lit now
     const remembered = exploration.locationId === locationId ? view : rememberedOnly(view);
     return [{ locationId: level.locationId, title: level.name, depth: level.depth, view: remembered }];
@@ -143,7 +153,7 @@ export function dungeonLevelsView(base: { levels: readonly Level[]; explorations
 }
 /** A level seen from elsewhere: every cell remembered, no light, no party, no foes; doors and things as last seen. */
 function rememberedOnly(view: DungeonView): DungeonView {
-  const body = { ...view, fog: view.fog.replace(/2/g, "1"), light: "0".repeat(view.light.length), lamps: [], party: [], foes: [],
+  const body = { ...view, fog: view.fog.replace(/2/g, "1"), light: "0".repeat(view.light.length), lamps: [], party: [], foes: [], people: [],
     doors: view.doors.map((row) => ({ ...row, seen: false })), things: view.things.map((row) => ({ ...row, seen: false })), lastWalk: null,
     counts: { ...view.counts, seen: 0, remembered: view.counts.known } };
   return { ...body, key: engineHash(JSON.stringify({ ...body, key: "" })) };

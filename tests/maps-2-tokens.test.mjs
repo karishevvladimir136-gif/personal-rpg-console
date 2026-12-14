@@ -205,7 +205,7 @@ test("Part 2: the sizes and the walker — 40 px discs on the place from above (
   assert.equal(Math.round(placeDiscPx(true)(30)), 33);
   assert.equal(placeDiscPx(true)(60), 40);
   assert.match(src("src/components/live2d/engine/gl-battle-map.tsx"), /size = discPx \? Math\.round\(discPx\(at\.size\)\) : Math\.max\(14, Math\.round\(at\.size \* 0\.84\)\)/);
-  assert.match(src("src/components/play-surface/play-surface.tsx"), /<GlPlaceMap place=\{topDown\} sceneKey=\{scene\.state\.key\} compact=\{story\}/);
+  assert.match(src("src/components/play-surface/play-surface.tsx"), /<GlPlaceMap place=\{topDown\} sceneKey=\{scene\.state\.key\} compact=\{story && !theatre\}/);
   const region = src("src/components/live2d/engine/gl-region.tsx");
   assert.match(region, /export const REGION_DISC_PX = 32;/);
   assert.match(region, /useEffect\(\(\) => \{ renderer\.current\?\.setFigure\(!discsShown\); \}, \[discsShown\]\);/);

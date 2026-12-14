@@ -60,7 +60,7 @@ test("flag 6: the place's painting under the grid — the floor band, cell for c
   assert.match(map, /ctx\.drawImage\(image, 0, sy, image\.naturalWidth, sh, 0, 0, canvas\.width, canvas\.height\);/);
   assert.match(map, /const state = useMemo\(\(\) => withBattlePainting\(place\.state, under\), \[place\.state, under\]\);/, "the renderer's own painting layer: it replaces the ground and the drawn features");
   assert.match(map, /data-testid="place-things"/, "every named thing in a list beside the map");
-  assert.match(src("src/components/play-surface/play-surface.tsx"), /<GlPlaceMap place=\{topDown\} sceneKey=\{scene\.state\.key\} compact=\{story\} painting=\{scene\.state\.picture \?\? null\}/);
+  assert.match(src("src/components/play-surface/play-surface.tsx"), /<GlPlaceMap place=\{topDown\} sceneKey=\{scene\.state\.key\} compact=\{story && !theatre\} painting=\{illustrated \? null : scene\.state\.picture \?\? null\}/);
   const battle = src("src/components/live2d/engine/gl-battle-map.tsx");
   assert.match(battle, /key: row\.key, text: plateName\(row\.label, state\.language === "ru" \? "ru" : "en"\),/);
   assert.match(battle, /data-full=\{fullOf\.get\(row\.key\) \?\? row\.text\} title=\{fullOf\.get\(row\.key\) \?\? row\.text\}/, "the full line on hover");

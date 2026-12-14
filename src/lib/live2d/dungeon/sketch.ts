@@ -4,7 +4,7 @@
 // features, furniture (contents of kind «thing») and the fixtures that hold a fire. Never a foe, a person, a hazard, a
 // secret door (it is rock) or a glow: occupants are the client's discs in seen cells, light is drawn as light.
 // Pure: no I/O. Pixels are RGBA, row-major.
-import { areaCells, type Level } from "./level.ts";
+import { areaCells, placedProp, type Level } from "./level.ts";
 import { rasterOf, T } from "./sight.ts";
 
 export type Image = { width: number; height: number; data: Uint8Array };
@@ -84,7 +84,7 @@ export function levelSketch(level: Level, px = 16): { image: Image; frame: Sketc
     else if (feature.kind === "difficult") for (let k = 0; k < 2; k++) disc(X + ((x * 5 + k * 9) % px), Y + ((y * 7 + k * 5) % px), Math.max(1, px / 9), INK.pebble);
   }
   for (const thing of level.contents) {
-    if (thing.kind !== "thing" || !thing.cell) continue;
+    if (thing.kind !== "thing" || !placedProp(thing)) continue;
     const X = cellX(thing.cell[0]), Y = cellY(thing.cell[1]), m = Math.round(px * 0.14);
     rect(X + m, Y + m, px - 2 * m, px - 2 * m, INK.thingEdge);
     rect(X + m + 1, Y + m + 1, px - 2 * m - 2, px - 2 * m - 2, INK.thing);

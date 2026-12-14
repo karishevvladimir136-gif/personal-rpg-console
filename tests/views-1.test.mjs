@@ -405,7 +405,7 @@ test("Part 5 (item 12a): the fourth layout «Story» — stored like the others,
   assert.match(surface, /const pageOpen = !story && /, "no page flip: the story is the page");
   assert.match(surface, /\{story && sceneOpen && scene && \([\s\S]*?scene\.state\.picture\s*\? <div className=\{s\.gl\}><PaintedScene /, "the thumbnail opens the painting still (no GL) over the story");
   // MERGE_ROUND_1 item 4: the frame button and the frames switch join the tools in every layout; «Story» keeps its own first
-  assert.match(surface, /inputTools=\{<>\s*\{story && <StoryTools [^>]*onContinue=\{\(\) => sendSentence\(c\("Продолжай\.", "Continue\."\)\)\} \/>\}\s*<span className=\{s\.frameTools\} data-testid="surface-frame-tools"><DrawFrameButton /);
+  assert.match(surface, /inputTools=\{<>\s*\{theatre && <>[\s\S]+?\{\(!theatre \|\| tableTools\) && <>\s*\{story && <StoryTools [^>]*onContinue=\{\(\) => sendSentence\(c\("Продолжай\.", "Continue\."\)\)\} \/>\}\s*<span className=\{s\.frameTools\} data-testid="surface-frame-tools"><DrawFrameButton /);
   assert.match(src("src/components/play-surface/surface-box.tsx"), /companionRolls=\{companionRolls\} inputTools=\{inputTools\} \/>/, "the toolbar in the input card's send row");
   const rail = src("src/components/play-surface/story-rail.tsx");
   assert.match(rail, /saveDmSettings\(campaignId, \{ expectedRevision: fresh\.revision, runtime: fresh\.runtime, dmTurn: fresh\.dmTurn, options: \{ narration: next \} \}\)/, "the register is the DM option, saved with a fresh revision");

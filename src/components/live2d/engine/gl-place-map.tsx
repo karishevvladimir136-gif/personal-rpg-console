@@ -97,7 +97,10 @@ function usePaintingUnder(picture: { url: string; width: number; height: number 
   return made && made.for === want ? made.painting : null;
 }
 
-export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null, painting = null }: {
+export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent, compact = false, things = null, painting = null, inspect, highlight, onFocusCell }: {
+  inspect?: (key: string | null) => void;
+  highlight?: string | null;
+  onFocusCell?: (key: string | null) => void;
   place: PlaceTopDown;
   /** FIX_FROM_FLAGS_1 Part 2 (flag 6): the place's painting (the scene's), drawn under the grid when there is one. */
   painting?: { url: string; width: number; height: number } | null;
@@ -115,6 +118,15 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
   const [hover, setHover] = useState<BattleHover | null>(null);
   const discs = useDiscWalks(place);
   const hotspots: MapHotspot[] = place.hotspots;
+  const [overlap, setOverlap] = useState<{ place: string; keys: string[] } | null>(null);
+  const targets = [
+    ...place.tokens.map((t) => ({ key: t.hotspot ?? t.entityId ?? t.ref, name: t.name, cells: [[t.x,t.y]] })),
+    ...(things ?? []).map((t) => ({ key: t.key, name: t.name, cells: [[t.x,t.y]] })),
+    ...hotspots.map((t) => ({ key: t.key, name: t.label, cells: t.cells })),
+  ];
+  const at = (x: number, y: number) => [...new Set(targets.filter((t) => t.cells.some(([a,b]) => a === x && b === y)).map((t) => t.key))];
+  const chosen = targets.find((t) => t.key === highlight)?.cells[0];
+  const options = overlap?.place === place.key ? targets.filter((t, i) => overlap.keys.includes(t.key) && targets.findIndex((a) => a.key === t.key) === i) : [];
   const under = usePaintingUnder(painting, place);
   const state = useMemo(() => withBattlePainting(place.state, under), [place.state, under]);
   // FIX_FROM_FLAGS_1 Part 2 (flag 8): every named thing of the place in a list beside the map — its plate's name and its
@@ -131,8 +143,18 @@ export default function GlPlaceMap({ place, sceneKey, onReady, onDrawn, onIntent
     <div className={s.screen} data-compact="1" data-mode="place" data-testid="place-map" data-place-key={place.key} data-under={under ? "painting" : "board"} data-tokens-on-cells={JSON.stringify(place.tokens.map((row) => [row.ref, row.x, row.y, row.placedBy]))}
       data-in-sight={JSON.stringify((things ?? []).map((row) => [row.name, row.kind, row.x, row.y]))}>
       <div className={s.stage}>
-        <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={setHover} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels} things={things}
+        <GlBattleMap state={state} onReady={onReady} onDrawn={onDrawn} onIntent={() => {}} onHover={(row) => { setHover(row); onFocusCell?.(row ? at(row.x, row.y)[0] ?? null : null); }}
+          markedCell={chosen ? { x: chosen[0], y: chosen[1] } : null}
+          onMapCell={inspect ? (x, y) => {
+            const keys = at(x,y);
+            setOverlap(keys.length > 1 ? { place: place.key, keys } : null);
+            inspect(keys.length === 1 ? keys[0] : null);
+          } : undefined} discs={discs} discPx={placeDiscPx(compact)} hotspots={hotspots} extraLabels={place.labels} things={things}
           onHotspot={(spot) => onIntent({ key: sceneKey, text: spot.intent })} />
+        {inspect && options.length > 1 && <div className={s.targetPicker} role="group" aria-label={ru ? "Выбери цель" : "Choose target"}>
+          {options.map((t) => <button type="button" key={t.key} onClick={() => { inspect(t.key); setOverlap(null); }}>{t.name}</button>)}
+          <button type="button" aria-label={ru ? "Закрыть" : "Close"} onClick={() => setOverlap(null)}>×</button>
+        </div>}
         {hover && <div className={s.hover} data-testid="hover-cell" data-cell={`${hover.x},${hover.y}`}>({hover.x}, {hover.y}){hover.name && <> · <span data-testid="hover-name">{hover.name}</span></>}</div>}
         {!place.tokens.length && <div className={s.splitNote} role="status">{ru ? "Здесь никого нет." : "Nobody here."}</div>}
         {named.length > 0 && (
