@@ -15,6 +15,14 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Unscripted table · 14 December 2026 UTC
+
+[Trial and next command](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/76e393c2e467480bdfdc5193b9f85dba193df47a/docs/runs/play-7-wire.md) · [Thirteen Russian turns](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/76e393c2e467480bdfdc5193b9f85dba193df47a/docs/runs/play-7/wire.md) · `76e393c2` on `astra/second-shift`.
+
+The owner requested a live OpenRouter game. DNS failed and the Windows host disconnected. The first turn at `d0f3d34c` committed on disposable PGlite with an independent agent DM. The agents played turns 2–13 directly. No OpenRouter requests were sent. The gate solution is worth revisiting. Watch the position of the inscription and the player's ability to estimate the flood risk.
+
+**Resume the requested trial first when connected.** Run the offline Node tests for the new opt-in table. Only the five isolated JavaScript guard cases have been exercised. The runner proposes Opus 5.5 and requires an explicit session estimate. Use a fresh mine and record the served model, usage and confirmed game state separately from the dialogue. Keep the sandbox work below open. No scheduled run or installation change.
+
 ## Play 7 · current decision
 
 [Application evidence at d0f3d34c](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/d0f3d34c9af7e4bb7c8304d2beb29c81d1066480/docs/runs/play-7-acceptance-report.md) covers tested code `89ad8615` on `astra/second-shift`. All four upgrade migrations belong together. The offline run and HTTP follow-up passed 3,967 distinct tests. The production browser accepted and retained drafts. A development browser timeout and two opt-in checks remain open. Keep the standard writer as the default and leave the installed build untouched.
