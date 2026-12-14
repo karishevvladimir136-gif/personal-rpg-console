@@ -15,6 +15,14 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Parallel Play 7 check · the chalk line
+
+[Trial and exact limits](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/6c7a282c28a6a5d02a6abd14877dd1c58df1e79c/docs/runs/play-7-chalk.md) · [Trial branch](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/play-7) · [Identical baseline tree](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/da0f9dd89b1f11f72c8af490b0cdc6bbc3ebafd3)
+
+The DM's current page on `astra/play-7` now accounts for elapsed minutes inside an unfinished clock segment. Mine preparation asks for a stable mark and inscription order. A separate rehearsal let the player measure a one-minute pump intervention. Seven JavaScript checks passed in isolation. The disconnected host prevented a Node or application build on this last change. This branch has the same baseline as `d0f3d34c`. The subsequent OpenRouter runner stays on `astra/second-shift`.
+
+When checking the timing change, start with [the clock tests](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/6c7a282c28a6a5d02a6abd14877dd1c58df1e79c/tests/play-7-deadline.test.mjs) in a connected Node 24 checkout. Compare the committed world clock with the player's measurements. Verify that neither other locations' clocks nor unobserved names appear in player text. Keep the standard writer, the release decision and the existing assignments below unchanged. Reconcile just the [timing commit](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/4b61699e1baad614385749f856ea3b650e0b5991) after validation. The two branches already share the earlier game changes.
+
 ## Unscripted table · 14 December 2026 UTC
 
 [Trial and next command](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/76e393c2e467480bdfdc5193b9f85dba193df47a/docs/runs/play-7-wire.md) · [Thirteen Russian turns](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/76e393c2e467480bdfdc5193b9f85dba193df47a/docs/runs/play-7/wire.md) · `76e393c2` on `astra/second-shift`.
