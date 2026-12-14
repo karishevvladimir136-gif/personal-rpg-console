@@ -30,7 +30,9 @@ test("item 9: the two lines close the lean layer, in English and in Russian, a f
   assert.ok(words(PLAYER_LINES_EN) <= 66 && words(PLAYER_LINES_RU) <= 56, "a few lines, not a block (the go line is the longest)");
   // MERGE_ROUND_3: FIGHT_FEEL_1's fight lines sit between the check-turn lines and these two, which keep the end.
   // DM_PROMPT_DIET_1 D′ fix 2 (pinned again on purpose): the order line stands just before these two.
-  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
+  // The measured voice stays intact. Clarify the distinction between game math and facts before checks.
+  const quantities = "Here “numbers” means dice and modifiers. Keep actual counts, prices, distances and deadlines in the story.";
+  assert.equal(leanLayer("English", false), `${LEAN_LAYER_EN} ${quantities} ${CHECK_TURN_LINES_EN} ${FIGHT_LINES_EN} ${ORDER_LINE_EN} ${PLAYER_LINES_EN}`);
   assert.ok(leanLayer("Russian", true).startsWith(LEAN_LAYER_RU) && leanLayer("Russian", true).endsWith(PLAYER_LINES_RU));
 });
 
