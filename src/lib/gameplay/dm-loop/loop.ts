@@ -27,6 +27,7 @@ import { compileToolset } from "../../server/dm/model/schema-compiler.ts";
 import type { DmMessage, DmModel, DmModelRequest, DmToolCall } from "../../server/dm/model/contracts.ts";
 import { DmModelError } from "../../server/dm/model/contracts.ts";
 import { dmModelSpec, dmUsageCost } from "../../model-runtime/dm-models.ts";
+import { compactToolset } from "./compact-single.ts";
 import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu, suspectedLiteralLeaks } from "./context.ts";
 import { parseDmOptions } from "./options.ts";
 import { NUDGES_RU } from "./roles-ru.ts";
@@ -93,7 +94,7 @@ export type DmLoopDependencies = {
    * campaign's per-turn limits; since stage 4 the depth range and the
    * «important turn» flag — for this operation (read-first: a retry
    * returns the first pin even if the campaign settings changed). */
-  pin: (claim: TurnClaim) => Promise<Pick<DmLoopPin, "providerId" | "modelId" | "effort" | "continuationEffort" | "limits"> &
+  pin: (claim: TurnClaim) => Promise<Pick<DmLoopPin, "providerId" | "modelId" | "effort" | "continuationEffort" | "limits" | "compactSingle"> &
     { depth?: DepthRange | null; boostNext?: boolean;
       /** Fix run A3: «Продолжение хода» — "lighter" runs the requests after a tool result one notch below the turn's depth. */
       continuation?: "same" | "lighter" }>;
@@ -134,6 +135,7 @@ export type DmLoopDependencies = {
 };
 
 export const dmLoopToolset = compileToolset(dmLoopTools);
+const compactTools = compactToolset(dmLoopToolset);
 /** Fix run A3 (item 75): the party council's tools — notes, time, the close. */
 export const dmCouncilToolset = compileToolset(dmLoopTools.filter((tool) => (COUNCIL_TOOLS as readonly string[]).includes(tool.name)));
 /** The council thinks at medium (or the range's base when it is lower). */
@@ -554,6 +556,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       // Fix run A3: a lighter continuation is one notch below this turn's depth (xhigh → high, high → medium).
       const continuationEffort = selected.continuation === "lighter" ? lowerEffort(depth.effort) : selected.continuationEffort;
       loop.pin = { providerId: selected.providerId, modelId: selected.modelId, effort: depth.effort,
+        ...(selected.compactSingle && input.mode !== "companion" ? { compactSingle: true as const } : {}),
         ...(continuationEffort && continuationEffort !== depth.effort ? { continuationEffort } : {}),
         ...(range && depth.effort !== selected.effort ? { baseEffort: selected.effort } : {}),
         runtime: DM_LOOP_RUNTIME, privacy: "single-narrator", limits: { ...(selected.limits ?? DM_LOOP_DEFAULT_LIMITS) },
@@ -588,7 +591,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const shadow = ShadowState.restore(source, operationId, loop.shadow);
     const recordDmTool = checkpointTool(store.recordDmTool, loop, shadow);
     const council = input.mode === "companion";
-    const context = council ? buildCouncilContext(informed, input) : buildDmLoopContext(informed, input);
+    const context = council ? buildCouncilContext(informed, input) : buildDmLoopContext(informed, input, { compactSingle: !!pin.compactSingle });
     const language: "ru" | "en" = source.snapshot.settings.values.language === "ru" ? "ru" : "en";
     // Fix run B4: the server's nudges in the instructions' language (compared by text on a resume, so chosen once).
     const N = instructionsRu(source) ? { CUT_BY_CAP: NUDGES_RU.CUT_BY_CAP, WRAP_UP: NUDGES_RU.WRAP_UP, NARRATE_NOW: NUDGES_RU.NARRATE_NOW,
@@ -854,7 +857,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // campaign's configured level and the chosen one travels as an update item.
         const anchor = pin.providerId === "openai" && pin.baseEffort ? pin.baseEffort : pin.effort;
         const built: DmModelRequest = { system: context.system, messages: renderedTranscript(loop, checkpoint.checks, heroIdOf(source)),
-          toolset: council ? dmCouncilToolset : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
+          toolset: council ? dmCouncilToolset : context.compactSingle ? compactTools : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
           maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };
         // Multi-hero 1: a company table's request speaks of the company (company.ts); any other goes as it is built.
         const request = companyOn(source.dmOptions) ? companyRequest(built) : built;

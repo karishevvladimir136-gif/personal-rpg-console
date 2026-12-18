@@ -41,6 +41,8 @@ export type DmLoopPin = {
   /** Effort of the requests after the first (continuations after tool results),
    * when it differs from `effort` (stage 2b §3). Absent: the same level throughout. */
   continuationEffort?: DmEffort;
+  /** Opt-in for the single DM only. Preserve the choice across continuations. */
+  compactSingle?: true;
   /** The campaign's configured effort when depth per scene (stage 4 §7) chose
    * another level for this turn. OpenAI keeps it as the request-level value
    * (part of the cached prefix) and asks for `effort` through a

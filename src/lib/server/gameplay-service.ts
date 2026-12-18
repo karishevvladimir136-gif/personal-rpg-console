@@ -154,6 +154,7 @@ function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: Su
       // campaign the pinned «dm.turn» model is the writer.
       const current = await settings();
       return { ...dmLoopPinFromProfile(await production.pinDmLoopModel(claim.lease.operationId, async () => current.split?.writer ?? current.dmTurn)),
+        ...(!current.split && process.env.RPG_DM_COMPACT_SINGLE === "1" ? { compactSingle: true as const } : {}),
         limits: current.limits, depth: current.depth, boostNext: current.boostNext, continuation: current.options.continuation };
     },
     bookkeeperModel: (selection: BookkeeperSelection) => createDmModel(selection),

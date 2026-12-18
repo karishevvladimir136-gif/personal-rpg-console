@@ -1,0 +1,77 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { gateCampaign } from "../scripts/eval/brass-gate.mjs";
+import { dmLoopToolset } from "../src/lib/gameplay/dm-loop/loop.ts";
+import { compactToolset, compactSingleRole } from "../src/lib/gameplay/dm-loop/compact-single.ts";
+import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
+
+function shape(value) {
+  const copy = structuredClone(value);
+  function visit(schema) {
+    delete schema.description;
+    if (schema.items) visit(schema.items);
+    for (const prop of Object.values(schema.properties ?? {})) visit(prop);
+  }
+  for (const tool of copy) {
+    delete tool.description;
+    visit(tool.input_schema ?? tool.parameters);
+  }
+  return copy;
+}
+
+test("both transports retain the original constraints, including fields literally named description", () => {
+  const before = JSON.stringify(dmLoopToolset);
+  const small = compactToolset(dmLoopToolset);
+  assert.equal(small.tools, dmLoopToolset.tools);
+  for (const provider of ["anthropic", "openai"]) {
+    assert.deepEqual(shape(small[provider]), shape(dmLoopToolset[provider]));
+    assert.ok(JSON.stringify(small[provider]).length < 0.72 * JSON.stringify(dmLoopToolset[provider]).length);
+  }
+  assert.equal(before, JSON.stringify(dmLoopToolset));
+});
+
+test("only the single DM opts in and a retry retains the profile and the accepted item", async t => {
+  const c = await gateCampaign();
+  t.after(() => c.f.db.close());
+  const close = { name: "finish_turn", arguments: { sceneKinds: ["exploration"], spotlight: [], playerMoment: false } };
+  const pin = (await c.deps(null)).pin;
+  const text = "Ты подбираешь синюю бусину.";
+  const item = { name: "item", arguments: { action: "create", name: "Синяя бусина", category: "misc", quantity: 1, ownerRef: c.hero } };
+  const attempt = await c.turn("Подбираю синюю бусину.", [
+    { text, toolCalls: [item] }, { failBefore: "transport" },
+  ], { deps: { pin: async claim => ({ ...await pin(claim), compactSingle: true }) } });
+  assert.equal(attempt.result.status, "failed");
+  const prior = await c.row(attempt.input.operationId);
+  assert.equal(prior.checkpoint.dmLoop.pin.compactSingle, true);
+  assert.ok(prior.checkpoint.dmLoop.receipts.some(r => r.call.name === "item" && r.result.ok));
+  const { source } = prior;
+  const build = (extra, options, input = attempt.input) =>
+    buildDmLoopContext({ ...source, ...extra }, input, options);
+  const full = build({}, {});
+  const small = build({}, { compactSingle: true });
+  assert.equal(full.compactSingle, undefined);
+  assert.equal(small.compactSingle, true);
+  assert.ok(small.system[0].text.length < full.system[0].text.length * 0.5);
+  assert.deepEqual(small.system.slice(1), full.system.slice(1));
+  assert.equal(small.user, full.user);
+  assert.equal(small.memoryQuery, full.memoryQuery);
+  assert.deepEqual(build({}, { role: "writer", compactSingle: true }), build({}, { role: "writer" }));
+  for (const change of [{ company: true }, { pureSimulation: true }, { narration: "literary" }]) {
+    const data = { dmOptions: { ...source.dmOptions, ...change } };
+    assert.deepEqual(build(data, { compactSingle: true }), build(data, {}));
+  }
+  attempt.model.prepare([{ toolCalls: [close] }]);
+  const retry = await c.retry(attempt);
+  assert.equal(retry.result.status, "committed");
+  assert.equal(retry.result.narration.trim(), text);
+  const last = retry.model.requests.at(-1);
+  assert.ok([true, false].some(ru => last.system[0].text.startsWith(compactSingleRole(ru))));
+  assert.deepEqual(last.toolset.anthropic, compactToolset(dmLoopToolset).anthropic);
+  const rows = (await c.state()).items.filter(i => i.name === "Синяя бусина");
+  assert.deepEqual(rows.map(i => [i.quantity, i.owner_entity_id]), [[1, c.hero]]);
+  const reread = await c.f.runtime(c.cid, "play");
+  assert.equal(reread.turns.find(x => x.id === attempt.input.operationId).narration.trim(), text);
+  const normal = await c.turn("Стою.", [{ text: "На ступенях блестит вода.", toolCalls: [close] }]);
+  assert.equal(normal.result.status, "committed");
+  assert.deepEqual(normal.model.requests[0].toolset, dmLoopToolset);
+});

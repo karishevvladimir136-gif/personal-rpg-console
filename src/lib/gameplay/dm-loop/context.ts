@@ -69,6 +69,7 @@ export function craftCardsBlock(cards: ContextCard[], ru = false): string {
 import { beliefHandle } from "./witnesses.ts";
 import { parseCharacterModel, type CharacterModel } from "../character-model.ts";
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
+import { compactSingleRole } from "./compact-single.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
 import { allPlans, firstInterruption } from "./plans.ts";
@@ -910,6 +911,7 @@ function rollMode(source: RuntimeSource): string {
 export type DmContextRole = "dm" | "writer";
 export type DmLoopContext = {
   role: DmContextRole;
+  compactSingle?: true;
   system: DmSystemBlock[];
   /** The blocks by name (the bookkeeper's layers are built from the living part, the tail and «now»);
    * `tailBase` is the tail without this role's cards and the time line, for another role's own cards. */
@@ -953,7 +955,7 @@ export function memoryQueryFor(source: RuntimeSource, input: TurnInput): string 
   return [input.input, ...questions, ...quests.map((title) => `Open: ${title}`)].join("\n");
 }
 
-export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, options: { role?: DmContextRole } = {}): DmLoopContext {
+export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, options: { role?: DmContextRole; compactSingle?: boolean } = {}): DmLoopContext {
   const { snapshot } = source;
   const role: DmContextRole = options.role ?? "dm";
   const language = snapshot.settings.values.language === "ru" ? "Russian" : "English";
@@ -993,8 +995,10 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const examples = voiceExamplesBlock(source.voiceSamples, samplesOff ? "off" : voiceMode, { ...voiceOptions, language });
   const voice = voiceOptions.layerOff ? examples.text : voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
   const tools = writerTools ?? WRITER_TOOLS;
-  const roleText = compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
-  const shape = compact ? "" : role === "writer" ? writerTurnShape(language) : dmTurnShape(language);
+  const compactSingle = options.compactSingle && role === "dm" && input.mode !== "companion"
+    && !settings.company && !settings.pureSimulation && !source.promptVariant && settings.narration === "plain";
+  const roleText = compactSingle ? compactSingleRole(ru) : compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
+  const shape = compact || compactSingle ? "" : role === "writer" ? writerTurnShape(language) : dmTurnShape(language);
   const howToDm = [settings.pureSimulation ? withPureSimulation(roleText, ru) : roleText, shape, voice,
     // DM_LAYER_2 Part 3: the content block beside the voice layer — only for a campaign whose prep wrote the content layer.
     settings.pureSimulation ? "" : contentLayer(source, language),
@@ -1131,7 +1135,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     { text: writerNow, cache: false },
   ];
   const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
-  let built: DmLoopContext = { role, system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
+  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: true } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
     totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.
