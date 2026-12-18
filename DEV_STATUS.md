@@ -1,6 +1,6 @@
 # Play 7 · Grounding checkpoint
 
-[Live failure evidence, repair, and verification](docs/runs/play-7-grounding.md). On the candidate `astra/second-shift`, resolve contradictory attack tool guidance, require an actual narrated blow for attack-card closure and improve receipt-grounded closing instructions. The five isolated Node regression cases fail on the baseline and pass with the changes. Full repository verification and a fresh live-model run remain pending. No migration or owner installation change.
+[Live failure evidence, repair, and verification](docs/runs/play-7-grounding.md). On the candidate `astra/second-shift`, resolve contradictory attack tool guidance, require an actual narrated blow for attack-card closure and improve receipt-grounded closing instructions. The five isolated Node regression cases fail on the baseline and pass with the changes. The [connected offline CI](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50241805553) passed 54 targeted checks with zero failures or skips. The [bounded free live retest](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50242274868) is running. Full release verification remains pending. No migration or owner installation change.
 
 ---
 
