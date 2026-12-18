@@ -77,7 +77,8 @@ test("an off-turn shot is remembered only on the shooter's next initiative witho
     assert.equal(rows[5].result.value.guidance, undefined);
     assert.equal(rows.filter(r => r.result.ok && r.result.value.attacks).length, 1);
     assert.doesNotMatch(played.result.narration, /Do not replay|Never repeat/);
-    assert.deepEqual(played.result.outOfGame, []);
+    // The public result omits an empty note list entirely.
+    assert.equal(played.result.outOfGame, undefined);
   } finally { await c.f.db.close(); }
 });
 test("a timed objective cannot be marked met early, then can end after the required round", async () => {
