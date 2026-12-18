@@ -8,7 +8,8 @@ const give = /^(?:give|hand|pass|lend|offer|передаю|отдаю|даю|в�
 const passed = /^(?:hands?|passes|gives?|lends?|takes?|accepts?|handed|passed|gave|took|accepted|вручает|передает|отдает|дает|сует|вкладывает|берет|взял[аи]?|принимает|получает|передал[аи]?|отдал[аи]?|вручил[аи]?)$/u;
 const uncertain = /^(?:no|not|never|don|doesn|didn|won|would|could|can|will|might|if|unless|refuse[sd]?|decline[sd]?|reject(?:ed|s)?|try|tries|не|нет|если|бы|может|могу|хочу|попробую|пыталась|пытается|отказ\p{L}*|отказыв\p{L}*)$/u;
 const clauses = (s: string, verbs: RegExp) => s.split(/[.!;\n]/u).filter(t => !t.includes("?")).map(words)
-  .filter(w => w.some(x => verbs.test(x)) && !w.some(x => uncertain.test(x)));
+  .filter(w => w.some((x, i) => verbs.test(x) && !(/^hands?$/u.test(x) && /^(?:my|his|her|your|their|its|the|a|left|right|other)$/u.test(w[i - 1] ?? "")))
+    && !w.some(x => uncertain.test(x)));
 const inflections = (name: string) => {
   const n = words(name)[0];
   if (!n || n.length < 3) return [];
@@ -67,6 +68,20 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
         : " The approach spent movement only. Check the new distance. Resolve the declared attack once if now legal. Do not move again or skip a reaction.");
       return REVIEW + " " + result.reason + " " + result.hint + " The declared approach has no move receipt. Respect any obstacle or player choice. Do not invent a new round.";
     }
+  }
+  return null;
+}
+
+export const HP_CONFLICT = "No manual HP loss for that attack on ";
+// A rejected damage write is private. Only surface the hero's own final public HP, once,
+// without leaking a foe, a hidden roll, an attempted amount or raw provider text.
+export function confirmedHeroHp(shadow: ShadowState, receipts: DmLoopReceipt[], ru: boolean): string | null {
+  for (const r of receipts) {
+    if (r.call.name !== "resource" || r.result.ok || !r.result.reason.startsWith(HP_CONFLICT)) continue;
+    const hero = shadow.hero();
+    if (hero.hp == null || hero.max_hp == null) continue;
+    try { if (shadow.resolve(r.call.arguments.actorRef, ["entities"], "actorRef").id !== hero.id) continue; } catch { continue; }
+    return ru ? `Здоровье героя в конце хода: ${hero.hp}/${hero.max_hp}.` : `Hero HP at the end of the turn: ${hero.hp}/${hero.max_hp}.`;
   }
   return null;
 }

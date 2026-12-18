@@ -23,7 +23,7 @@ import { allPlans, duePlans, firstInterruption, parsePlan, planKey, serializePla
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
 import { meleeApproach } from "../../fight/approach.ts";
-import { reviewBeforeFinish } from "./turn-review.ts";
+import { HP_CONFLICT, reviewBeforeFinish } from "./turn-review.ts";
 import { dietOf } from "./diet/flags.ts";
 import { recallCanon } from "./diet/canon.ts";
 import { chip, currencyAmount, newFact, type ChipLanguage } from "./receipt-text.ts";
@@ -1848,7 +1848,7 @@ function resourceTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoop
         if (id !== actor.id) continue;
         // Some non-battle rolls deliberately leave their effects to the DM.
         if (result.ok && !Array.isArray(result.value.attacks)) continue;
-        throw new ToolReject(`No manual HP loss for that attack on ${actor.name}. ${result.ok ? "The server already resolved it, including any damage." : "It was rejected."}`,
+        throw new ToolReject(`${HP_CONFLICT}${actor.name}. ${result.ok ? "The server already resolved it, including any damage." : "It was rejected."} Current HP: ${current}/${actor.max_hp}. Correct any conflicting narration.`,
           "For an independent effect only, provide independentDamage naming the separate cause. Do not charge a miss or reroll an accepted attack.");
       }
     }

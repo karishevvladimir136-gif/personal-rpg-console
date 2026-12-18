@@ -43,6 +43,8 @@ test("a round boundary is not an objective win, failed strikes cannot be charged
     assert.match(rows[2].result.reason, /out of melee reach/);
     assert.match(rows[3].result.reason, /rejected/);
     assert.match(rows[4].result.reason, /met objective/);
+    assert.deepEqual(played.result.outOfGame, ["Hero HP at the end of the turn: 24/24."]);
+    assert.doesNotMatch(played.result.narration, /manual HP|turn-review|resource/);
     const state = await c.state();
     assert.equal(state.entities.find(e => e.id === c.hero).hp, 24);
     assert.equal(state.encounters[0].status, "active");
@@ -96,7 +98,7 @@ test("an explicit approach gets one measured recovery, no roll before movement, 
   } finally { await c.f.db.close(); }
 });
 
-for (const split of [false, true]) test("an omitted handoff is queried privately and recorded exactly once, " + (split ? "split" : "single"), async () => {
+for (const split of [false, true]) for (const implicit of [false, true]) test("a handoff is reviewed once, " + (split ? "split" : "single") + (implicit ? " implicit" : " explicit"), async () => {
   const c = await loopCampaign({ language: "ru", instructions: "ru" });
   const f = c.f;
   try {
@@ -109,19 +111,23 @@ for (const split of [false, true]) test("an omitted handoff is queried privately
     const item = before.items.find(i => i.name === key);
     assert.equal(item.owner_entity_id, c.hero);
     const input = "Передаю Мокею ключ от решётки — держите выход открытым.";
-    const text = "Лада сует ключ Мокею в мокрую ладонь.";
+    const text = implicit ? "Мокей берёт ключ и открывает дверь." : "Лада сует ключ Мокею в мокрую ладонь.";
     const transfer = call("item", { action: "transfer", itemRef: item.id, ownerRef: recipient.id });
-    const first = { toolCalls: [finish] }, second = { toolCalls: [transfer, finish] };
+    const first = { toolCalls: implicit ? [call("advance_time", { minutes: 1, reason: "Проверка замка" })] : [finish] };
+    const rest = [...(implicit ? [{ text: "" }] : []), { toolCalls: [transfer, finish] }];
     const writer = createScriptedDmModel([{ text: text + "<ledger>Мокей берёт ключ.</ledger>" }]);
-    const keeper = createScriptedDmModel([first, second]);
+    const keeper = createScriptedDmModel([first, ...rest]);
     const request = await c.input(input);
     const start = c.live.length;
     const played = split ? { input: request, result: await runTwoPassTurn(request, {
       ...await c.deps(writer), bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: keeper },
-    }) } : await c.turn(input, [{ ...first, text }, second], { input: request });
+    }) } : await c.turn(input, [{ ...first, text }, ...rest], { input: request });
     const rows = await receiptsOf(c, played);
-    assert.match(rows[0].result.reason, /turn-review/);
-    assert.deepEqual(rows.map(r => r.result.ok), [false, true, true]);
+    if (implicit) {
+      assert.equal(rows[0].call.name, "advance_time");
+      assert.match(JSON.stringify((split ? keeper : played.model).requests.at(-1).messages), /turn-review/);
+    } else assert.match(rows[0].result.reason, /turn-review/);
+    assert.deepEqual(rows.map(r => r.result.ok), [implicit, true, true]);
     assert.equal(played.result.narration, text);
     assert.equal(c.live.slice(start).filter(e => e.type === "text").map(e => e.text).join("").trim(), text);
     const verify = async () => {

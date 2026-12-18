@@ -7,6 +7,7 @@ import type { Fighter } from "../live2d/battle/battlefield.ts";
 export function meleeApproach(field: Field, fighters: Fighter[], actor: Fighter, target: Fighter) {
   const a = actor.placement, b = target.placement;
   if (a.x === null || a.y === null || b.x === null || b.y === null || actor.combatant.withdrawn || field.pendingReaction) return null;
+  if (field.activeParticipantId && field.activeParticipantId !== actor.participantId || actor.combatant.economy.action === false) return null;
   const from = { x: a.x, y: a.y }, to = { x: b.x, y: b.y };
   if (!insideGrid(field, from) || !insideGrid(field, to)) return null;
   const budget = actor.combatant.economy.moveFeet;

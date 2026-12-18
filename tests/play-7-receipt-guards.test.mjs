@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { meleeApproach } from "../src/lib/fight/approach.ts";
-import { handoffCandidate, reviewBeforeFinish } from "../src/lib/gameplay/dm-loop/turn-review.ts";
+import { confirmedHeroHp, HP_CONFLICT, handoffCandidate, reviewBeforeFinish } from "../src/lib/gameplay/dm-loop/turn-review.ts";
 
 const field = { grid: { cols: 12, rows: 8, feetPerCell: 5 }, features: [] };
 const foe = (x, budget = 30, z = 0) => ({
@@ -25,6 +25,9 @@ test("no suggestion through a wall, fire, occupied cell, reaction or spent movem
   assert.equal(meleeApproach(field, [a, b, foe(2)], a, b), null);
   assert.equal(meleeApproach({ ...field, pendingReaction: { targetId: "1" } }, [a, b], a, b), null);
   assert.equal(meleeApproach(field, [a, b], foe(1, 0), b), null);
+  assert.equal(meleeApproach({ ...field, activeParticipantId: b.participantId }, [a, b], a, b), null);
+  a.combatant.economy.action = false;
+  assert.equal(meleeApproach(field, [a, b], a, b), null);
 });
 test("the mine handoff is a review cue only when one item and one recipient match", () => {
   const input = "Передаю Мокею ключ от решётки — держите выход открытым.";
@@ -39,6 +42,7 @@ test("the mine handoff is a review cue only when one item and one recipient matc
   assert.ok(check("I hand Tam the key.", "Tam takes the brass key."));
   assert.equal(check("I offer Tam the key.", "Tam refuses the key."), null);
   assert.equal(check("I keep the key.", "Tam takes the brass key."), null);
+  assert.equal(check("I keep the key in my hand beside Tam.", "Tam watches the key in your hand."), null);
   assert.equal(check("I give Tam the key.", "Tam takes the rope."), null);
 });
 
@@ -54,4 +58,11 @@ test("a move to reach leaves the action open, a roll or player reaction stops th
   assert.equal(review([rejected, move, ok("reaction")]), null);
   assert.equal(review([rejected, ok("move", { actionAvailable: false })]), null);
   assert.equal(review([rejected, { call: { name: "finish_turn" }, result: { ok: false, reason: "[turn-review] Check" } }]), null);
+});
+
+test("a correction never identifies an NPC and uses final HP only", () => {
+  const shadow = { hero: () => ({ id: "hero", hp: 20, max_hp: 24 }), resolve: id => ({ id }) };
+  const refused = actorRef => ({ call: { name: "resource", arguments: { actorRef } }, result: { ok: false, reason: HP_CONFLICT + "private target" } });
+  assert.equal(confirmedHeroHp(shadow, [refused("npc")], true), null);
+  assert.equal(confirmedHeroHp(shadow, [refused("hero"), refused("hero")], true), "Здоровье героя в конце хода: 20/24.");
 });

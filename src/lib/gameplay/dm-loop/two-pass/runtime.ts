@@ -44,6 +44,7 @@ import { parseDmOptions } from "../options.ts";
 import { chooseDepth, lowerEffort, parseDepthRange, parseDepthState, tensionSignals } from "../depth.ts";
 import { ledgerCheckState, ledgerChip, ledgerCorrectionMessage, type LedgerCheckResult, type LedgerCheckState } from "../ledger-check.ts";
 import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "../execute.ts";
+import { confirmedHeroHp, REVIEW, reviewBeforeFinish } from "../turn-review.ts";
 import { chip } from "../receipt-text.ts";
 import { recordRerolled, rollToolOutput } from "../standing-roll.ts";
 import type { PublicProfile } from "../../../persistence/contracts.ts";
@@ -281,6 +282,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     };
     // CHECK_TURN_1: the answer to the check the last turn asked for (check-turn.ts, the single loop's rule).
     const ru = instructionsRu(source);
+    const reviewedImplicitly = () => loop.transcript.some(m => m.role === "user" && m.text.startsWith(REVIEW));
     const answer = await answerAskedCheck({ source, turn: input, loop, checks: checkpoint.checks, shadow, lease, recordDmTool, diagnostic: (entry) => diagnostic(entry),
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot },
       pauses: (check) => pausesForPlayer(source, check),
@@ -345,7 +347,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         // DM_PROMPT_DIET_1 item 4: the scene fold (note_world key fold) and the scene's close without one.
         const dieted = allowed && !askRefusal ? dietIntercept({ context, phase, name: call.name, args: toolCall.arguments as Record<string, unknown>, shadow, receipts: loop.receipts,
           startPlace: source.snapshot.publicState.current_location_id ?? null, operationId, ru }) : null;
-        const executed = askRefusal ? { result: askRefusal } : dieted ? { result: dieted } : allowed ? executeDmLoopTool(shadow, toolCall, { input, narration: loop.text, checks: checkpoint.checks, random,
+        const executed = askRefusal ? { result: askRefusal } : dieted ? { result: dieted } : allowed ? executeDmLoopTool(shadow, toolCall, { input, narration: reviewedImplicitly() ? "" : loop.text, checks: checkpoint.checks, random,
           narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
@@ -748,6 +750,14 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
       if (round.stop.reason === "max_tokens") diagnostic({ kind: "max_tokens", outputTokens: loop.usage.at(-1)?.outputTokens ?? 0 });
       if (!round.toolCalls.length) {
         const bookkeeperReceipts = loop.receipts.filter((receipt) => !isWriterTool(receipt.call.name));
+        if (bookkeeperReceipts.length && !reviewedImplicitly() && !lastRequest && round.stop.reason === "end") {
+          const review = reviewBeforeFinish(shadow, input.input, loop.text, loop.receipts, ru);
+          if (review) {
+            loop.transcript.push({ role: "user", text: review });
+            await persist("generating");
+            continue;
+          }
+        }
         if (!bookkeeperReceipts.length && round.stop.reason !== "max_tokens" && !asked("finish_asked")) {
           diagnostic({ kind: "finish_asked" });
           loop.transcript.push({ role: "user", text: RECORDS_NOW });
@@ -876,7 +886,10 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const textAt = shiftedOffsets(rollTextOffsets(writerTranscript().messages, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
-    if (moved) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), outOfGame: offTable.notes };
+    const hpNote = confirmedHeroHp(shadow, loop.receipts, language === "ru");
+    const tableNotes = moved ? offTable.notes : [];
+    if (hpNote || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
+      outOfGame: hpNote ? [hpNote, ...tableNotes] : tableNotes };
     // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
     try {
       const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),
