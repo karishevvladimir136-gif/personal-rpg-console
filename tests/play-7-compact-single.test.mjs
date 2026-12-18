@@ -38,6 +38,15 @@ test("either first page can reach every tool through a read, or on error", () =>
     for (const provider of ["openai", "anthropic"]) {
       const first = start[provider].map(tool => tool.name);
       assert.equal(first.includes("combat"), combat);
+      if (combat) {
+        const tool = start[provider].find(tool => tool.name === "combat");
+        const schema = tool.parameters ?? tool.input_schema;
+        assert.equal(schema.properties.action.enum.includes("start"), false);
+        assert.equal(schema.properties.action.enum.includes("attack"), true);
+        assert.ok(schema.required.every(key => Object.hasOwn(schema.properties, key)));
+        assert.equal(schema.properties.hp, undefined);
+        if (provider === "openai") assert.deepEqual(schema.required, Object.keys(schema.properties));
+      }
       for (const name of ["query_state", "roll", "finish_turn", "ask_check"]) assert.ok(first.includes(name));
       const guide = start[provider].find(tool => tool.name === "query_state").description;
       for (const name of dmLoopToolset.tools.map(tool => tool.name)) assert.ok(first.includes(name) || guide.includes(name));

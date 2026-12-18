@@ -985,7 +985,10 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const compact = role === "writer" && settings.dietWriter === "compact" && !settings.company && !settings.pureSimulation
     && diet.page === "P6" && !diet.tools && diet.layer === "L0" && !source.promptVariant && settings.narration === "plain"
     && !fightOn(source) && !onLevel(source);
-  const replaced = compact ? compactLanguage(language, ru) : layerVariant || registerAndVoiceText(source, language, ru);
+  const compactSingle = options.compactSingle && role === "dm" && input.mode !== "companion"
+    && !settings.company && !settings.pureSimulation && !source.promptVariant && settings.narration === "plain";
+  const combatPage = !!compactSingle && fightOn(source);
+  const replaced = compact || combatPage ? compactLanguage(language, ru) : layerVariant || registerAndVoiceText(source, language, ru);
   const voiceOptions = { tokenCap: source.voiceTokenCap, seed: snapshot.publicState.current_session_id ?? snapshot.campaign.id, layerOff: !!source.voiceLayerOff || !!replaced,
     // FIX_PLAY_1 item 9: a voice sample in period dialect travels only with the owner's «period British» switch on.
     periodBritish: !!parseDmOptions(source.dmOptions).periodBritish };
@@ -995,9 +998,6 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const examples = voiceExamplesBlock(source.voiceSamples, samplesOff ? "off" : voiceMode, { ...voiceOptions, language });
   const voice = voiceOptions.layerOff ? examples.text : voiceLayer(language, source.voiceSamples, voiceMode, voiceOptions);
   const tools = writerTools ?? WRITER_TOOLS;
-  const compactSingle = options.compactSingle && role === "dm" && input.mode !== "companion"
-    && !settings.company && !settings.pureSimulation && !source.promptVariant && settings.narration === "plain";
-  const combatPage = !!compactSingle && fightOn(source);
   const roleText = compactSingle ? compactSingleRole(ru, combatPage) : compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
   const shape = compact || compactSingle ? "" : role === "writer" ? writerTurnShape(language) : dmTurnShape(language);
   const howToDm = [settings.pureSimulation ? withPureSimulation(roleText, ru) : roleText, shape, voice,
@@ -1136,7 +1136,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     { text: writerNow, cache: false },
   ];
   const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
-  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: combatPage ? "fight" as const : "scene" as const } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
+  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: combatPage ? "fight" : "scene" } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
     totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.
