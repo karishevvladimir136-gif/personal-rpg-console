@@ -111,6 +111,32 @@ function blowAtHero(sentence: string, tokens: readonly Token[], weapons: Readonl
   return false;
 }
 
+// A Russian sentence can name the English record in the dative («Гаррику» for Garrick).
+// Restrict these aliases to clear directions of attack. Adding them to general name matching
+// would turn «Гаррик бьёт киркой и промахивается» into the outcome of the player's sword.
+const RU_LETTERS: Record<string, string> = {
+  а: "a", б: "b", в: "v", г: "g", д: "d", е: "e", ж: "zh", з: "z", и: "i", й: "y", к: "k", л: "l",
+  м: "m", н: "n", о: "o", п: "p", р: "r", с: "s", т: "t", у: "u", ф: "f", х: "h", ч: "ch", ш: "sh",
+};
+const spelling = (word: string) => word.toLowerCase().replaceAll("ck", "k").replace(/[а-я]/gu, ch => RU_LETTERS[ch] ?? ch);
+function localizedBlow(sentence: string, target: Person, people: readonly Person[]): boolean | null {
+  if (!/[А-ЯЁ]/u.test(sentence) || !/[A-Z][a-z]{3}/u.test(target.name)) return null;
+  const name = /(?:^|\s)(?:рассекаешь|режешь|пронзаешь) ([А-ЯЁ][а-яё]{3,}) (?:плечо|бок|руку|ногу|бедро|грудь|лицо|спину|запястье|предплечье)(?!\p{L})/u.exec(sentence)?.[1]
+    ?? /^(?:Твой|Твоя|Твоё) \p{L}+ (?:проходит|пролетает|летит) мимо ([А-ЯЁ][а-яё]{3,})(?!\p{L})/u.exec(sentence)?.[1]
+    ?? /^([А-ЯЁ][а-яё]{3,}) (?:уклоняется|уворачивается|парирует|увернулся|увернулась)[.!?…]*$/u.exec(sentence)?.[1];
+  if (!name) return null;
+  if (/[?]|(?:^|\s)(?:если|бы|не)(?=\s)/iu.test(sentence)) return false;
+  // Only accept an exact stem, or a single masculine case ending. Reject collisions across scripts.
+  const key = spelling(name);
+  const stem = spelling(name.replace(/(?<=[бвгджзклмнпрстфхцчшщ])(?:у|а|ом|е)$/u, ""));
+  const matches = (person: Person) => tokensOf(person.name).some(({ raw }) => {
+    if (raw.length < 4 || !/^\p{Lu}/u.test(raw)) return false;
+    const word = spelling(raw);
+    return word === key || word === stem;
+  });
+  return matches(target) && !people.some(p => p.id !== target.id && matches(p));
+}
+
 /** MERGE_ROUND_4 item 8 (chaos T5 and T11: the hero's card's «Outcome» carried Orla's sentence): whether a sentence tells
  * this attack's own blow, by its direction — a foe's at the hero (`blowAtHero`), or one at someone else: what the blow did
  * (not a blow at «you»), with the target, a pronoun, «you» or the weapon in the sentence. Pure. */
@@ -118,11 +144,13 @@ export function tellsAttack(sentence: string, attack: { atHero: boolean; target:
   const tokens = tokensOf(sentence);
   const weapons = weaponFamilies(attack.weapon ?? "");
   if (attack.atHero) return blowAtHero(sentence, tokens, weapons);
-  if (!saysBlow(sentence, weapons) || blowAtHero(sentence, tokens, new Set())) return false;
   const people = attack.people ?? [];
   // Use the actual person ID: a synthetic ID made the target discard its own name as someone else\'s.
   const person = attack.target ? people.find((p) => p.name.toLocaleLowerCase() === attack.target!.toLocaleLowerCase())
     ?? { id: `target:${attack.target}`, name: attack.target } : null;
+  const localized = person && localizedBlow(sentence, person, people);
+  if (localized !== null) return localized;
+  if (!saysBlow(sentence, weapons) || blowAtHero(sentence, tokens, new Set())) return false;
   const named = person ? wordsOf(person, people) : [];
   if (names(tokens, named) || namesTheBlow(tokens, weapons)) return true;
   // A pronoun in quoted speech cannot turn the speaker's hoarse voice into a hit on someone else.
@@ -195,6 +223,8 @@ export function untoldBlows(input: { receipts: readonly Pick<DmLoopReceipt, "cal
     const mine = wordsOf(target, input.people);
     const others = outsiders.filter((p) => p.id !== target.id).map((p) => wordsOf(p, input.people)).filter((w) => w.length);
     const told = paragraphs.some((sentences) => sentences.some((sentence, i) => {
+      const localized = localizedBlow(sentence.text, target, input.people);
+      if (localized !== null) return localized;
       if (!names(sentence.tokens, mine)) return false;
       if (saysBlow(sentence.text, blow.weapons)) return true;
       // «You swing at Vane. The blade bites into his shoulder.»: the sentence after, about the target alone
