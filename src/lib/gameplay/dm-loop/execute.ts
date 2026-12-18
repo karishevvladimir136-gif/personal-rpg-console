@@ -3423,9 +3423,9 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
         const fight = fightRows(shadow);
         const roster = fight.rows().flatMap(row => {
           const actor = row.entity_id ? shadow.entity(row.entity_id) : null;
-          return actor ? [{ name: actor.name, id: actor.id }] : [];
+          return actor ? [actor.name] : [];
         });
-        if (roster.length) hint = ATTACK_REF + " No roll or damage. For the intended combatant, use their exact unique name or listed entity ID. No substitutions. " + JSON.stringify(roster).slice(0, 1800);
+        if (roster.length) hint = ATTACK_REF + " No roll or damage. Use the intended combatant's exact unique name. Do not guess or print references. " + JSON.stringify(roster).slice(0, 1800);
       }
       return { result: { ok: false, reason: error.message, hint, summary: `${call.name}: ${error.message}` } };
     }

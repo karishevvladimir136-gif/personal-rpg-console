@@ -21,7 +21,7 @@ import { LEVEL_TOOL } from "../../leveling/tool-schema.ts";
 import { FIGHT_ACTIONS, FIGHT_DESCRIPTION, FIGHT_FIELDS, FIGHT_HP_ROW } from "../../fight/tool-schema.ts";
 
 const ref = (description: string): DmSchema => ({ type: "string", minLength: 1, maxLength: 200,
-  description: `${description} Reference: an ID from the context, the local key of a record created earlier in this turn, or an exact unique name.` });
+  description: `${description} ID, local key or exact unique name.` });
 const str = (description: string, maxLength: number): DmSchema => ({ type: "string", minLength: 1, maxLength, description });
 const opt = <T extends DmSchema>(schema: T): T => ({ ...schema, optional: true });
 const witnessMode = opt({ type: "string", enum: ["seen", "heard", "inferred"], description: "How this character learned it in this scene." });

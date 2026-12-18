@@ -348,11 +348,14 @@ export function outcomeCardsOf(source: RuntimeSource, loop: Pick<DmLoopCheckpoin
     const args = receipt.call.arguments as Record<string, unknown>;
     const target = typeof args.targetRef === "string" ? source.snapshot.entities.find((row) => row.id === args.targetRef)?.name ?? args.targetRef : null;
     lines.set(check.id, shown.get(receipt.position) ?? check.reason ?? "");
+    // Both the encounter hook and the ordinary attack tool can hand the finish to the player.
+    const value: Record<string, unknown> = receipt.result.ok ? receipt.result.value : {};
+    const damage = value.damage as { playerMoment?: unknown } | null | undefined;
+    const asked = check.kind === "attack" && [value.killingBlow, value.playerMoment, damage?.playerMoment].some(v => typeof v === "string");
     return { checkId: check.id, at: isAnswerReceipt(receipt) ? 0 : offsets.get(receipt.position) ?? Number.MAX_SAFE_INTEGER, title: check.reason ?? "",
       extra: [typeof args.weapon === "string" ? args.weapon : "", target ?? ""].filter(Boolean),
       ...attackCardBlow(source, receipt, check), ...(isDisplayedCheck(source, check) ? {} : { quiet: true }),
-      // MERGE_ROUND_4 item 7: the card of the blow whose killing blow is asked (the fight hook's mark on its result)
-      ...(receipt.result.ok && typeof (receipt.result.value as { killingBlow?: unknown }).killingBlow === "string" ? { asked: true } : {}) };
+      ...(asked ? { asked: true } : {}) };
   });
   return { cards, lines };
 }
@@ -686,9 +689,15 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
         // FIX_PLAY_1 Part 4: the one retry of Part 1 as a refused finish_turn — while a card the player sees stands with no
         // sentence after it that tells it, the turn does not close (once a turn; a second miss is accepted with the line).
+        const battleReview = call.name === "finish_turn" && loop.text.trim() && !loop.diagnostics.some((row) => row.kind === "blow_untold" || row.kind === "model_refusal")
+          ? untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), stripToolMarkup(loop.text)) : [];
         const untold = call.name === "finish_turn" && loop.text.trim() && !loop.diagnostics.some((row) => row.kind === "outcome_retry" || row.kind === "model_refusal")
           ? (() => { const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
-            const rows = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row) => !row.told);
+            // After unrelated prose, use the specific combat correction with the target and die.
+            // Cards with no following prose retain their usual immediate outcome request.
+            const combatReview = battleReview.length > 0 || loop.diagnostics.some(d => d.kind === "blow_untold");
+            const rows = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row, i) =>
+              !row.told && !(combatReview && cards[i].blow && !row.last));
             return rows.length ? { rows, lines } : null; })() : null;
         if (untold) diagnostic({ kind: "outcome_retry", cards: untold.rows.map((row) => row.checkId), last: untold.rows.filter((row) => row.last).length, refused: true });
         const refusal = untold ? outcomeRefusal(instructionsRu(source) ? "ru" : "en", untold.rows.map((row) => untold.lines.get(row.checkId) ?? "")) : null;
@@ -698,8 +707,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         if (finds?.refuse) diagnostic({ kind: "loot_untold", things: finds.untold });
         const findsRefusal = finds?.refuse ? untoldFindsRefusal(instructionsRu(source) ? "ru" : "en", finds.untold) : null;
         // DM_PROMPT_DIET_1 D′ fix 4 (fight/told.ts): a party member's blow the narration never told (no hit, no miss) — refused once a turn.
-        const blows = !refusal && !findsRefusal && call.name === "finish_turn" && loop.text.trim() && !loop.diagnostics.some((row) => row.kind === "blow_untold" || row.kind === "model_refusal")
-          ? untoldBlowsOf(shadow, standingReceipts(loop.receipts, loop.diagnostics), stripToolMarkup(loop.text)) : [];
+        const blows = !refusal && !findsRefusal ? battleReview : [];
         if (blows.length) diagnostic({ kind: "blow_untold", blows: blows.map((row) => row.line), refused: true });
         const blowsRefusal = blows.length ? untoldBlowsRefusal(instructionsRu(source) ? "ru" : "en", blows.map((row) => row.line)) : null;
         // CHECK_TURN_1: an ask whose reply went on narrating after it is refused once (the text after it is not kept); an ask
@@ -1000,7 +1008,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
       if (loop.text.trim() && loop.requests < limits.modelRequestsPerTurn &&
         !loop.diagnostics.some((row) => row.kind === "outcome_retry" || row.kind === "model_refusal")) {
         const { cards, lines } = outcomeCardsOf(source, loop, checkpoint.checks);
-        const untold = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row) => !row.told);
+        const askedBlow = loop.diagnostics.some(d => d.kind === "blow_untold");
+        const untold = outcomeVerdicts(stripToolMarkup(loop.text), cards, language).filter((row, i) => !row.told && !(askedBlow && cards[i].blow && !row.last));
         if (untold.length) {
           diagnostic({ kind: "outcome_retry", cards: untold.map((row) => row.checkId), last: untold.filter((row) => row.last).length });
           loop.transcript.push({ role: "user", text: outcomeRetryMessage(instructionsRu(source) ? "ru" : "en", untold.map((row) => lines.get(row.checkId) ?? ""), "dm") });

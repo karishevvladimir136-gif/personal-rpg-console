@@ -124,7 +124,11 @@ export function tellsAttack(sentence: string, attack: { atHero: boolean; target:
   const person = attack.target ? people.find((p) => p.name.toLocaleLowerCase() === attack.target!.toLocaleLowerCase())
     ?? { id: `target:${attack.target}`, name: attack.target } : null;
   const named = person ? wordsOf(person, people) : [];
-  return tokens.some((token) => PRONOUN.test(token.low) || AT_HERO.test(token.low)) || names(tokens, named) || namesTheBlow(tokens, weapons);
+  if (names(tokens, named) || namesTheBlow(tokens, weapons)) return true;
+  // A pronoun in quoted speech cannot turn the speaker's hoarse voice into a hit on someone else.
+  if (/[—–-]\s*(?:хрипит|вскрикивает|шепчет|охает|говорит)\s+\p{Lu}/u.test(sentence) ||
+    /["”]\s*(?:\p{Lu}\p{L}+\s+)?(?:gasps?|grunts?|cries out|whispers?)\b/u.test(sentence)) return false;
+  return tokens.some((token) => PRONOUN.test(token.low) || AT_HERO.test(token.low));
 }
 
 /** A person's distinctive name words (four letters or more, no other person's); capitalised in the record, capitalised in
