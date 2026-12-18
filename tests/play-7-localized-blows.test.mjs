@@ -63,3 +63,15 @@ test("a completed pronoun cut has a direction and requires the actual weapon", (
     assert.equal(read(other).outcome.told, false);
   }
 });
+
+test("a named target of the player's blade is distinct from a foe swinging back", () => {
+  for (const line of ["Твой меч достаёт Гаррика первым — на предплечье открывается длинный порез.",
+    "Ты попал мечом по Гаррику.", "Твой клинок задевает Гаррика."]) {
+    assert.equal(read(line).missing, 0);
+    assert.equal(read(line).outcome.told, true);
+  }
+  for (const line of ["Твой меч достаёт Гаррика?", "Твой меч ранит Рикку.", "Твой меч задевает Рикку перед Гарриком."]) {
+    assert.equal(read(line).missing, 1);
+    assert.equal(read(line).outcome.told, false);
+  }
+});

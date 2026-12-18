@@ -69,7 +69,7 @@ export function craftCardsBlock(cards: ContextCard[], ru = false): string {
 import { beliefHandle } from "./witnesses.ts";
 import { parseCharacterModel, type CharacterModel } from "../character-model.ts";
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
-import { compactSingleRole } from "./compact-single.ts";
+import { compactSingleRole, reserveNames } from "./compact-single.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
 import { allPlans, firstInterruption } from "./plans.ts";
@@ -1190,6 +1190,8 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     // Reuse the established codec on the three structured, volatile blocks.
     // Preserve canon, instructions, verbatim history and the player's own text.
     const combatHandles = handlesOf(source);
+    reserveNames(combatHandles, [...snapshot.entities.map(e => e.name), ...snapshot.items.map(i => i.name),
+      ...snapshot.locations.map(l => l.name), ...snapshot.quests.map(q => q.title)]);
     const blocks = built.system.map((block, i) => i < built.system.length - 3 ? block
       : { ...block, text: withHandles(block.text, combatHandles) });
     built = { ...built, combatHandles, system: blocks,

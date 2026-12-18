@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { dietArguments, dietMessages } from "../src/lib/gameplay/dm-loop/diet/runtime-hooks.ts";
 import { gateCampaign } from "../scripts/eval/brass-gate.mjs";
 import { dmLoopToolset } from "../src/lib/gameplay/dm-loop/loop.ts";
-import { compactToolset, compactSingleRole, singlePages } from "../src/lib/gameplay/dm-loop/compact-single.ts";
+import { compactToolset, compactSingleRole, singlePages, reserveNames } from "../src/lib/gameplay/dm-loop/compact-single.ts";
 import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
 
 function shape(value) {
@@ -125,4 +125,7 @@ test("combat abbreviations stay in the provider payload and cannot replace local
   assert.equal(tools.results[0].output, "p2");
   assert.equal(tools.results[0].callId, id);
   assert.equal(receipt.results[0].output, id);
+  reserveNames(context.combatHandles, [" P2 "]);
+  assert.deepEqual(dietArguments(context, args, { localKeys: new Set() }), args);
+  assert.equal(dietMessages(context, [receipt])[0].results[0].output, id);
 });
