@@ -3,7 +3,7 @@
 import type { DmLoopReceipt } from "./contracts.ts";
 import type { ShadowState } from "./shadow.ts";
 
-const words = (s: string) => s.normalize("NFC").toLowerCase().replaceAll("ё", "е").match(/[\p{L}\p{N}]+/gu) ?? [];
+const words = (s: string): string[] => s.normalize("NFC").toLowerCase().replaceAll("ё", "е").match(/[\p{L}\p{N}]+/gu) ?? [];
 const give = /^(?:give|hand|pass|lend|offer|передаю|отдаю|даю|вручаю|протягиваю|сую)$/u;
 const passed = /^(?:hands?|passes|gives?|lends?|takes?|accepts?|handed|passed|gave|took|accepted|вручает|передает|отдает|дает|сует|вкладывает|берет|взял[аи]?|принимает|получает|передал[аи]?|отдал[аи]?|вручил[аи]?)$/u;
 const uncertain = /^(?:no|not|never|don|doesn|didn|won|would|could|can|will|might|if|unless|refuse[sd]?|decline[sd]?|reject(?:ed|s)?|try|tries|не|нет|если|бы|может|могу|хочу|попробую|пыталась|пытается|отказ\p{L}*|отказыв\p{L}*)$/u;
@@ -22,7 +22,10 @@ export function handoffCandidate(input: string, text: string, items: string[], p
   for (const action of actions) for (const event of events) {
     const named = (w: string) => action.includes(w) && event.includes(w);
     const possible = items.filter(name => words(name).some(w => w.length >= 3 && !/^(?:the|old|new|для|под|при)$/u.test(w) && named(w)));
-    const present = people.filter(name => inflections(name).some(named));
+    const present = people.filter(name => {
+      const forms = inflections(name);
+      return forms.some(w => action.includes(w)) && forms.some(w => event.includes(w));
+    });
     if (possible.length === 1 && present.length === 1) return { item: possible[0], recipient: present[0] };
   }
   return null;
@@ -36,7 +39,8 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
     const items = shadow.snapshot.items.filter(i => i.owner_entity_id === hero.id && i.quantity > 0 && !i.detail?.holderId);
     const people = shadow.snapshot.entities.filter(e => e.campaign_id === shadow.campaignId && e.id !== hero.id && e.kind !== "faction" && shadow.isPresent(e.id));
     const found = handoffCandidate(input, text, items.map(i => i.name), people.map(p => p.name));
-    if (found && !receipts.some(r => r.call.name === "item" && r.result.ok && r.result.value.name === found.item)) {
+    if (found && !receipts.some(r => r.call.name === "item" && r.result.ok && r.result.value.name === found.item &&
+      ["lend", "transfer", "pledge"].includes(String(r.call.arguments.action)))) {
       const pair = JSON.stringify(found);
       return ru ? REVIEW + " Проверь передачу вещи " + pair + ". Если она состоялась, запиши item transfer или временное item lend с itemRef и ownerRef. Если нет, оставь как есть. Затем finish_turn без повтора рассказа."
         : REVIEW + " Check the handoff " + pair + ". If it happened, use item transfer or a temporary item lend with itemRef and ownerRef. Otherwise change nothing. Then finish_turn without repeating the scene.";
@@ -46,13 +50,21 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
   if (!shadow.runtime.encounters.some(e => e.status === "active") ||
     !/(?:^|[^\p{L}])(?:i (?:move|step|dash|charge|advance|close|rush)|приближаюсь|сближаюсь|подхожу|бегу|рывком|делаю шаг)(?!\p{L})/iu.test(input)) return null;
   const hero = shadow.hero();
+  let moved = false;
   for (let i = receipts.length - 1; i >= 0; i--) {
     const { call, result } = receipts[i], a = call.arguments;
     if (result.ok && call.name === "combat" && ["start", "end", "reaction", "next_turn"].includes(String(a.action))) break;
     if (call.name !== "combat" && call.name !== "roll") continue;
     try { if (shadow.resolve(a.actorRef, ["entities"], "actorRef").id !== hero.id) continue; } catch { continue; }
-    if (result.ok && (a.action === "move" || a.action === "attack" || a.kind === "attack")) break;
+    if (result.ok && (a.action === "attack" || a.kind === "attack")) break;
+    if (result.ok && a.action === "move") {
+      if (result.value.actionAvailable !== true || !result.value.guidance) break;
+      moved = true;
+    }
     if (!result.ok && result.hint?.includes('combat {"action":"move"')) {
+      if (moved) return REVIEW + (ru
+        ? " Перемещение не потратило действие. Проверь текущую дистанцию. Разреши заявленный удар один раз, если он возможен. Не двигай героя повторно."
+        : " The approach spent movement only. Check the new distance. Resolve the declared attack once if now legal. Do not move again or skip a reaction.");
       return REVIEW + " " + result.reason + " " + result.hint + " The declared approach has no move receipt. Respect any obstacle or player choice. Do not invent a new round.";
     }
   }

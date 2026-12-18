@@ -58,6 +58,7 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
+import { REVIEW, reviewBeforeFinish } from "./turn-review.ts";
 import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
 import { answerAskedCheck, interruptedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
@@ -618,6 +619,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     // as the turn's first receipt (a resume finds it: never rolled twice), and the DM's opening message is the result;
     // any other line withdraws it, and the DM hears so before the line.
     const ru = instructionsRu(source);
+    const reviewedImplicitly = () => loop.transcript.some(m => m.role === "user" && m.text.startsWith(REVIEW));
     const answer: AnswerStep = await answerAskedCheck({ source, turn: input, loop, checks: checkpoint.checks, shadow, lease, recordDmTool, diagnostic: (entry) => diagnostic(entry),
       ctx: { input, checks: checkpoint.checks, random, narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot },
       pauses: (check) => pausesForPlayer(source, check),
@@ -708,7 +710,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           : findsRefusal ? { result: { ok: false as const, ...findsRefusal, summary: FINDS_REFUSED } }
           : blowsRefusal ? { result: { ok: false as const, ...blowsRefusal, summary: BLOWS_REFUSED } }
           : askRefusal ? { result: askRefusal }
-          : executeDmLoopTool(shadow, toolCall, { input, narration: loop.text, checks: checkpoint.checks, random,
+          : executeDmLoopTool(shadow, toolCall, { input, narration: reviewedImplicitly() ? "" : loop.text, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
         shadow.recordAt = null;
         if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);
@@ -787,9 +789,13 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           // The OpenAI habit of a finish_turn round of its own is folded into the
           // final bookkeeping message (stage 3 §4); Opus batches finish_turn itself.
           if (!shadow.finished && !pause && pin.providerId === "openai" && loop.text.trim() && foldsFinish(last.toolCalls, loop.receipts)) {
-            shadow.finished = true;
-            loop.meta ??= implicitMeta(loop.receipts);
-            diagnostic({ kind: "implicit_finish", calls: last.toolCalls.length });
+            const review = !reviewedImplicitly() && reviewBeforeFinish(shadow, input.input, loop.text, loop.receipts, ru);
+            if (review) loop.transcript.push({ role: "user", text: review });
+            else {
+              shadow.finished = true;
+              loop.meta ??= implicitMeta(loop.receipts);
+              diagnostic({ kind: "implicit_finish", calls: last.toolCalls.length });
+            }
           }
           // Polish 3 §3: every rejected record call of a message goes back once with the server's
           // reason (the bake-off's misses: a field name, a faction that does not exist, a clock as text).

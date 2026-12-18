@@ -85,7 +85,12 @@ test("an explicit approach gets one measured recovery, no roll before movement, 
     assert.match(rows[0].result.hint, /"x":7,"y":2/);
     assert.match(rows[1].result.reason, /turn-review/);
     assert.equal(rows.filter(r => r.call.name === "roll" && r.result.ok).length, 1);
-    assert.equal(rows.filter(r => r.result.ok && r.call.arguments.action === "move").length, 1);
+    const moves = rows.filter(r => r.result.ok && r.call.arguments.action === "move");
+    assert.equal(moves.length, 1);
+    assert.equal(moves[0].result.value.movementLeft, 0);
+    assert.equal(moves[0].result.value.actionAvailable, true);
+    assert.equal(moves[0].result.value.actionSpentByMove, false);
+    assert.match(moves[0].result.value.guidance, /declared attack now/);
     assert.ok(rows.some(r => r.result.ok && r.call.arguments.action === "next_turn"));
     assert.equal((await c.state()).entities.find(e => e.name === "Rikka").hp, 9);
   } finally { await c.f.db.close(); }

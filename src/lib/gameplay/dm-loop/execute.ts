@@ -2810,7 +2810,13 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     const crossed = cost.crossed.filter((row) => row.kind === "burning" || row.kind === "difficult").map((row) => row.label);
     // MERGE_PLAY_2B: the ribbon's move line says how far and which way («Bren moves 4 cells north-east to (7, 3)»)
     const player = moveLine(entity.name, from, { x: x!, y: y! }, l === "ru" ? "ru" : "en");
-    return ok({ actor: entity.name, from, to: { x, y }, feet: cost.feet, movementLeft: fighter.combatant.economy.moveFeet, crossed, opportunityAttacks: opportunity },
+    const acting = field.activeParticipantId === fighter.participantId;
+    const actionAvailable = acting && fighter.combatant.economy.action;
+    const guidance = !acting || free || field.pendingReaction || opportunity.length ? null : actionAvailable
+      ? "This move spent movement only. Your action is still available even with zero movement left. Resolve any declared attack now if legal. Read the result, then combat next_turn."
+      : "The action was already spent before this move. Do not repeat it.";
+    return ok({ actor: entity.name, from, to: { x, y }, feet: cost.feet, movementLeft: fighter.combatant.economy.moveFeet, crossed, opportunityAttacks: opportunity,
+      activeActor: acting, actionAvailable, actionSpentByMove: false, ...(guidance ? { guidance } : {}) },
       `${entity.name} moves to (${x}, ${y}): ${cost.feet} ft${free ? " (forced)" : `, ${fighter.combatant.economy.moveFeet} ft left`}${crossed.length ? `; crosses ${crossed.join(", ")}` : ""}${opportunity.length ? `; leaves the reach of ${opportunity.join(", ")} — they may take an opportunity attack (roll it if they do)` : ""}`,
       null, partyIds.has(entity.id) ? player : null);
   }
