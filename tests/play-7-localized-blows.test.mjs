@@ -52,3 +52,14 @@ test("pre-card prose cannot close the card, and two matching names do not resolv
   assert.equal(ambiguous.outcome.told, false);
   assert.equal(ambiguous.missing, 1);
 });
+
+test("a completed pronoun cut has a direction and requires the actual weapon", () => {
+  const text = "Ты успеваешь полоснуть его мечом по предплечью.";
+  assert.equal(read(text).missing, 0);
+  assert.equal(read(text).outcome.told, true);
+  for (const other of [text.replace("мечом", "дубиной"), text.replace("успеваешь", "хочешь"),
+    text.replace("его", "тебя"), text.replace(".", "?")]) {
+    assert.equal(read(other).missing, 1);
+    assert.equal(read(other).outcome.told, false);
+  }
+});

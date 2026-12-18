@@ -27,6 +27,7 @@ import { compileToolset } from "../../server/dm/model/schema-compiler.ts";
 import type { DmMessage, DmModel, DmModelRequest, DmToolCall } from "../../server/dm/model/contracts.ts";
 import { DmModelError } from "../../server/dm/model/contracts.ts";
 import { dmModelSpec, dmUsageCost } from "../../model-runtime/dm-models.ts";
+import { dietArguments, dietMessages } from "./diet/runtime-hooks.ts";
 import { singlePages } from "./compact-single.ts";
 import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu, suspectedLiteralLeaks } from "./context.ts";
 import { parseDmOptions } from "./options.ts";
@@ -687,7 +688,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           }
           continue;
         }
-        const toolCall = { id: call.id, name: call.name, arguments: parseArguments(call) as DmLoopReceipt["call"]["arguments"] };
+        const toolCall = { id: call.id, name: call.name, arguments: dietArguments(context, parseArguments(call), shadow) as DmLoopReceipt["call"]["arguments"] };
         // Time passing is written first; the other calls keep the minute they had in the model's order.
         shadow.recordAt = storyMinuteOf(call, calls, loop.receipts, shadow.worldMinutes);
         // FIX_PLAY_1 Part 4: the one retry of Part 1 as a refused finish_turn — while a card the player sees stands with no
@@ -856,7 +857,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // Cache-safe depth (stage 4 §7): on OpenAI the request-level effort stays the
         // campaign's configured level and the chosen one travels as an update item.
         const anchor = pin.providerId === "openai" && pin.baseEffort ? pin.baseEffort : pin.effort;
-        const built: DmModelRequest = { system: context.system, messages: renderedTranscript(loop, checkpoint.checks, heroIdOf(source)),
+        const built: DmModelRequest = { system: context.system, messages: dietMessages(context, renderedTranscript(loop, checkpoint.checks, heroIdOf(source))),
           toolset: council ? dmCouncilToolset : context.compactSingle
             ? compactTools(context.compactSingle === "fight", loop.receipts) : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
           maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };

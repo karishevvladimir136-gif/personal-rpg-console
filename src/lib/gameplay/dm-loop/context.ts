@@ -912,6 +912,8 @@ export type DmContextRole = "dm" | "writer";
 export type DmLoopContext = {
   role: DmContextRole;
   compactSingle?: "fight" | "scene";
+  /** Short IDs on the current battlefield, derived only from the immutable turn source. */
+  combatHandles?: Handles;
   system: DmSystemBlock[];
   /** The blocks by name (the bookkeeper's layers are built from the living part, the tail and «now»);
    * `tailBase` is the tail without this role's cards and the time line, for another role's own cards. */
@@ -1184,6 +1186,16 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     parts: { ...built.parts, world: withHandles(built.parts.world, handles), history: built.parts.history.map((text) => withHandles(text, handles)),
       living: withHandles(built.parts.living, handles), tail: withHandles(built.parts.tail, handles), tailBase: withHandles(built.parts.tailBase, handles),
       now: withHandles(built.parts.now, handles), card: withHandles(built.parts.card, handles) } };
+  if (combatPage) {
+    // Reuse the established codec on the three structured, volatile blocks.
+    // Preserve canon, instructions, verbatim history and the player's own text.
+    const combatHandles = handlesOf(source);
+    const blocks = built.system.map((block, i) => i < built.system.length - 3 ? block
+      : { ...block, text: withHandles(block.text, combatHandles) });
+    built = { ...built, combatHandles, system: blocks,
+      cachedPrefixBytes: blocks.reduce((n, block) => n + (block.cache ? bytes(block.text) : 0), 0),
+      totalBytes: blocks.reduce((n, block) => n + bytes(block.text), bytes(user)) };
+  }
   if (role === "writer") built.diet = { settings: diet, handles, writerTools,
     bookkeeperLines: diet.history ? (ru ? FOLD_LINE_RU : FOLD_LINE_EN) : "", sceneBase: sceneBaseValue };
   return built;

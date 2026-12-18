@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { dietArguments, dietMessages } from "../src/lib/gameplay/dm-loop/diet/runtime-hooks.ts";
 import { gateCampaign } from "../scripts/eval/brass-gate.mjs";
 import { dmLoopToolset } from "../src/lib/gameplay/dm-loop/loop.ts";
 import { compactToolset, compactSingleRole, singlePages } from "../src/lib/gameplay/dm-loop/compact-single.ts";
@@ -30,7 +31,7 @@ test("both transports retain the original constraints, including fields literall
   assert.equal(before, JSON.stringify(dmLoopToolset));
 });
 
-test("either first page can reach every tool through a read, or on error", () => {
+test("a successful read opens all tools while a narration correction keeps the prefix", () => {
   const select = singlePages(dmLoopToolset);
   for (const combat of [true, false]) {
     const start = select(combat, []);
@@ -51,8 +52,9 @@ test("either first page can reach every tool through a read, or on error", () =>
       const guide = start[provider].find(tool => tool.name === "query_state").description;
       for (const name of dmLoopToolset.tools.map(tool => tool.name)) assert.ok(first.includes(name) || guide.includes(name));
     }
-    for (const [name, ok] of [["query_state", true], ["roll", false]]) {
-      assert.deepEqual(select(combat, [{ call: { name }, result: { ok } }]), compactToolset(dmLoopToolset));
+    assert.deepEqual(select(combat, [{ call: { name: "query_state" }, result: { ok: true } }]), compactToolset(dmLoopToolset));
+    for (const name of ["finish_turn", "roll", "query_state"]) {
+      assert.equal(select(combat, [{ call: { name }, result: { ok: false } }]), start);
     }
   }
 });
@@ -108,4 +110,19 @@ test("only the single DM opts in and a retry retains the profile and the accepte
   const normal = await c.turn("Стою.", [{ text: "На ступенях блестит вода.", toolCalls: [close] }]);
   assert.equal(normal.result.status, "committed");
   assert.deepEqual(normal.model.requests[0].toolset, dmLoopToolset);
+});
+
+test("combat abbreviations stay in the provider payload and cannot replace local keys or player prose", () => {
+  const id = "e256d666-9385-4227-8dd5-2b0b886fe3eb";
+  const context = { combatHandles: { toHandle: new Map([[id, "p2"]]), toId: new Map([["p2", id]]) } };
+  const args = { actorRef: "p2", spotlight: ["p2"], reason: "p2", alias: "p2" };
+  assert.deepEqual(dietArguments(context, args, { localKeys: new Set() }), { ...args, actorRef: id, spotlight: [id] });
+  assert.deepEqual(dietArguments(context, args, { localKeys: new Set(["p2"]) }), args);
+  const text = { role: "user", text: id };
+  const receipt = { role: "tool_results", results: [{ output: id, callId: id, isError: false }] };
+  const [user, tools] = dietMessages(context, [text, receipt]);
+  assert.equal(user, text);
+  assert.equal(tools.results[0].output, "p2");
+  assert.equal(tools.results[0].callId, id);
+  assert.equal(receipt.results[0].output, id);
 });

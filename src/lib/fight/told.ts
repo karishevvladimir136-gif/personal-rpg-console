@@ -65,6 +65,15 @@ function namesTheBlow(tokens: readonly Token[], weapons: ReadonlySet<string>): b
 const AT_HERO = /^(?:you|your|yours|yourself|ты|тебя|тебе|тобой|тво\p{L}*|вас|вам|ваш\p{L}*)$/u;
 const PRONOUN = /^(?:he|him|his|she|her|it|its|they|them|their|он|его|ему|него|нему|ним|нём|она|её|ее|ей|неё|нее|ней|они|их|им|них)$/u;
 
+// A completed player cut with its object before the weapon («его мечом»)
+// has the same direction as «мечом по нему». The normal possession check
+// correctly excludes ambiguous fragments like «его мечом» on their own.
+const DIRECT_CUT = /^Ты (?:успеваешь (?:полоснуть|ранить|задеть)|полоснул[аи]?|задел[аи]?) (?:его|её|ее) (\p{L}+) по (?:предплечью|плечу|руке|ноге|бедру|боку|груди|спине)[.!…]*$/u;
+function directedCut(sentence: string, weapons: ReadonlySet<string>) {
+  const weapon = DIRECT_CUT.exec(sentence)?.[1];
+  return !!weapon && [...weaponFamilies(weapon)].some(w => weapons.has(w));
+}
+
 /** Whether a sentence says what a blow did: a target's word, or an attacker's word not aimed at the hero. MERGE_ROUND_4
  * item 7: a step back or aside only beside the blow's words (`weapons`: the attacker's weapon families). */
 function saysBlow(sentence: string, weapons: ReadonlySet<string> = new Set()): boolean {
@@ -148,6 +157,7 @@ export function tellsAttack(sentence: string, attack: { atHero: boolean; target:
   // Use the actual person ID: a synthetic ID made the target discard its own name as someone else\'s.
   const person = attack.target ? people.find((p) => p.name.toLocaleLowerCase() === attack.target!.toLocaleLowerCase())
     ?? { id: `target:${attack.target}`, name: attack.target } : null;
+  if (directedCut(sentence, weapons)) return true;
   const localized = person && localizedBlow(sentence, person, people);
   if (localized !== null) return localized;
   if (!saysBlow(sentence, weapons) || blowAtHero(sentence, tokens, new Set())) return false;
@@ -239,7 +249,8 @@ export function untoldBlows(input: { receipts: readonly Pick<DmLoopReceipt, "cal
     if (!mine.length) return false; // a target with no distinctive word cannot be checked: never a refusal
     if (!blow.record) return true;
     const byWeapon = sentences.some((sentence, i) => {
-      if (!namesTheBlow(sentence.tokens, blow.weapons) || !sentence.tokens.some((t) => PRONOUN.test(t.low)) || !saysBlow(sentence.text, blow.weapons)) return false;
+      const cut = blows.length === 1 && directedCut(sentence.text, blow.weapons);
+      if (!cut && (!namesTheBlow(sentence.tokens, blow.weapons) || !sentence.tokens.some((t) => PRONOUN.test(t.low)) || !saysBlow(sentence.text, blow.weapons))) return false;
       if (others.some((w) => names(sentence.tokens, w))) return false;
       const lastNamed = sentences.slice(0, i).reverse().find((before) => names(before.tokens, mine) || others.some((w) => names(before.tokens, w)));
       return !lastNamed || !others.some((w) => names(lastNamed.tokens, w));

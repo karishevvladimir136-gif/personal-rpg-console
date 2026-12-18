@@ -24,12 +24,12 @@ export function dietBookkeeperToolset(context: DmLoopContext, source: RuntimeSou
 }
 /** A call's arguments with the page's handles resolved (a local key of the turn wins over a handle spelled the same). */
 export function dietArguments<T extends Record<string, unknown>>(context: DmLoopContext, args: T, shadow: ShadowState): T {
-  const handles = context.diet?.handles;
+  const handles = context.combatHandles ?? context.diet?.handles;
   return handles ? resolveHandles(args, handles, (key) => shadow.localKeys.has(key)) : args;
 }
 /** The tool answers the model reads, with the known records named by their handles. */
 export function dietMessages(context: DmLoopContext, messages: DmMessage[]): DmMessage[] {
-  const handles = context.diet?.handles;
+  const handles = context.combatHandles ?? context.diet?.handles;
   if (!handles) return messages;
   return messages.map((message) => message.role === "tool_results"
     ? { ...message, results: message.results.map((result) => ({ ...result, output: withHandles(result.output, handles) })) } : message);
