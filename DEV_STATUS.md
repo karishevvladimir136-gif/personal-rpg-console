@@ -1,3 +1,11 @@
+# Play 7 · Astra request cost
+
+[Cost experiment, player steps and limitations](docs/runs/play-7-astra-cost.md) · [Tested revision](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6).
+
+The last two melee decisions and the key handoff cost USD 0.4133460 together, down 66.6% from USD 1.2388644. The final run took 21 router calls against 17 in the baseline. Rowan regained initiative twice and the unique key survived save/restore. The first decision used the ten-request limit and closed without an explicit finish call. The compact single-DM option is off by default. The OpenRouter adapter was for evaluation only. No live model selection, launcher, data or schema changed. See the run report for verification and the held-out scenarios still needed.
+
+---
+
 # Play 7 · Three DMs in the same mine
 
 [Paired Russian readings, game evidence and metering](docs/runs/play-7-three-dms.md) · Tested revision `c200835d1eef7363be03718ed1ded275b09f6156`.
