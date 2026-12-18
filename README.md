@@ -15,6 +15,12 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Play 7 · Astra over fifty decisions · 18 December 2026 PST
+
+[Two routes, rollback controls and blind readings](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/8177edd8a99d2fea726ba2873110bee50371d2f9/docs/runs/play-7-ferry.md) · Application `2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6`. Full and compact Astra each finished 50 decisions. Successful sequences cost USD 17.3884960 and USD 7.8148088. Compact needed a reconstructed final turn after a provider error. Ten same-history comparisons produced 15 compact preferences, eight full and seven ties across three AI readers. The prose ballot alone was 40/50 compact versus 41/50 full. Both lost the origin of a gift without dialogue history. Recording the witnessed detail during transfer restored it in both settings. Across all new checks USD 32.7998764 was metered, with one additional unpriced request reserved at USD 1.51596. The final offline regression covered 518 files with 3,974 passes, 30 skips and no failures. Keep compact opt-in. No release, model switch or schema change.
+
+Next, test automatic recording of witnessed transfer details after the history window rolls over, alongside temporary loans, unrequested travel, over-counted time and the ten-request combat edge. The full DM tracked a mirror loan that the compact DM left in prose. Confirm a conditional request does not silently spend player time. Compare with human play before changing defaults.
+
 ## Play 7 · Astra cost per decision · 18 December 2026 PST
 
 [Five optimization runs](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/8d612e8c51b2451393f1da4360485064b2073d0c/docs/runs/play-7-astra-cost.md) · App revision `2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6`. The last three matched decisions averaged USD 0.137782 with the compact single-DM option enabled on the trial adapter. All 109 additional responses totalled USD 2.603344. Together with the earlier comparison this was USD 9.1620592. The default remains unchanged. The native console still names the earlier Astra model.
