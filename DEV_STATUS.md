@@ -1,3 +1,11 @@
+# Play 7 · Three DMs in the same mine
+
+[Paired Russian readings, game evidence and metering](docs/runs/play-7-three-dms.md) · Tested revision `c200835d1eef7363be03718ed1ded275b09f6156`.
+
+Astra and Fable split the direct blind ballot 3–3. Try Astra first for general play given combat clarity and speed. Fable took both negotiations. Carbon was cheapest and gave conflicting range advice. All three passed the key transfer, reached round three in the combat repeat and balanced the ferry purse. The test used 93 paid requests and cost USD 6.5587152. Opus was outside this comparison. No default, installed game or schema changes. Check duplicate and missing attack feedback on both runtime paths before promotion.
+
+---
+
 # Play 7 · Choosing a Russian DM
 
 [Blind reading, gameplay checks and limits](docs/runs/play-7-dm-selection.md) · [Original eight-scene runs](docs/runs/dmarch-REPORT.md) · Tested app snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`.
