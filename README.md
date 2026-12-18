@@ -15,11 +15,13 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
-## Play 7 · Russian DM selection · 18 December 2026 PST
+## Play 7 · Three Russian DMs · 18 December 2026 PST
 
-[Blind results and checks](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c200835d1eef7363be03718ed1ded275b09f6156/docs/runs/play-7-dm-selection.md) · App snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`. From the archived paired replay, Opus 5.5 is the single-model recommendation. Opus 5.5 writing and Sonnet 5.5 recording led the anonymous narrative ranking but missed nine matters out of 56 in the original audit. Three AI readers scored 32 samples. Fresh zero-price trials were rate-limited, so keep them outside the ranking. No model switch or installation change.
+[Three-model trial](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c0949c7f2a2d0376b30ddebe67cd282da61fee5b/docs/runs/play-7-three-dms.md) · App snapshot `c200835d1eef7363be03718ed1ded275b09f6156`. The owner requested Fable 5.2, GPT-6.3 Astra and Gemini 4 Carbon. All three reached round three on identical repeat combat actions. Astra and Fable split the anonymous direct ballot 3–3. Try Astra first for general play, with Fable the candidate for negotiations. Carbon needs a range check. The 93 OpenRouter requests totalled USD 6.5587152. No model switch or installation change.
 
-The owner authorized a top-model evaluation on OpenRouter. Confirm the total dollar ceiling before priced traffic. Compare Fable 5.2, Opus 5.5, GPT-6.3 Astra and Gemini 4 Carbon under matched Russian actions and dice. Preserve the existing verification tasks below.
+[Archived harbour study](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c200835d1eef7363be03718ed1ded275b09f6156/docs/runs/play-7-dm-selection.md) · App snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`. Opus 5.5 led the older single-model comparison against Fable 5.1. It did not participate in the new test. Keep the studies separate.
+
+Next, verify the reminder for a missing attack verdict with both runtime paths. Distinguish an already narrated hit from an omitted outcome and a miss. Check range guidance against saved positions. Invite human judgments on the six anonymous comparisons before promotion. Preserve the existing verification tasks below.
 
 ## Play 7 · The key and the gallery · 17 December 2026 PST
 
