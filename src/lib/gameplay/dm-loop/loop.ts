@@ -452,7 +452,7 @@ const BLOWS_REFUSED = "finish_turn: the party's own blow is not told";
 const PENDING_OUTCOME = "The player saw the roll but not what came of it. Narrate the outcome of that roll now, as text, in the campaign language, within the accepted result. Then finish the turn.";
 /** Item 5: a model that stops after the narration without finish_turn loses the scene kinds, the
  * tension and the refusal hint; it is asked once for the closing bookkeeping. */
-const FINISH_NOW = "The narration is complete but the turn is not closed. Send the final bookkeeping message now: the records the narration needs (people, places, items, notes, time) and finish_turn with sceneKinds, spotlight, nextTension and, when someone refused the hero, npcRefused. No more narration text.";
+const FINISH_NOW = "The narration is complete but the turn is not closed. Reconcile its actual arrival, elapsed minutes, inventory, quest and combat changes with accepted receipts. Record missing changes (move_party for arrival, not just upsert_place), without repeating accepted calls or inventing facts. Then finish_turn with sceneKinds, spotlight, nextTension and, when someone refused the hero, npcRefused. No more narration text.";
 /** Polish 3 §3: a rejected call the server sends back for a retry — a record call whose fix is in the
  * reason (a field name, a reference, a kind, a currency name). A deciding call the state refused (money
  * the hero does not have, an item they do not hold, a claim already paid) is the story's business: the

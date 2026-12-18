@@ -119,7 +119,11 @@ export function tellsAttack(sentence: string, attack: { atHero: boolean; target:
   const weapons = weaponFamilies(attack.weapon ?? "");
   if (attack.atHero) return blowAtHero(sentence, tokens, weapons);
   if (!saysBlow(sentence, weapons) || blowAtHero(sentence, tokens, new Set())) return false;
-  const named = attack.target ? wordsOf({ id: `target:${attack.target}`, name: attack.target }, attack.people ?? []) : [];
+  const people = attack.people ?? [];
+  // Use the actual person ID: a synthetic ID made the target discard its own name as someone else\'s.
+  const person = attack.target ? people.find((p) => p.name.toLocaleLowerCase() === attack.target!.toLocaleLowerCase())
+    ?? { id: `target:${attack.target}`, name: attack.target } : null;
+  const named = person ? wordsOf(person, people) : [];
   return tokens.some((token) => PRONOUN.test(token.low) || AT_HERO.test(token.low)) || names(tokens, named) || namesTheBlow(tokens, weapons);
 }
 

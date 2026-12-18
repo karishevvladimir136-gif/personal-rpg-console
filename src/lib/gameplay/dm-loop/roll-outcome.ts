@@ -196,9 +196,10 @@ export function outcomeVerdicts(text: string, cards: readonly OutcomeCard[], lan
     };
     // the card's «Outcome:» line is the first sentence after it that tells (a companion's aside before it is not the outcome)
     const first = sentences.find((sentence) => names(sentence) || outcome.test(sentence)) ?? null;
-    // MERGE_ROUND_4 item 8: an attack card's line is its own blow's sentence (the verdict, which the retry reads, stays)
+    // An attack needs its own outcome, not merely another mention of its target or a nearby successful action.
+    // Otherwise a sentence such as "You close on Rikka" silently passes a missed sword attack.
     const line = card.blow ? sentences.find((sentence) => card.blow!(sentence)) ?? null : first;
-    const told = !!first || (!!card.quiet && !!line);
+    const told = !!line;
     return { checkId: card.checkId, told, last: false, sentence: line && (line.length > 220 ? `${line.slice(0, 217).replace(/\s+\S*$/u, "")}…` : line), ...quiet };
   });
 }

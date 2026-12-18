@@ -1,3 +1,9 @@
+# Play 7 · Grounding checkpoint
+
+[Live failure evidence, repair, and verification](docs/runs/play-7-grounding.md). On the candidate `astra/second-shift`, resolve contradictory attack tool guidance, require an actual narrated blow for attack-card closure and improve receipt-grounded closing instructions. The five isolated Node regression cases fail on the baseline and pass with the changes. Full repository verification and a fresh live-model run remain pending. No migration or owner installation change.
+
+---
+
 # Play 7 · The wire
 
 [13-turn dialogue](docs/runs/play-7/wire.md) · [Trial and repeat instructions](docs/runs/play-7-wire.md)
