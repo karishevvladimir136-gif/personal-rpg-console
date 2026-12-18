@@ -1,6 +1,12 @@
-# Play 7 · Grounding checkpoint
+# Play 7 · The key and the gallery
 
-[Live failure evidence, repair, and verification](docs/runs/play-7-grounding.md). On the candidate `astra/second-shift`, resolve contradictory attack tool guidance, require an actual narrated blow for attack-card closure and improve receipt-grounded closing instructions. The five isolated Node regression cases fail on the baseline and pass with the changes. The [connected offline CI](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50241805553) passed 54 targeted checks with zero failures or skips. The [bounded free live retest](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50242274868) is running. Full release verification remains pending. No migration or owner installation change.
+[Run report, remaining risks and walkthrough](docs/runs/play-7-receipts.md) · [Application 1c15da8e](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/1c15da8e8e3ecc1336b309cc655345397da2a50e) · [Verification 42ad2098](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/42ad2098df31e87e619967952e0f5239beaff8ea) on `astra/second-shift`.
+
+Eleven disposable OpenRouter tables saved 35 decisions across multiple revisions. All 211 verified responses reported USD 0. The controlled handoff survived restore. Rowan closed 30 ft and struck Garrick on the same decision. An unsupported loss of 6 HP was refused. The latest scavenger replay saved both decisions, with Rikka down and two foes still standing. An earlier commit failed with SQLSTATE 23514. Private guidance about off-turn attacks was added after the last live trial.
+
+[Typecheck, lint, build and both smoke checks](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50249557690/job/154981341968) passed. [Full offline suite](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50249557515) with [one replaced group after a test-only correction](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50250244923) covered 516 files with 3,964 passes, 30 skips and 0 failures. [Focused rerun](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50250245061) passed 19/19.
+
+Next reproduce the failed gallery commit in isolation and verify turns around a reaction. The full rescue, coherent combat ending, browser and disposable Supabase checks are open. No new migration, installation, default writer or release change.
 
 ---
 
