@@ -6,12 +6,12 @@ import { createInterface } from "node:readline";
 import { parseEnv } from "node:util";
 import { pathToFileURL } from "node:url";
 import { dmModelSpec } from "../../src/lib/model-runtime/dm-models.ts";
-import { servedOf } from "../../src/lib/server/anthropic-endpoint.ts";
+import { anthropicEndpoint, servedOf } from "../../src/lib/server/anthropic-endpoint.ts";
 import { askAnswerLine } from "../../src/lib/gameplay/asked-check.ts";
 
 const dm = { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" };
 const route = "anthropic/claude-opus-5.5";
-const endpoint = "https://openrouter.ai/api/v1/messages";
+const endpoint = anthropicEndpoint({ ANTHROPIC_PROVIDER: "openrouter" }).messagesUrl;
 const { price } = dmModelSpec(dm.providerId, dm.modelId);
 const inputRate = Math.max(price.input, price.cacheRead, price.cacheWrite, price.cacheWrite1h);
 const maxOutput = 8192;

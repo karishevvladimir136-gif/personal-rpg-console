@@ -3417,7 +3417,7 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
     if (error instanceof ToolReject) {
       let hint = error.hint;
       // Never turn a well-formed unknown UUID into a guess at a campaign entity.
-      // The private hint is limited to actors in this encounter and never sent as a public line.
+      // The private hint includes only participant names. Avoid inviting the model to quote an ID.
       if ((call.name === "roll" && call.arguments.kind === "attack" || call.name === "combat" && call.arguments.action === "attack") &&
         /^(actorRef|targetRef): no entities record with ID /u.test(error.message)) {
         const fight = fightRows(shadow);
