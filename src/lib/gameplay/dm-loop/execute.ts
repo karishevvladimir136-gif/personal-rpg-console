@@ -22,6 +22,8 @@ import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROU
 import { allPlans, duePlans, firstInterruption, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
+import { meleeApproach } from "../../fight/approach.ts";
+import { reviewBeforeFinish } from "./turn-review.ts";
 import { dietOf } from "./diet/flags.ts";
 import { recallCanon } from "./diet/canon.ts";
 import { chip, currencyAmount, newFact, type ChipLanguage } from "./receipt-text.ts";
@@ -62,6 +64,7 @@ import { turnCompanion } from "../../fight/turned.ts";
 
 export type ToolContext = {
   input: TurnInput;
+  narration?: string;
   /** Checks recorded so far in this turn (the Check DTO allows eight). */
   checks: RecordedCheck[];
   random: (min: number, max: number) => number;
@@ -248,7 +251,8 @@ function parseArgs(name: string, raw: JsonObject): Args {
   reject(tool, `Unknown tool "${name}".`, `Available tools: ${dmLoopTools.map((t) => t.name).join(", ")}.`);
   const args = withoutNulls(raw) as JsonObject;
   const problems = validateToolArguments(tool, args);
-  reject(problems.length === 0, `Arguments of ${name} are invalid: ${problems.slice(0, 6).join("; ")}.`);
+  reject(problems.length === 0, `Arguments of ${name} are invalid: ${problems.slice(0, 6).join("; ")}.`,
+    name === "roll" && args.kind === "attack" && args.ac !== undefined ? "Use dc on roll for the target's defence. Only combat attack and profile accept ac." : null);
   return args;
 }
 
@@ -1831,6 +1835,23 @@ function resourceTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoop
     const current = actor.hp ?? maxHp;
     let next = set ?? current + (delta ?? 0);
     next = Math.max(0, Math.min(maxHp, next));
+    // A model used resource hp to reapply a refused melee strike after three missed arrows.
+    // This rule only concerns direct manual HP loss on the same target in the same active fight.
+    if (next < current && actor.hp !== null && !str(args.independentDamage) && shadow.runtime.encounters.some(e => e.status === "active")) {
+      for (let i = ctx.receipts.length - 1; i >= 0; --i) {
+        const { call, result } = ctx.receipts[i];
+        const a = call.arguments;
+        if (result.ok && call.name === "combat" && (a.action === "start" || a.action === "end")) break;
+        if (!(call.name === "roll" && a.kind === "attack" || call.name === "combat" && a.action === "attack")) continue;
+        let id: string;
+        try { id = shadow.resolve(a.targetRef, ["entities"], "targetRef").id; } catch { continue; }
+        if (id !== actor.id) continue;
+        // Some non-battle rolls deliberately leave their effects to the DM.
+        if (result.ok && !Array.isArray(result.value.attacks)) continue;
+        throw new ToolReject(`No manual HP loss for that attack on ${actor.name}. ${result.ok ? "The server already resolved it, including any damage." : "It was rejected."}`,
+          "For an independent effect only, provide independentDamage naming the separate cause. Do not charge a miss or reroll an accepted attack.");
+      }
+    }
     shadow.apply(entityChange(shadow, actor, { hp: next, max_hp: maxHp }));
     const instant = mirrorFightHp(shadow, actor, next, maxHp, current - next, reason, null, ctx.language,
       set === null && delta !== null && delta < 0 ? -delta : 0);
@@ -2448,7 +2469,9 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
   const sheetAc = partyIds.has(target.id) ? derived?.value ?? sheetArmourClass(target) : null;
   const known = derived ? derived.value : tf.combatant.ac ?? sheetAc;
   const ac = input.preferGiven ? input.ac ?? known : known ?? input.ac;
-  reject(ac !== null, `attack needs ${target.name}'s armour class: ac here, or combat profile once.`, partyIds.has(target.id) ? "The sheet names no armour class stat; pass ac from the sheet's text." : undefined);
+  const defenceField = input.preferGiven ? "ac" : "dc";
+  reject(ac !== null, `attack needs ${target.name}'s armour class: ${defenceField} here, or combat profile once.`,
+    `No roll yet. Use ${defenceField} from the defender's sheet or stat block, or combat profile with actorRef=${target.id} and ac. Do not restart combat.`);
   reject(input.damage.length > 0, "attack needs the damage formula (1d8+3).");
   const formula = parseFormula(input.damage);
   const count = Math.min(8, Math.max(1, input.count));
@@ -2469,7 +2492,15 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
     : { advantage: fiction?.advantage ?? "normal" as const, autoCrit: false, acBonus: 0, rules: [] as AppliedRule[], impossible: null as string | null };
   reject(ruling.impossible === null, `${attacker.name} cannot attack ${target.name}: ${ruling.impossible}.`);
   reject(!look || look.visible, `${attacker.name} has no line of sight to ${target.name} (${look?.blockedBy?.label ?? "a wall"}).`);
-  if (!ranged && feet !== null) reject(feet <= 10, `${target.name} is ${feet} ft away: out of melee reach (move first, or ranged: true).`);
+  if (!ranged && feet !== null && feet > 10) {
+    const step = meleeApproach(field, fighters, af, tf);
+    const move = step ? JSON.stringify({ action: "move", actorRef: attacker.id, x: step.x, y: step.y }) : "";
+    const hint = step
+      ? `Only if the actor is closing, call combat ${move} (${step.cost} ft, ${step.remaining} ft left to target). ${step.remaining <= 10
+        ? "Read the move receipt, then resolve the original attack once if in reach." : "Still beyond reach. Do not retry the attack. Use combat next_turn when done."}`
+      : "No clear straight approach within the movement budget. Check the grid, reactions and initiative. Use combat next_turn when done.";
+    throw new ToolReject(`${target.name} is ${feet} ft away: out of melee reach. No attack rolled. Round ${active.round}.`, hint);
+  }
   const controlled = new Set(shadow.runtime.configuration?.controlledEntityIds ?? [shadow.hero().id]);
   // MERGE_ROUND_4 item 8 (chaos T10: Orla's pike hit the hero 28 → 21, and of her nine attack rolls the player saw one
   // card): a foe's single attack roll is a card too, the same record as the hero's (its own die, AC, verdict and damage).
@@ -2855,7 +2886,7 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
   }
   if (action === "hp") {
     const { entity, fighter } = participantOf(args.actorRef, "actorRef");
-    reject(!partyIds.has(entity.id), `${entity.name} is in the party: use resource hp.`);
+    reject(!partyIds.has(entity.id), `${entity.name} is in the party: use resource hp only for independent effects. Attack damage is automatic. A refused attack or miss costs no HP.`);
     // Fix S3-pre B-6: the record first (a wound the writer's roll already applied is there), the mirror after it.
     const current = entity.hp ?? fighter.combatant.hp?.current ?? entity.max_hp ?? 0;
     const max = int(args.max) ?? entity.max_hp ?? fighter.combatant.hp?.max ?? Math.max(1, current);
@@ -3240,6 +3271,8 @@ function choiceOf(value: unknown): { choice?: NonNullable<DmLoopMeta["choice"]> 
 }
 
 function finishTurn(shadow: ShadowState, args: Args, ctx: ToolContext): { result: DmLoopReceiptResult; meta: DmLoopMeta } {
+  const review = reviewBeforeFinish(shadow, ctx.input.input, ctx.narration ?? "", ctx.receipts, ctx.language === "ru");
+  if (review) throw new ToolReject(review);
   const spotlight = ((args.spotlight as unknown[]) ?? []).flatMap((ref) => {
     try { return [shadow.resolve(ref, ["entities"], "spotlight").id]; } catch { return []; }
   });

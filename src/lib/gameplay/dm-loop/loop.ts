@@ -708,7 +708,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           : findsRefusal ? { result: { ok: false as const, ...findsRefusal, summary: FINDS_REFUSED } }
           : blowsRefusal ? { result: { ok: false as const, ...blowsRefusal, summary: BLOWS_REFUSED } }
           : askRefusal ? { result: askRefusal }
-          : executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
+          : executeDmLoopTool(shadow, toolCall, { input, narration: loop.text, checks: checkpoint.checks, random,
             narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot });
         shadow.recordAt = null;
         if (executed.meta) loop.meta = mergeMeta(loop.meta, executed.meta);

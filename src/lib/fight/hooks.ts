@@ -10,8 +10,8 @@
 //     step, the acting foe's target (targets.ts);
 //   • the new combat actions `telegraph` and `plan`.
 // Every public write goes through the existing combat tool (condition, log, intent, place, feature); everything else is
-// the private note. Defaults the DM may overrule by saying so; never a judge of the design (the one refusal that is not
-// once-only is deadly-beyond-the-factor, LEVELING_1's rule, unless `deliberate`).
+// the private note. Tactical defaults may be overruled. An objective win requires a recorded, met objective. Budget checks
+// retain LEVELING_1's deliberate override.
 import { ToolReject, type ShadowState } from "../gameplay/dm-loop/shadow.ts";
 import type { DmLoopReceipt, DmLoopReceiptResult } from "../gameplay/dm-loop/contracts.ts";
 import type { JsonObject } from "../gameplay/contracts.ts";
@@ -578,6 +578,12 @@ function planAction(shadow: ShadowState, args: Args, ctx: FightContext, view: Vi
   }
   if (args.objectiveStatus === "met" || args.objectiveStatus === "lost") {
     if (!state.objective) throw new ToolReject("This fight has no objective (combat start objective).");
+    if (args.objectiveStatus === "met" && state.objective.rounds && view.round - state.startedRound < state.objective.rounds) {
+      const left = state.objective.rounds - (view.round - state.startedRound);
+      throw new ToolReject(ru ? `Цель удержания ещё не выполнена. Осталось полных раундов: ${left}.`
+        : `Hold objective still open. Full rounds remaining: ${left}.`,
+        ru ? "Веди инициативу через combat next_turn. Не пропускай решения игроков." : "Use combat next_turn after each actor. Keep player decisions open.");
+    }
     state.objective.status = args.objectiveStatus;
     state.objective.round = view.round;
     lines.push(ru ? `Цель «${state.objective.text}»: ${args.objectiveStatus === "met" ? "достигнута" : "потеряна"} (раунд ${view.round}).` : `The objective «${state.objective.text}»: ${args.objectiveStatus} (round ${view.round}).`);
@@ -670,6 +676,13 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
   const action = call.name === "combat" ? str(args.action, 20) : "";
   let state = before ? readFight(shadow, before.encounterId) : null;
   const l = lang(ctx), ru = l === "ru";
+  // An encounter end writes a public outcome and can award XP. Check before either write, including legacy fights.
+  if (before && action === "end" && args.outcome === "objective-completion" && state?.objective?.status !== "met") {
+    const open = state?.objective?.status === "open";
+    throw new ToolReject(ru ? "Нельзя завершить бой по цели. Нет выполненной цели." : "Cannot end by objective-completion without a recorded, met objective.",
+      open ? (ru ? "Если условие уже выполнено, сначала combat plan с objectiveStatus=met." : "Only if actually achieved, first use combat plan with objectiveStatus=met.")
+        : (ru ? "Конец раунда — combat next_turn. Оставь бой активным, пока не определён исход." : "End an actor's turn with combat next_turn. Keep the encounter active until an actual outcome."));
+  }
   if (call.name === "combat" && (action === "telegraph" || action === "plan")) {
     if (!before || !state) throw new ToolReject(`combat ${action}: no fight with the stage's state is active.`, "Start one with combat start.");
     return action === "telegraph" ? telegraphAction(shadow, args, ctx, before, state, combat) : planAction(shadow, args, ctx, before, state, combat);

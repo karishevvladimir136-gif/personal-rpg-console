@@ -345,7 +345,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
         // DM_PROMPT_DIET_1 item 4: the scene fold (note_world key fold) and the scene's close without one.
         const dieted = allowed && !askRefusal ? dietIntercept({ context, phase, name: call.name, args: toolCall.arguments as Record<string, unknown>, shadow, receipts: loop.receipts,
           startPlace: source.snapshot.publicState.current_location_id ?? null, operationId, ru }) : null;
-        const executed = askRefusal ? { result: askRefusal } : dieted ? { result: dieted } : allowed ? executeDmLoopTool(shadow, toolCall, { input, checks: checkpoint.checks, random,
+        const executed = askRefusal ? { result: askRefusal } : dieted ? { result: dieted } : allowed ? executeDmLoopTool(shadow, toolCall, { input, narration: loop.text, checks: checkpoint.checks, random,
           narrationSceneId, toolCalls: loop.receipts.length, limits, language, tension: turnTension, receipts: loop.receipts, showDc, dungeon: informed.dungeon, loot: informed.loot })
           : { result: { ok: false as const, reason: `The ${phase} has no tool "${call.name}".`, hint: null, summary: `${call.name}: not available in this pass` } };
         shadow.recordAt = null;
