@@ -15,6 +15,14 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Play 7 grounding follow-up · 17 December 2026 PST
+
+[Candidate 9616486d](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/9616486dc4a7a7d41e95173f0fdf485069a26b63) on `astra/second-shift` · [Evidence and remaining work](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/9616486dc4a7a7d41e95173f0fdf485069a26b63/docs/runs/play-7-grounding.md) · [Disposable offline integration](https://github.com/karishevvladimir136-gif/SATI/actions/runs/50241805553).
+
+The owner asked to continue the live game and combat review. The recent two bounded free OpenRouter runs have 25 committed turns in total; the mine stayed open and both fights remained active at the ceilings. Combat's actual rejection reasons revealed incompatible tool descriptions: 13 attempts to pass `combat.weapon`, two for `combat.ammunitionRef`, and repeated start calls. The candidate reconciles the tool guidance, requires a real attack outcome for the card's told verdict, fixes the target-name matcher, and sharpens receipt-based closure. Five focused tests passed locally on Node 24 and failed on the original files. The connected CI integration run is pending. The candidate is not accepted for promotion.
+
+Next: check the integration result, fix any regression and repeat the two independent live scenarios at a verified free route (or an explicitly approved paid budget). Record the actual model, refusals with reasons, committed world time/location, quest closure and fight outcome. Preserve all four migrations and existing sandbox assignments; keep the standard writer and installed game unchanged.
+
 ## Parallel Play 7 check · the chalk line
 
 [Trial and exact limits](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/6c7a282c28a6a5d02a6abd14877dd1c58df1e79c/docs/runs/play-7-chalk.md) · [Trial branch](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/play-7) · [Identical baseline tree](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/da0f9dd89b1f11f72c8af490b0cdc6bbc3ebafd3)
