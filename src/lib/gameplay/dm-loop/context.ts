@@ -911,7 +911,7 @@ function rollMode(source: RuntimeSource): string {
 export type DmContextRole = "dm" | "writer";
 export type DmLoopContext = {
   role: DmContextRole;
-  compactSingle?: true;
+  compactSingle?: "fight" | "scene";
   system: DmSystemBlock[];
   /** The blocks by name (the bookkeeper's layers are built from the living part, the tail and «now»);
    * `tailBase` is the tail without this role's cards and the time line, for another role's own cards. */
@@ -997,7 +997,8 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const tools = writerTools ?? WRITER_TOOLS;
   const compactSingle = options.compactSingle && role === "dm" && input.mode !== "companion"
     && !settings.company && !settings.pureSimulation && !source.promptVariant && settings.narration === "plain";
-  const roleText = compactSingle ? compactSingleRole(ru) : compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
+  const combatPage = !!compactSingle && fightOn(source);
+  const roleText = compactSingle ? compactSingleRole(ru, combatPage) : compact ? compactWriter(tools, ru) : role === "writer" ? writerRoleText(ru, tools) : dmRoleText(ru);
   const shape = compact || compactSingle ? "" : role === "writer" ? writerTurnShape(language) : dmTurnShape(language);
   const howToDm = [settings.pureSimulation ? withPureSimulation(roleText, ru) : roleText, shape, voice,
     // DM_LAYER_2 Part 3: the content block beside the voice layer — only for a campaign whose prep wrote the content layer.
@@ -1135,7 +1136,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
     { text: writerNow, cache: false },
   ];
   const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
-  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: true } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
+  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: combatPage ? "fight" as const : "scene" as const } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
     totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.

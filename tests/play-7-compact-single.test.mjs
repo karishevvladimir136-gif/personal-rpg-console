@@ -2,7 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { gateCampaign } from "../scripts/eval/brass-gate.mjs";
 import { dmLoopToolset } from "../src/lib/gameplay/dm-loop/loop.ts";
-import { compactToolset, compactSingleRole } from "../src/lib/gameplay/dm-loop/compact-single.ts";
+import { compactToolset, compactSingleRole, singlePages } from "../src/lib/gameplay/dm-loop/compact-single.ts";
 import { buildDmLoopContext } from "../src/lib/gameplay/dm-loop/context.ts";
 
 function shape(value) {
@@ -30,6 +30,24 @@ test("both transports retain the original constraints, including fields literall
   assert.equal(before, JSON.stringify(dmLoopToolset));
 });
 
+test("either first page can reach every tool through a read, or on error", () => {
+  const select = singlePages(dmLoopToolset);
+  for (const combat of [true, false]) {
+    const start = select(combat, []);
+    assert.equal(select(combat, [{ call: { name: "roll" }, result: { ok: true } }]), start);
+    for (const provider of ["openai", "anthropic"]) {
+      const first = start[provider].map(tool => tool.name);
+      assert.equal(first.includes("combat"), combat);
+      for (const name of ["query_state", "roll", "finish_turn", "ask_check"]) assert.ok(first.includes(name));
+      const guide = start[provider].find(tool => tool.name === "query_state").description;
+      for (const name of dmLoopToolset.tools.map(tool => tool.name)) assert.ok(first.includes(name) || guide.includes(name));
+    }
+    for (const [name, ok] of [["query_state", true], ["roll", false]]) {
+      assert.deepEqual(select(combat, [{ call: { name }, result: { ok } }]), compactToolset(dmLoopToolset));
+    }
+  }
+});
+
 test("only the single DM opts in and a retry retains the profile and the accepted item", async t => {
   const c = await gateCampaign();
   t.after(() => c.f.db.close());
@@ -50,7 +68,7 @@ test("only the single DM opts in and a retry retains the profile and the accepte
   const full = build({}, {});
   const small = build({}, { compactSingle: true });
   assert.equal(full.compactSingle, undefined);
-  assert.equal(small.compactSingle, true);
+  assert.equal(small.compactSingle, "scene");
   assert.ok(small.system[0].text.length < full.system[0].text.length * 0.5);
   assert.deepEqual(small.system.slice(1), full.system.slice(1));
   assert.equal(small.user, full.user);
@@ -66,11 +84,18 @@ test("only the single DM opts in and a retry retains the profile and the accepte
   assert.equal(retry.result.narration.trim(), text);
   const last = retry.model.requests.at(-1);
   assert.ok([true, false].some(ru => last.system[0].text.startsWith(compactSingleRole(ru))));
-  assert.deepEqual(last.toolset.anthropic, compactToolset(dmLoopToolset).anthropic);
+  assert.deepEqual(last.toolset.anthropic, singlePages(dmLoopToolset)(false, []).anthropic);
   const rows = (await c.state()).items.filter(i => i.name === "Синяя бусина");
   assert.deepEqual(rows.map(i => [i.quantity, i.owner_entity_id]), [[1, c.hero]]);
   const reread = await c.f.runtime(c.cid, "play");
   assert.equal(reread.turns.find(x => x.id === attempt.input.operationId).narration.trim(), text);
+  const load = await c.turn("Сколько времени?", [
+    { toolCalls: [{ name: "query_state", arguments: { topic: "time" } }] },
+    { text: "У шахты всё ещё светло.", toolCalls: [close] },
+  ], { deps: { pin: async claim => ({ ...await pin(claim), compactSingle: true }) } });
+  assert.equal(load.result.status, "committed");
+  assert.equal(load.model.requests[0].toolset.anthropic.some(tool => tool.name === "combat"), false);
+  assert.deepEqual(load.model.requests[1].toolset.anthropic, compactToolset(dmLoopToolset).anthropic);
   const normal = await c.turn("Стою.", [{ text: "На ступенях блестит вода.", toolCalls: [close] }]);
   assert.equal(normal.result.status, "committed");
   assert.deepEqual(normal.model.requests[0].toolset, dmLoopToolset);

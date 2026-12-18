@@ -27,7 +27,7 @@ import { compileToolset } from "../../server/dm/model/schema-compiler.ts";
 import type { DmMessage, DmModel, DmModelRequest, DmToolCall } from "../../server/dm/model/contracts.ts";
 import { DmModelError } from "../../server/dm/model/contracts.ts";
 import { dmModelSpec, dmUsageCost } from "../../model-runtime/dm-models.ts";
-import { compactToolset } from "./compact-single.ts";
+import { singlePages } from "./compact-single.ts";
 import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu, suspectedLiteralLeaks } from "./context.ts";
 import { parseDmOptions } from "./options.ts";
 import { NUDGES_RU } from "./roles-ru.ts";
@@ -135,7 +135,7 @@ export type DmLoopDependencies = {
 };
 
 export const dmLoopToolset = compileToolset(dmLoopTools);
-const compactTools = compactToolset(dmLoopToolset);
+const compactTools = singlePages(dmLoopToolset);
 /** Fix run A3 (item 75): the party council's tools — notes, time, the close. */
 export const dmCouncilToolset = compileToolset(dmLoopTools.filter((tool) => (COUNCIL_TOOLS as readonly string[]).includes(tool.name)));
 /** The council thinks at medium (or the range's base when it is lower). */
@@ -857,7 +857,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // campaign's configured level and the chosen one travels as an update item.
         const anchor = pin.providerId === "openai" && pin.baseEffort ? pin.baseEffort : pin.effort;
         const built: DmModelRequest = { system: context.system, messages: renderedTranscript(loop, checkpoint.checks, heroIdOf(source)),
-          toolset: council ? dmCouncilToolset : context.compactSingle ? compactTools : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
+          toolset: council ? dmCouncilToolset : context.compactSingle
+            ? compactTools(context.compactSingle === "fight", loop.receipts) : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
           maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };
         // Multi-hero 1: a company table's request speaks of the company (company.ts); any other goes as it is built.
         const request = companyOn(source.dmOptions) ? companyRequest(built) : built;
