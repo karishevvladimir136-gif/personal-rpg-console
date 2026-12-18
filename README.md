@@ -15,6 +15,12 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Play 7 · Russian DM selection · 18 December 2026 PST
+
+[Blind results and checks](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c200835d1eef7363be03718ed1ded275b09f6156/docs/runs/play-7-dm-selection.md) · App snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`. From the archived paired replay, Opus 5.5 is the single-model recommendation. Opus 5.5 writing and Sonnet 5.5 recording led the anonymous narrative ranking but missed nine matters out of 56 in the original audit. Three AI readers scored 32 samples. Fresh zero-price trials were rate-limited, so keep them outside the ranking. No model switch or installation change.
+
+The owner authorized a top-model evaluation on OpenRouter. Confirm the total dollar ceiling before priced traffic. Compare Fable 5.2, Opus 5.5, GPT-6.3 Astra and Gemini 4 Carbon under matched Russian actions and dice. Preserve the existing verification tasks below.
+
 ## Play 7 · The key and the gallery · 17 December 2026 PST
 
 [Evidence and player walkthrough](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/b43a6901732aba9b63e3cc36c4aec9084141b492/docs/runs/play-7-receipts.md) · [Application 1c15da8e](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/1c15da8e8e3ecc1336b309cc655345397da2a50e) · [Test-only follow-up 42ad2098](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/42ad2098df31e87e619967952e0f5239beaff8ea) on `astra/second-shift`.
