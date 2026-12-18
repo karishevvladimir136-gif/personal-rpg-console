@@ -143,3 +143,28 @@ for (const split of [false, true]) for (const implicit of [false, true]) test("a
     await verify();
   } finally { await f.db.close(); }
 });
+
+test("an unknown attack target is never guessed and only a confirmed roll closes the warning", async () => {
+  const c = await fightParty();
+  try {
+    await gallery(c);
+    const badId = "9423038b-d220-48b2-8b44-e7fa3c25edc9";
+    const shot = targetRef => call("roll", { kind: "attack", actorRef: c.hero, targetRef, formula: "1d20+4", ranged: true,
+      damage: "1d6", reason: "Throw a javelin", visibility: "player" });
+    const opening = { text: "I draw my arm back.", toolCalls: [shot(badId), finish] };
+    const unresolved = await c.turn("I throw at the bowyer.", [opening, { toolCalls: [finish] }]);
+    const failed = await receiptsOf(c, unresolved);
+    assert.match(failed[0].result.hint, /attack-reference.*Rikka/);
+    assert.match(failed[1].result.reason, /turn-review/);
+    assert.equal(failed[2].result.ok, true);
+    assert.equal(unresolved.diceRolled, 0);
+    assert.deepEqual(unresolved.result.outOfGame, ["Hero attack unresolved. The target was not found and no attack was rolled."]);
+    assert.doesNotMatch(JSON.stringify(unresolved.result.outOfGame), /Rikka|9423038b|attack-reference/);
+    const resolved = await c.turn("I throw at Rikka.", [opening, { toolCalls: [shot("Rikka")] },
+      { text: "Rikka dodges. The javelin misses.", toolCalls: [finish] }], { dice: [1] });
+    const rows = await receiptsOf(c, resolved);
+    assert.equal(rows.filter(r => r.call.name === "roll" && r.result.ok).length, 1);
+    assert.equal(resolved.result.outOfGame?.length ?? 0, 0);
+    assert.equal((await c.state()).entities.find(e => e.name === "Rikka").hp, 9);
+  } finally { await c.f.db.close(); }
+});

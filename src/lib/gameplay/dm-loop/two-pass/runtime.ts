@@ -44,7 +44,7 @@ import { parseDmOptions } from "../options.ts";
 import { chooseDepth, lowerEffort, parseDepthRange, parseDepthState, tensionSignals } from "../depth.ts";
 import { ledgerCheckState, ledgerChip, ledgerCorrectionMessage, type LedgerCheckResult, type LedgerCheckState } from "../ledger-check.ts";
 import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "../execute.ts";
-import { confirmedHeroHp, REVIEW, reviewBeforeFinish } from "../turn-review.ts";
+import { confirmedHeroHp, missingAttackNote, REVIEW, reviewBeforeFinish } from "../turn-review.ts";
 import { chip } from "../receipt-text.ts";
 import { recordRerolled, rollToolOutput } from "../standing-roll.ts";
 import type { PublicProfile } from "../../../persistence/contracts.ts";
@@ -886,10 +886,11 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const textAt = shiftedOffsets(rollTextOffsets(writerTranscript().messages, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
-    const hpNote = confirmedHeroHp(shadow, loop.receipts, language === "ru");
+    const combatNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru")]
+      .filter((s): s is string => !!s);
     const tableNotes = moved ? offTable.notes : [];
-    if (hpNote || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
-      outOfGame: hpNote ? [hpNote, ...tableNotes] : tableNotes };
+    if (combatNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
+      outOfGame: [...combatNotes, ...tableNotes] };
     // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
     try {
       const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),

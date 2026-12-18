@@ -58,7 +58,7 @@ import { DM_LOOP_RUNTIME, workOf, type DmLoopCheckpoint, type DmLoopLiveEvent, t
 import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correctionsNote, rerollTarget, resolvedAtContinue, standingReceipts } from "./check-corrections.ts";
 import { rerollableCards } from "../card-state.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
-import { confirmedHeroHp, REVIEW, reviewBeforeFinish } from "./turn-review.ts";
+import { confirmedHeroHp, missingAttackNote, REVIEW, reviewBeforeFinish } from "./turn-review.ts";
 import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
 import { answerAskedCheck, interruptedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
@@ -1131,10 +1131,11 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), offTable.notes.length && narration === offTable.text ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
-    const hpNote = confirmedHeroHp(shadow, loop.receipts, language === "ru");
+    const combatNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru")]
+      .filter((s): s is string => !!s);
     const tableNotes = offTable.notes.length && narration === offTable.text ? offTable.notes : [];
-    if (hpNote || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
-      outOfGame: hpNote ? [hpNote, ...tableNotes] : tableNotes };
+    if (combatNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
+      outOfGame: [...combatNotes, ...tableNotes] };
     // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
     try {
       const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),

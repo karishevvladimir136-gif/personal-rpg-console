@@ -23,7 +23,7 @@ import { allPlans, duePlans, firstInterruption, parsePlan, planKey, serializePla
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
 import { meleeApproach } from "../../fight/approach.ts";
-import { HP_CONFLICT, reviewBeforeFinish } from "./turn-review.ts";
+import { HP_CONFLICT, ATTACK_REF, reviewBeforeFinish } from "./turn-review.ts";
 import { dietOf } from "./diet/flags.ts";
 import { recallCanon } from "./diet/canon.ts";
 import { chip, currencyAmount, newFact, type ChipLanguage } from "./receipt-text.ts";
@@ -3414,8 +3414,21 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
     shadow.adopt(candidate);
     return executed;
   } catch (error) {
-    if (error instanceof ToolReject)
-      return { result: { ok: false, reason: error.message, hint: error.hint, summary: `${call.name}: ${error.message}` } };
+    if (error instanceof ToolReject) {
+      let hint = error.hint;
+      // Never turn a well-formed unknown UUID into a guess at a campaign entity.
+      // The private hint is limited to actors in this encounter and never sent as a public line.
+      if ((call.name === "roll" && call.arguments.kind === "attack" || call.name === "combat" && call.arguments.action === "attack") &&
+        /^(actorRef|targetRef): no entities record with ID /u.test(error.message)) {
+        const fight = fightRows(shadow);
+        const roster = fight.rows().flatMap(row => {
+          const actor = row.entity_id ? shadow.entity(row.entity_id) : null;
+          return actor ? [{ name: actor.name, id: actor.id }] : [];
+        });
+        if (roster.length) hint = ATTACK_REF + " No roll or damage. For the intended combatant, use their exact unique name or listed entity ID. No substitutions. " + JSON.stringify(roster).slice(0, 1800);
+      }
+      return { result: { ok: false, reason: error.message, hint, summary: `${call.name}: ${error.message}` } };
+    }
     // Any other failure is a server bug; still reject the single call, not the turn.
     return { result: { ok: false, reason: `${call.name} could not be applied: the server rejected the change.`, hint: null,
       summary: `${call.name}: rejected` } };

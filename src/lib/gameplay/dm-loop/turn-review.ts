@@ -33,6 +33,26 @@ export function handoffCandidate(input: string, text: string, items: string[], p
 }
 
 export const REVIEW = "[turn-review]";
+export const ATTACK_REF = "[attack-reference]";
+
+// A hero's failed target lookup cannot prove an outcome. Never ask to roll again if any hero attack
+// already resolved. Scope the prompt to the current decision and avoid surfacing NPC-only errors.
+function missingTarget(shadow: ShadowState, receipts: DmLoopReceipt[]): string | null {
+  let pending: string | null = null;
+  for (const { call, result } of receipts) {
+    const a = call.arguments;
+    if (!(call.name === "roll" && a.kind === "attack" || call.name === "combat" && a.action === "attack")) continue;
+    if (!result.ok && !result.hint?.startsWith(ATTACK_REF)) continue;
+    try { if (shadow.resolve(a.actorRef, ["entities"], "actorRef").id !== shadow.hero().id) continue; } catch { continue; }
+    if (result.ok) return null;
+    pending = result.hint;
+  }
+  return pending;
+}
+export function missingAttackNote(shadow: ShadowState, receipts: DmLoopReceipt[], ru: boolean): string | null {
+  if (!missingTarget(shadow, receipts)) return null;
+  return ru ? "Атака героя не разрешена. Цель не найдена, броска не было." : "Hero attack unresolved. The target was not found and no attack was rolled.";
+}
 export function reviewBeforeFinish(shadow: ShadowState, input: string, text: string, receipts: DmLoopReceipt[], ru: boolean) {
   if (!text || receipts.some(r => r.call.name === "finish_turn" && !r.result.ok && r.result.reason.startsWith(REVIEW))) return null;
   if (words(input).some(w => give.test(w))) {
@@ -46,6 +66,11 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
       return ru ? REVIEW + " Проверь передачу вещи " + pair + ". Если она состоялась, запиши item transfer или временное item lend с itemRef и ownerRef. Если нет, оставь как есть. Затем finish_turn без повтора рассказа."
         : REVIEW + " Check the handoff " + pair + ". If it happened, use item transfer or a temporary item lend with itemRef and ownerRef. Otherwise change nothing. Then finish_turn without repeating the scene.";
     }
+  }
+  const badTarget = missingTarget(shadow, receipts);
+  if (badTarget && shadow.runtime.encounters.some(e => e.status === "active") &&
+    !receipts.some(r => r.result.ok && r.call.name === "combat" && ["reaction", "end", "next_turn"].includes(String(r.call.arguments.action)))) {
+    return REVIEW + " " + badTarget + " Resolve only the failed attack if still legal. Keep an uncertain target open. Do not narrate an unrolled hit.";
   }
   // Only an explicit approach and a rejected attack with a measured route warrant a movement question.
   if (!shadow.runtime.encounters.some(e => e.status === "active") ||
