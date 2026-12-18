@@ -1,3 +1,11 @@
+# Play 7 · Choosing a Russian DM
+
+[Blind reading, gameplay checks and limits](docs/runs/play-7-dm-selection.md) · [Original eight-scene runs](docs/runs/dmarch-REPORT.md) · Tested app snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`.
+
+Three blinded AI readers rated 32 archived passages. Opus 5.5 as writer with Sonnet 5.5 recording led with 50/72. Opus 5.5 as a single DM scored 37/72 to Fable 5.1's 36/72, with lower historical cost and latency. This is a provisional recommendation. Fresh free controls had incomplete coverage and no full game turn survived provider throttling on GLM. The next check is a matched four-model comparison after agreeing the spending ceiling. No new paid traffic, app change, owner data, migration or release.
+
+---
+
 # Play 7 · The key and the gallery
 
 [Run report, remaining risks and walkthrough](docs/runs/play-7-receipts.md) · [Application 1c15da8e](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/1c15da8e8e3ecc1336b309cc655345397da2a50e) · [Verification 42ad2098](https://github.com/karishevvladimir136-gif/personal-rpg-console/commit/42ad2098df31e87e619967952e0f5239beaff8ea) on `astra/second-shift`.
