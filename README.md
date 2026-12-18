@@ -15,13 +15,19 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
 
+## Play 7 · Astra cost per decision · 18 December 2026 PST
+
+[Five optimization runs](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/8d612e8c51b2451393f1da4360485064b2073d0c/docs/runs/play-7-astra-cost.md) · App revision `2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6`. The last three matched decisions averaged USD 0.137782 with the compact single-DM option enabled on the trial adapter. All 109 additional responses totalled USD 2.603344. Together with the earlier comparison this was USD 9.1620592. The default remains unchanged. The native console still names the earlier Astra model.
+
+Next, check a held-out adventure with unusual actions that load the full menu, player reactions, a fight beginning mid-scene and a longer history. Follow up on the first decision reaching the request ceiling without finish_turn. Character names and pronouns have new tests in the shared verdict check. Compare public text on both runtime paths and obtain human judgments before promotion. Keep the range and sandbox checks below.
+
 ## Play 7 · Three Russian DMs · 18 December 2026 PST
 
 [Three-model trial](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c0949c7f2a2d0376b30ddebe67cd282da61fee5b/docs/runs/play-7-three-dms.md) · App snapshot `c200835d1eef7363be03718ed1ded275b09f6156`. The owner requested Fable 5.2, GPT-6.3 Astra and Gemini 4 Carbon. All three reached round three on identical repeat combat actions. Astra and Fable split the anonymous direct ballot 3–3. Try Astra first for general play, with Fable the candidate for negotiations. Carbon needs a range check. The 93 OpenRouter requests totalled USD 6.5587152. No model switch or installation change.
 
 [Archived harbour study](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/c200835d1eef7363be03718ed1ded275b09f6156/docs/runs/play-7-dm-selection.md) · App snapshot `b43a6901732aba9b63e3cc36c4aec9084141b492`. Opus 5.5 led the older single-model comparison against Fable 5.1. It did not participate in the new test. Keep the studies separate.
 
-Next, verify the reminder for a missing attack verdict with both runtime paths. Distinguish an already narrated hit from an omitted outcome and a miss. Check range guidance against saved positions. Invite human judgments on the six anonymous comparisons before promotion. Preserve the existing verification tasks below.
+Range advice still needs a comparison against the final saved positions.
 
 ## Play 7 · The key and the gallery · 17 December 2026 PST
 
