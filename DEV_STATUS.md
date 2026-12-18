@@ -1,3 +1,11 @@
+# Play 7 · Two 50-decision ferry sessions
+
+[Results, cost, recovery and validation](docs/runs/play-7-ferry.md) · [Player messages](docs/runs/play-7-ferry-inputs.json) · Tested code `2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6`.
+
+Full and compact Astra each finished 50 decisions. Successful sequences cost USD 17.3884960 and USD 7.8148088. Compact needed a reconstructed final turn after a provider error. Ten same-history comparisons produced 15 compact preferences, eight full and seven ties across three AI readers. The prose ballot alone was 40/50 compact versus 41/50 full. Both lost the origin of a gift without dialogue history. Recording the witnessed detail during transfer restored it in both settings. Across all new checks USD 32.7998764 was metered, with one additional unpriced request reserved at USD 1.51596. The final offline regression covered 518 files with 3,974 passes, 30 skips and no failures. Keep compact opt-in. No release, model switch or schema change.
+
+---
+
 # Play 7 · Astra request cost
 
 [Cost experiment, player steps and limitations](docs/runs/play-7-astra-cost.md) · [Tested revision](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6).
