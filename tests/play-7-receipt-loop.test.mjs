@@ -55,6 +55,31 @@ test("a round boundary is not an objective win, failed strikes cannot be charged
     assert.equal(rr[1].result.value.after, 22);
   } finally { await c.f.db.close(); }
 });
+test("an off-turn shot is remembered only on the shooter's next initiative without consuming a legal action", async () => {
+  const c = await fightParty();
+  try {
+    await gallery(c);
+    const shot = combat("attack", { actorRef: "Rikka", targetRef: c.hero, attackBonus: 2, ac: 18, ranged: true, damage: "1d6", reason: "Shortbow" });
+    const next = () => combat("next_turn");
+    const played = await c.turn("I hold the shield up.", [
+      { text: "Rikka releases the arrow.", toolCalls: [shot] },
+      { text: "Rikka misses. The arrow hits the wall.", toolCalls: [next(), next(), next(), next(), next(), finish] },
+      { toolCalls: [finish] }], { dice: [1] });
+    const rows = await receiptsOf(c, played);
+    assert.equal(rows[0].result.value.offTurnRound, 1);
+    assert.match(rows[0].result.value.guidance, /Never repeat/);
+    assert.equal(rows[1].result.value.guidance, undefined);
+    assert.equal(rows[2].result.value.active, "Rikka");
+    assert.equal(rows[2].result.value.economy.action, true);
+    assert.match(rows[2].result.value.guidance, /Do not replay/);
+    assert.equal(rows[5].result.value.active, "Rikka");
+    assert.equal(rows[5].result.value.round, 2);
+    assert.equal(rows[5].result.value.guidance, undefined);
+    assert.equal(rows.filter(r => r.result.ok && r.result.value.attacks).length, 1);
+    assert.doesNotMatch(played.result.narration, /Do not replay|Never repeat/);
+    assert.deepEqual(played.result.outOfGame, []);
+  } finally { await c.f.db.close(); }
+});
 test("a timed objective cannot be marked met early, then can end after the required round", async () => {
   const c = await fightParty();
   try {

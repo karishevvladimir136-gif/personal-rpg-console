@@ -2600,7 +2600,12 @@ function fightAttack(shadow: ShadowState, ctx: ToolContext, fight: FightRows, fi
   fight.saveFighter(tf);
   fight.saveField(field);
   const summary = `${results.map((row, index) => `${count > 1 ? `#${index + 1}: ` : ""}${row.total} vs AC ${row.ac} — ${row.hit ? `hit${row.crit ? " (crit)" : ""}, ${row.damage} ${row.damageType ?? ""} damage` : "miss"}${(row.rules as string[]).length ? ` [${(row.rules as string[]).join("; ")}]` : ""}`).join("; ")}; ${target.name}${hpLine || " unhurt"}. Narrate it.`;
-  return { value: { attacker: attacker.name, target: target.name, feet, cover: look?.cover ?? null, rulesModule: field.rules, attacks: results, totalDamage, ...(instant ? { partyInstantDeath: target.name } : {}), ...(recorded ? { checkId: recorded.id } : {}) },
+  // An opportunity attack is valid outside initiative. Keep its receipt distinct
+  // from the attacker's next action without spending that action or rolling again.
+  const outsideInitiative = !!field.activeParticipantId && field.activeParticipantId !== af.participantId;
+  return { value: { attacker: attacker.name, target: target.name,
+    ...(outsideInitiative ? { offTurnRound: active.round, guidance: "Resolved outside initiative. Never repeat this attack on next_turn. Advance initiative before the next ordinary action." } : {}),
+    feet, cover: look?.cover ?? null, rulesModule: field.rules, attacks: results, totalDamage, ...(instant ? { partyInstantDeath: target.name } : {}), ...(recorded ? { checkId: recorded.id } : {}) },
     summary: `${attacker.name} attacks ${target.name}: ${summary}`, check: recorded, player: playerLines.join("\n"), applied: appliedHp, totalDamage, hits };
 }
 
@@ -2850,7 +2855,25 @@ function combatTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRe
     saveField(field);
     if (wrapped) shadow.apply({ family: "encounters", id: active.id, expectedRevision: null, values: { round } });
     const player = l === "ru" ? `Раунд ${round} · ходит ${next.name}` : `Round ${round} · ${next.name} to act`;
-    return ok({ round, active: next.name, activeId: next.entityId, newRound: wrapped, economy: next.combatant.economy }, `Round ${round}: ${next.name} acts${paralysed ? " (cannot act: " + next.combatant.conditions.join(", ") + ")" : ""}`, null, player);
+    // A model can attack just before advancing to the shooter's initiative.
+    // One private reminder within this operation. Keep real reactions, extra
+    // attacks and the normal turn available, and never match on display name.
+    let guidance: string | null = null;
+    if (next.entityId && !wrapped && !opening && ctx.receipts?.length) {
+      for (let i = ctx.receipts.length - 1; i >= 0; --i) {
+        const { call, result } = ctx.receipts[i];
+        if (!result.ok) continue;
+        if (call.name === "combat" && (call.arguments.action === "start" || call.arguments.action === "end" ||
+          (call.arguments.action === "next_turn" && result.value.activeId === next.entityId))) break;
+        if (result.value.offTurnRound !== round || !Array.isArray(result.value.attacks)) continue;
+        let id: string;
+        try { id = shadow.resolve(call.arguments.actorRef, ["entities"], "actorRef").id; } catch { continue; }
+        if (id !== next.entityId) continue;
+        guidance = "This actor already attacked outside initiative. Do not replay that attack. If it was their ordinary action, advance after any remaining decisions. A separate reaction does not spend this action.";
+        break;
+      }
+    }
+    return ok({ round, active: next.name, activeId: next.entityId, newRound: wrapped, economy: next.combatant.economy, ...(guidance ? { guidance } : {}) }, `Round ${round}: ${next.name} acts${paralysed ? " (cannot act: " + next.combatant.conditions.join(", ") + ")" : ""}`, null, player);
   }
   if (action === "profile") {
     const { entity, fighter } = participantOf(args.actorRef, "actorRef");
