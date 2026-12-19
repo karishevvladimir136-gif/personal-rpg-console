@@ -20,7 +20,7 @@ import { parseCharacterModel, type CharacterEvidence, type CharacterModel } from
 import { validateToolArguments } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L, PRIVATE_PATCHES_FOR_CALLS, turnCallCap, turnItemCap, type DmLoopTurnLimits } from "./limits.ts";
 import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROUPS, TENSION_CLASSES } from "./tools.ts";
-import { allPlans, firstInterruption, independentActor, localTraces, parsePlan, planKey, serializePlan, settleAwayPlans, type OffScreenPlan } from "./plans.ts";
+import { allPlans, firstInterruption, independentActor, localTraces, parsePlan, planKey, RETIRE_SIGN, serializePlan, settleAwayPlans, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
 import { guardTime, guardPayment, guardCommitment, guardItem, statedWait } from "./player-agency.ts";
@@ -1263,14 +1263,17 @@ function advanceMinutes(shadow: ShadowState, minutes: number, what: string, ctx:
   shadow.source.runtime.worldMinutes += minutes;
   shadow.minutesAdvanced += minutes;
 }
-/** Off-screen plans that came due by the new time (stage task §2b, §3): the
- * receipt lists them so the DM advances them in the same turn. */
+/** Only pending steps need adjudication. The DM gets keys alone for completed steps. */
 function dueAfterTime(shadow: ShadowState, before: number, departedFrom: string | null = null): JsonObject {
-  const due = settleAwayPlans(shadow, before, departedFrom).map((plan) => ({
+  const { due, settledPlanKeys } = settleAwayPlans(shadow, before, departedFrom);
+  const receipt: JsonObject = settledPlanKeys.length ? {
+    settledPlanKeys, settledHint: "Private. Already done. Do not update these plans or reveal off-screen events.",
+  } : {};
+  if (!due.length) return receipt;
+  const duePlans = due.map((plan) => ({
     key: plan.key, actor: plan.actorId ? shadow.entity(plan.actorId)?.name ?? "someone" : "the world", goal: plan.goal,
     consequence: plan.consequence, warning: plan.warning || null, overdueMinutes: shadow.worldMinutes - plan.dueWorldMinutes }));
-  if (!due.length) return {};
-  return { duePlans: due, hint: `${due.length} off-screen plan${due.length > 1 ? "s" : ""} came due while time passed (${shadow.worldMinutes - before} min). Advance them now in this turn: note_world (set the plan's next step or planStatus done/dropped), note_character for the people involved, and let the hero notice only what reaches them.` };
+  return { ...receipt, duePlans, hint: `${due.length} off-screen plan${due.length > 1 ? "s" : ""} came due while time passed (${shadow.worldMinutes - before} min). Advance them now in this turn (duePlans only): note_world (operation=set, kind=fact, key and the next step or planStatus=done/dropped), note_character for the people involved, and let the hero notice only what reaches them.` };
 }
 function advanceTime(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
   const before = shadow.worldMinutes;
@@ -1307,7 +1310,7 @@ function moveParty(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   shadow.setConfiguration(config);
   const signs = localTraces(shadow.source.privateState, place.id, shadow.worldMinutes);
   return ok({ placeId: place.id, name: place.name, minutes, worldMinutes: shadow.worldMinutes, ...due,
-    ...(signs.length ? { localTraces: signs, traceHint: "Private. Only if perceptible here. No automatic discovery or NPC knowledge. Retire a used sign with note_world planStatus done." } : {}) }, `The party travels to ${place.name} (${minutes} min)${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
+    ...(signs.length ? { localTraces: signs, traceHint: `Private. Only if perceptible here. No automatic discovery or NPC knowledge. Retire a used sign only with ${RETIRE_SIGN}, never close.` } : {}) }, `The party travels to ${place.name} (${minutes} min)${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
     null, chip.travel(ctx.language, place.name, minutes));
 }
 
@@ -3118,8 +3121,9 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     "That key prefix is reserved by the server.");
   // Fix run B2 (5): a note is closed, never silently overwritten — «true until» now; recall still finds it.
   if (str(args.operation) === "close") {
-    reject(kind !== "faction" && !planKey(key), "close is for a fact, a clock or a consequence (a plan is resolved with planStatus).",
-      "Resolve a plan with planStatus done or dropped.");
+    reject(!planKey(key), "Plans never use close. Resolve open plans with operation=set, kind=fact, key and planStatus=done or dropped.",
+      `Leave completed plans alone. Only after using a sign at its location, retire it with ${RETIRE_SIGN} alone.`);
+    reject(kind !== "faction", "close is for a fact, a clock or a consequence.");
     const own = kind === "clock" ? "fact" : kind;
     const exists = shadow.privateValue(kind, key) !== null;
     reject(exists, `There is no ${kind} note "${key}" to close.`);
@@ -3142,10 +3146,11 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     const status = args.planStatus !== undefined ? str(args.planStatus) as OffScreenPlan["status"] : existing?.status ?? "open";
     reject(["open", "done", "dropped"].includes(status), "planStatus: open, done or dropped.");
     if (existing?.returnTrace && existing.status === "done" && args.planStatus === "done") {
-      reject(args.returnSign === undefined && args.dueInMinutes === undefined && args.value === undefined &&
+      reject(existing.returnTrace.place === shadow.snapshot.publicState.current_location_id,
+        "Already done. Leave this plan unchanged while away.");
+      reject(args.amount === undefined && args.returnSign === undefined && args.dueInMinutes === undefined && args.value === undefined &&
         args.actorRef === undefined && args.consequence === undefined && args.warning === undefined && args.warningInMinutes === undefined,
-        "Retire an existing sign with planStatus done alone. Open a new plan for a new step.");
-      reject(existing.returnTrace.place === shadow.snapshot.publicState.current_location_id, "Retire the sign only at its location.");
+        `Retire a used sign with ${RETIRE_SIGN} alone. Open a new plan for a new step.`);
       if (!existing.returnTrace.retired) shadow.setPrivate("fact", key, serializePlan({ ...existing,
         returnTrace: { ...existing.returnTrace, retired: true } }));
       return ok({ kind, key, plan: { status, retired: true } }, "DM plan sign retired");
