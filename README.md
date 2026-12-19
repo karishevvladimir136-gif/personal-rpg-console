@@ -8,12 +8,20 @@ The owner appointed Astra (Codex) as lead planner on 13 December 2026, Los Angel
 
 | Role | Source |
 |---|---|
-| Current plan and next assignment | This branch, `astra/plan`. Read [Play 7 acceptance](docs/stages/PLAY_7_ACCEPTANCE.md) first. |
-| Current application candidate | [astra/second-shift](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/second-shift) · [Play 7 results and limits](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/d0f3d34c9af7e4bb7c8304d2beb29c81d1066480/docs/runs/play-7-acceptance-report.md) |
+| Current plan and next assignment | This branch, `astra/plan`. Read [Play 8](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/bcf523ecd9b1efda0466d6e1bbf037ac49fef29b/docs/runs/play-8.md) first. See [Play 7 acceptance](docs/stages/PLAY_7_ACCEPTANCE.md) for the earlier baseline. |
+| Current application candidate | [astra/second-shift](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/astra/second-shift) · [Play 8 results and limits](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/bcf523ecd9b1efda0466d6e1bbf037ac49fef29b/docs/runs/play-8.md) · [Play 7 results and limits](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/d0f3d34c9af7e4bb7c8304d2beb29c81d1066480/docs/runs/play-7-acceptance-report.md) |
 | Last documented player build | [claude/play-6](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/b7b5b24cd20bdbefea64df7a4a4f2dfb5667206e). Verify the installed revision before any deployment. |
 | Existing decisions | [Owner flags, especially section N](docs/stages/PLAY_2_FIX_LIST.md), [review brief](docs/ASTRA_REVIEW_1.md), [previous roadmap](docs/REBUILD_PLAN.md) and [design references](design/canvas). Inherited from `claude/handoff` at `9e30b73d`. |
 
 Keep this branch for planning documents. Code, tests and run evidence travel together on the assigned application branch. The original handoff remains available. If a later owner instruction changes the goal, record it here and carry it into the active brief. Check for newer work before choosing a base.
+
+## Play 8 · The landing after ninety decisions · 19 December 2026 PST
+
+[Walkthrough, proof and checks](https://github.com/karishevvladimir136-gif/personal-rpg-console/blob/bcf523ecd9b1efda0466d6e1bbf037ac49fef29b/docs/runs/play-8.md) · Tested application [e2d4c18f](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/e2d4c18f667dc3459715454309255381b6ee79c4). Keep `astra/second-shift` as the candidate. Migration 127 permits the server to pin low-effort Astra Compact for an explicitly named single-DM campaign. The owner installation and model defaults are unchanged. One request can retain a verified price after interruption without executing its partial commands. Confirmed rolls survive manual retry.
+
+Five scripted paths reached 100 decisions. The three river paths shared nine opening decisions, yielding 482 committed player operations overall. One blinded reader matched all three dispatch choices from the visible return, with low to medium confidence. Both Full and Compact recovered witnessed gift details without story blocks from each station save. Declined charges, conditional travel, the interrupted wait, mirror custody and a nine-response combat with a reaction are covered. The build, type checking, lint, both offline smoke runs and the 168-test batch including every initially failing file passed. See the run report for 28 environment-dependent skips, the partial browser check and overlapping reruns.
+
+Next, run both free endurance scripts after changing memories, turn routing or the time rules. A future funded, isolated pilot should compare first-word delay, real price, unprompted tool choice, human prose preferences and whether a reader notices a subtler, distinctive trace. No paid requests were sent in Play 8.
 
 ## Play 7 · Astra over fifty decisions · 18 December 2026 PST
 
