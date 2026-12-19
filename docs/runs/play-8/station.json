@@ -1,0 +1,27 @@
+{
+  "mode": "scripted",
+  "output": [
+    {
+      "mission": "Investigate the false log entry at the beacon.",
+      "compactSingle": false,
+      "decisions": 100,
+      "minute": 247,
+      "returnSign": "Two paper seals cover the log drawer.",
+      "noDialogue": {
+        "full": "witness only",
+        "compact": "witness only"
+      }
+    },
+    {
+      "mission": "Find salvage from a missing ice tug.",
+      "compactSingle": true,
+      "decisions": 100,
+      "minute": 247,
+      "returnSign": "Green foil blankets line the airlock.",
+      "noDialogue": {
+        "full": "witness only",
+        "compact": "witness only"
+      }
+    }
+  ]
+}

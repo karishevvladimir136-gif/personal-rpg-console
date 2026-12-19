@@ -1,3 +1,11 @@
+# Play 8 · Coming home after ninety decisions
+
+[Walkthrough, commands, evidence and limits](docs/runs/play-8.md) · [Tested application](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/e2d4c18f667dc3459715454309255381b6ee79c4) · 19 December 2026 PST
+
+The optional single-DM OpenRouter route targets one campaign. Apply migration 127 on the disposable database before enabling it. No owner installation or selection changed. Five scripted paths reached decision 100 with 482 committed operations after sharing the river opening. Both memory readers recovered the listener’s story without dialogue. An independent AI reader identified the three dispatch orders from saved arrival prose with low to medium confidence. Type checking, lint, production build, both offline smoke runs and the 168-test recheck passed. See the report for the interrupted first pass and 28 environment-dependent skips. Real provider costs, first-word latency and unscripted literary quality on this revision remain unmeasured.
+
+---
+
 # Play 7 · Two 50-decision ferry sessions
 
 [Results, cost, recovery and validation](docs/runs/play-7-ferry.md) · [Player messages](docs/runs/play-7-ferry-inputs.json) · Tested code `2608ad24ef99ef86cae1ffa16d96d39cbc3e0bc6`.
