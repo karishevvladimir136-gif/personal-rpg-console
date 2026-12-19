@@ -12,6 +12,7 @@ import { runCampaignTurn, resumeCampaignTurn, bookkeeperOf, LEDGER_MAX_CHARS, sp
 import { parseDmSettings, parseDmSettingsSave, parseDmSplit } from "../src/lib/gameplay/dm-loop/settings.ts";
 import { dmArchitectureOf, dmArchitectures, dmBookkeeperModels, dmWriterModels } from "../src/lib/gameplay/dm-settings-client.ts";
 import { dmModelSpec } from "../src/lib/model-runtime/dm-models.ts";
+import { turnSelection } from "../src/lib/production/compact-astra.ts";
 import { applyLiveEvent, emptyLiveTurn, liveStatusEnds } from "../src/lib/gameplay/live-turn-client.ts";
 import { nearlySameId } from "../src/lib/gameplay/dm-loop/shadow.ts";
 import { toolFieldSheet } from "../src/lib/gameplay/dm-loop/roles.ts";
@@ -408,7 +409,14 @@ test("§2 §5 the wiring: the service routes by the campaign's choice, the compo
   const service = src("src/lib/server/gameplay-service.ts");
   assert.doesNotMatch(service, /DM_TWO_PASS|twoPassFlag/, "the server flag is gone");
   assert.match(service, /runCampaignTurn\(input, campaignDeps\)/);
-  assert.match(service, /current\.split\?\.writer \?\? current\.dmTurn/, "the pinned dm.turn is the writer on a split campaign");
+  assert.match(service, /pinDmLoopModel\(claim\.lease\.operationId, async \(\) => turnSelection\(current, pilot\)\)/);
+  const singleDm = { providerId: "openai", modelId: "gpt-6-astra", reasoning: "high" };
+  const author = { providerId: "anthropic", modelId: "claude-opus-5-5", reasoning: "high" };
+  for (const pilot of [false, true]) {
+    assert.deepEqual(turnSelection({ split: { writer: author }, dmTurn: singleDm }, pilot), author,
+      "the pinned dm.turn is the writer on a split campaign");
+  }
+  assert.deepEqual(turnSelection({ split: null, dmTurn: singleDm }, false), singleDm);
   assert.match(service, /keepLiveTurnLedger\(split\.operationId, split\.ledger\)/);
   assert.match(service, /saveTurnSnapshot\(ownerId, campaignId, input, source, /);
   const composer = src("src/components/gameplay-composer.tsx");

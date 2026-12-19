@@ -70,6 +70,8 @@ export type DmModelErrorKind =
   | "fatal";
 
 export type DmModelErrorDetail = {
+  /** A verified provider charge can arrive even if the response never completes. */
+  billedUsage?: DmUsage;
   httpStatus?: number | null;
   providerCode?: string | null;
   retryAfterMs?: number | null;

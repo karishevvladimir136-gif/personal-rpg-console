@@ -6,7 +6,7 @@ import {
 } from "./contracts.ts";
 import { openRouterChatEndpoint } from "../../anthropic-endpoint.ts";
 import { promptLayers, routerSession } from "./prompt-layers.ts";
-import { errorKindForStatus, retryAfterMs, sseEvents, withRetries } from "./transport.ts";
+import { errorKindForStatus, retryAfterMs, sseEvents, transportFailure, withRetries } from "./transport.ts";
 
 const ROUTE = `openai/${OPENROUTER_ASTRA_MODEL}`;
 
@@ -96,17 +96,16 @@ function appendTool(calls: Map<number, DmToolCall>, part: ToolPart) {
   calls.set(part.index, call);
 }
 
-async function* parseStream(body: ReadableStream<Uint8Array>, cap: number): AsyncGenerator<DmModelEvent> {
+async function* parseStream(body: ReadableStream<Uint8Array>, cap: number, meter: { usage?: DmUsage }): AsyncGenerator<DmModelEvent> {
   let modelSeen = false, providerSeen = false, done = false, refused = false;
   let finish: string | undefined;
-  let usage: DmUsage | undefined;
   const calls = new Map<number, DmToolCall>();
   let afterTools = "";
   for await (const { data } of sseEvents(body)) {
     if (data.trim() === "[DONE]") { done = true; break; }
     let chunk: Chunk;
     try { chunk = JSON.parse(data); } catch { reject("invalid stream event"); }
-    if (!chunk || chunk.error || (chunk.choices && !Array.isArray(chunk.choices))) reject("upstream stream error");
+    if (!chunk) reject("upstream stream error");
     if (chunk.model != null) {
       if (chunk.model !== ROUTE) reject("wrong served model");
       modelSeen = true;
@@ -116,9 +115,10 @@ async function* parseStream(body: ReadableStream<Uint8Array>, cap: number): Asyn
       providerSeen = true;
     }
     if (chunk.usage) {
-      if (usage) reject("multiple usage records");
-      usage = normalizedUsage(chunk.usage, cap);
+      if (!modelSeen || !providerSeen || meter.usage) reject("unverified or duplicate usage record");
+      meter.usage = normalizedUsage(chunk.usage, cap);
     }
+    if (chunk.error || (chunk.choices && !Array.isArray(chunk.choices))) reject("upstream stream error");
     for (const choice of chunk.choices ?? []) {
       if (!modelSeen || !providerSeen || !choice || choice.index !== 0 || choice.error || finish)
         reject("unverified or unexpected choice");
@@ -135,7 +135,9 @@ async function* parseStream(body: ReadableStream<Uint8Array>, cap: number): Asyn
       if (choice.finish_reason != null) finish = choice.finish_reason;
     }
   }
-  if (!done || !usage || !finish || !["stop", "length", "tool_calls", "content_filter"].includes(finish))
+  if (!done) throw new DmModelError("retryable_transport", "OpenRouter Astra: stream ended before [DONE]");
+  const { usage } = meter;
+  if (!usage || !finish || !["stop", "length", "tool_calls", "content_filter"].includes(finish))
     reject("incomplete response, charge or finish marker");
   const reason = refused || finish === "content_filter" ? "refusal"
     : finish === "length" ? "max_tokens" : finish === "tool_calls" ? "tool_use" : "end";
@@ -168,7 +170,16 @@ export function createOpenRouterAstraDmModel(options: DmModelOptions = {}): DmMo
       `OpenRouter Astra request failed with HTTP ${response.status}`,
       { httpStatus: response.status, retryAfterMs: retryAfterMs(response.headers) });
     if (!response.body) reject("response has no body");
-    yield* parseStream(response.body, payload.max_tokens);
+    // A disconnect or malformed command can follow a valid charge. Preserve
+    // that charge on the error without releasing any pending tool calls.
+    const meter: { usage?: DmUsage } = {};
+    try {
+      yield* parseStream(response.body, payload.max_tokens, meter);
+    } catch (error) {
+      if (!meter.usage) throw error;
+      const failure = transportFailure(error, request.signal);
+      throw new DmModelError(failure.kind, failure.message, { ...failure.detail, billedUsage: meter.usage });
+    }
   }
   // A timeout or gateway error might already have incurred a charge.
   return { providerId: "openai", modelId: OPENROUTER_ASTRA_MODEL,

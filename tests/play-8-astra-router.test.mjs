@@ -3,6 +3,8 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { registerHooks } from "node:module";
 import { gateCampaign } from "../scripts/eval/brass-gate.mjs";
+import { loopCampaign } from "./dm-loop-fixture.mjs";
+import { askAnswerLine, askStateOf } from "../src/lib/gameplay/asked-check.ts";
 import { runDmLoopTurn } from "../src/lib/gameplay/dm-loop/loop.ts";
 import { OPENROUTER_ASTRA_MODEL as modelId, dmModelSpec, dmUsageCost } from "../src/lib/model-runtime/dm-models.ts";
 
@@ -142,6 +144,100 @@ test("text written after an interactive roll stays behind the call in the stream
   assert.deepEqual(events.map(event => event.type), ["text_delta", "tool_call", "text_delta", "usage", "stop"]);
 });
 
+test("a rejected tool batch retains only a verified charge, including a reported zero", async () => {
+  const call = piece({ tool_calls: [tool(0, "a", "look", "{}"), tool(1, "a", "look", "{}")] });
+  for (const cost of [usage.cost, 0, null]) {
+    const adapter = make({ apiKey: fakeKey, fetcher: async () => stream([start, call, end, { usage: { ...usage, cost } }]) });
+    const emitted = [];
+    await assert.rejects(async () => {
+      for await (const event of adapter.stream(request())) emitted.push(event);
+    }, error => {
+      assert.equal(error.kind, "fatal");
+      assert.equal(error.detail.billedUsage?.providerCostUsd, cost ?? undefined);
+      assert.doesNotMatch(JSON.stringify(error.detail), /fixture-only|look/);
+      return true;
+    });
+    assert.deepEqual(emitted, []);
+  }
+});
+
+test("a stream error preserves its charge without surfacing the provider body or resending", async () => {
+  const call = piece({ tool_calls: [tool(0, "a", "look", "{}")] });
+  const bytes = await stream([start, call, end, { usage }], false).bytes();
+  const broken = () => new Response(new ReadableStream({
+    start(controller) { controller.enqueue(bytes); },
+    pull(controller) { controller.error(Error("private upstream failure")); },
+  }));
+  for (const failure of [broken, () => stream([start, call, { error: "private upstream failure", usage }])]) {
+    let attempts = 0;
+    const adapter = make({ apiKey: fakeKey, maxRetries: 5, fetcher: async () => { attempts++; return failure(); } });
+    const emitted = [];
+    await assert.rejects(async () => {
+      for await (const event of adapter.stream(request())) emitted.push(event);
+    }, error => {
+      assert.equal(error.detail.billedUsage.providerCostUsd, usage.cost);
+      assert.doesNotMatch(error.message + JSON.stringify(error.detail), /private|fixture-only|look/);
+      return true;
+    });
+    assert.equal(attempts, 1);
+    assert.deepEqual(emitted, []);
+  }
+});
+
+test("manual retries keep the confirmed answer and account for a metered disconnect exactly once", async t => {
+  const c = await loopCampaign();
+  t.after(() => c.f.db.close());
+  const asking = await c.turn("I try to talk the guard into opening the gate.", [{
+    text: "The guard bars the gate with his halberd.",
+    toolCalls: [{ name: "ask_check", arguments: { actorRef: c.hero, reason: "Persuasion: open the gate", difficulty: "normal" } }],
+  }]);
+  assert.equal(asking.result.status, "committed");
+  const pin = async () => ({ providerId: "openai", modelId, effort: "low", compactSingle: true });
+  const answer = await c.turn(askAnswerLine(asking.result.askedCheck), [], { dice: [18], autoContinue: false, deps: { pin } });
+  assert.equal(answer.result.status, "awaiting_confirmation");
+  const checkpoint = async () => (await c.row(answer.input.operationId)).checkpoint;
+  const before = await checkpoint();
+  const requests = [];
+  const partial = piece({ tool_calls: [tool(0, "lost", "advance_time", '{"minutes":20,"reason":"Not accepted"}')] });
+  const finish = piece({ tool_calls: [tool(0, "close", "finish_turn", '{"spotlight":[],"sceneKinds":["exploration"],"playerMoment":false}')] });
+  const story = "The guard lifts his halberd and swings the gate open.";
+  const adapter = make({ apiKey: fakeKey, maxRetries: 5, fetcher: async (_, init) => {
+    requests.push(JSON.parse(init.body));
+    if (requests.length === 1) return new Response("private", { status: 402 });
+    if (requests.length === 2) return stream([start, partial, end, { usage }], false);
+    return stream([start, piece({ content: story }), finish, end, { usage: { ...usage, cost: 0.002 } }]);
+  } });
+  const noKey = make({ apiKey: " ", fetcher: assert.fail });
+  for (const [attempt, model] of [noKey, adapter, adapter].entries()) {
+    const failed = await c.retry({ input: answer.input, model }, attempt ? "retry" : "continue");
+    assert.equal(failed.result.status, "failed");
+    assert.equal(failed.result.canRetry, true);
+    assert.equal(requests.length, attempt, "no automatic paid retries");
+    const play = await failed.deps.store.readPlay(c.cid);
+    assert.equal(askStateOf(play.turns, asking.result.id).by.id, answer.input.operationId);
+    const saved = await checkpoint();
+    assert.deepEqual(saved.checks, before.checks);
+    assert.deepEqual(saved.dmLoop.pin, before.dmLoop.pin);
+    assert.deepEqual(saved.dmLoop.receipts, before.dmLoop.receipts);
+    assert.deepEqual(saved.dmLoop.usage.map(u => u.costUsd), attempt === 2 ? [usage.cost] : []);
+    assert.doesNotMatch(JSON.stringify(saved.dmLoop.transcript), /Not accepted/);
+  }
+  const recovered = await c.retry({ input: answer.input, model: adapter });
+  assert.equal(recovered.result.status, "committed", JSON.stringify(c.errors));
+  assert.equal(recovered.result.narration, story);
+  assert.equal(recovered.result.stats.costUsd, 0.00371);
+  assert.equal(recovered.result.stats.requests, 2);
+  assert.equal((await c.retry(recovered)).result.status, "committed");
+  assert.equal(requests.length, 3);
+  assert.deepEqual(requests[2].messages, requests[1].messages);
+  assert.match(requests[2].messages.at(-1).content, /Persuasion.*success/);
+  const saved = await checkpoint();
+  assert.deepEqual(saved.checks, before.checks);
+  assert.deepEqual(saved.dmLoop.pin, before.dmLoop.pin);
+  assert.deepEqual(saved.dmLoop.receipts.map(r => r.call.name), ["roll", "finish_turn"]);
+  assert.deepEqual(saved.dmLoop.usage.map(u => [u.providerCostUsd, u.toolCalls]), [[usage.cost, 0], [0.002, 1]]);
+});
+
 test("a reported zero survives, cut commands and refusals do not execute", async () => {
   for (const [finish, reason] of [["length", "max_tokens"], ["content_filter", "refusal"]]) {
     const events = await collect(make({ apiKey: fakeKey, fetcher: async () => stream([
@@ -151,6 +247,23 @@ test("a reported zero survives, cut commands and refusals do not execute", async
     assert.equal(dmUsageCost(dmModelSpec("openai", modelId), events[0].usage), 0);
     assert.equal(events[1].reason, reason);
   }
+});
+
+test("a rejected continuation after an output cut is not replayed on the router", async t => {
+  const c = await loopCampaign();
+  t.after(() => c.f.db.close());
+  let calls = 0;
+  const adapter = make({ apiKey: fakeKey, fetcher: async () => ++calls === 1
+    ? stream([start, piece({ content: "The gate creaks as" }, "length"), { usage }])
+    : new Response("private", { status: 400 }) });
+  const pin = async () => ({ providerId: "openai", modelId, effort: "low", compactSingle: true });
+  const input = await c.input("I listen at the gate.");
+  const turn = await runDmLoopTurn(input, await c.deps(adapter, { pin }));
+  assert.equal(turn.status, "failed");
+  assert.equal(calls, 2);
+  const saved = (await c.row(input.operationId)).checkpoint.dmLoop;
+  assert.deepEqual(saved.usage.map(u => u.costUsd), [usage.cost]);
+  assert.deepEqual(saved.receipts, []);
 });
 
 test("two real compact turn requests share their first three wire layers, and persist exactly the router cost", async t => {

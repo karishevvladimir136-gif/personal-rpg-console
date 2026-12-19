@@ -24,7 +24,7 @@ import { requireClaimTimeline, requireTurnTimeline } from "../timeline.ts";
 import { requireRule, safeTurnFailure, TurnError } from "../turn-errors.ts";
 import { DmError } from "../dm-errors.ts";
 import { compileToolset } from "../../server/dm/model/schema-compiler.ts";
-import type { DmMessage, DmModel, DmModelRequest, DmToolCall } from "../../server/dm/model/contracts.ts";
+import type { DmMessage, DmModel, DmModelRequest, DmToolCall, DmUsage } from "../../server/dm/model/contracts.ts";
 import { DmModelError } from "../../server/dm/model/contracts.ts";
 import { dmModelSpec, dmUsageCost, OPENROUTER_ASTRA_MODEL } from "../../model-runtime/dm-models.ts";
 import { dietArguments, dietMessages } from "./diet/runtime-hooks.ts";
@@ -884,7 +884,16 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         // CHECK_TURN_1: where this request's ask_check came in its text; what it writes after it is held back from the stream.
         let askAt: number | null = null;
         const toolCalls: DmToolCall[] = [];
-        let usage: DmLoopUsageEntry | null = null;
+        let usage: DmUsage | null = null;
+        const recordUsage = (counts: DmUsage, reason: string, calls: number) => {
+          const entry: DmLoopUsageEntry = { providerId: pin.providerId, modelId: pin.modelId, effort, ...counts,
+            costUsd: dmUsageCost(spec, counts), latencyMs: Math.round(now() - started), toolCalls: calls,
+            firstTextMs, firstWordMs, requestBytes };
+          loop.usage.push(entry);
+          loop.requests++;
+          observe({ type: "request_finished", operationId, request: loop.requests, usage: entry, stop: reason });
+          return entry;
+        };
         let stop: Extract<Awaited<ReturnType<DmModel["stream"]>> extends AsyncIterable<infer E> ? E : never, { type: "stop" }> | null = null;
         const stopHeartbeat = leaseHeartbeat(store, lease, deps.heartbeatMs);
         try {
@@ -915,8 +924,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
               if (event.name === "ask_check" && askAt === null) askAt = roundText.length;
               toolCalls.push({ id: event.id, name: event.name, arguments: event.arguments });
             } else if (event.type === "usage") {
-              usage = { providerId: pin.providerId, modelId: pin.modelId, effort, ...event.usage,
-                costUsd: dmUsageCost(spec, event.usage), latencyMs: 0, firstTextMs, requestBytes, toolCalls: 0 };
+              usage = event.usage;
             } else if (event.type === "stop") {
               stop = event;
             }
@@ -926,8 +934,20 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             // Fix run A1 (item 32c): the provider's own reason (secrets filtered by the adapter) reaches the log.
             diagnostic({ kind: "provider_error", errorKind: error.kind, httpStatus: error.detail.httpStatus ?? null,
               providerCode: error.detail.providerCode ?? null, message: error.message.slice(0, 300) });
-            if (error.kind === "not_configured") throw new DmError("configuration");
-            if (error.kind === "provider_rejected" && cutRecovery && !loop.diagnostics.some((row) => row.kind === "cut_plain_retry") &&
+            if (error.detail.billedUsage) {
+              // Keep the charge and the pre-request state together. A manual
+              // retry starts from the same checked dice, with no partial calls.
+              recordUsage(error.detail.billedUsage, "failed", 0);
+              await persist("generating");
+              throw new DmError("provider", error.kind === "retryable_transport" && loop.requests < limits.modelRequestsPerTurn);
+            }
+            // After a top-up or key repair the player can resume the pinned
+            // answer, including any roll already confirmed on this operation.
+            if (error.kind === "not_configured") throw new DmError("configuration", pin.modelId === OPENROUTER_ASTRA_MODEL);
+            // The router always rebuilds plain messages. Removing native
+            // replay data would resend the identical rejected request.
+            if (error.kind === "provider_rejected" && pin.modelId !== OPENROUTER_ASTRA_MODEL && cutRecovery &&
+              !loop.diagnostics.some((row) => row.kind === "cut_plain_retry") &&
               plainCutMessage(loop.transcript, N.CUT_BY_CAP)) {
               diagnostic({ kind: "cut_plain_retry" });
               await persist("generating");
@@ -942,12 +962,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         }
         requireRule(stop);
         closing.finish();
-        const entry: DmLoopUsageEntry = { ...(usage ?? { providerId: pin.providerId, modelId: pin.modelId, effort,
-          inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0, reasoningTokens: null, costUsd: 0,
-          firstTextMs, requestBytes }), latencyMs: Math.round(now() - started), toolCalls: toolCalls.length, firstTextMs, firstWordMs };
-        loop.usage.push(entry);
-        loop.requests++;
-        observe({ type: "request_finished", operationId, request: loop.requests, usage: entry, stop: stop.reason });
+        if (!usage && pin.modelId === OPENROUTER_ASTRA_MODEL) throw new DmError("provider");
+        const entry = recordUsage(usage ?? { inputTokens: 0, outputTokens: 0, cacheReadTokens: 0, cacheWriteTokens: 0,
+          reasoningTokens: null }, stop.reason, toolCalls.length);
         cutRecovery = false;
         const cut = stop.reason === "max_tokens";
         // CHECK_TURN_1: the text after the ask is never kept — a line of narration that went on is refused once with the
