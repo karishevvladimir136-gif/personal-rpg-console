@@ -13,6 +13,7 @@
 // the private note. Tactical defaults may be overruled. An objective win requires a recorded, met objective. Budget checks
 // retain LEVELING_1's deliberate override.
 import { ToolReject, type ShadowState } from "../gameplay/dm-loop/shadow.ts";
+import { refuse } from "../gameplay/dm-loop/player-agency.ts";
 import type { DmLoopReceipt, DmLoopReceiptResult } from "../gameplay/dm-loop/contracts.ts";
 import type { JsonObject } from "../gameplay/contracts.ts";
 import { parseCombatant, parseField, parsePlacement, type Field, type Placement } from "../live2d/battle/contracts.ts";
@@ -690,6 +691,19 @@ export function withFight(shadow: ShadowState, call: { name: string }, args: Arg
   // a turn that ends on a killing-blow ask or a death: the next blow or turn is refused once in the same turn. A wipe stops
   // nothing (the spec ends the turn on a death, and offers the rollback after a wipe): a fallen hero's death saves go on.
   const advancing = (call.name === "combat" && (action === "attack" || action === "next_turn" || action === "move")) || (call.name === "roll" && (args.kind === "attack" || (args.kind === "save" && typeof args.damage === "string")));
+  // A batch or retry is still the decision that asked the question. Unlike
+  // tactical warnings, repeating these calls cannot answer for the player.
+  // Check accepted receipts, including those restored after a lost response.
+  if (before?.field.pendingReaction && (advancing || ["reaction", "position", "place", "hp", "end"].includes(action))) {
+    const askedHere = ctx.receipts.some(r => r.result.ok && r.call.name === "combat" &&
+      r.call.arguments.action === "reaction" && r.call.arguments.resolved !== true);
+    if (askedHere) refuse(ru ? "Реакцию выбирает игрок. Заверши ход и дождись его ответа."
+      : "The player chooses the reaction. Finish this turn and wait for their answer.");
+    if (action !== "reaction" || args.resolved !== true) {
+      throw new ToolReject(ru ? "Если игрок уже ответил, сначала запиши combat reaction с resolved=true. Иначе дождись выбора."
+        : "If the player answered, first record combat reaction with resolved=true. Otherwise wait for their choice.");
+    }
+  }
   if (state?.pause && state.pause.kind !== "wipe" && state.pause.op === ctx.operationId && advancing && !refusedBefore(ctx, `pause:${state.pause.kind}`)) {
     const why = state.pause.kind === "killing-blow" ? (ru ? `добивающий удар по ${state.pause.who} — за игроком` : `the killing blow on ${state.pause.who} is the player's`)
       : (ru ? `${state.pause.who} мёртв — это сцена` : `${state.pause.who} is dead — that is a scene`);

@@ -4,6 +4,8 @@
 // shows them to the DM, and the session digest advances them for the game
 // time that passed. No agent, no background process: a part of the same turn.
 import type { JsonObject } from "../contracts.ts";
+import type { ShadowState } from "./shadow.ts";
+import { PRIVATE_PATCHES_FOR_CALLS } from "./limits.ts";
 
 export const PLAN_PREFIX = "plan_";
 
@@ -16,8 +18,15 @@ export type OffScreenPlan = {
   consequence: string;
   warning: string;
   interruption?: { place: string; minute: number };
+  /** Only a specifically authored, low-stakes change may settle itself in the party's absence.
+   * The sign is a private observation candidate, never an instruction or a public discovery. */
+  returnTrace?: { place: string; sign: string; landedAt?: number; retired?: boolean };
   status: "open" | "done" | "dropped";
 };
+
+export const RETURN_SIGN_LIMIT = 200;
+const LOCAL_TRACE_LIMIT = 3;
+const SETTLEMENT_LIMIT = 4;
 
 export const planKey = (key: string) => key.startsWith(PLAN_PREFIX);
 
@@ -27,6 +36,7 @@ export function parsePlan(key: string, raw: unknown): OffScreenPlan | null {
   try { value = JSON.parse(raw); } catch { return null; }
   if (!value || typeof value !== "object") return null;
   const cue = value.interruption as { place?: unknown; minute?: unknown } | null;
+  const trace = value.returnTrace as Partial<NonNullable<OffScreenPlan["returnTrace"]>> | null;
   const status = value.status === "done" || value.status === "dropped" ? value.status : "open";
   return {
     key, actorId: typeof value.actorId === "string" ? value.actorId : null,
@@ -36,6 +46,12 @@ export function parsePlan(key: string, raw: unknown): OffScreenPlan | null {
     consequence: typeof value.consequence === "string" ? value.consequence : "",
     warning: typeof value.warning === "string" ? value.warning : "",
     status,
+    ...(trace && typeof trace.place === "string" && trace.place && typeof trace.sign === "string" &&
+        trace.sign.trim() && trace.sign.length <= RETURN_SIGN_LIMIT &&
+        ((value.status === "open" && trace.landedAt === undefined && (value.actorId === null || typeof value.actorId === "string")) ||
+         (status === "done" && Number.isSafeInteger(trace.landedAt) && trace.landedAt === value.dueWorldMinutes))
+      ? { returnTrace: { place: trace.place, sign: trace.sign,
+        ...(status === "done" ? { landedAt: trace.landedAt, retired: trace.retired === true } : {}) } } : {}),
     ...(cue && typeof cue.place === "string" && typeof cue.minute === "number" && Number.isSafeInteger(cue.minute)
       ? { interruption: { place: cue.place, minute: cue.minute } } : {}),
   };
@@ -59,6 +75,48 @@ export function serializePlan(plan: OffScreenPlan): string {
   const { key: _key, ...body } = plan;
   void _key;
   return JSON.stringify(body);
+}
+
+/** The actor must still be able to act independently. A change of allegiance,
+ * injury or a missing actor sends the plan back to ordinary DM adjudication. */
+export function independentActor(shadow: ShadowState, actorId: string | null): boolean {
+  if (actorId === null) return true; // weather, tide and other world events
+  const actor = shadow.entity(actorId);
+  return !!actor && (actor.kind === "npc" || actor.kind === "faction" || actor.kind === "companion") &&
+    !shadow.runtime.configuration?.controlledEntityIds.includes(actorId) &&
+    (actor.hp === null || actor.hp > 0) && !actor.conditions.some((c) => /^(dead|unconscious|dying|м[её]ртв|без сознания|при смерти)$/iu.test(c));
+}
+
+/** Resolve only fresh deadline crossings. A missed deadline while present
+ * must never turn into automatic success just because the party later left.
+ * On a journey the party is away until arrival. At an exact tie the party
+ * can still act. No time, knowledge or property changes are implied. */
+export function settleAwayPlans(shadow: ShadowState, before: number, departedFrom: string | null = null): OffScreenPlan[] {
+  const here = shadow.snapshot.publicState.current_location_id;
+  const now = shadow.worldMinutes;
+  let room = Math.min(SETTLEMENT_LIMIT, PRIVATE_PATCHES_FOR_CALLS - shadow.privatePatches.length);
+  return duePlans(shadow.source.privateState, now).filter((plan) => {
+    const trace = plan.returnTrace;
+    if (!trace || !here || room <= 0 || !plan.consequence.trim() || plan.dueWorldMinutes <= before ||
+        plan.setAtWorldMinutes >= plan.dueWorldMinutes || !shadow.location(trace.place) ||
+        (here === trace.place && (!departedFrom || now === plan.dueWorldMinutes)) ||
+        !independentActor(shadow, plan.actorId) ||
+        (plan.actorId && shadow.isPresent(plan.actorId) && departedFrom !== trace.place)) return true;
+    const value = serializePlan({ ...plan, status: "done", returnTrace: { ...trace, landedAt: plan.dueWorldMinutes } });
+    if (value.length > 6000) return true; // an imported note must fit the SQL patch bound
+    room--;
+    shadow.setPrivate("fact", plan.key, value);
+    return false;
+  });
+}
+
+/** Only the trace at this exact place, never the actor's motive, the
+ * unobserved cause, the private plan text or the schedule of a future event. */
+export function localTraces(privateState: JsonObject, place: string | null, now: number) {
+  if (!place) return [];
+  return allPlans(privateState).reverse().flatMap(({ key, status, returnTrace: trace }) =>
+    status === "done" && trace?.place === place && !trace.retired && trace.landedAt !== undefined && trace.landedAt <= now
+      ? [{ key, sign: trace.sign }] : []).slice(0, LOCAL_TRACE_LIMIT);
 }
 
 /** A visible change can interrupt waiting only at the agreed location. Legacy and remote plans

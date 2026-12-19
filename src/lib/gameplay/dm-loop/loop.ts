@@ -26,7 +26,7 @@ import { DmError } from "../dm-errors.ts";
 import { compileToolset } from "../../server/dm/model/schema-compiler.ts";
 import type { DmMessage, DmModel, DmModelRequest, DmToolCall } from "../../server/dm/model/contracts.ts";
 import { DmModelError } from "../../server/dm/model/contracts.ts";
-import { dmModelSpec, dmUsageCost } from "../../model-runtime/dm-models.ts";
+import { dmModelSpec, dmUsageCost, OPENROUTER_ASTRA_MODEL } from "../../model-runtime/dm-models.ts";
 import { dietArguments, dietMessages } from "./diet/runtime-hooks.ts";
 import { singlePages } from "./compact-single.ts";
 import { buildCouncilContext, buildDmLoopContext, COUNCIL_TOOLS, instructionsRu, suspectedLiteralLeaks } from "./context.ts";
@@ -61,6 +61,7 @@ import { CardPressRefused, checkMarks, correctCheck, correctedOutput, correction
 import { rerollableCards } from "../card-state.ts";
 import { payStated, statedPaymentLine } from "./stated-payment.ts";
 import { confirmedHeroHp, missingAttackNote, REVIEW, reviewBeforeFinish } from "./turn-review.ts";
+import { agencyNote, playerChoice } from "./player-agency.ts";
 import { applyWizardCompanion, wizardCompanionLine } from "./wizard-companion-step.ts";
 import { inSightOf, settleInSight } from "../things-in-sight.ts";
 import { answerAskedCheck, interruptedCheck, answerShown, answerUserText, askLast, askNarratedRefusal, askNarrateNow, askTail, askUntoldRefusal, isAnswerReceipt, mergeMeta, tailNarrates, type AnswerStep } from "./check-turn.ts";
@@ -565,6 +566,9 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
           // FIX_S4 item 6: a council line thinks light and never spends «⚡»; the flag waits for the next story turn.
           boosted: !!selected.boostNext && input.mode !== "companion", streak: depth.streak } } : {}) };
       if (range) loop.diagnostics.push({ kind: "depth", effort: depth.effort, tension: depth.tension, reason: depth.reason });
+      // The execution profile already knows the route. Persist its single-DM
+      // layout before network I/O too, even if the first response is lost.
+      if (selected.modelId === OPENROUTER_ASTRA_MODEL) await store.checkpoint(lease, checkpoint, "generating");
     }
     const pin = loop.pin;
     // Operations pinned before stage 3 carry no limits: the defaults apply to them.
@@ -815,7 +819,7 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
             loop.requests < limits.modelRequestsPerTurn - 1 && loop.receipts.length < turnCallCap(limits)) {
             const rejected = last.toolCalls.flatMap((call) => {
               const receipt = loop.receipts.find((row) => row.call.id === call.id);
-              return receipt && !receipt.result.ok && retriableRejection(receipt.call) ? [{ name: call.name, reason: receipt.result.reason }] : [];
+              return receipt && !receipt.result.ok && !playerChoice(receipt.result.reason) && retriableRejection(receipt.call) ? [{ name: call.name, reason: receipt.result.reason }] : [];
             });
             if (rejected.length) {
               diagnostic({ kind: "records_retry_asked", calls: rejected.map((row) => row.name) });
@@ -859,8 +863,8 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
         const anchor = pin.providerId === "openai" && pin.baseEffort ? pin.baseEffort : pin.effort;
         const built: DmModelRequest = { system: context.system, messages: dietMessages(context, renderedTranscript(loop, checkpoint.checks, heroIdOf(source))),
           toolset: council ? dmCouncilToolset : context.compactSingle
-            ? compactTools(context.compactSingle === "fight", loop.receipts) : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
-          maxOutputTokens: dmOutputCap(), operationId, cacheKey: input.campaignId, cacheTurn: true };
+            ? compactTools(context.compactSingle === "fight", loop.receipts, input.input) : dmLoopToolset, effort, ...(effort !== anchor ? { turnEffort: anchor } : {}),
+          maxOutputTokens: Math.min(dmOutputCap(), spec.maxOutputTokens), operationId, cacheKey: input.campaignId, cacheTurn: true };
         // Multi-hero 1: a company table's request speaks of the company (company.ts); any other goes as it is built.
         const request = companyOn(source.dmOptions) ? companyRequest(built) : built;
         const requestBytes = new TextEncoder().encode(JSON.stringify(request.system) + JSON.stringify(request.messages)).length;
@@ -1145,11 +1149,12 @@ export async function executeDmLoopTurn(claim: TurnClaim, deps: DmLoopDependenci
     const textAt = shiftedOffsets(rollTextOffsets(loop.transcript, loop.receipts), offTable.notes.length && narration === offTable.text ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
-    const combatNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru")]
+    const confirmedNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru"),
+      agencyNote(loop.receipts, narration, language === "ru")]
       .filter((s): s is string => !!s);
     const tableNotes = offTable.notes.length && narration === offTable.text ? offTable.notes : [];
-    if (combatNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
-      outOfGame: [...combatNotes, ...tableNotes] };
+    if (confirmedNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
+      outOfGame: [...confirmedNotes, ...tableNotes] };
     // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
     try {
       const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),

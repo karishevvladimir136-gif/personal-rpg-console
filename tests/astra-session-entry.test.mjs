@@ -69,6 +69,8 @@ function fixture() {
     "../gameplay/dm-loop/prep-schedule": prep,
     "../gameplay/dm-loop/prep-slots": slots,
     "../production/dm-loop-pin": { dmLoopProfile: () => ({}), dmLoopPinFromProfile: () => ({ providerId: "anthropic", modelId: "fixture" }) },
+    "../production/compact-astra": { compactTable: () => false, turnSelection: setting => setting.dmTurn },
+    "../model-runtime/dm-models": { OPENROUTER_ASTRA_MODEL: "gpt-6.3-astra" },
     "../persistence/validation": { isUuid: (value) => value === sessionId },
     "../saves/fence": fence,
     "@/lib/persistence/http-policy": policy,

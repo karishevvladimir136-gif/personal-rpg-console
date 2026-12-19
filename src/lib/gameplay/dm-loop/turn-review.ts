@@ -4,7 +4,7 @@ import type { DmLoopReceipt } from "./contracts.ts";
 import type { ShadowState } from "./shadow.ts";
 
 const words = (s: string): string[] => s.normalize("NFC").toLowerCase().replaceAll("ё", "е").match(/[\p{L}\p{N}]+/gu) ?? [];
-const give = /^(?:give|hand|pass|lend|offer|передаю|отдаю|даю|вручаю|протягиваю|сую)$/u;
+const give = /^(?:give|gift|hand|pass|lend|offer|дарю|передаю|отдаю|даю|вручаю|протягиваю|сую)$/u;
 const passed = /^(?:hands?|passes|gives?|lends?|takes?|accepts?|handed|passed|gave|took|accepted|вручает|передает|отдает|дает|сует|вкладывает|берет|взял[аи]?|принимает|получает|передал[аи]?|отдал[аи]?|вручил[аи]?)$/u;
 const uncertain = /^(?:no|not|never|don|doesn|didn|won|would|could|can|will|might|if|unless|refuse[sd]?|decline[sd]?|reject(?:ed|s)?|try|tries|не|нет|если|бы|может|могу|хочу|попробую|пыталась|пытается|отказ\p{L}*|отказыв\p{L}*)$/u;
 const clauses = (s: string, verbs: RegExp) => s.split(/[.!;\n]/u).filter(t => !t.includes("?")).map(words)
@@ -14,7 +14,7 @@ const inflections = (name: string) => {
   const n = words(name)[0];
   if (!n || n.length < 3) return [];
   if (!/^[а-я]+$/u.test(n)) return [n];
-  return [n, n.replace(/[йьая]$/u, "") + (/[йья]$/u.test(n) ? "ю" : /а$/u.test(n) ? "е" : "у")];
+  return [n, n.replace(/[йьая]$/u, "") + (/[йь]$/u.test(n) ? "ю" : /[ая]$/u.test(n) ? "е" : "у")];
 };
 export function handoffCandidate(input: string, text: string, items: string[], people: string[]) {
   const actions = clauses(input, give);
@@ -30,6 +30,29 @@ export function handoffCandidate(input: string, text: string, items: string[], p
     if (possible.length === 1 && present.length === 1) return { item: possible[0], recipient: present[0] };
   }
   return null;
+}
+
+// An incidental loan can vanish between prose and inventory. Only ask for a
+// bookkeeping check when both sides describe the exchange. No inferred item,
+// lender, terms, action or charge is applied by this cue.
+const borrows = /^(?:borrow|borrowing|одалживаю|беру|прошу)$/u;
+const lends = /^(?:lends?|lent|loans?|loaned|hands?|handed|brings?|brought|одалживает|одолжил[аи]?|дает|дал[аи]?|передает|вручает|вкладывает|протягивает|приносит|принес[лаи]*)$/u;
+const loanSubject = (w: string) => w.replace(/(?:ами|ями|ем|ом|ой|ую|а|я|е|у|ю|о)$/u, "");
+export function loanCandidate(input: string, text: string) {
+  const targets = clauses(input, borrows).flatMap(words => {
+    const verb = words.findIndex(w => borrows.test(w));
+    // An incidental tool in a larger action, e.g. “using the lamp I borrow”.
+    if (verb >= 2 && /^котор/u.test(words[verb - 1]) && words[verb + 1] === "у")
+      return [words[verb - 2]];
+    if (verb >= 2 && words[verb - 1] === "i" && words[verb] === "borrow" && !words[verb + 1])
+      return [words[verb - 2]];
+    if (!words.some(x => /^(?:borrow|borrowing|одалживаю|взаймы|ненадолго|временно)$/u.test(x))
+      && !/(?:^| )на (?:время|минут\p{L}*|секунд\p{L}*)(?: |$)/u.test(words.join(" "))) return [];
+    const object = words.slice(verb + 1);
+    const end = object.findIndex(w => /^(?:from|for|to|and|на|для|и|взаймы|временно|ненадолго)$/u.test(w));
+    return object.slice(0, end < 0 ? object.length : end).slice(-1);
+  }).map(loanSubject).filter(w => w.length >= 3);
+  return targets.length > 0 && clauses(text, lends).some(event => event.some(w => targets.includes(loanSubject(w))));
 }
 
 export const REVIEW = "[turn-review]";
@@ -66,6 +89,10 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
       return ru ? REVIEW + " Проверь передачу вещи " + pair + ". Если она состоялась, запиши item transfer или временное item lend с itemRef и ownerRef. Если нет, оставь как есть. Затем finish_turn без повтора рассказа."
         : REVIEW + " Check the handoff " + pair + ". If it happened, use item transfer or a temporary item lend with itemRef and ownerRef. Otherwise change nothing. Then finish_turn without repeating the scene.";
     }
+  }
+  if (loanCandidate(input, text) && !receipts.some(r => r.call.name === "item" && r.result.ok && r.call.arguments.action === "lend")) {
+    return ru ? REVIEW + " Проверь, дали ли вещь во временное пользование. Если герой её взял, найди её у владельца (item create только если её нет), запиши item lend с условием возврата. При фактическом возврате запиши transfer владельцу. Иначе ничего не меняй. Заверши ход без повтора рассказа."
+      : REVIEW + " Check the temporary loan. If accepted, find the lender's item (item create only if missing), record item lend with return terms, and transfer it back only on actual return. Otherwise change nothing. Close without repeating the scene.";
   }
   const badTarget = missingTarget(shadow, receipts);
   if (badTarget && shadow.runtime.encounters.some(e => e.status === "active") &&

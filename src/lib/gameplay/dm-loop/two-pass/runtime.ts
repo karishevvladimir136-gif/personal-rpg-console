@@ -45,6 +45,7 @@ import { chooseDepth, lowerEffort, parseDepthRange, parseDepthState, tensionSign
 import { ledgerCheckState, ledgerChip, ledgerCorrectionMessage, type LedgerCheckResult, type LedgerCheckState } from "../ledger-check.ts";
 import { executeDmLoopTool, giveGear, recordOrder, storyMinuteOf } from "../execute.ts";
 import { confirmedHeroHp, missingAttackNote, REVIEW, reviewBeforeFinish } from "../turn-review.ts";
+import { agencyNote, playerChoice } from "../player-agency.ts";
 import { chip } from "../receipt-text.ts";
 import { recordRerolled, rollToolOutput } from "../standing-roll.ts";
 import type { PublicProfile } from "../../../persistence/contracts.ts";
@@ -530,7 +531,7 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const retryRejected = async (calls: DmToolCall[]) => {
       const rejected = calls.flatMap((call) => {
         const receipt = loop.receipts.find((row) => row.call.id === call.id);
-        return receipt && !receipt.result.ok && retriableRejection(receipt.call) ? [{ name: call.name, reason: receipt.result.reason }] : [];
+        return receipt && !receipt.result.ok && !playerChoice(receipt.result.reason) && retriableRejection(receipt.call) ? [{ name: call.name, reason: receipt.result.reason }] : [];
       });
       if (!rejected.length || asked("records_retry_asked")) return false;
       const bookkeeperRequests = loop.transcript.slice(Math.max(0, bookkeeperStart(loop.transcript))).filter((m) => m.role === "assistant").length;
@@ -886,11 +887,12 @@ export async function executeTwoPassTurn(claim: TurnClaim, deps: TwoPassDependen
     const textAt = shiftedOffsets(rollTextOffsets(writerTranscript().messages, loop.receipts), moved ? offTable.shift : null);
     if (Object.keys(textAt).length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), textAt };
     if (cardLines) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)), cardLines };
-    const combatNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru")]
+    const confirmedNotes = [confirmedHeroHp(shadow, loop.receipts, language === "ru"), missingAttackNote(shadow, loop.receipts, language === "ru"),
+      agencyNote(loop.receipts, narration, language === "ru")]
       .filter((s): s is string => !!s);
     const tableNotes = moved ? offTable.notes : [];
-    if (combatNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
-      outOfGame: [...combatNotes, ...tableNotes] };
+    if (confirmedNotes.length || tableNotes.length) loop.meta = { ...(loop.meta ?? implicitMeta(loop.receipts)),
+      outOfGame: [...confirmedNotes, ...tableNotes] };
     // DM_PROMPT_DIET_1 D′ fix 1: a weapon the story put in a foe's hands is on its body (never fails a turn).
     try {
       const added = storyWeaponsAtTurnEnd(shadow, narration, (id, gear) => giveGear(shadow, shadow.entity(id)!, gear),

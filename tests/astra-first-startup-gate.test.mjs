@@ -112,6 +112,8 @@ function serviceFixture({ sheet = structured, pinned = null, takeover = false,
       runCampaignTurn: async () => { throw new Error("unexpected loop turn"); },
       resumeCampaignTurn: async () => { throw new Error("unexpected loop resume"); } },
     "../production/dm-loop-pin": { dmLoopPinFromProfile: () => ({}), dmLoopProfile: () => ({}) },
+    "../production/compact-astra": { compactTable: () => false, turnSelection: setting => setting.dmTurn },
+    "../model-runtime/dm-models": { OPENROUTER_ASTRA_MODEL: "gpt-6.3-astra" },
     "./dm/model": { createDmModel: () => ({}) },
     "./dm/model/fake": { fakeDmModelEnabled: () => false },
     // BEDROCK_PROVIDER_1: the door's key (the anthropic door's, as the helper returns it by default).

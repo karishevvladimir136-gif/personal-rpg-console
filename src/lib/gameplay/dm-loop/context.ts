@@ -67,12 +67,13 @@ export function craftCardsBlock(cards: ContextCard[], ru = false): string {
   return `DM Craft cards for this turn (the owner's approved cards chosen for this scene by its words; the doctrine above always applies):\n${cards.map((card) => `## ${card.title}\n${card.guidance}\n${label(ru, "Avoid:")} ${card.avoid}`).join("\n")}`;
 }
 import { beliefHandle } from "./witnesses.ts";
+import { directSpeaker, episodeAccess, personalMatch, sharedCouncilHistory, speakerCue } from "./speaker-view.ts";
 import { parseCharacterModel, type CharacterModel } from "../character-model.ts";
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import { compactSingleRole, reserveNames } from "./compact-single.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
-import { allPlans, firstInterruption } from "./plans.ts";
+import { allPlans, firstInterruption, localTraces } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
 import { characterSpeechOff, legacyVoiceLayer, registerAndVoiceText } from "./lean-layer.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
@@ -168,7 +169,10 @@ function storedModels(source: RuntimeSource): Models {
   if (!bucket || typeof bucket !== "object" || Array.isArray(bucket)) return models;
   for (const [key, raw] of Object.entries(bucket)) {
     if (!key.startsWith("character_") || typeof raw !== "string") continue;
-    try { const model = parseCharacterModel(JSON.parse(raw)); models.set(model.actorId, model); } catch { /* an invalid note is not context */ }
+    try {
+      const model = parseCharacterModel(JSON.parse(raw));
+      if (key === "character_" + model.actorId) models.set(model.actorId, model);
+    } catch { /* an invalid note is not context */ }
   }
   return models;
 }
@@ -183,7 +187,7 @@ function modelText(snapshot: RuntimeSource["snapshot"], model: CharacterModel, s
   const beliefs = model.beliefs.map((b, i) => ({ id: beliefHandle(model.actorId, b, i), text: b.text, confidence: b.confidence,
     aboutActorId: b.aboutActorId, via: b.via ?? "unspecified" }));
   const episodes = model.episodes.map((e) => ({ meaning: e.meaning, cue: e.cue,
-    via: e.origins ? [...new Set(e.origins.map((row) => row.via ?? "unspecified"))] : e.via ?? "unspecified" }));
+    via: episodeAccess(e) }));
   const text: Record<string, unknown> = {
     ...(beliefs.length || episodes.length ? { witness: "Only this person. Hearing or inferring is not seeing. Never share another card's knowledge.", beliefs, episodes } : {}),
     identity: body.identity, current: body.current,
@@ -356,7 +360,9 @@ function sceneMoves(source: RuntimeSource, input: TurnInput, models: Models, pre
   const codex = codexOfPeople(source, input, models, presence, false, { keep: split.turnKeeps, title });
   const modelsText = peopleModels(source, input, models, presence, false, { keep: split.turnKeeps, title: `${title} — models:`,
     statKeep: (id) => split.turnKeeps(id) && !split.sceneKeeps(id) });
-  const tics = [...models.values()].filter((model) => split.frozen.tierOf(model.actorId) === "scene" && split.sceneKeeps(model.actorId)).map((model) => {
+  const speaker = directSpeaker(source, input);
+  const tics = [...models.values()].filter((model) => (!speaker || speaker === model.actorId) &&
+    split.frozen.tierOf(model.actorId) === "scene" && split.sceneKeeps(model.actorId)).map((model) => {
     const uses = recentSignatureUses(source.snapshot.scenes, model);
     const name = source.snapshot.entities.find((row) => row.id === model.actorId)?.name;
     return name && Object.keys(uses).length ? `- ${name}: ${Object.entries(uses).map(([phrase, n]) => `«${phrase}» ×${n}`).join(", ")}` : "";
@@ -372,32 +378,20 @@ function sceneMoves(source: RuntimeSource, input: TurnInput, models: Models, pre
  * one line — while the models budget lasts. */
 /** MERGE_ROUND_4 Part 2 item 3: `keep` lists only some people (the scene tier's unchanged, the turn tier's moved); `tics`
  * false leaves the per-turn «sounded in the last scenes» counts out (they go to the turn tier, `ticLines`). */
-type PeopleCut = { keep?: (id: string) => boolean; tics?: boolean; title?: string; statKeep?: (id: string) => boolean };
+type PeopleCut = { records?: boolean; keep?: (id: string) => boolean; tics?: boolean; title?: string; statKeep?: (id: string) => boolean };
 
-/** Select one existing episode from this witness only. Older notes often lack a retrieval cue.
- * Never synthesize a new fact or change whether the witness saw, heard or inferred it. */
-function relatedEpisode(model: CharacterModel, lower: string) {
-  const cue = model.episodes.find((e) => e.cue && lower.includes(e.cue.toLocaleLowerCase()));
-  if (cue) return cue;
-  const words = (text: string) => new Set(text.toLocaleLowerCase().match(/[\p{L}\p{N}]{4,}/gu) ?? []);
-  const query = words(lower);
-  let best: CharacterModel["episodes"][number] | undefined;
-  let score = 0;
-  for (const e of model.episodes) {
-    const overlap = [...words(e.meaning)].filter((word) => query.has(word)).length;
-    if (overlap && overlap >= score) { score = overlap; best = e; }
-  }
-  return best;
-}
 function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, presence: Presence | null = null, others = true, cut: PeopleCut = {}): Budgeted {
   const { snapshot, runtime } = source;
   const present = new Set(runtime.configuration?.presentEntityIds ?? []);
   const controlled = new Set(runtime.configuration?.controlledEntityIds ?? []);
   const distance = distances(source, models);
   const order = companyOrderOf(source, input);
-  const lower = input.input.toLocaleLowerCase();
+  // Only the speaker's private card on a direct question. The public cast, mechanics and world
+  // stay with the referee. A split bookkeeper still gets the records required to apply changes.
+  const focus = cut.records ? null : directSpeaker(source, input);
   const named = nameLookup(input.input);
   const rows = [...models.values()].map((model) => {
+    if (focus && model.actorId !== focus) return null;
     const row = snapshot.entities.find((e) => e.id === model.actorId);
     if (!row) return null;
     const mentioned = named(row.name);
@@ -416,7 +410,7 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, p
   // Findings S3 §6: a person in the scene brings their voice block, in their card (and a present person without a model, the block alone).
   const voices = innerVoices(source.privateState);
   const voiceOf = (row: Entity) => { const text = innerVoiceFor(row, voices); return text ? `\n  ${innerVoiceLine(text)}` : ""; };
-  const unmodelled = (order ? inCompanyOrder(snapshot.entities, (row) => row.id, order) : snapshot.entities).filter((row) => (row.kind === "npc" || row.kind === "companion") && !models.has(row.id) &&
+  const unmodelled = (order ? inCompanyOrder(snapshot.entities, (row) => row.id, order) : snapshot.entities).filter((row) => (row.kind === "npc" || row.kind === "companion") && !models.has(row.id) && (!focus || row.id === focus) &&
     (present.has(row.id) || controlled.has(row.id) || row.id === input.companionId) && innerVoiceFor(row, voices) && (!cut.keep || cut.keep(row.id)))
     .map((row) => ({ label: row.name, text: `- ${row.name} (${row.id}, in the scene)${voiceOf(row)}` }));
   const entries = [...rows.map(({ row, model, tier }) => tier === "present"
@@ -432,14 +426,20 @@ function peopleModels(source: RuntimeSource, input: TurnInput, models: Models, p
     for (const [index, { model, row }] of onstage.entries()) {
       if (estimateTokens(entries[index].text) + 1 <= share) continue;
       const recent = model.episodes.at(-1);
-      const match = relatedEpisode(model, lower);
+      const { episode: match, belief } = personalMatch(model, input.input, row.name);
       const kept = [...new Set([match, model.episodes[0], recent])].flatMap((e) => e ? [{
-        meaning: clipChars(e.meaning, 180), via: e.origins ? [...new Set(e.origins.map((row) => row.via ?? "unspecified"))] : e.via ?? "unspecified",
+        meaning: e === match ? e.meaning : clipChars(e.meaning, 180), via: episodeAccess(e),
       }] : []);
-      const beliefs = model.beliefs.slice(-2).map((b) => ({ id: beliefHandle(model.actorId, b, model.beliefs.indexOf(b)),
-        text: clipChars(b.text, 110), via: b.via ?? "unspecified", confidence: b.confidence }));
+      const beliefs = [...new Set([...(belief ? [belief] : []), ...model.beliefs.slice(-2)])].map((b) => ({
+        id: beliefHandle(model.actorId, b, model.beliefs.indexOf(b)), aboutActorId: b.aboutActorId,
+        text: b === belief ? b.text : clipChars(b.text, 110), via: b.via ?? "unspecified", confidence: b.confidence }));
+      const ties = model.relationships.flatMap((r) => {
+        const person = snapshot.entities.find((e) => e.id === r.actorId);
+        return person && (person.kind === "player" || controlled.has(person.id) || named(person.name))
+          ? [{ who: person.name, affection: r.affection, trust: r.trust, respect: r.respect, hurt: r.unresolvedHurt }] : [];
+      });
       const compact = { witness: "This person alone. Partial memory.", episodes: kept, beliefs,
-        goal: clipChars(model.current.goal ?? "", 140), voice: clipChars(model.identity.observableVoice, 120) };
+        current: model.current, relationships: ties.slice(0, 2), voice: clipChars(model.identity.observableVoice, 120) };
       entries[index].text = `- ${row.name} (${row.id}, ${location(row.id)}) — model: ${json(compact)}`;
     }
   }
@@ -603,10 +603,15 @@ export function privateNotesGauge(source: RuntimeSource): { used: number; budget
 
 function offScreenPlans(source: RuntimeSource): Budgeted {
   const plans = allPlans(source.privateState).filter((plan) => plan.status === "open");
+  const local = localTraces(source.privateState, source.snapshot.publicState.current_location_id, source.runtime.worldMinutes);
   const next = firstInterruption(source.privateState, source.snapshot.publicState.current_location_id, source.runtime.worldMinutes, 525600);
   const entries = plans.map((plan) => ({ label: plan.key, text: `- ${json({ key: plan.key,
     actor: plan.actorId ? source.snapshot.entities.find((e) => e.id === plan.actorId)?.name ?? plan.actorId : "the world",
-    goal: clipChars(plan.goal, 600), due: worldDay(plan.dueWorldMinutes), consequence: plan.consequence, warning: plan.warning || null })}` }));
+    goal: clipChars(plan.goal, 600), due: worldDay(plan.dueWorldMinutes), consequence: plan.consequence, warning: plan.warning || null,
+    ...(plan.returnTrace ? { settlesIfAbsentAt: plan.returnTrace.place } : {}) })}` }));
+  if (local.length) entries.unshift({ label: "local consequences", text: (source.snapshot.campaign.language === "ru"
+    ? "Здесь кое-что изменилось. Только для ведущего. Дай заметить след, если герой может его воспринять. Причина и чужие знания требуют доказательств. Когда след сыгран, сними подсказку через note_world planStatus done."
+    : "Local changes, private. Let the hero notice a sign only if perceptible. Do not give away the cause or assume anyone knows. Retire a used sign with note_world planStatus done.") + " " + json(local) });
   if (next) {
     const signs = clipChars(next.warnings.join(" / "), 320);
     entries.unshift({ label: "next local change", text: source.snapshot.campaign.language === "ru"
@@ -715,11 +720,9 @@ function memoryRecent(source: RuntimeSource, inWindow: Set<string> = new Set(), 
   // DM_PROMPT_DIET_1 P2: with the canon by pages, the canon's rows come through recall, not the retrieval.
   const historical = memory.historical.filter((row) => !inWindow.has(fold(row.text)) && !(canonByPages && row.authority === "canon"));
   if (historical.length) parts.push(`${heading(source, "Retrieved memory (public, quoted; the recent scenes are above):")}\n${historical.map(memoryLine).join("\n")}`);
-  // MERGE_ROUND_1 (b′): a retrieved row quoting a Character Model note carries its speech profile verbatim, so with speech
-  // dropped from the models those rows stay out too (MERGE_ROUND_2 decision 1: the default; the models themselves are layer 3)
-  const hideSpeech = characterSpeechOff(source);
-  const privateRows = memory.privateHistorical.filter((row) => !/"key"\s*:\s*"rewound"/u.test(row.text)
-    && !(hideSpeech && /"key"\s*:\s*"character_/u.test(row.text)));
+  // Never bring another witness's private record back as an unattributed historical quote.
+  // This also avoids replaying a superseded belief on the legacy speech layer.
+  const privateRows = memory.privateHistorical.filter((row) => !/"key"\s*:\s*"(?:rewound"|character_|voice_)/u.test(row.text));
   if (privateRows.length) parts.push(`${heading(source, "Recent and retrieved private memory (DM-only):")}\n${privateRows.map(memoryLine).join("\n")}`);
   if (memory.checkpoint) parts.push(`Resume point: ${json(memory.checkpoint.resume)}`);
   const text = parts.join("\n\n");
@@ -1058,7 +1061,7 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // DM_LAYER_2: the content layer's private part (the seed table) follows the hidden layer; none in a pure simulation.
   const pureSimulation = parseDmOptions(source.dmOptions).pureSimulation;
   const contentPart: Budgeted = { text: pureSimulation ? "" : contentTail(source, snapshot.settings.values.language === "ru"), dropped: [], used: 0 };
-  const volatile = { models: peopleModels(source, input, models), journalOpen: journal(source, "open"), tableNotes: tableNotes(source), secrets: privateSecrets(source, input),
+  const volatile = { models: peopleModels(source, input, models, null, true, { records: role === "writer" }), journalOpen: journal(source, "open"), tableNotes: tableNotes(source), secrets: privateSecrets(source, input),
     content: contentPart, plans: offScreenPlans(source), playerLikes: playerLikes(source), ledger: attentionLedger(source, ledger), battlefield: battlefield(source),
     fight: fightPart(source), dungeon: dungeonPart(source), loot: lootPart(source), leveling: levelingPart(source, input.operationId) };
   const tailParts = [volatile.models, volatile.journalOpen, volatile.tableNotes, volatile.secrets, volatile.content, volatile.plans,
@@ -1071,14 +1074,14 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const tailBase = tailOf(tailParts);
   // the writer's own codex and Character Models by presence (P3): the same blocks with the people tiered
   const writerCodex = presence ? codexOfPeople(source, input, models, presence) : named.codex;
-  const writerModels = presence ? peopleModels(source, input, models, presence) : volatile.models;
+  const writerModels = presence || (role === "writer" && directSpeaker(source, input)) ? peopleModels(source, input, models, presence) : volatile.models;
   const writerLiving = presence ? livingOf(stableParts.map((part) => (part === named.codex ? writerCodex : part))) : living;
-  const writerTailBase = presence ? tailOf(tailParts.map((part) => (part === volatile.models ? writerModels : part))) : tailBase;
+  const writerTailBase = writerModels !== volatile.models ? tailOf(tailParts.map((part) => (part === volatile.models ? writerModels : part))) : tailBase;
   // Polish 3 §7: the cards chosen for this turn and the one line of the time-word check (nothing when it passed).
   // (The quotable-line check's line moved to the «this turn» card, MERGE_ROUND_3 Part 4.)
   const timeLine = timeCheckLine(source.privateState, snapshot.settings.values.language === "ru" ? "ru" : "en");
   const tail = [tailBase, cardsText, timeLine].filter(Boolean).join("\n\n");
-  const writerTail = presence ? [writerTailBase, cardsText, timeLine].filter(Boolean).join("\n\n") : tail;
+  const writerTail = writerModels !== volatile.models ? [writerTailBase, cardsText, timeLine].filter(Boolean).join("\n\n") : tail;
   const memory = memoryBudgets(source);
   const stableBudget = DOSSIER_BUDGETS.layer3.party + memory.codex + DOSSIER_BUDGETS.layer3.factions + Math.floor(DOSSIER_BUDGETS.layer3.journal / 2) +
     DOSSIER_BUDGETS.layer3.pinned + DOSSIER_BUDGETS.layer3.notebook + DOSSIER_BUDGETS.layer3.adventure + DOSSIER_BUDGETS.layer3.memory;
@@ -1115,7 +1118,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const card = turnCard(source, input.operationId, input.mode === "game" ? input.input : "").text;
   // DM_PROMPT_DIET_1 item 1: the facts-of-the-scene table, always the last block before the player's input (after the card).
   const facts = diet.facts ? factsTable(source, ru) : "";
-  const speech = speechProfilesBlock(source, input, models, role);
+  const speaker = directSpeaker(source, input);
+  const profiles = speaker ? new Map([...models].filter(([id]) => id === speaker)) : models;
+  const speech = [speechProfilesBlock(source, input, profiles, role), speakerCue(source, input, models, ru)].filter(Boolean).join("\n\n");
   const reminder = voiceReminder(language, { layerOff: voiceOptions.layerOff });
   const now = [recordsMemory.text, state.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
   const writerNow = [retrieved.text, writerState.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
@@ -1220,8 +1225,7 @@ export function localizeHeaders(text: string): string {
 /** Fix run A3 (item 75): the party council — one line to a companion — is a light call. Session 2's ran
  * a full turn (129k input tokens, 48 s, $0.30). The council reads only what a conversation needs: how to
  * DM (the same cached layer 1, so its cache is shared with the turns), and one small block with the
- * party, the speaker's and the listeners' Character Models, the scene (place, time, who is present), the
- * open journal's titles and the last exchanges verbatim. */
+ * speaker's own Character Model, the scene, their outstanding agreements and shared discussions. */
 export const COUNCIL_HISTORY_TOKENS = 6000;
 export function buildCouncilContext(source: RuntimeSource, input: TurnInput): DmLoopContext {
   const full = buildDmLoopContext(source, input);
@@ -1231,22 +1235,16 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const listeners = input.listenerIds.map((id) => snapshot.entities.find((row) => row.id === id)).filter((row): row is Entity => !!row && row.kind !== "player");
   const place = snapshot.locations.find((row) => row.id === snapshot.publicState.current_location_id);
   const present = new Set(runtime.configuration?.presentEntityIds ?? []);
-  const party = partyInShort(source, input);
   const people = [speaker, ...listeners].filter((row): row is Entity => !!row).map((row) => {
+    if (row.id !== speaker?.id) return `- ${row.name} (${row.id}, listens)`;
     const model = models.get(row.id);
     const voice = innerVoiceFor(row, innerVoices(source.privateState));
-    return `- ${row.name} (${row.id}${row.id === speaker?.id ? ", speaks" : ", listens"}): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model, characterSpeechOff(source))}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
+    return `- ${row.name} (${row.id}, speaks): ${clipChars(row.details, 400)}${model ? `\n  model: ${modelText(snapshot, model, characterSpeechOff(source))}` : ""}${voice ? `\n  ${innerVoiceLine(voice)}` : ""}`;
   });
-  const rows = snapshot.scenes.map((row) => `[${row.role}] ${row.body}`);
-  const recent: string[] = [];
-  let used = 0;
-  for (let at = rows.length - 1; at >= 0; at--) {
-    const cost = estimateTokens(rows[at]) + 2;
-    if (used + cost > COUNCIL_HISTORY_TOKENS) break;
-    recent.unshift(rows[at]);
-    used += cost;
-  }
-  const journalTitles = snapshot.quests.filter((row) => row.status === "open").map((row) => `${row.kind ?? "quest"}: ${row.title}`).slice(0, 12);
+  const recent = sharedCouncilHistory(source, input, COUNCIL_HISTORY_TOKENS);
+  const journalTitles = snapshot.quests.filter((row) => row.status === "open" && speaker &&
+    row.detail?.counterpartId === speaker.id && (row.kind === "promise" || row.kind === "debt"))
+    .map((row) => `${row.kind}: ${row.title}`).slice(0, 12);
   // Fix run B4: the council's own lines in Russian with «Инструкции ведущего: русские».
   const ru = instructionsRu(source);
   const presentNames = rosterView(source, input).snapshot.entities.filter((row) => present.has(row.id)).map((row) => row.name).join(", ");
@@ -1256,18 +1254,18 @@ export function buildCouncilContext(source: RuntimeSource, input: TurnInput): Dm
   const council = [
     ru ? "Совет отряда: герой говорит со спутником между ходами истории. Отвечай за спутника его голосом, из того, что он знает и чего хочет, и по его собственному суждению — он может не согласиться с героем; один обмен репликами; слушатели вставляют слово, когда это их дело. Больше ничего не рассказывай: ни новых событий, ни своих бросков; запиши только то, что изменил разговор (note_character, note_world), и минуты, которые он занял (advance_time), потом finish_turn. Если разговор оставляет открытым то, что герой мог бы знать или понять, но ещё не знает (метка, имя, прочесть спутника, вспомнить), исход неясен и ошибка что-то стоит, — закончи на ask_check об этом вместо finish_turn: ответ спутника остаётся, бросает игрок."
       : `Party council: the hero speaks with a companion between the story's turns. Answer as the companion, in their own voice, from what they know and want and by their own judgement — they may disagree with the hero; one exchange; the listeners may add a line when it is theirs to say. Narrate nothing else: no new events, no rolls of your own; record only what the talk changed (note_character, note_world) and the minutes it took (advance_time), then finish_turn. When the talk leaves open something the hero could know or work out and does not yet (a mark, a name, a read of the companion, a recollection), the outcome is uncertain and a wrong answer would cost, end on ask_check for it instead of finish_turn: the companion's answer stands, the player rolls.`,
-    party.text,
-    people.length ? `${heading(source, "The people in this talk (their private Character Models — what they know, want and hide):")}\n${people.join("\n")}` : "",
+    people.length ? `${ru ? "Личная память говорящего. Слушатели слышат лишь сказанное." : "Speaker’s private perspective. Listeners hear only spoken words."}\n${people.join("\n")}` : "",
     sceneLine,
     journalTitles.length ? `${ru ? "Открытый журнал (заголовки)" : "Open journal (titles)"}: ${journalTitles.join("; ")}` : "",
     recent.length ? `${heading(source, "The last exchanges, verbatim (oldest first):")}\n${recent.join("\n")}` : "",
-    speechProfilesBlock(source, input, models),
+    speakerCue(source, input, models, ru),
   ].filter(Boolean).join("\n\n");
   const system: DmSystemBlock[] = [{ text: full.parts.howToDm, cache: true, ttl: "1h" }, { text: council, cache: false }];
   const layers: DossierLayerReport[] = [full.layers[0], { layer: 7, budgetTokens: COUNCIL_HISTORY_TOKENS + DOSSIER_BUDGETS.layer3.party + 8000, usedTokens: estimateTokens(council), dropped: [] }];
   const cachedPrefixBytes = bytes(full.parts.howToDm);
   return { ...full, system, layers, cachedPrefixBytes, totalBytes: cachedPrefixBytes + bytes(council) + bytes(full.user),
-    parts: { ...full.parts, world: "", history: [], living: "", tail: council, tailBase: council, now: "", card: "" } };
+    memoryQuery: input.input,
+    parts: { ...full.parts, world: "", history: [], living: "", tail: council, tailBase: council, now: "", timeLine: "", card: "" } };
 }
 
 /** The tools of the party council: notes and time, then the close (fix run A3). */

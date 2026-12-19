@@ -33,4 +33,5 @@ export const SINCE_PLAY_2B = [
   "202612130102_astra_world_publish.sql",
   "202612130103_astra_digest.sql",
   "202612140101_play_7_tool_checkpoint.sql",
+  "202612190101_astra_compact_pin.sql",
 ];

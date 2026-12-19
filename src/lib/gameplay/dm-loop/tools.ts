@@ -11,6 +11,7 @@
 // The server validates every call against the shadow state regardless.
 import type { DmObjectSchema, DmSchema, DmToolDefinition } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L } from "./limits.ts";
+import { RETURN_SIGN_LIMIT } from "./plans.ts";
 import { ITEM_KINDS } from "../../inventory/model.ts";
 import { DIFFICULTY_WORDS, LADDER_NUMBERS, LADDER_TEXT } from "./difficulty.ts";
 import { FEATURE_STATES } from "../../live2d/contracts.ts";
@@ -173,7 +174,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   {
     name: "item",
-    description: "When someone takes an existing item, use transfer (new owner) or lend (temporary holder), with itemRef and ownerRef. A note alone does not move it. Items: create (for an owner, the camp, or \"here\": loot found but not taken lies there), transfer (to another holder; a pledged or lent item given back returns), consume (use UP: food, a potion, a torch — never taking off, putting away or giving), equip, unequip (taken off, kept), lose (gone: dropped, broken, stolen — reason says how), modify (the same item changes; identity and history kept), pledge / lend (the owner keeps title; ownerRef is the holder, condition the terms), split. Identical stacks of one owner merge. Properties: free text. Kinds: a rod, wand, staff, orb or crystal is a focus (held in a hand); goggles, spectacles, a monocle are an accessory (worn on the head); charges in the text («7 charges», «1/day») become the item's charges.",
+    description: "When someone takes an existing item, use transfer (new owner) or lend (temporary holder), with itemRef and ownerRef. For a new loan, create for the lender first, lend to holder, transfer back on return. Record personal meaning separately via note_character. A note alone does not move it. Items: create (for an owner, the camp, or \"here\": loot found but not taken lies there), transfer (to another holder; a pledged or lent item given back returns), consume (use UP: food, a potion, a torch — never taking off, putting away or giving), equip, unequip (taken off, kept), lose (gone: dropped, broken, stolen — reason says how), modify (the same item changes; identity and history kept), pledge / lend (the owner keeps title; ownerRef is the holder, condition the terms), split. Identical stacks of one owner merge. Properties: free text. Kinds: a rod, wand, staff, orb or crystal is a focus (held in a hand); goggles, spectacles, a monocle are an accessory (worn on the head); charges in the text («7 charges», «1/day») become the item's charges.",
     strict: { anthropic: false },
     parameters: object({
       action: { type: "string", enum: ["create", "transfer", "consume", "equip", "unequip", "split", "lose", "modify", "pledge", "lend"] },
@@ -286,7 +287,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
   },
   {
     name: "note_character",
-    description: "Private Character Model of a non-player character or companion: identity (set once for a new model; fixed afterwards), current state (goal, stress, preoccupation, obligation), beliefs, relationships, remembered episodes. Only the DM sees it. Update one relationship per person and one belief by revises id. Append only new episodes. Keep each witness separate. Record how this person knows (via) only when present. Never transfer knowledge from another card.",
+    description: "Private Character Model of a non-player character or companion: identity (set once for a new model; fixed afterwards), current state (goal, stress, preoccupation, obligation), beliefs, relationships, remembered episodes. Only the DM sees it. Update one relationship per person and one belief by revises id. Append only new episodes, including commitments, new habits or private reactions with a cue for when they might matter. Keep each witness separate. Record how this person knows (via) only when present. Never transfer knowledge from another card.",
     strict: { anthropic: false },
     parameters: object({
       actorRef: ref("Whose model."),
@@ -331,6 +332,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       actorRef: opt({ type: "string", minLength: 1, maxLength: 200, description: "Plan: who pursues it (a character or faction reference: an ID, a local key or an exact name), or \"world\" for a plan that belongs to nobody in particular (weather, the tide, the law)." }),
       dueInMinutes: opt({ type: "integer", minimum: 0, maximum: 525600, description: "Plan: game minutes from now until the next step lands." }),
       consequence: opt(str("Plan: what happens when it lands and nobody interferes.", L.maxShortText)),
+      returnSign: opt(str("Optional plan at THIS place. A concrete local sign of a predictable low-stakes consequence, without its secret cause. Auto-resolves only if the party is away at the deadline. Never use for player costs, risks, contested actions or choices. Drop or revise before an intervention. After the sign is used, retire it with planStatus done.", RETURN_SIGN_LIMIT)),
       warning: opt(str("Plan: the fair warning the hero may notice before it lands (empty: none).", L.maxShortText)),
       warningInMinutes: opt({ type: "integer", minimum: 1, maximum: 525600, description: "Optional. When a concrete warning will be visible HERE, before the deadline. Only for events a waiting hero can act on. Omit for secret events." }),
       planStatus: opt({ type: "string", enum: ["open", "done", "dropped"], description: "Plan: resolve it (done or dropped) or reopen it with a new due time." }),

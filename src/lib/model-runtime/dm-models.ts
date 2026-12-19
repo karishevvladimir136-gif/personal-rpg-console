@@ -24,6 +24,11 @@ export type DmModelSpec = {
   };
 };
 
+// A server-only transport selection for the opt-in single DM. Keep its
+// identity distinct from the native Astra entry when checkpointing a turn.
+export const OPENROUTER_ASTRA_MODEL = "gpt-6.3-astra";
+export const OPENROUTER_ASTRA_MAX_OUTPUT = 3000;
+
 export const dmModels = {
   "anthropic/claude-opus-5-5": {
     providerId: "anthropic",
@@ -65,6 +70,18 @@ export const dmModels = {
     defaultReasoning: "high",
     price: { input: 2, output: 10, cacheRead: 0.2, cacheWrite: 2.5, cacheWrite1h: 4 },
   },
+  // Local ceilings and estimate for the Play 7 route. Rates are the observed
+  // USD per million (docs/runs/play-7-ferry.md). The router reports the final cost.
+  [`openai/${OPENROUTER_ASTRA_MODEL}`]: {
+    providerId: "openai",
+    modelId: OPENROUTER_ASTRA_MODEL,
+    label: "GPT-6.3 Astra (OpenRouter)",
+    contextLimit: 1_000_000,
+    maxOutputTokens: OPENROUTER_ASTRA_MAX_OUTPUT,
+    reasoning: ["low"],
+    defaultReasoning: "low",
+    price: { input: 8, output: 40, cacheRead: 0.4, cacheWrite: 10 },
+  },
   "openai/gpt-6-astra": {
     providerId: "openai",
     modelId: "gpt-6-astra",
@@ -87,6 +104,8 @@ export function dmModelSpec(providerId: string, modelId: string): DmModelSpec | 
 /** Normalized usage of one request. `inputTokens` is the whole prompt,
  * including tokens read from or written to the cache. */
 export type DmUsage = {
+  /** OpenRouter usage.cost, including cache and reasoning. A reported zero is valid. */
+  providerCostUsd?: number;
   inputTokens: number;
   outputTokens: number;
   cacheReadTokens: number;
@@ -98,6 +117,8 @@ export type DmUsage = {
 };
 
 export function dmUsageCost(spec: Pick<DmModelSpec, "price">, usage: DmUsage): number {
+  if (typeof usage.providerCostUsd === "number" && Number.isFinite(usage.providerCostUsd) && usage.providerCostUsd >= 0)
+    return usage.providerCostUsd;
   const uncached = Math.max(0, usage.inputTokens - usage.cacheReadTokens - usage.cacheWriteTokens);
   const write1h = Math.min(usage.cacheWriteTokens, Math.max(0, usage.cacheWrite1hTokens ?? 0));
   return (uncached * spec.price.input +

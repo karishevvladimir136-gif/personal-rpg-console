@@ -1,4 +1,5 @@
 import "server-only";
+import { routerSession } from "./prompt-layers.ts";
 import { dmModelSpec } from "../../../model-runtime/dm-models.ts";
 import {
   anthropicEndpoint,
@@ -296,7 +297,9 @@ export function createAnthropicDmModel(modelId = "claude-opus-5-5", options: DmM
     try {
       response = await (options.fetcher ?? fetch)(door.messagesUrl, {
         method: "POST",
-        headers: door.headers(apiKey),
+        headers: { ...door.headers(apiKey),
+          ...(door.provider === "openrouter" && request.cacheKey
+            ? { "x-session-id": routerSession(providerModel, request.cacheKey) } : {}) },
         body: JSON.stringify({ ...anthropicRequestBody(modelId, request), model: providerModel }),
         signal,
       });

@@ -126,7 +126,7 @@ export function buildDigestRequest(source: RuntimeSource, session: DigestSession
   const prefix = context.system.slice(0, -1);
   const span = session.startWorldMinutes === null ? `up to ${worldDay(session.endWorldMinutes)}` : `${worldDay(session.startWorldMinutes)} → ${worldDay(session.endWorldMinutes)} (${session.endWorldMinutes - session.startWorldMinutes} game minutes)`;
   const scenes = session.scenes.map((scene) => `[${scene.role}] ${scene.body}`).join("\n");
-  const openPlans = allPlans(source.privateState).filter((plan) => plan.status === "open");
+  const openPlans = allPlans(source.privateState).filter((plan) => plan.status === "open" && !plan.returnTrace);
   const shape = session.shape ?? { turns: session.scenes.filter((row) => row.role === "player").length, playMinutes: 0, form: "short" as const };
   const people = session.people ?? sessionPeople(source, session.scenes);
   const tableNotes = tableNotesForNotebook(tableNotesOf(source.runtime.turns), session.id, source.snapshot.settings.values.language === "ru");
@@ -213,6 +213,9 @@ export function parseDigest(text: string, source: RuntimeSource, nowMinutes: num
     const key = str(p.key, 110);
     if (!/^plan_[a-zA-Z0-9_-]{1,100}$/.test(key)) continue;
     const previous = existing.get(key) ?? null;
+    // A recap cannot reschedule a deterministic deadline or overwrite a
+    // landed sign. In-play intervention still uses note_world on this key.
+    if (previous?.returnTrace) continue;
     const status = p.status === "done" || p.status === "dropped" ? p.status : "open";
     const actorId = typeof p.actorId === "string" && ids.has(p.actorId) ? p.actorId : previous?.actorId ?? null;
     const goal = str(p.goal, 2000) || previous?.goal || "";

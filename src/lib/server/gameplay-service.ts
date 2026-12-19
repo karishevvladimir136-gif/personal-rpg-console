@@ -22,6 +22,8 @@ import { runCampaignTurn, resumeCampaignTurn, bookkeeperOf, type BookkeeperSelec
   type TwoPassObservation } from "../gameplay/dm-loop/two-pass";
 import { dmLoopPinFromProfile, dmLoopProfile } from "../production/dm-loop-pin";
 import { createDmModel } from "./dm/model";
+import { OPENROUTER_ASTRA_MODEL } from "../model-runtime/dm-models";
+import { compactTable, turnProfile, turnSelection } from "../production/compact-astra";
 import { fakeDmModelEnabled, standInTownSeed } from "./dm/model/fake";
 import { keepLiveTurnLedger, publishLiveTurnEvent } from "./dm/live-turns";
 import { appendObservations } from "../gameplay/dm-loop/observations";
@@ -62,7 +64,7 @@ import {
   validateResumeInput,
   validateTurnInput,
 } from "../gameplay/request-validation";
-import { anthropicApiKey } from "./anthropic-endpoint";
+import { anthropicApiKey, openRouterChatEndpoint } from "./anthropic-endpoint";
 
 type OwnerClient = Awaited<ReturnType<typeof authorizeCampaign>>["client"];
 async function reviewedPlayerSheets(client: OwnerClient, campaignId: string) {
@@ -144,18 +146,18 @@ function logDmLoop(observation: DmLoopObservation) {
 }
 function dmLoopDependencies(store: TurnStore, memory: MemoryStore, summaries: SummaryProvider,
   production: ReturnType<typeof productionServices>, settings: () => Promise<DmSettings>, ownerId: string, campaignId: string): TwoPassDependencies {
+  const pilot = compactTable(campaignId, process.env.RPG_DM_ASTRA_COMPACT_CAMPAIGN);
   return {
     store, memory, summaries,
-    model: (pin) => createDmModel(pin),
+    model: (pin) => createDmModel(pin, {}, pilot),
     pin: async (claim) => {
       // The campaign's DM settings at the turn's start: the model, the
       // per-turn limits, the depth range and the «important turn» flag are
       // pinned together and stay with the operation. Polish 3 §2: on a split
       // campaign the pinned «dm.turn» model is the writer.
       const current = await settings();
-      return { ...dmLoopPinFromProfile(await production.pinDmLoopModel(claim.lease.operationId, async () => current.split?.writer ?? current.dmTurn)),
-        ...(!current.split && process.env.RPG_DM_COMPACT_SINGLE === "1" ? { compactSingle: true as const } : {}),
-        limits: current.limits, depth: current.depth, boostNext: current.boostNext, continuation: current.options.continuation };
+      const profile = await production.pinDmLoopModel(claim.lease.operationId, async () => turnSelection(current, pilot));
+      return turnProfile(profile, current, process.env.RPG_DM_COMPACT_SINGLE === "1");
     },
     bookkeeperModel: (selection: BookkeeperSelection) => createDmModel(selection),
     // Fix run A6: on «пишет — записывает», a cheap model compares the story with the records before the commit.
@@ -246,10 +248,12 @@ async function openingPending(client: OwnerClient, campaignId: string, timeline:
 async function loopAvailability(owner: Awaited<ReturnType<typeof authorizeCampaign>>, campaignId: string, timeline: TimelineFence,
   settings: Awaited<ReturnType<typeof readProductionSettings>>, dmSettings: DmSettings) {
   const pending = await openingPending(owner.client, campaignId, timeline, settings.ruleset.id);
-  const choice = dmLoopPinFromProfile(dmLoopProfile(settings.runtimePolicy, dmSettings.split?.writer ?? dmSettings.dmTurn));
-  const key = choice.providerId === "anthropic" ? anthropicApiKey() : process.env.OPENAI_API_KEY;
-  // A stand-in can serve a turn, but a session job still requires a configured provider.
-  return { pending, choice, configured: fakeDmModelEnabled() || !!key?.trim(), canSchedule: !!key?.trim() };
+  const pilot = compactTable(campaignId, process.env.RPG_DM_ASTRA_COMPACT_CAMPAIGN);
+  const choice = dmLoopPinFromProfile(dmLoopProfile(settings.runtimePolicy, turnSelection(dmSettings, pilot)));
+  const background = dmLoopPinFromProfile(dmLoopProfile(settings.runtimePolicy, turnSelection(dmSettings, false)));
+  const backgroundKey = background.providerId === "anthropic" ? anthropicApiKey() : process.env.OPENAI_API_KEY;
+  const key = choice.modelId === OPENROUTER_ASTRA_MODEL ? (pilot && openRouterChatEndpoint().apiKey) || "" : backgroundKey;
+  return { pending, choice, configured: fakeDmModelEnabled() || !!key?.trim(), canSchedule: !!backgroundKey?.trim() };
 }
 
 /** Entry is a command from the live game route. Settings, focus, polling and renderers only query play. */

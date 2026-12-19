@@ -1,5 +1,6 @@
 import "server-only";
-import { dmModelSpec } from "../../../model-runtime/dm-models.ts";
+import { dmModelSpec, OPENROUTER_ASTRA_MODEL } from "../../../model-runtime/dm-models.ts";
+import { promptLayers } from "./prompt-layers.ts";
 import { STANDARD_SERVICE_TIER } from "../../../model-runtime/defaults.ts";
 import { modelReasoning } from "../config.ts";
 import {
@@ -82,9 +83,9 @@ export function openAiRequestBody(modelId: string, request: DmModelRequest) {
   // cached). Without the explicit ones the only breakpoint sat after the
   // player's input, so the first request of every turn wrote the whole prefix
   // and read nothing (stage 2 bench: 0 cached tokens on every first request).
-  const stable = request.system.filter((block) => block.cache).map((block) => block.text);
-  const merged = stable.length > 3 ? [...stable.slice(0, 2), stable.slice(2).join("\n\n")] : stable;
-  const volatile = request.system.filter((block) => !block.cache).map((block) => block.text).join("\n\n");
+  if (modelId === OPENROUTER_ASTRA_MODEL)
+    throw new DmModelError("not_configured", "GPT-6.3 Astra requires the OpenRouter adapter");
+  const { stable, volatile } = promptLayers(request.system);
   const turnEffort = request.turnEffort ?? request.effort;
   const effortUpdate = request.effort !== turnEffort ? modelReasoning(modelId, request.effort) : null;
   return {
@@ -95,7 +96,7 @@ export function openAiRequestBody(modelId: string, request: DmModelRequest) {
     reasoning: { effort: modelReasoning(modelId, turnEffort) },
     ...(request.cacheKey ? { prompt_cache_key: request.cacheKey } : {}),
     input: [
-      ...merged.map((text) => ({ role: "developer", content: [{ type: "input_text", text, prompt_cache_breakpoint: { mode: "explicit" } }] })),
+      ...stable.map((text) => ({ role: "developer", content: [{ type: "input_text", text, prompt_cache_breakpoint: { mode: "explicit" } }] })),
       ...(volatile ? [{ role: "developer", content: volatile }] : []),
       ...openAiInput(request.messages, modelId, effortUpdate),
     ],
@@ -207,7 +208,7 @@ async function* parseStream(body: ReadableStream<Uint8Array>, modelId: string,
 }
 
 export function createOpenAiDmModel(modelId = "gpt-6-astra", options: DmModelOptions = {}): DmModel {
-  if (!dmModelSpec("openai", modelId))
+  if (modelId === OPENROUTER_ASTRA_MODEL || !dmModelSpec("openai", modelId))
     throw new DmModelError("not_configured", `unknown OpenAI DM model ${modelId}`);
   async function* attempt(request: DmModelRequest, signal: AbortSignal): AsyncGenerator<DmModelEvent> {
     const apiKey = (options.apiKey ?? process.env.OPENAI_API_KEY ?? "").trim();

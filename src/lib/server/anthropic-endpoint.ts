@@ -78,6 +78,13 @@ export function anthropicKeyNameFor(provider: AnthropicProvider): AnthropicKeyNa
   return KEY_NAMES[provider];
 }
 
+/** The same fixed router and key for an explicit Chat Completions route.
+ * Independent of the Claude door configured for other tasks. */
+export function openRouterChatEndpoint(env: Env = process.env) {
+  const keyName = KEY_NAMES.openrouter;
+  return { url: `${OPENROUTER_BASE_URL}/v1/chat/completions`, keyName, apiKey: (env[keyName] ?? "").trim() };
+}
+
 export function anthropicProvider(env: Env = process.env): AnthropicProvider {
   const value = (env.ANTHROPIC_PROVIDER ?? "").trim().toLowerCase();
   if (!value) return "anthropic";

@@ -15,13 +15,15 @@ import { recordServerRoll, stableGameplayId, withNatural } from "../dice.ts";
 import { basicProfile } from "../mechanics/profile.ts";
 import { settledItemTransfer } from "../../progression/settlement-core.ts";
 import { updateMemories } from "./witnesses.ts";
+import { handoffMemory } from "./handoff-memory.ts";
 import { parseCharacterModel, type CharacterEvidence, type CharacterModel } from "../character-model.ts";
 import { validateToolArguments } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L, PRIVATE_PATCHES_FOR_CALLS, turnCallCap, turnItemCap, type DmLoopTurnLimits } from "./limits.ts";
 import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROUPS, TENSION_CLASSES } from "./tools.ts";
-import { allPlans, duePlans, firstInterruption, parsePlan, planKey, serializePlan, type OffScreenPlan } from "./plans.ts";
+import { allPlans, firstInterruption, independentActor, localTraces, parsePlan, planKey, serializePlan, settleAwayPlans, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
+import { guardTime, guardPayment, guardCommitment, guardItem, statedWait } from "./player-agency.ts";
 import { meleeApproach } from "../../fight/approach.ts";
 import { HP_CONFLICT, ATTACK_REF, reviewBeforeFinish } from "./turn-review.ts";
 import { dietOf } from "./diet/flags.ts";
@@ -1253,6 +1255,7 @@ function placeWhereabouts(shadow: ShadowState, args: Args, selfId: string): { pa
 // --- time and travel -------------------------------------------------------
 function advanceMinutes(shadow: ShadowState, minutes: number, what: string, ctx: ToolContext) {
   reject(Number.isInteger(minutes) && minutes >= 0, `${what}: minutes must be a whole number.`);
+  guardTime(shadow, ctx, what, minutes);
   const limit = ctx.limits.minutesPerTurn;
   reject(shadow.minutesAdvanced + minutes <= limit,
     `${what}: this turn would advance ${shadow.minutesAdvanced + minutes} minutes; this campaign lets one turn advance at most ${limit}${limit === 7 * 24 * 60 ? " (a week)" : ""}.`,
@@ -1262,8 +1265,8 @@ function advanceMinutes(shadow: ShadowState, minutes: number, what: string, ctx:
 }
 /** Off-screen plans that came due by the new time (stage task §2b, §3): the
  * receipt lists them so the DM advances them in the same turn. */
-function dueAfterTime(shadow: ShadowState, before: number): JsonObject {
-  const due = duePlans(shadow.source.privateState, shadow.worldMinutes).map((plan) => ({
+function dueAfterTime(shadow: ShadowState, before: number, departedFrom: string | null = null): JsonObject {
+  const due = settleAwayPlans(shadow, before, departedFrom).map((plan) => ({
     key: plan.key, actor: plan.actorId ? shadow.entity(plan.actorId)?.name ?? "someone" : "the world", goal: plan.goal,
     consequence: plan.consequence, warning: plan.warning || null, overdueMinutes: shadow.worldMinutes - plan.dueWorldMinutes }));
   if (!due.length) return {};
@@ -1272,14 +1275,14 @@ function dueAfterTime(shadow: ShadowState, before: number): JsonObject {
 function advanceTime(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
   const before = shadow.worldMinutes;
   const requested = int(args.minutes) ?? 0;
-  const cue = args.waiting === true
+  const cue = args.waiting === true || statedWait(ctx)
     ? firstInterruption(shadow.source.privateState, shadow.snapshot.publicState.current_location_id, before, requested) : null;
   const minutes = cue?.elapsed ?? requested;
   fightTimeGuard(shadow, minutes, fightContext(ctx));
   advanceMinutes(shadow, minutes, "advance_time", ctx);
   const due = dueAfterTime(shadow, before);
   return ok({ minutes, worldMinutes: shadow.worldMinutes, ...due, ...(cue ? { pause: {
-    signs: cue.warnings, hint: "Stop here. Show only what is perceptible. Include a response already declared by the player. Do not spend the unused time." } } : {}) }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
+    signs: cue.warnings, remainingMinutes: requested - minutes, hint: "Stop here. Show only what is perceptible. Include a response already declared by the player. Do not spend the unused time." } } : {}) }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
     null, chip.time(ctx.language, minutes));
 }
 function moveParty(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
@@ -1294,14 +1297,17 @@ function moveParty(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   shadow.apply({ family: "public_state", id: shadow.campaignId, expectedRevision: shadow.snapshot.publicState.revision,
     values: { current_location_id: place.id } });
   if (place.status !== "visited") shadow.apply({ family: "locations", id: place.id, expectedRevision: place.revision, values: { status: "visited" } });
+  // Check where the actor was last seen before clearing the departure roster.
+  const due = dueAfterTime(shadow, before, previous);
   // Companions in the party travel; local characters stay where they were.
   const config = shadow.configuration();
   const party = new Set(shadow.partyIds());
   config.presentEntityIds = config.presentEntityIds.filter((id) => party.has(id));
   config.nearbyStorageIds = [];
   shadow.setConfiguration(config);
-  const due = dueAfterTime(shadow, before);
-  return ok({ placeId: place.id, name: place.name, minutes, worldMinutes: shadow.worldMinutes, ...due }, `The party travels to ${place.name} (${minutes} min)${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
+  const signs = localTraces(shadow.source.privateState, place.id, shadow.worldMinutes);
+  return ok({ placeId: place.id, name: place.name, minutes, worldMinutes: shadow.worldMinutes, ...due,
+    ...(signs.length ? { localTraces: signs, traceHint: "Private. Only if perceptible here. No automatic discovery or NPC knowledge. Retire a used sign with note_world planStatus done." } : {}) }, `The party travels to ${place.name} (${minutes} min)${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
     null, chip.travel(ctx.language, place.name, minutes));
 }
 
@@ -1498,6 +1504,8 @@ function itemTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
   }
   const owner = item.owner_entity_id ? shadow.entity(item.owner_entity_id) ?? null : null;
   const holderName = (detail: ItemDetail) => (detail.holderId ? shadow.entity(detail.holderId)?.name ?? "someone" : null);
+  if (shadow.isPlayerCharacter(owner) && !item.detail?.holderId && ["transfer", "pledge", "lend", "consume"].includes(action))
+    guardItem(ctx, action, item.name);
   if (action === "transfer") {
     const destination = destinationOf(shadow, args.ownerRef, "ownerRef");
     const quantity = int(args.quantity) ?? item.quantity;
@@ -1766,6 +1774,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     const from = holderOf(shadow, args.fromRef, "fromRef");
     const to = holderOf(shadow, args.toRef, "toRef");
     reject((from.entity?.id ?? from.storage?.id) !== (to.entity?.id ?? to.storage?.id), "Payer and recipient are the same.");
+    if (shadow.isPlayerCharacter(from.entity)) guardPayment(ctx);
     const have = balanceOf(shadow, from, label);
     reject(have >= amount, `Not enough ${label}: ${from.name} has ${have}, this needs ${amount}.`,
       have > 0 ? `Offer up to ${fmt(have)}, barter, or let the deal fail.` : null);
@@ -1815,6 +1824,7 @@ function moneyTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   }
   reject(action === "spend", `Unknown money action "${action}".`);
   const from = holderOf(shadow, args.fromRef, "fromRef");
+  if (shadow.isPlayerCharacter(from.entity)) guardPayment(ctx);
   const have = balanceOf(shadow, from, label);
   reject(have >= amount, `Not enough ${label}: ${from.name} has ${have}, this costs ${amount}.`);
   setBalance(shadow, from, label, have - amount);
@@ -2035,6 +2045,7 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     const title = str(args.title);
     reject(title.length > 0, "quest create needs a title.");
     const kind = kindArg ?? "quest";
+    guardCommitment(ctx, kind);
     // PLAY_4_FIXES_2 item 3: an entry with the subject of an open one is the same entry («The Red-Spined Ledger» while
     // «The Clerk's Unclosed Ledger» is open): its new words go into the open one, and the card says so. The same create
     // again in this turn opens it after all (the DM's word that it is a different thing).
@@ -2073,6 +2084,7 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     if (args.title !== undefined) values.title = str(args.title);
     if (args.description !== undefined) values.description = str(args.description);
     if (kindArg !== null && kindArg !== (quest.kind ?? "quest")) {
+      guardCommitment(ctx, kindArg);
       reject((quest.kind ?? "quest") !== "quest" && kindArg !== "quest", `"${quest.title}" is a quest with its own record; threads, debts and promises are other records.`);
       values.kind = kindArg;
     }
@@ -2215,6 +2227,7 @@ function restTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRece
   const consumed: JsonObject[] = [];
   for (const entry of (args.consume as { itemRef: unknown; quantity: number }[] | undefined) ?? []) {
     const item = itemOf(shadow, entry.itemRef, "consume.itemRef");
+    if (item.owner_entity_id && shadow.isPlayerCharacter(shadow.entity(item.owner_entity_id))) guardItem(ctx, "consume", item.name);
     reject(entry.quantity <= item.quantity, `Only ${item.quantity} × ${item.name} available for the rest.`);
     shadow.apply({ family: "items", id: item.id, expectedRevision: item.revision, values: { quantity: item.quantity - entry.quantity } });
     consumed.push({ name: item.name, quantity: entry.quantity });
@@ -3088,6 +3101,8 @@ function holdingTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopR
 
 // --- notes -----------------------------------------------------------------
 function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
+  reject(args.returnSign === undefined || (args.kind === "fact" && args.operation === "set" && planKey(str(args.key))),
+    "returnSign belongs to a local off-screen plan (kind fact, key plan_, operation set).");
   // DM_LAYER_2: a mark on the content layer (a floating secret revealed, a late-drawn seed written) — the server's own keys.
   if (str(args.kind) === "content") {
     reject(str(args.operation) === "set", "A content mark is operation set.");
@@ -3126,6 +3141,15 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     const existing = parsePlan(key, shadow.privateValue("fact", key));
     const status = args.planStatus !== undefined ? str(args.planStatus) as OffScreenPlan["status"] : existing?.status ?? "open";
     reject(["open", "done", "dropped"].includes(status), "planStatus: open, done or dropped.");
+    if (existing?.returnTrace && existing.status === "done" && args.planStatus === "done") {
+      reject(args.returnSign === undefined && args.dueInMinutes === undefined && args.value === undefined &&
+        args.actorRef === undefined && args.consequence === undefined && args.warning === undefined && args.warningInMinutes === undefined,
+        "Retire an existing sign with planStatus done alone. Open a new plan for a new step.");
+      reject(existing.returnTrace.place === shadow.snapshot.publicState.current_location_id, "Retire the sign only at its location.");
+      if (!existing.returnTrace.retired) shadow.setPrivate("fact", key, serializePlan({ ...existing,
+        returnTrace: { ...existing.returnTrace, retired: true } }));
+      return ok({ kind, key, plan: { status, retired: true } }, "DM plan sign retired");
+    }
     const goal = args.value !== undefined ? str(args.value) : existing?.goal ?? "";
     reject(goal.length > 0 && goal.length <= 2000, "A plan needs its goal and steps as value (up to 2000 characters).");
     // Item 21: a plan that belongs to nobody (weather, the tide, the law) names "world".
@@ -3138,6 +3162,18 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     const plan: OffScreenPlan = { key, actorId, goal, dueWorldMinutes: due, setAtWorldMinutes: shadow.now,
       consequence: args.consequence !== undefined ? str(args.consequence) : existing?.consequence ?? "",
       warning: args.warning !== undefined ? str(args.warning) : existing?.warning ?? "", status };
+    if (args.returnSign !== undefined) {
+      const place = shadow.snapshot.publicState.current_location_id;
+      const sign = str(args.returnSign).trim();
+      reject(place && status === "open" && due > shadow.now && sign && plan.consequence.trim(),
+        "returnSign needs a local, open plan with a future deadline and a definite consequence.");
+      reject(independentActor(shadow, actorId), "An off-screen step needs an independent actor or the world.");
+      plan.returnTrace = { place, sign };
+    } else if (status === "open" && existing?.status === "open" && existing.returnTrace &&
+        goal === existing.goal && actorId === existing.actorId && plan.consequence === existing.consequence) {
+      // Rescheduling preserves a sign. A different outcome needs its own sign.
+      plan.returnTrace = existing.returnTrace;
+    }
     if (status === "open" && args.warningInMinutes !== undefined) {
       const place = shadow.snapshot.publicState.current_location_id;
       const wait = int(args.warningInMinutes) ?? 0;
@@ -3147,7 +3183,9 @@ function noteWorld(shadow: ShadowState, args: Args): DmLoopReceiptResult {
     } else if (status === "open" && args.dueInMinutes === undefined && plan.warning && existing?.interruption) {
       plan.interruption = existing.interruption;
     }
-    shadow.setPrivate("fact", key, serializePlan(plan));
+    const saved = serializePlan(plan);
+    reject(saved.length <= (plan.returnTrace ? 5940 : 6000), "Shorten the plan to fit the private note limit.");
+    shadow.setPrivate("fact", key, saved);
     // Findings S3: a plan set before the message's time passing (written first, recordOrder) that comes due in it is told
     // here, as the time receipt would have listed it; the loop keeps the turn open for it (foldsFinish).
     const cameDue = status === "open" && shadow.recordAt !== null && due <= shadow.worldMinutes;
@@ -3393,6 +3431,29 @@ function robbery(before: ShadowState, after: ShadowState, call: DmLoopToolCall, 
   return { ...result, value: { ...value, lootOps: found.ops } as unknown as JsonObject, summary: `${result.summary} (off ${who}'s body: the loot ledger and the fight's «looted» keep it)` };
 }
 
+// Inventory and its private witness are checkpointed in the same shadow as
+// one receipt. Never undo a sound transfer to make room for an optional note.
+function recordHandoff(before: ShadowState, after: ShadowState, args: Args, ctx: ToolContext, result: DmLoopReceiptResult): DmLoopReceiptResult {
+  const action = args.action;
+  if (!result.ok || result.value.lootOps || (action !== "transfer" && action !== "lend" && action !== "pledge")) return result;
+  const next = after.item(str(result.value.itemId));
+  if (!next) return result;
+  const memory = handoffMemory(after, ctx.input, itemOf(before, args.itemRef, "itemRef"), next,
+    result.value.returned ? "return" : action, ctx.language === "ru");
+  if (!memory) return result;
+  const previous = after.privateValue("npc", "character_" + memory.actorRef);
+  if (previous !== null && !storedModel(after, memory.actorRef)) return result; // preserve unreadable legacy records
+  try {
+    if (after.privatePatches.length < PRIVATE_PATCHES_FOR_CALLS) {
+      noteCharacter(after, memory, ctx);
+      return result;
+    }
+  } catch (error) {
+    if (!(error instanceof ToolReject)) throw error;
+  }
+  return { ...result, value: { ...result.value, memoryHint: "Handoff accepted. Witness card full. Fold old episodes when possible before recording this event." } };
+}
+
 export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx: ToolContext): ExecutedTool {
   if (ctx.toolCalls >= turnCallCap(ctx.limits))
     return { result: { ok: false, reason: `This turn reached its ${turnCallCap(ctx.limits)}-call limit (two batches of ${ctx.limits.toolCallsPerTurn}).`,
@@ -3411,7 +3472,11 @@ export function executeDmLoopTool(shadow: ShadowState, call: DmLoopToolCall, ctx
       case "upsert_character": executed = { result: upsertCharacter(candidate, args, ctx) }; break;
       case "upsert_place": executed = { result: upsertPlace(candidate, args, ctx) }; break;
       case "move_party": executed = { result: moveParty(candidate, args, ctx) }; break;
-      case "item": executed = { result: robbery(shadow, candidate, call, args, ctx, itemTool(candidate, args, ctx)) }; break;
+      case "item": {
+        const result = robbery(shadow, candidate, call, args, ctx, itemTool(candidate, args, ctx));
+        executed = { result: recordHandoff(shadow, candidate, args, ctx, result) };
+        break;
+      }
       case "money": executed = { result: robbery(shadow, candidate, call, args, ctx, moneyTool(candidate, args, ctx)) }; break;
       case "resource": { const result = withFight(candidate, call, args, fightContext(ctx), () => resourceTool(candidate, args, ctx), (a) => combatTool(candidate, a, ctx)); const counter = liveCounterOf(candidate, args); executed = { result, ...(counter ? { counter } : {}) }; break; }
       case "quest": executed = { result: questTool(candidate, args, ctx) }; break;

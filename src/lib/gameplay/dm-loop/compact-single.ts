@@ -1,7 +1,7 @@
 // A smaller first layer for the single DM. Keep the dossier, examples, pinned
 // guidance, public text, tool contracts, checks and state machine intact.
 import type { CompiledToolset } from "../../server/dm/model/schema-compiler.ts";
-import { MYSTERY_EN, MYSTERY_RU, PLAYER_CHECK_EN, PLAYER_CHECK_RU, TRAVEL_EN, TRAVEL_RU } from "./writer-guidance.ts";
+import { NEXT_CHOICE_EN, NEXT_CHOICE_RU, RETURN_EN, RETURN_RU, RECORD_EN, RECORD_RU, MYSTERY_EN, MYSTERY_RU, PLAYER_CHECK_EN, PLAYER_CHECK_RU, TRAVEL_EN, TRAVEL_RU } from "./writer-guidance.ts";
 
 const FIGHT_EN = `In a fight, use several tool calls in ONE response when the order is clear. The server executes lists in order. Aim for a player batch, a foe batch, then allied actions and handoff. For a clear approach with no intervening threats, send combat move and roll(kind=attack, weapon) together. Use IDs like p1 only inside tools. Keep the actor and target clear in the story. After reading the result, combine next_turn with the next actor's legal attacks if their turn and target are certain. For identical strikes, use combat attack with count. Advance allies too. Resolve their orders now. Return initiative to the player before finish_turn, unless a choice, reaction or combat end intervenes. Never skip a check or act past a choice. Use move on a grid. No position zones on a grid. Do not change equipment unless ordered. When a tool is missing, query_state(topic=time) reveals the entire list.`;
 const FIGHT_RU = `Если порядок ясен, отправляй НЕСКОЛЬКО вызовов за один ответ. Сервер исполняет их по порядку. Уложись по возможности в три группы вызовов — действия героя, ответы врагов, затем спутники и передача хода. При свободном подходе без помех вместе вызови combat move и roll(kind=attack, weapon). Коды вроде p1 используй лишь в вызовах. В описании удара назови цель по имени. Прочитав результат, объединяй next_turn и законные атаки следующего участника, если его ход и цель уже ясны. Одинаковые удары можно провести через combat attack с count. Проведи и ходы спутников, выполни их приказы сейчас. Перед finish_turn верни инициативу игроку, если раньше не возник выбор, реакция или конец боя. Не пропускай проверки. На сетке используй move, без position. Не меняй экипировку без приказа. Если не видно нужного инструмента, query_state(topic=time) откроет весь список.`;
@@ -24,8 +24,8 @@ ${FIGHT_RU}` : `Run a private tabletop RPG. Tell what the hero perceives. The pl
 Only accepted calls change state. Use exact names or IDs, the server grid, initiative, gear and real server dice. Movement is separate from the action. Read each result before narrating. Tell each hit or miss once in order with its target and visible effect. Never give numeric HP, AC, hidden intents, round summaries, internal tags or stat lists. Give the scene and a clear handoff. Close with finish_turn alongside the last narration.
 ${PLAYER_CHECK_EN}
 ${FIGHT_EN}`;
-  return (ru ? [RU, TRAVEL_RU, MYSTERY_RU, PLAYER_CHECK_RU, "Для любого отсутствующего инструмента сначала вызови query_state с topic=time."] :
-    [EN, TRAVEL_EN, MYSTERY_EN, PLAYER_CHECK_EN, "For any missing tool first call query_state with topic=time."]).join("\n\n");
+  return (ru ? [RU, TRAVEL_RU, NEXT_CHOICE_RU, RETURN_RU, RECORD_RU, MYSTERY_RU, PLAYER_CHECK_RU, "Для любого отсутствующего инструмента сначала вызови query_state с topic=time."] :
+    [EN, TRAVEL_EN, NEXT_CHOICE_EN, RETURN_EN, RECORD_EN, MYSTERY_EN, PLAYER_CHECK_EN, "For any missing tool first call query_state with topic=time."]).join("\n\n");
 }
 
 // Only shorten provider-facing annotations. Keep the full validation definitions
@@ -38,13 +38,13 @@ const guides: Record<string, string> = {
   upsert_character: "Create/update a person, party membership, sheet or faction. Give new records localKey.",
   upsert_place: "Create/update a named place before arrival.",
   move_party: "Actual arrival. Includes travel minutes.",
-  item: "Existing itemRef: transfer to recipient ownerRef, lend temporarily. Use here for ground. Modify in place.",
+  item: "Existing itemRef: transfer to ownerRef. Temporary loan: create for lender if needed, lend to holder with condition, transfer back to return. Use here for ground. Modify in place.",
   money: "Record actual currency changes once.",
   resource: "HP or pool change. Spend spell_slots_N with spell. No duplicate attack damage.",
   quest: "Jobs, debts, promises and deadlines. Complete before claim_reward. Pay once.",
   advance_time: "Elapsed minutes without travel.",
   rest: "Whole party, includes recovery and time.",
-  note_character: "Private memory of one witness. Record how they learned it.",
+  note_character: "One present witness. Keep their own beliefs, relationship changes, obligations and memorable episodes (via, meaning, cue). Keep interpretation distinct from facts.",
   note_world: "Private facts, plans, consequences and clocks.",
   combat: "5 ft/cell. move actorRef,x,y. next_turn advances initiative. Numeric attack uses attackBonus, damage, count for identical strikes. Group the same actor's multiattack in one reply. Use roll instead for named weapons. Only end resolved fights.",
   holding: "Party property and storage.",
@@ -93,27 +93,58 @@ function ongoing(schema: Record<string, unknown>) {
   return { ...schema, properties, required: schema.required.filter(name => !setup.has(name)) };
 }
 
+// The scene page can record a witnessed event or changed relationship in
+// the same reply as an action. Identity, speech editing and folding stay
+// available via the complete catalog. Strict transports also require every
+// optional field (nullable) on their page, so filter both lists together.
+function witnessPage(schema: Record<string, unknown>) {
+  if (!schema.properties || !Array.isArray(schema.required)) return schema;
+  const fields = new Set(["actorRef", "current", "beliefs", "relationships", "episodes"]);
+  const properties = Object.fromEntries(Object.entries(schema.properties).filter(([name]) => fields.has(name)));
+  return { ...schema, properties, required: schema.required.filter(name => fields.has(name)) };
+}
+
 const common = ["query_state", "roll", "ask_check", "finish_turn"];
-function page(full: CompiledToolset, names: string[]): CompiledToolset {
+function page(full: CompiledToolset, names: string[], includeSetup = false): CompiledToolset {
   const wanted = new Set([...common, ...names]);
+  const trimCombat = wanted.has("combat") && !includeSetup;
   const later = full.tools.filter(tool => !wanted.has(tool.name)).map(tool => tool.name);
   const guide = "Read state. Any query_state also unlocks ALL tools for this decision. To load " +
     later.join(", ") + " call query_state(topic=time) first. Load before promising changes." +
-    (wanted.has("combat") ? " For setup or new combatants load the full combat schema the same way." : "");
+    (trimCombat ? " For setup or new combatants load the full combat schema the same way." : "") +
+    (wanted.has("note_character") ? " Load for identity, speech or folding episodes too." : "");
   const focus = <T extends { name: string; description: string }>(list: T[]) => list
     .filter(tool => wanted.has(tool.name)).map(tool => tool.name === "query_state" ? { ...tool, description: guide } : tool);
   // Keep the neutral validation catalog. Only the provider's menu is paged.
   return { tools: full.tools,
-    anthropic: focus(full.anthropic).map(tool => tool.name === "combat" ? { ...tool, input_schema: ongoing(tool.input_schema) } : tool),
-    openai: focus(full.openai).map(tool => tool.name === "combat" ? { ...tool, parameters: ongoing(tool.parameters) } : tool) };
+    anthropic: focus(full.anthropic).map(tool => trimCombat && tool.name === "combat" ? { ...tool, input_schema: ongoing(tool.input_schema) } :
+      tool.name === "note_character" ? { ...tool, input_schema: witnessPage(tool.input_schema) } : tool),
+    openai: focus(full.openai).map(tool => trimCombat && tool.name === "combat" ? { ...tool, parameters: ongoing(tool.parameters) } :
+      tool.name === "note_character" ? { ...tool, parameters: witnessPage(tool.parameters) } : tool) };
+}
+
+// Prefetch schemas only. A cue never authorizes a move, starts a fight or
+// changes the player's equipment. Use the same original declaration on retry.
+const openingCue = /^(?:attack|shoot|strike|ambush|start (?:a fight|combat)|атакую|нападаю|стреляю|бью|наношу удар|(?:начинаю|вступаю в) бой)(?!\p{L})/iu;
+const itemCue = /^(?:hand|give|pass|lend|drop|pick up|equip|unequip|drink|передаю|отдаю|даю|вручаю|одалживаю|подбираю|роняю|надеваю|снимаю|выпиваю)\s+(?!(?:up|my turn|ход|свой ход)(?!\p{L}))/iu;
+function declared(input: string, cue: RegExp) {
+  return input.split(/[.!;\n]/u).some(line => !/(?:\?|(?:^|\s)(?:if|unless|если)\s)/iu.test(line) &&
+    line.split(/\s(?:and|then|и|затем)\s/iu).some(part => cue.test(part.trim().replace(/^(?:i|я)\s+/iu, ""))));
 }
 
 export function singlePages(full: CompiledToolset) {
   const all = compactToolset(full);
-  const fight = page(all, ["combat", "resource"]);
-  const scene = page(all, ["item", "advance_time", "money", "quest", "move_party", "note_world", "recall"]);
-  return (inCombat: boolean, receipts: readonly { call: { name: string }; result: { ok: boolean } }[]) =>
-    receipts.some(r => r.call.name === "query_state" && r.result.ok) ? all : inCombat ? fight : scene;
+  const combat = ["combat", "resource"];
+  const fight = page(all, combat);
+  const withItem = page(all, [...combat, "item"]);
+  const sceneTools = ["item", "advance_time", "money", "quest", "move_party", "note_world", "note_character", "recall"];
+  const scene = page(all, sceneTools);
+  const opening = page(all, [...sceneTools, ...combat, "upsert_character"], true);
+  return (inCombat: boolean, receipts: readonly { call: { name: string }; result: { ok: boolean } }[], input = "") => {
+    if (receipts.some(r => r.call.name === "query_state" && r.result.ok)) return all;
+    if (inCombat) return declared(input, itemCue) ? withItem : fight;
+    return declared(input, openingCue) ? opening : scene;
+  };
 }
 
 // A literal record name takes precedence over an abbreviation. Do not persist
