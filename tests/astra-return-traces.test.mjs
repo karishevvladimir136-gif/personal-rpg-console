@@ -23,12 +23,12 @@ function snapshot(at = "hill", now = 20, row = {}) {
 test("A trace crosses its deadline only in the party's absence, once, without touching public records", () => {
   const base = snapshot();
   const s = new ShadowState(base, "turn");
-  assert.equal(settleAwayPlans(s, 10).length, 0);
-  assert.equal(settleAwayPlans(s, 10).length, 0);
+  assert.deepEqual(settleAwayPlans(s, 10), { due: [], settledPlanKeys: ["plan_guild"] });
+  assert.deepEqual(settleAwayPlans(s, 10), { due: [], settledPlanKeys: [] });
   assert.equal(s.privatePatches.length, 1);
   assert.deepEqual(s.snapshot, base.snapshot);
   const restored = ShadowState.restore(base, "turn", s.delta());
-  assert.equal(settleAwayPlans(restored, 20).length, 0);
+  assert.deepEqual(settleAwayPlans(restored, 20), { due: [], settledPlanKeys: [] });
   assert.equal(restored.privatePatches.length, 1);
   const state = restored.source.privateState;
   assert.deepEqual(localTraces(state, "hill", 40), []);
@@ -36,7 +36,7 @@ test("A trace crosses its deadline only in the party's absence, once, without to
   assert.deepEqual(localTraces(state, "quay", 40), [{ key: "plan_guild", sign: trace.sign }]);
   assert.equal(JSON.parse(state.fact.plan_guild).returnTrace.landedAt, 16);
   const crossing = new ShadowState(snapshot("quay", 17), "out");
-  assert.equal(settleAwayPlans(crossing, 15, "hill").length, 0);
+  assert.equal(settleAwayPlans(crossing, 15, "hill").due.length, 0);
   assert.equal(crossing.privatePatches.length, 1);
 });
 
@@ -49,19 +49,19 @@ test("An exact arrival, interrupted plan, controlled actor or missed deadline st
     [seenElsewhere, 5, "hill"],
   ]) {
     const s = new ShadowState(source, "t");
-    assert.equal(settleAwayPlans(s, before, travel).length, 1);
+    assert.equal(settleAwayPlans(s, before, travel).due.length, 1);
     assert.equal(s.privatePatches.length, 0);
   }
   const b = snapshot();
   b.runtime.configuration.controlledEntityIds.push("guild");
-  assert.equal(settleAwayPlans(new ShadowState(b, "t"), 5).length, 1);
+  assert.equal(settleAwayPlans(new ShadowState(b, "t"), 5).due.length, 1);
   const paused = new ShadowState(snapshot("hill", 14), "paused");
-  assert.equal(settleAwayPlans(paused, 5).length, 0);
+  assert.equal(settleAwayPlans(paused, 5).due.length, 0);
   assert.equal(paused.privatePatches.length, 0);
   const s = new ShadowState(snapshot(), "t");
   s.source.privateState.fact.plan_guild = serializePlan({ ...plan, status: "dropped" });
   s.source.privateState.fact.plan_old = serializePlan({ ...plan, returnTrace: undefined });
-  assert.deepEqual(settleAwayPlans(s, 10).map(p => p.key), ["plan_old"]);
+  assert.deepEqual(settleAwayPlans(s, 10).due.map(p => p.key), ["plan_old"]);
   assert.equal(s.privatePatches.length, 0);
 });
 
@@ -69,11 +69,13 @@ test("An eventful day respects the private write budget and limits reminders to 
   const state = snapshot();
   for (let i = 1; i < 10; i++) state.privateState.fact["plan_" + i] = serializePlan(plan);
   const s = new ShadowState(state, "t");
-  assert.equal(settleAwayPlans(s, 10).length, 6);
+  assert.equal(settleAwayPlans(s, 10).due.length, 6);
   assert.equal(localTraces(s.source.privateState, "quay", 20).length, 3);
   const full = new ShadowState(state, "t");
   for (let i = 1; i < PRIVATE_PATCHES_FOR_CALLS; i++) full.setPrivate("fact", "other_" + i, "value");
-  assert.equal(settleAwayPlans(full, 10).length, 9);
+  const { due, settledPlanKeys } = settleAwayPlans(full, 10);
+  assert.equal(due.length, 9);
+  assert.deepEqual(settledPlanKeys, [full.privatePatches.at(-1).key]);
   assert.equal(full.privatePatches.length, PRIVATE_PATCHES_FOR_CALLS);
 });
 
@@ -120,6 +122,8 @@ test("The DM learns about a return locally, even with history removed. A recap c
     assert.equal(waited.filter(r => r.call.name === "advance_time").length, 1);
     assert.ok(waited[0].result.ok, JSON.stringify(waited));
     assert.equal(waited[0].result.value.duePlans, undefined);
+    assert.deepEqual(waited[0].result.value.settledPlanKeys, [key]);
+    assert.doesNotMatch(JSON.stringify(waited[0].result), /Three coats|internal affairs|diver team/);
     const away = await sourceOf(c);
     const landed = parsePlan(key, away.privateState.fact[key]);
     assert.equal(landed.status, "done");
@@ -137,6 +141,7 @@ test("The DM learns about a return locally, even with history removed. A recap c
     const returned = await sourceOf(c);
     for (const role of ["writer", "bookkeeper"]) {
       assert.match(prompt(returned, role), /Three coats/);
+      assert.match(prompt(returned, role), /operation=set, kind=fact, key, planStatus=done/);
       assert.doesNotMatch(prompt(returned, role), /internal affairs|diver team/);
     }
     const writer = createScriptedDmModel([{ text: sign + "\n<ledger>Scene: exploration</ledger>" }], { providerId: "anthropic", modelId: "claude-fable-5-1" });
@@ -152,5 +157,56 @@ test("The DM learns about a return locally, even with history removed. A recap c
     assert.equal(JSON.parse(after.dmState.fact[key]).returnTrace.retired, true);
     assert.deepEqual(localTraces(after.dmState, home, 53), []);
     assert.equal(Number(after.runtime.world_minutes), 53);
+  } finally { await c.f.db.close(); }
+});
+
+test("Travel reports completed keys privately, distinguishes pending work and only retires a used sign locally", async () => {
+  const c = await loopCampaign({ startMinutes: 491 });
+  try {
+    const home = (await c.state()).publicState.current_location_id;
+    const opened = await c.turn("I look around.", [{ text: "The rail is bare.", toolCalls: [
+      note({ value: "Hide the patrol", consequence: "Divers arrived", dueInMinutes: 2, returnSign: sign }),
+      note({ key: "plan_dock", value: "Check the tide", dueInMinutes: 2 }), finish,
+    ] }]);
+    assert.equal(opened.result.status, "committed", JSON.stringify(c.errors));
+    const done = note({ planStatus: "done" });
+    const close = note({ operation: "close", planStatus: "done" });
+    const left = await c.turn("I walk up to the hill.", [
+      { toolCalls: [{ name: "upsert_place", arguments: { localKey: "hill", name: "Hill", description: "Dry", status: "rumored" } }, move("hill")] },
+      { toolCalls: [done, close] },
+      { text: "Dry grass rustles.", toolCalls: [note({ key: "plan_dock", planStatus: "done" }), finish] },
+    ]);
+    assert.equal(left.result.status, "committed", JSON.stringify(c.errors));
+    const travel = (await c.row(left.input.operationId)).checkpoint.dmLoop.receipts;
+    const receipt = travel[1].result;
+    assert.deepEqual(receipt.value.settledPlanKeys, [key]);
+    assert.deepEqual(receipt.value.duePlans.map(p => p.key), ["plan_dock"]);
+    assert.match(receipt.value.settledHint, /Already done/);
+    assert.match(receipt.value.hint, /duePlans only/);
+    const outputs = left.model.requests[1].messages.filter(m => m.role === "tool_results");
+    assert.match(JSON.stringify(outputs), /settledPlanKeys/);
+    assert.doesNotMatch(JSON.stringify([outputs, receipt]), /Three coats|Hide the patrol|Divers arrived/);
+    assert.doesNotMatch(JSON.stringify([c.live, left.result, receipt.player, receipt.summary]), /plan_customs|plan_dock|Three coats|Hide the patrol|Divers arrived/);
+    assert.equal(travel[2].result.ok, false);
+    assert.equal(travel[3].result.ok, false);
+    const away = parsePlan(key, (await c.state()).dmState.fact[key]);
+    assert.equal(away.returnTrace.landedAt, 493);
+    assert.equal(away.returnTrace.retired, false);
+
+    const back = await c.turn("I walk back and look at the rail.", [
+      { toolCalls: [move(home)] },
+      { toolCalls: [close, note({ planStatus: "done", amount: 1 })] },
+      { text: sign, toolCalls: [done, finish] },
+    ]);
+    assert.equal(back.result.status, "committed", JSON.stringify(c.errors));
+    const returned = (await c.row(back.input.operationId)).checkpoint.dmLoop.receipts;
+    assert.deepEqual(returned[0].result.value.localTraces, [{ key, sign }]);
+    assert.equal(returned[0].result.value.settledPlanKeys, undefined);
+    assert.match(returned[0].result.value.traceHint, /operation=set, kind=fact, key, planStatus=done/);
+    assert.equal(returned[1].result.ok, false);
+    assert.match(returned[1].result.reason, /operation=set/);
+    assert.equal(returned[2].result.ok, false);
+    assert.deepEqual(returned[3].result.value.plan, { status: "done", retired: true });
+    assert.deepEqual(localTraces((await c.state()).dmState, home, 499), []);
   } finally { await c.f.db.close(); }
 });
