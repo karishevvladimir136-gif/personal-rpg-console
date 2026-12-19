@@ -25,6 +25,7 @@ export type OffScreenPlan = {
 };
 
 export const RETURN_SIGN_LIMIT = 200;
+export const RETIRE_SIGN = "note_world(operation=set, kind=fact, key, planStatus=done)";
 const LOCAL_TRACE_LIMIT = 3;
 const SETTLEMENT_LIMIT = 4;
 
@@ -91,11 +92,12 @@ export function independentActor(shadow: ShadowState, actorId: string | null): b
  * must never turn into automatic success just because the party later left.
  * On a journey the party is away until arrival. At an exact tie the party
  * can still act. No time, knowledge or property changes are implied. */
-export function settleAwayPlans(shadow: ShadowState, before: number, departedFrom: string | null = null): OffScreenPlan[] {
+export function settleAwayPlans(shadow: ShadowState, before: number, departedFrom: string | null = null) {
   const here = shadow.snapshot.publicState.current_location_id;
   const now = shadow.worldMinutes;
   let room = Math.min(SETTLEMENT_LIMIT, PRIVATE_PATCHES_FOR_CALLS - shadow.privatePatches.length);
-  return duePlans(shadow.source.privateState, now).filter((plan) => {
+  const settledPlanKeys: string[] = [];
+  const due = duePlans(shadow.source.privateState, now).filter((plan) => {
     const trace = plan.returnTrace;
     if (!trace || !here || room <= 0 || !plan.consequence.trim() || plan.dueWorldMinutes <= before ||
         plan.setAtWorldMinutes >= plan.dueWorldMinutes || !shadow.location(trace.place) ||
@@ -106,8 +108,10 @@ export function settleAwayPlans(shadow: ShadowState, before: number, departedFro
     if (value.length > 6000) return true; // an imported note must fit the SQL patch bound
     room--;
     shadow.setPrivate("fact", plan.key, value);
+    settledPlanKeys.push(plan.key);
     return false;
   });
+  return { due, settledPlanKeys };
 }
 
 /** Only the trace at this exact place, never the actor's motive, the
