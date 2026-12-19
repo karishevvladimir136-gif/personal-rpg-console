@@ -117,8 +117,9 @@ export async function attachLoop(f, pins = {}) {
     selections: job.sources.map((source) => ({ sourceId: source.id, version: source.ref.version })) } }) };
   const observations = [];
   const live = [];
-  let diceCalls = 0;
-  const diceValues = [];
+  let diceCalls = pins.dice?.calls ?? 0;
+  const diceValues = [...(pins.dice?.values ?? [])];
+  const diceState = () => ({ calls: diceCalls, values: [...diceValues] });
   const random = (min, max) => {
     diceCalls++;
     if (diceValues.length && diceValues[0] >= min && diceValues[0] < max) return diceValues.shift();
@@ -220,5 +221,5 @@ export async function attachLoop(f, pins = {}) {
   };
   const forceDice = (values = []) => diceValues.splice(0, diceValues.length, ...values);
   return { f, cid: f.cid, owner: f.owner, hero, npc, errors, observations, live, rpc, profileRpc, dmSettingsRpc, settings, dossier, activateStage4Craft,
-    deps, input, turn, retry, row, state, dump, random, forceDice };
+    deps, input, turn, retry, row, state, dump, random, forceDice, diceState };
 }

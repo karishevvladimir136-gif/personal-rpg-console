@@ -7,8 +7,6 @@ export async function fixture(maxMigration = Infinity) {
   const db = new PGlite();
   const owner = randomUUID(),
     other = randomUUID();
-  const query = async (sql, params = []) => (await db.query(sql, params)).rows;
-  const one = async (sql, params = []) => (await query(sql, params))[0];
   await db.exec(
     "create role anon; create role authenticated; create role service_role; create schema auth; create table auth.users(id uuid primary key); create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub',true),'')::uuid $$; grant usage on schema auth to authenticated,anon; grant execute on function auth.uid() to authenticated,anon;",
   );
@@ -18,10 +16,17 @@ export async function fixture(maxMigration = Infinity) {
     .sort();
   for (const file of files.slice(0, maxMigration))
     await db.exec(await readFile(new URL(file, folder), "utf8"));
-  await one("insert into auth.users(id) values($1),($2)", [owner, other]);
-  await one("insert into rpg_private.owner_registry(user_id) values($1)", [
+  await db.query("insert into auth.users(id) values($1),($2)", [owner, other]);
+  await db.query("insert into rpg_private.owner_registry(user_id) values($1)", [
     owner,
   ]);
+  return bindFixture({ db, owner, other, folder, files, maxMigration });
+}
+
+// A recovered synthetic database already has its roles, migrations and owner.
+export async function bindFixture({ db, owner, other, folder, files, maxMigration = Infinity }) {
+  const query = async (sql, params = []) => (await db.query(sql, params)).rows;
+  const one = async (sql, params = []) => (await query(sql, params))[0];
   await one("select set_config('request.jwt.claim.sub',$1,false)", [owner]);
   const saves = async (cid, action, payload = {}, user = owner) =>
     (
