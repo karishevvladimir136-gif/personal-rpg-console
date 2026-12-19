@@ -1,9 +1,10 @@
 // In billionths of USD. Reserve maximum output plus one token per input
 // byte with extra framing. Never spend an unverified charge twice.
 import { appendFileSync, existsSync, readFileSync } from "node:fs";
+import { openRouterChatEndpoint } from "../../src/lib/server/anthropic-endpoint.ts";
 export const route = "openai/gpt-6.3-astra";
 const scale = 1_000_000_000;
-export const endpoint = "https://openrouter.ai/api/v1/chat/completions";
+export const endpoint = openRouterChatEndpoint({}).url;
 
 export function checkPrice(item) {
   const p = item?.pricing;

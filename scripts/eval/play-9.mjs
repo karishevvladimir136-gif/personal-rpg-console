@@ -9,7 +9,8 @@ import { resumeDmLoopTurn, runDmLoopTurn } from "../../src/lib/gameplay/dm-loop/
 import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { pinDmLoopModel } from "../../src/lib/production/dm-loop-pin.ts";
 import { turnProfile, turnSelection } from "../../src/lib/production/compact-astra.ts";
-import { meter, meteredModel, checkPrice, route } from "./play-9-meter.mjs";
+import { openRouterChatEndpoint } from "../../src/lib/server/anthropic-endpoint.ts";
+import { meter, meteredModel, checkPrice, route, endpoint } from "./play-9-meter.mjs";
 import { openTable } from "./play-9-store.mjs";
 import { example, nextLine } from "./play-9-player.mjs";
 
@@ -20,7 +21,7 @@ const { createDmModel } = await import("../../src/lib/server/dm/model/index.ts")
 hook.deregister();
 const live = process.argv[2] === "--live";
 const mode = live ? "live" : "offline";
-const key = process.env.OPENROUTER_API_KEY?.trim();
+const key = openRouterChatEndpoint().apiKey.trim();
 const limit = Number(process.env.PLAY9_LIMIT_USD);
 const target = Number(process.argv[3]);
 const valid = x => Number.isSafeInteger(x) && x >= 1 && x <= 180;
@@ -45,7 +46,7 @@ function exportData(name, value) {
   parts.forEach((data, i) => out("PACK", { name, i, total: parts.length, data }));
 }
 if (live) {
-  const res = await fetch("https://openrouter.ai/api/v1/models", { redirect: "error", signal: AbortSignal.timeout(20000) });
+  const res = await fetch(new URL("../models", endpoint), { redirect: "error", signal: AbortSignal.timeout(20000) });
   if (!res.ok) throw Error("price check failed");
   checkPrice((await res.json()).data.find(item => item.id === route));
 }

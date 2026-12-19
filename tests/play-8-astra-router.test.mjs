@@ -301,3 +301,17 @@ test("two real compact turn requests share their first three wire layers, and pe
   const stable = Buffer.byteLength(JSON.stringify([a.tools, ...a.messages.slice(0, 3)]));
   t.diagnostic(`${stable} identical UTF-8 bytes of tools and initial system messages. No network or provider cache measurement.`);
 });
+
+test("a terminal metering echo is inert and cannot inject data after the finish marker", async () => {
+  for (const reason of ["stop", "tool_calls"]) {
+    const answer = reason === "stop" ? piece({ content: "Bell." }) : piece({ tool_calls: [tool(0, "a", "look", "{}")] });
+    const delta = { role: "assistant", content: "" };
+    const send = tail => collect(make({ apiKey: fakeKey, fetcher: async () =>
+      stream([start, answer, piece(delta, reason), { ...tail, usage }]) }));
+    const ok = await send(piece(delta, reason));
+    assert.deepEqual(ok.map(e => e.type), [reason === "stop" ? "text_delta" : "tool_call", "usage", "stop"]);
+    for (const tail of [piece({ content: "extra" }, reason), piece(delta, "length"),
+      piece({ tool_calls: [tool(1, "b", "look", "{}")] }, reason), piece({ refusal: "late" }, reason)])
+      await assert.rejects(send(tail), /after finish/);
+  }
+});

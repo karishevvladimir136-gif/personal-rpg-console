@@ -120,9 +120,18 @@ async function* parseStream(body: ReadableStream<Uint8Array>, cap: number, meter
     }
     if (chunk.error || (chunk.choices && !Array.isArray(chunk.choices))) reject("upstream stream error");
     for (const choice of chunk.choices ?? []) {
-      if (!modelSeen || !providerSeen || !choice || choice.index !== 0 || choice.error || finish)
+      if (!modelSeen || !providerSeen || !choice || choice.index !== 0 || choice.error)
         reject("unverified or unexpected choice");
       const delta = choice.delta;
+      if (finish) {
+        // The final metering packet can repeat the previous finish marker
+        // with an empty assistant delta. It must carry no new generation.
+        if (chunk.usage && chunk.choices?.length === 1 && choice.finish_reason === finish &&
+            (!delta || Object.entries(delta).every(([k, v]) =>
+              (k === "role" && (v == null || v === "assistant")) ||
+              (k === "content" && (v == null || v === ""))))) continue;
+        reject("unexpected choice after finish");
+      }
       if (delta?.refusal) refused = true;
       if (delta?.content != null) {
         if (typeof delta.content !== "string") reject("invalid text delta");
