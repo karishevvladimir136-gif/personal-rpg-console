@@ -3,6 +3,7 @@
 // The renderer at the end receives only the local arrival receipt.
 import assert from "node:assert/strict";
 import { loopCampaign } from "../../tests/dm-loop-fixture.mjs";
+import { createScriptedDmModel } from "../../src/lib/gameplay/dm-loop/scripted-model.ts";
 import { buildDmLoopContext } from "../../src/lib/gameplay/dm-loop/context.ts";
 import { pinDmLoopModel } from "../../src/lib/production/dm-loop-pin.ts";
 import { turnProfile, turnSelection } from "../../src/lib/production/compact-astra.ts";
@@ -32,23 +33,42 @@ const pin = async claim => turnProfile(await pinDmLoopModel(c.profileRpc, {
   ownerId: c.owner, campaignId: cid, operationId: claim.lease.operationId, timeline: await f.fence(cid),
 }, async () => ({ policy: null, dmTurn: turnSelection(current, true) })), current, false);
 let count = 0;
+// Give a fresh scripted speaker only the perceptible details, after movement.
+// The fixture author chose both signs as externally visible in this scene.
+// The speaker cannot read the player's choice, tool keys or expected answer.
+const describe = signs => ["У трапа звенит цепь.", ...signs].join(" ");
 async function play(input, text, ...commands) {
   const from = c.live.length;
-  const step = await c.turn(input, [{ text, toolCalls: [...commands, finish] }], { deps: { pin } });
+  const arriving = text === null;
+  const model = createScriptedDmModel(arriving ? [{ toolCalls: commands }] : [{ text, toolCalls: [...commands, finish] }]);
+  const streamRound = model.stream;
+  if (arriving) model.stream = request => {
+    if (model.requests.length === 1) {
+      const message = request.messages.at(-1);
+      assert.equal(message.role, "tool_results");
+      const landed = JSON.parse(message.results[0].output);
+      assert.ok(landed.ok && landed.localTraces.length);
+      text = describe(landed.localTraces.map(t => t.sign).sort());
+      model.prepare([{ text, toolCalls: [finish] }]);
+    }
+    return streamRound(request);
+  };
+  const step = await c.turn(input, [], { deps: { pin, model: () => model } });
   const record = await c.row(step.input.operationId);
   const loop = record.checkpoint?.dmLoop;
   assert.equal(step.result.status, "committed", JSON.stringify({ count, failure: record.failure, errors: c.errors, input }));
   assert.equal(loop.pin.modelId, "gpt-6.3-astra");
   assert.equal(loop.pin.compactSingle, true);
   assert.equal(loop.pin.effort, "low");
-  assert.equal(step.model.requests[0].maxOutputTokens, 3000);
+  assert.equal(model.requests[0].maxOutputTokens, 3000);
+  if (arriving) assert.equal(model.requests.length, 2);
   const refused = loop.receipts.filter(r => !r.result.ok);
   assert.deepEqual(refused, [], input + JSON.stringify(refused));
   const stream = c.live.slice(from).filter(e => e.type === "text").map(e => e.text).join("").trim();
   assert.deepEqual([stream, step.result.narration.trim(), record.narration.trim()], [text, text, text]);
   assert.ok(!stream.includes(privateFact));
   count++;
-  return loop.receipts;
+  return { receipts: loop.receipts, visible: record.narration.trim() };
 }
 const observe = n => play("Наблюдаю 5 минут. Сверяю глубину у метки " + n + ".",
   things[n % things.length] + ". Отметка " + n + " на рейке чуть выше воды.",
@@ -81,9 +101,10 @@ try {
     await play(choice, "Диспетчер сворачивает карту.", ...(stop ? [plan(stop, { planStatus: "dropped" })] : []));
     await play("Иду на отмель.", "Сапоги вязнут в иле.", active(false), move("Отмель"));
     for (let i = 12; i < end; i++) await observe(i);
-    const arrival = await play("Возвращаюсь на переправу.", "У трапа звенит цепь.", move(home), active(true));
-    const signs = arrival[0].result.value.localTraces.map(t => t.sign).sort();
+    const arrival = await play("Возвращаюсь на переправу.", null, move(home), active(true));
+    const signs = arrival.receipts[0].result.value.localTraces.map(t => t.sign).sort();
     assert.deepEqual(signs, expect.sort());
+    assert.equal(arrival.visible, describe(expect));
     const after = await save("Снова дома");
     await load(after);
     const state = await c.state();
@@ -101,7 +122,7 @@ try {
     }
     const clerk = state.entities.find(e => e.name === "Семён");
     assert.ok(!String(state.dmState.npc?.["character_" + clerk.id]).includes(story));
-    results.push({ choice, minute: state.runtime.world_minutes, signs });
+    results.push({ choice, minute: state.runtime.world_minutes, signs, visible: arrival.visible });
     console.error("Verified return", results.length, "after", end, "decisions");
   }
   assert.equal(new Set(results.map(r => r.signs.join())).size, 3);

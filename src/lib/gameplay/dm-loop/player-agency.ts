@@ -30,7 +30,9 @@ const stayEN = /\b(?:i (?:stay (?:here|put|where i am)|remain here|stand still)|
 const stayRU = /(?<!\p{L})(?:остаюсь (?:тут|здесь|на месте)|не (?:двигаюсь|сдвигаюсь|ухожу|иду|пойду|хожу|отхожу|возвращаюсь|вхожу|отплываю|трогаюсь|перехожу|буду (?:идти|уходить|двигаться|возвращаться))|не сходя с места)(?!\p{L})/u;
 const condition = /(?<!\p{L})(?:if|unless|если)(?!\p{L})/u;
 const onSuccess = /(?:^|[.,;!]\s*)(?:only )?(?:if i (?:succeed|pass the check)|если (?:проверка успешна|я пройду проверку|получится|удастся))\s*,/u;
-const wait = /(?<!\p{L})(?:(?:i |we )?(?:wait|watch|listen|observe|stand guard)|жду|выжидаю|наблюдаю|караулю|слушаю|смотрю)(?!\p{L})/u;
+// In "take the quay watch" the noun is a duty. Look for an English action
+// at the start of a clause or one with a player subject.
+const wait = /(?:(?:^|[.,;!?]\s*|\b(?:i|we|then|and) )(?:wait|watch|listen|observe|stand guard)|(?<!\p{L})(?:жду|выжидаю|наблюдаю|караулю|слушаю|смотрю))(?!\p{L})/u;
 const noTime = /(?<!\p{L})(?:without spending (?:any )?time|no time (?:passes|skip)|do not advance time|не тратя времени|не трачу время|не тратим время|без пропуска времени|не проматывай время)(?!\p{L})/u;
 const noWait = /^(?:(?:i )?(?:do not|don't|won't) wait|(?:я )?не жду|без ожидания)[.!]?$/u;
 const amountWords: Record<string, number> = {

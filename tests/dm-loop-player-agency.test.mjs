@@ -29,6 +29,9 @@ test("A question, refusal or unresolved condition does not authorize travel", ()
 });
 
 test("Time: independent observation, inclusive limits, explicit refusals, and interrupted waits", () => {
+  move("We take the quay watch together.");
+  for (const text of ["I watch the quay.", "Watch for the ferry.", "For ten minutes we watch the boat."])
+    assert.throws(() => move(text), refusal);
   const travel = { call: { name: "move_party" }, result: { ok: true, value: { minutes: 4 } } };
   const at = { ...shadow, minutesAdvanced: 4 };
   const watch = request("Иду на самый дальний конец причала. Пятнадцать минут остаюсь там одна и смотрю на берег.", [travel]);

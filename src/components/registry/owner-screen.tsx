@@ -7,7 +7,7 @@ import type { PlaySnapshot } from "@/lib/gameplay/contracts";
 import type { DmView } from "@/lib/gameplay/dm-loop/dm-view";
 import { readJson } from "@/lib/persistence/client";
 import { effortLabel } from "@/lib/ui/effort";
-import { causeLabel, EXPENSIVE_COST_USD, EXPENSIVE_REQUESTS, turnFlagged, unrecordedPhrase } from "@/lib/ui/turn-costs";
+import { cachePercent, recordedTurnCost, turnPrice, causeLabel, EXPENSIVE_COST_USD, EXPENSIVE_REQUESTS, turnFlagged, unrecordedPhrase } from "@/lib/ui/turn-costs";
 import { Panel, Plate, registry as r, useCopy } from "./primitives";
 import o from "./owner.module.css";
 
@@ -16,16 +16,19 @@ export function TurnCosts({ play }: { play: PlaySnapshot | null }) {
   const c = useCopy();
   const turns = (play?.turns ?? []).filter((turn) => turn.status === "committed" && turn.stats && (turn.mode === "game" || turn.mode === "companion")).slice(-20).reverse();
   if (!turns.length) return <p className={r.empty}>{c("Пока нет сохранённых ходов.", "No saved turns yet.")}</p>;
-  const total = turns.reduce((sum, turn) => sum + (turn.stats?.costUsd ?? 0), 0);
+  const prices = turns.map(t => recordedTurnCost(t.stats)).filter((p): p is number => p !== null);
+  const total = turnPrice(prices.length ? prices.reduce((sum, p) => sum + p, 0) : null);
   const unrecorded = turns.reduce((sum, turn) => sum + (turn.stats?.unrecorded?.length ?? 0), 0);
   return (
     <div className={r.stack}>
-      <p className={o.help}>{c(`Последние ${turns.length} ходов стоили $${total.toFixed(2)}. Ход дороже $${EXPENSIVE_COST_USD} или больше ${EXPENSIVE_REQUESTS} запросов отмечен — у него названа причина.`,
-        `The last ${turns.length} turns cost $${total.toFixed(2)}. A turn over $${EXPENSIVE_COST_USD} or over ${EXPENSIVE_REQUESTS} requests is flagged with its cause.`)}
+      <p className={o.help}>{c(
+        `Сумма по журналу ходов — ${total}. Есть данные о цене для ${prices.length} из ${turns.length} ходов. Тире означает, что данных нет. Выделены ходы дороже $${EXPENSIVE_COST_USD} или с числом запросов больше ${EXPENSIVE_REQUESTS}.`,
+        `Recorded total for these turns is ${total}. Prices are available for ${prices.length} of ${turns.length} turns. A dash means no data. Turns over $${EXPENSIVE_COST_USD} or ${EXPENSIVE_REQUESTS} requests are highlighted.`)}
+        {" "}{c("Кэш показывает долю входных токенов, прочитанных из кэша за весь ход.", "Cache shows the share of input tokens read from cache across the turn.")}
         {" "}{unrecorded ? c(`Проверка записей нашла ${unrecordedPhrase(unrecorded)} — в столбце «Не записано»; поправьте их в листе героя или в инвентаре.`,
           `The record check found ${unrecorded} unrecorded event${unrecorded === 1 ? "" : "s"} — in the «Not recorded» column; correct them on the hero's sheet or in the inventory.`) : ""}</p>
       <div className={o.tableWrap}><table className={o.table}>
-        <thead><tr><th>{c("Ход", "Turn")}</th><th>{c("Цена", "Cost")}</th><th>{c("Запросы", "Requests")}</th><th>{c("Секунды", "Seconds")}</th><th>{c("Глубина", "Depth")}</th><th>{c("Почему дорого", "Why expensive")}</th><th>{c("Не записано", "Not recorded")}</th></tr></thead>
+        <thead><tr><th>{c("Ход", "Turn")}</th><th>{c("Цена", "Cost")}</th><th>{c("Запросы", "Requests")}</th><th>{c("Секунды", "Seconds")}</th><th>{c("Кэш", "Cache")}</th><th>{c("Глубина", "Depth")}</th><th>{c("Почему дорого", "Why expensive")}</th><th>{c("Не записано", "Not recorded")}</th></tr></thead>
         <tbody>
           {turns.map((turn) => {
             const stats = turn.stats!;
@@ -33,9 +36,10 @@ export function TurnCosts({ play }: { play: PlaySnapshot | null }) {
             return (
               <tr key={turn.id} className={flagged || stats.unrecorded?.length ? o.marked : undefined}>
                 <td className={o.turnCell}>{turn.input.slice(0, 60)}{turn.input.length > 60 ? "…" : ""}</td>
-                <td data-label={c("Цена", "Cost")} className={`${o.num} ${flagged && stats.costUsd > EXPENSIVE_COST_USD ? o.flag : ""}`}>${stats.costUsd.toFixed(2)}</td>
+                <td data-label={c("Цена", "Cost")} className={`${o.num} ${flagged && stats.costUsd > EXPENSIVE_COST_USD ? o.flag : ""}`}>{turnPrice(recordedTurnCost(stats))}</td>
                 <td data-label={c("Запросы", "Requests")} className={`${o.num} ${flagged && stats.requests > EXPENSIVE_REQUESTS ? o.flag : ""}`}>{stats.requests}</td>
-                <td data-label={c("Секунды", "Seconds")} className={o.num}>{Math.round(stats.latencyMs / 1000)}</td>
+                <td data-label={c("Секунды", "Seconds")} className={o.num}>{(stats.latencyMs / 1000).toFixed(1)}</td>
+                <td data-label={c("Кэш", "Cache")} className={o.num}>{cachePercent(stats.cacheReadShare)}</td>
                 <td data-label={c("Глубина", "Depth")}>{stats.effort ? effortLabel(stats.effort, c.language) : "—"}</td>
                 <td data-label={c("Почему дорого", "Why expensive")} className={flagged ? undefined : o.emptyCell}>{flagged ? (stats.expensiveCauses?.map((cause) => causeLabel(cause, c.language)).join("; ") || c("дорогой ход", "an expensive turn")) : ""}</td>
                 <td data-label={c("Не записано", "Not recorded")} className={stats.unrecorded?.length ? undefined : o.emptyCell}>{stats.unrecorded?.length ? <span className={o.chips}>{stats.unrecorded.map((chip) => <span key={chip} className={o.chip}>{chip}</span>)}</span> : ""}</td>

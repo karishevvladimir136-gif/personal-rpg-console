@@ -34,3 +34,22 @@ export function unrecordedPhrase(n: number): string {
   return `${n} незаписанных событий`;
 }
 
+
+/** A provider can legitimately return zero. An operation with no metered
+ * input and no charge has no price evidence, even if SQL coalesced it to 0. */
+export function recordedTurnCost(stats: PublicTurn["stats"]): number | null {
+  if (!stats || !Number.isFinite(stats.costUsd) || stats.costUsd < 0) return null;
+  if (stats.costUsd === 0 && (!stats.requests || stats.cacheReadShare == null)) return null;
+  return stats.costUsd;
+}
+
+export function turnPrice(amount: number | null): string {
+  if (amount == null || !Number.isFinite(amount) || amount < 0) return "—";
+  if (amount > 0 && amount < 0.0001) return "<$0.0001";
+  return "$" + amount.toFixed(amount > 0 && amount < 1 ? 4 : 2);
+}
+
+export function cachePercent(share: number | null): string {
+  return share == null || !Number.isFinite(share) || share < 0 || share > 1
+    ? "—" : new Intl.NumberFormat("en", { style: "percent", maximumFractionDigits: 1 }).format(share);
+}
