@@ -76,6 +76,41 @@ export function missingAttackNote(shadow: ShadowState, receipts: DmLoopReceipt[]
   if (!missingTarget(shadow, receipts)) return null;
   return ru ? "Атака героя не разрешена. Цель не найдена, броска не было." : "Hero attack unresolved. The target was not found and no attack was rolled.";
 }
+
+// A move clears the departure roster. Only ask about a whole sentence
+// placing someone in the new scene. Never turn a mention into a write.
+const hereRu = /^(\p{L}{3,}) (?:сидит|стоит|ждет) (?:здесь|рядом|за столом|у (?:двери|окна|стола|стойки)|перед тобой)(?: спиной к двери)?$/u;
+const hereEn = /^(\p{L}{3,}) (?:sits|stands|waits|is sitting|is standing|is waiting) (?:here|beside you|in front of you|(?:at|by) the (?:table|desk|door|window|counter))(?: with (?:her|his|their) back to the door)?$/u;
+const departure = /^(?:ушел|ушла|ушли|выш(?:ел|ла|ли)|уходит|уходишь|выходит|выходишь|исчезает|удаляется|уехал[аи]?|left|leaves|leave|departed|departs|exits|vanishes|gone|away|exited|vanished|disappears|disappeared)$/u;
+const indirect = /^(?:вспоминаешь|представляешь|снилось|показалось|кажется|будто|далеко|вдали|фото\p{L}*|снимке|записи|экране|письме|meanwhile|elsewhere|remember|imagine|perhaps|maybe|photo\p{L}*|screen|recording|letter)$/u;
+
+function arrivalReview(shadow: ShadowState, text: string, receipts: DmLoopReceipt[], ru: boolean) {
+  const destinations = receipts.flatMap(r => r.call.name === "move_party" && r.result.ok ? [r.result.value.placeId] : []);
+  if (destinations.length !== 1 || !destinations[0] || destinations[0] !== shadow.snapshot.publicState.current_location_id) return null;
+  const prose = text.normalize("NFC").toLowerCase().replaceAll("ё", "е")
+    .replace(/«[^»]*»|“[^”]*”|"[^"]*"|‘[^’]*’|'[^']*'/gu, "…");
+  if (words(prose).some(w => departure.test(w) || indirect.test(w))) return null;
+  const names = new Set<string>();
+  for (const line of prose.split("\n")) {
+    if (/^\s*[-—–>]|[«»“”„"‘’']/u.test(line)) continue;
+    for (const sentence of line.split(/[.!](?:\s+|$)/u)) {
+      const match = hereRu.exec(sentence.trim()) ?? hereEn.exec(sentence.trim());
+      if (match) names.add(match[1]);
+    }
+  }
+  if (names.size !== 1) return null;
+  const matches = shadow.snapshot.entities.filter(e => e.campaign_id === shadow.campaignId && names.has(words(e.name)[0]));
+  if (matches.length !== 1) return null;
+  const actor = matches[0];
+  if (words(actor.name).length !== 1 || actor.kind !== "npc" || shadow.isPresent(actor.id) || shadow.createdIds.has(actor.id) ||
+    (actor.hp !== null && actor.hp <= 0 && actor.max_hp !== null) ||
+    receipts.some(r => r.call.name === "upsert_character" && r.result.ok && r.result.value.id === actor.id && r.result.value.present === false)) return null;
+  const request = JSON.stringify({ ref: actor.id, present: true });
+  return REVIEW + (ru
+    ? " Проверь, здесь ли " + actor.name + " после прибытия. Только если персонаж действительно здесь, запиши upsert_character " + request + ". Иначе ничего не меняй. Затем finish_turn без повтора рассказа."
+    : " Check whether " + actor.name + " is here after arrival. Only if actually present, record upsert_character " + request + ". Otherwise change nothing. Then finish_turn without repeating the scene.");
+}
+
 export function reviewBeforeFinish(shadow: ShadowState, input: string, text: string, receipts: DmLoopReceipt[], ru: boolean) {
   if (!text || receipts.some(r => r.call.name === "finish_turn" && !r.result.ok && r.result.reason.startsWith(REVIEW))) return null;
   if (words(input).some(w => give.test(w))) {
@@ -99,9 +134,9 @@ export function reviewBeforeFinish(shadow: ShadowState, input: string, text: str
     !receipts.some(r => r.result.ok && r.call.name === "combat" && ["reaction", "end", "next_turn"].includes(String(r.call.arguments.action)))) {
     return REVIEW + " " + badTarget + " Resolve only the failed attack if still legal. Keep an uncertain target open. Do not narrate an unrolled hit.";
   }
+  if (!shadow.runtime.encounters.some(e => e.status === "active")) return arrivalReview(shadow, text, receipts, ru);
   // Only an explicit approach and a rejected attack with a measured route warrant a movement question.
-  if (!shadow.runtime.encounters.some(e => e.status === "active") ||
-    !/(?:^|[^\p{L}])(?:i (?:move|step|dash|charge|advance|close|rush)|приближаюсь|сближаюсь|подхожу|бегу|рывком|делаю шаг)(?!\p{L})/iu.test(input)) return null;
+  if (!/(?:^|[^\p{L}])(?:i (?:move|step|dash|charge|advance|close|rush)|приближаюсь|сближаюсь|подхожу|бегу|рывком|делаю шаг)(?!\p{L})/iu.test(input)) return null;
   const hero = shadow.hero();
   let moved = false;
   for (let i = receipts.length - 1; i >= 0; i--) {
