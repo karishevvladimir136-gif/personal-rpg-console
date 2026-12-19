@@ -61,20 +61,65 @@ export function createMarkupGate() {
   };
 }
 
+// Play 9: after a refused action the model printed this direction verbatim
+// above the story. Hold only a possible exact line. Ordinary clarifications,
+// dialogue, quoted mentions and even one-character differences stay intact.
+const SCENE_DIRECTION = "Уточнение для сцены: доступ, согласие или принадлежность ещё не подтверждены. Не повторяй отклонённое действие без нового основания. Сыграй положение как есть, до выбора игрока.";
+
+function sceneDirectionGate() {
+  let pending = "", matched = 0, start = true, skipped = false;
+  return {
+    push(text: string) {
+      let out = "";
+      for (const ch of text) {
+        if (skipped && /\s/u.test(ch)) continue;
+        skipped = false;
+        if (start) {
+          pending += ch;
+          if (ch === "\n" && matched === SCENE_DIRECTION.length) {
+            matched = 0;
+            skipped = true;
+            pending = "";
+            continue;
+          }
+          if (ch === SCENE_DIRECTION[matched]) { matched++; continue; }
+          if ((matched === 0 || matched === SCENE_DIRECTION.length) && /[ \t\r]/u.test(ch)) continue;
+          matched = 0;
+          out += pending;
+          pending = "";
+        } else out += ch;
+        start = ch === "\n";
+      }
+      return out;
+    },
+    flush() {
+      const tail = matched === SCENE_DIRECTION.length ? "" : pending;
+      matched = 0;
+      pending = "";
+      start = true;
+      skipped = false;
+      return tail;
+    },
+  };
+}
+
 /** The model's stream with every text delta through the gate (one gate a request; the held tail flushed before the stop). */
 export async function* presentable(stream: AsyncIterable<DmModelEvent>): AsyncGenerator<DmModelEvent> {
   const gate = createMarkupGate();
+  const direction = sceneDirectionGate();
+  const finish = () => direction.push(gate.flush()) + direction.flush();
   for await (const event of stream) {
     if (event.type === "text_delta") {
-      const text = gate.push(event.text).replace(BACKTICKED, "$1");
+      const text = direction.push(gate.push(event.text).replace(BACKTICKED, "$1"));
       if (text) yield { ...event, text };
       continue;
     }
-    const held = gate.flush();
+    if (event.type === "usage") { yield event; continue; }
+    const held = finish();
     if (held) yield { type: "text_delta", text: held } as DmModelEvent;
     yield event;
   }
-  const held = gate.flush();
+  const held = finish();
   if (held) yield { type: "text_delta", text: held } as DmModelEvent;
 }
 
