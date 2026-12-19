@@ -73,7 +73,7 @@ import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import { compactSingleRole, reserveNames } from "./compact-single.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
-import { allPlans, firstInterruption, localTraces } from "./plans.ts";
+import { allPlans, firstInterruption, localTraces, RETIRE_SIGN } from "./plans.ts";
 import { voiceExamplesBlock, voiceLayer, voiceReminder, VOICE_TOKEN_CAP_DEFAULT, VOICE_TOKEN_CAP_MAX, VOICE_TOKEN_CAP_MIN } from "./voice.ts";
 import { characterSpeechOff, legacyVoiceLayer, registerAndVoiceText } from "./lean-layer.ts";
 import { parseLedger, type AttentionLedger } from "./ledger.ts";
@@ -610,8 +610,8 @@ function offScreenPlans(source: RuntimeSource): Budgeted {
     goal: clipChars(plan.goal, 600), due: worldDay(plan.dueWorldMinutes), consequence: plan.consequence, warning: plan.warning || null,
     ...(plan.returnTrace ? { settlesIfAbsentAt: plan.returnTrace.place } : {}) })}` }));
   if (local.length) entries.unshift({ label: "local consequences", text: (source.snapshot.campaign.language === "ru"
-    ? "Здесь кое-что изменилось. Только для ведущего. Дай заметить след, если герой может его воспринять. Причина и чужие знания требуют доказательств. Когда след сыгран, сними подсказку через note_world planStatus done."
-    : "Local changes, private. Let the hero notice a sign only if perceptible. Do not give away the cause or assume anyone knows. Retire a used sign with note_world planStatus done.") + " " + json(local) });
+    ? `Только для ведущего. Покажи лишь доступный восприятию след. Причина и чужие знания требуют доказательств. После показа сними подсказку только через ${RETIRE_SIGN}, без close.`
+    : `Local changes, private. Show only perceptible signs. Do not give away the cause or assume anyone knows. Retire a used sign only with ${RETIRE_SIGN}, never close.`) + " " + json(local) });
   if (next) {
     const signs = clipChars(next.warnings.join(" / "), 320);
     entries.unshift({ label: "next local change", text: source.snapshot.campaign.language === "ru"
