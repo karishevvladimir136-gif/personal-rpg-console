@@ -79,7 +79,10 @@ for (const split of [false, true]) test("Play 9 · an accepted presence correcti
   let result;
   if (split) {
     const writer = createScriptedDmModel([{ text: arrival + "<ledger>Возвращение в весовую.</ledger>" }]);
-    const keeper = createScriptedDmModel([{ toolCalls: [move(home), finish] }, { toolCalls: [correction, finish] }]);
+    // The split runtime requires a scene fold before it reviews an arrival.
+    const fold = call("note_world", { kind: "fact", operation: "set", key: "fold",
+      value: "Лида идёт с рынка в старую весовую. ".repeat(16).trim() });
+    const keeper = createScriptedDmModel([{ toolCalls: [move(home), fold, finish] }, { toolCalls: [correction, finish] }]);
     result = await runTwoPassTurn(input, { ...await c.deps(writer),
       bookkeeper: { providerId: "anthropic", modelId: "claude-opus-5-5", effort: "high", model: keeper } });
   } else {
@@ -95,10 +98,11 @@ for (const split of [false, true]) test("Play 9 · an accepted presence correcti
   const row = await c.row(input.operationId);
   const { receipts } = row.checkpoint.dmLoop;
   assert.deepEqual(receipts.map(r => [r.call.name, r.result.ok]),
-    [["move_party", true], ["finish_turn", false], ["upsert_character", true], ["finish_turn", true]]);
-  assert.match(receipts[1].result.reason, /turn-review.+upsert_character/);
-  assert.equal(receipts[2].result.value.id, nika);
-  assert.equal(receipts[2].result.value.present, true);
+    [["move_party", true], ...(split ? [["note_world", true]] : []), ["finish_turn", false],
+      ["upsert_character", true], ["finish_turn", true]]);
+  assert.match(receipts.at(-3).result.reason, /turn-review.+upsert_character/);
+  assert.equal(receipts.at(-2).result.value.id, nika);
+  assert.equal(receipts.at(-2).result.value.present, true);
   assert.equal(row.narration.trim(), arrival);
   assert.equal(result.narration.trim(), arrival);
   assert.equal(c.live.slice(before).filter(e => e.type === "text").map(e => e.text).join("").trim(), arrival);
