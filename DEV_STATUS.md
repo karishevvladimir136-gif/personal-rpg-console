@@ -1,3 +1,11 @@
+# Play 10 · The Ebb Key
+
+[Player walkthrough, design sources, results and limits](docs/runs/play-10.md) · [Tested code](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/9abbc8418dda2e691cf36b35927de541cc8846ed) · 19 December 2026 PST
+
+New campaign now offers a bilingual D&D 5e party at a flooded mint. Unchanged hero and opening drafts are prepared locally. The first game turn gives the three companions individual records and resources. Confirmed appointments can interrupt waits. The DM gets grounded suggestions for decisions, silences, consequences and endings. Compact reduces reconstructed first-request bytes by 50.99% across the 200 synthetic Play 9 turns and 65.53% in the last fifty. Model cost and long-form prose remain untested on this build.
+
+Type checking, lint, both smoke runs, production build and a Chrome wizard walk passed. The full file list yielded 4,054 passes, 28 skips and zero failures. No live calls, installation change or new migration. Next, let a player explore and decline the contract, then compare the public record and later consequences.
+
 # Play 9 · 200 live turns in City of Two Voices
 
 [Walkthrough, price, blind ratings and limits](docs/runs/play-9.md) · [Live application](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/51e9ae09850f40380e63e14c4ddb5a051984b501) · [Offline follow-up](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/9b914d14ec3abb0b95232d91abc2a20daf927daa) · 19 December 2026 PST
