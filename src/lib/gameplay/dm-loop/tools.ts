@@ -255,6 +255,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
       recipientRef: opt(ref("Who receives the reward (claim_reward; default the hero).")),
       // DM_PROMPT_DIET_1 item 1: a deadline as a record with a date.
       dueInMinutes: opt({ type: "integer", minimum: 0, maximum: 5_256_000, description: "A deadline: due this many world minutes from now (the record keeps the date)." }),
+      appointmentLeadMinutes: opt({ type: "integer", minimum: 0, maximum: 1440, description: "Confirmed meeting only. Minutes before due to interrupt a wait, even elsewhere. Requires promise, counterpartRef, one venue in locationRefs and dueInMinutes. An invitation alone is not agreement." }),
       owed: opt(str("A deadline's terms: what is owed, to whom («60 gp to the reeve»).", 160)),
       reward: opt(object({
         currency: opt(str("Currency name (the world's own word).", 32)),
@@ -270,7 +271,7 @@ export const dmLoopTools: readonly DmToolDefinition[] = [
     parameters: object({
       minutes: { type: "integer", minimum: 0, maximum: L.maxMinutesPerTurn },
       reason: str("What takes the time.", L.maxShortText),
-      waiting: opt({ type: "boolean", description: "True when waiting for an opportunity. Stop at the first local sign. Include any response the player already declared, then leave the next choice open." }),
+      waiting: opt({ type: "boolean", description: "True for waiting or skipping routine time. Read the receipt before narrating. Stop at the first local sign or confirmed appointment. Include any response the player already declared, then leave the next choice open." }),
     }),
   },
   {

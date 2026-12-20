@@ -20,10 +20,10 @@ import { parseCharacterModel, type CharacterEvidence, type CharacterModel } from
 import { validateToolArguments } from "../../server/dm/model/schema-compiler.ts";
 import { dmLoopLimits as L, PRIVATE_PATCHES_FOR_CALLS, turnCallCap, turnItemCap, type DmLoopTurnLimits } from "./limits.ts";
 import { dmLoopTools, ITEM_CATEGORIES, ITEM_RARITIES, QUEST_KINDS, RELATION_GROUPS, TENSION_CLASSES } from "./tools.ts";
-import { allPlans, firstInterruption, independentActor, localTraces, parsePlan, planKey, RETIRE_SIGN, serializePlan, settleAwayPlans, type OffScreenPlan } from "./plans.ts";
+import { allPlans, firstInterruption, meetingWindows, meetingNotice, independentActor, localTraces, parsePlan, planKey, RETIRE_SIGN, serializePlan, settleAwayPlans, type OffScreenPlan } from "./plans.ts";
 import { worldDay } from "./context.ts";
 import { ShadowState, ToolReject, reject } from "./shadow.ts";
-import { guardTime, guardPayment, guardCommitment, guardItem, statedWait } from "./player-agency.ts";
+import { guardTime, guardPayment, guardCommitment, guardItem, statedWait, timeSkip, waivedAppointment } from "./player-agency.ts";
 import { meleeApproach } from "../../fight/approach.ts";
 import { HP_CONFLICT, ATTACK_REF, reviewBeforeFinish } from "./turn-review.ts";
 import { dietOf } from "./diet/flags.ts";
@@ -1278,14 +1278,22 @@ function dueAfterTime(shadow: ShadowState, before: number, departedFrom: string 
 function advanceTime(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
   const before = shadow.worldMinutes;
   const requested = int(args.minutes) ?? 0;
-  const cue = args.waiting === true || statedWait(ctx)
+  const waiting = args.waiting === true || statedWait(ctx);
+  const cue = waiting
     ? firstInterruption(shadow.source.privateState, shadow.snapshot.publicState.current_location_id, before, requested) : null;
-  const minutes = cue?.elapsed ?? requested;
+  const windows = waiting || timeSkip(ctx) ? meetingWindows(shadow, requested) : [];
+  const waived = windows.length ? waivedAppointment(ctx, windows.map(w => w.title)) : -1;
+  const meeting = meetingNotice(windows, waived, ctx.language === "ru");
+  const minutes = Math.min(cue?.elapsed ?? requested, meeting?.elapsed ?? requested);
+  const signs = cue?.elapsed === minutes ? cue.warnings : [];
+  const appointment = meeting?.elapsed === minutes ? meeting.text : null;
   fightTimeGuard(shadow, minutes, fightContext(ctx));
   advanceMinutes(shadow, minutes, "advance_time", ctx);
   const due = dueAfterTime(shadow, before);
-  return ok({ minutes, worldMinutes: shadow.worldMinutes, ...due, ...(cue ? { pause: {
-    signs: cue.warnings, remainingMinutes: requested - minutes, hint: "Stop here. Show only what is perceptible. Include a response already declared by the player. Do not spend the unused time." } } : {}) }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
+  return ok({ minutes, worldMinutes: shadow.worldMinutes, ...due, ...(signs.length || appointment ? { pause: {
+    signs, ...(appointment ? { appointment } : {}), remainingMinutes: requested - minutes,
+    hint: appointment ? "Stop here. Leave the party in place. The journal will ask the player. Do not assume attendance or skip the meeting."
+      : "Stop here. Show only what is perceptible. Include a response already declared by the player. Do not spend the unused time." } } : {}) }, `${minutes} minutes pass (${str(args.reason)})${due.duePlans ? `; ${(due.duePlans as unknown[]).length} plan(s) due` : ""}`,
     null, chip.time(ctx.language, minutes));
 }
 function moveParty(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopReceiptResult {
@@ -2014,6 +2022,8 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
   const action = str(args.action);
   const kindArg = args.kind !== undefined ? str(args.kind) : null;
   reject(kindArg === null || (QUEST_KINDS as readonly string[]).includes(kindArg), `kind: ${QUEST_KINDS.join(", ")}.`);
+  const scheduling = args.appointmentLeadMinutes !== undefined;
+  reject(!scheduling || action === "create" || action === "update", "Set a meeting only on quest create or update.");
   /** The journal detail of a quest, thread, debt, promise or arc (public, hero knowledge). */
   const detailPatch = (current: QuestDetail | undefined, kind: string): QuestDetail | null => {
     const detail: QuestDetail = { ...(current ?? {}) };
@@ -2038,6 +2048,21 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
       detail.dueWorldMinutes = shadow.now + due!;
       touched = true;
     }
+    if (scheduling) {
+      const lead = int(args.appointmentLeadMinutes);
+      reject(kind === "promise" && !!detail.counterpartId && detail.locationIds?.length === 1 &&
+        args.dueInMinutes !== undefined && lead !== null && lead >= 0 && lead <= 1440 &&
+        (detail.dueWorldMinutes ?? 0) - lead > shadow.worldMinutes,
+        "An agreed meeting requires kind promise, counterpartRef, one place in locationRefs, and dueInMinutes greater than appointmentLeadMinutes. Schedule it before a time skip.");
+      guardCommitment(ctx, kind);
+      detail.appointmentLeadMinutes = lead!;
+      touched = true;
+    } else if (detail.appointmentLeadMinutes !== undefined && (kind !== "promise" || args.dueInMinutes !== undefined ||
+      args.locationRefs !== undefined || args.counterpartRef !== undefined)) {
+      // A changed date, venue or attendee needs a fresh confirmation.
+      delete detail.appointmentLeadMinutes;
+      touched = true;
+    }
     if (args.owed !== undefined) {
       detail.owed = str(args.owed).slice(0, 160);
       touched = true;
@@ -2053,6 +2078,7 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
     // «The Clerk's Unclosed Ledger» is open): its new words go into the open one, and the card says so. The same create
     // again in this turn opens it after all (the DM's word that it is a different thing).
     const twin = kind === "arc" || args.reward !== undefined ? null : journalTwin(shadow, title);
+    reject(!scheduling || !twin, "This meeting resembles an open entry. Update its questRef or choose a distinct title.");
     if (twin) return mergeIntoTwin(shadow, ctx, twin, title, str(args.description), localKey(args.localKey));
     reject(kind !== "arc" || !shadow.snapshot.quests.some((row) => row.campaign_id === shadow.campaignId && row.kind === "arc" && row.status === "open"),
       "The campaign already has an open main arc.", "Update it with quest update (steps, description) or complete it first.");
@@ -2082,6 +2108,7 @@ function questTool(shadow: ShadowState, args: Args, ctx: ToolContext): DmLoopRec
       `${noun}: ${title}${reward ? ` (reward: ${reward})` : ""}`, null, chip.questCreated(ctx.language, kind, title, reward || null));
   }
   const quest = questOf(shadow, args.questRef, "questRef");
+  reject(!scheduling || quest.status === "open", "Only open promises can schedule a meeting.");
   if (action === "update") {
     const values: JsonObject = {};
     if (args.title !== undefined) values.title = str(args.title);

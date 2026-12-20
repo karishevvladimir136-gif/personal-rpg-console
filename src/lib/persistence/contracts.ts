@@ -179,6 +179,8 @@ export type QuestDetail = {
   seed?: "opening";
   /** DM_PROMPT_DIET_1 item 1: a deadline is a record with a date (a world minute), so it cannot drift. */
   dueWorldMinutes?: number;
+  /** Explicit, agreed meeting only. A wait pauses this many minutes before the appointment. */
+  appointmentLeadMinutes?: number;
   /** DM_PROMPT_DIET_1 item 1: what is owed, to whom, in a few words («60 gp to the reeve»). */
   owed?: string;
 };

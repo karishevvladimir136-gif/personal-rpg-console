@@ -66,11 +66,14 @@ export function craftCardsBlock(cards: ContextCard[], ru = false): string {
   if (!cards.length) return "";
   return `DM Craft cards for this turn (the owner's approved cards chosen for this scene by its words; the doctrine above always applies):\n${cards.map((card) => `## ${card.title}\n${card.guidance}\n${label(ru, "Avoid:")} ${card.avoid}`).join("\n")}`;
 }
+import { sceneDirection } from "./scene-direction.ts";
+import { livingWorldCue } from "./living-world.ts";
 import { beliefHandle } from "./witnesses.ts";
 import { directSpeaker, episodeAccess, personalMatch, sharedCouncilHistory, speakerCue } from "./speaker-view.ts";
 import { parseCharacterModel, type CharacterModel } from "../character-model.ts";
 import type { DmSystemBlock } from "../../server/dm/model/contracts.ts";
 import { compactSingleRole, reserveNames } from "./compact-single.ts";
+import { compactHistory, COMPACT_HISTORY } from "./compact-history.ts";
 import { dmRoleText, dmTurnShape, withPureSimulation, writerRoleText, writerTurnShape } from "./roles.ts";
 import { campaignLanguageRu, DOCTRINE_HEADER_RU, HEADERS_RU } from "./roles-ru.ts";
 import { allPlans, firstInterruption, localTraces, RETIRE_SIGN } from "./plans.ts";
@@ -543,6 +546,7 @@ function journal(source: RuntimeSource, which: "stable" | "open" = "open"): Budg
     if (detail.locationIds?.length) entry.places = detail.locationIds.map(place);
     if (detail.counterpartId) entry.counterpart = name(detail.counterpartId);
     if (typeof detail.dueWorldMinutes === "number") entry.due = worldDay(detail.dueWorldMinutes, longRestEnds(source.runtime.restRecords));
+    if (typeof detail.appointmentLeadMinutes === "number") entry.appointmentLeadMinutes = detail.appointmentLeadMinutes;
     if (detail.owed) entry.owed = detail.owed;
     if (terms) entry.rewardTerms = { ...(terms.currency ? { money: `${terms.amount} ${terms.currency}` } : {}),
       ...(terms.items?.length ? { items: terms.items.map((i) => `${i.name}${i.quantity > 1 ? ` ×${i.quantity}` : ""}`) } : {}),
@@ -1095,8 +1099,21 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   // DM_PROMPT_DIET_1 P4 (and P1's last exchanges): the current scene and the one before, verbatim, with the folds before them.
   const dayOf = (minutes: number) => worldDay(minutes, longRestEnds(source.runtime.restRecords));
   const history = diet.history ? dietHistory(source, dayOf) : diet.twoPages ? dietHistory(source, dayOf, 6000) : conversationHistory(source);
-  for (const [index, block] of history.blocks.entries())
-    layers.push({ layer: 6, budgetTokens: historyBudget(source), usedTokens: estimateTokens(block), dropped: index === 0 ? history.dropped : [] });
+  // Play 10. Project only the rows this page would already receive. Keep the
+  // original body set for retrieval deduplication below so omitted lines do
+  // not reappear through a second channel. Character cards remain separate.
+  const compactScene = compactSingle && !combatPage && input.mode === "game";
+  const speaker = directSpeaker(source, input);
+  const selection = compactScene && history.rows
+    ? compactHistory(snapshot.scenes.slice(-history.rows), snapshot.campaign.id, speaker ? "" : input.input, ru, settings.memory)
+    : null;
+  const recent = selection?.blocks ?? history.blocks;
+  const excerpt = selection?.quote ?? "";
+  const shown = excerpt ? [...recent, excerpt] : recent;
+  const budget = compactScene ? COMPACT_HISTORY[settings.memory] : historyBudget(source);
+  for (const [index, block] of shown.entries())
+    layers.push({ layer: 6, budgetTokens: budget, usedTokens: estimateTokens(block),
+      dropped: index === 0 ? [...history.dropped, ...(selection?.dropped ?? [])] : [] });
   layers.push({ layer: 3, budgetTokens: stableBudget, usedTokens: estimateTokens(living), dropped: stableParts.flatMap((part) => part.dropped) });
   layers.push({ layer: 4, budgetTokens: tailBudget, usedTokens: estimateTokens(tail), dropped: tailParts.flatMap((part) => part.dropped) });
 
@@ -1118,9 +1135,9 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const card = turnCard(source, input.operationId, input.mode === "game" ? input.input : "").text;
   // DM_PROMPT_DIET_1 item 1: the facts-of-the-scene table, always the last block before the player's input (after the card).
   const facts = diet.facts ? factsTable(source, ru) : "";
-  const speaker = directSpeaker(source, input);
   const profiles = speaker ? new Map([...models].filter(([id]) => id === speaker)) : models;
-  const speech = [speechProfilesBlock(source, input, profiles, role), speakerCue(source, input, models, ru)].filter(Boolean).join("\n\n");
+  const speech = [speechProfilesBlock(source, input, profiles, role), speakerCue(source, input, models, ru),
+    livingWorldCue(source, input, models, ru), sceneDirection(source, input, ru)].filter(Boolean).join("\n\n");
   const reminder = voiceReminder(language, { layerOff: voiceOptions.layerOff });
   const now = [recordsMemory.text, state.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
   const writerNow = [retrieved.text, writerState.text, clock, content, speech, reminder, card, facts].filter(Boolean).join("\n\n");
@@ -1133,19 +1150,20 @@ export function buildDmLoopContext(source: RuntimeSource, input: TurnInput, opti
   const system: DmSystemBlock[] = [
     { text: howToDm, cache: true, ttl: "1h" },
     { text: world, cache: true, ttl: "1h" },
-    ...history.blocks.map((text, index) => ({ text, cache: true, ttl: "1h" as const, breakpoint: index === history.blocks.length - 1, story: true })),
+    ...recent.map((text, index) => ({ text, cache: true, ttl: "1h" as const, breakpoint: index === recent.length - 1, story: true })),
     // The living dossier follows the history: rewritten each turn (the prefix before it grew). Fix run A2:
     // on Anthropic it carries no breakpoint of its own any more — the turn's request caches its whole
     // conversation (`cacheTurn`: the end of the messages and the end of the previous request), which
     // covers the living part, the tail and «now» for every continuation; OpenAI keeps it in its prefix.
     { text: writerLiving, cache: true, ttl: "5m", breakpoint: false },
+    ...(excerpt ? [{ text: excerpt, cache: false, story: true }] : []),
     { text: writerTail, cache: false },
     { text: writerNow, cache: false },
   ];
-  const cachedPrefixBytes = bytes(howToDm) + bytes(world) + history.blocks.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
-  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: combatPage ? "fight" : "scene" } : {}), system, parts: { howToDm, world, history: history.blocks, living, tail, tailBase, now, timeLine, card },
+  const cachedPrefixBytes = bytes(howToDm) + bytes(world) + recent.reduce((sum, text) => sum + bytes(text), 0) + bytes(writerLiving);
+  let built: DmLoopContext = { role, ...(compactSingle ? { compactSingle: combatPage ? "fight" : "scene" } : {}), system, parts: { howToDm, world, history: shown, living, tail, tailBase, now, timeLine, card },
     craft: { selected: selectedCards, library: craft?.library ?? [] }, user, cachedPrefixBytes,
-    totalBytes: cachedPrefixBytes + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
+    totalBytes: cachedPrefixBytes + bytes(excerpt) + bytes(writerTail) + bytes(writerNow) + bytes(user), layers, memoryQuery: memoryQueryFor(source, input) };
   // DM_PROMPT_DIET_1 item 3 (and P1): the writer's page from its own list, in the cache order campaign → session → scene → turn.
   let sceneBaseValue: string | null = null;
   if (diet.sceneCache || diet.twoPages) {

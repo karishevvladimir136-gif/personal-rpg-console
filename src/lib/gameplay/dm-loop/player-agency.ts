@@ -63,6 +63,37 @@ export function statedWait(ctx: Decision) {
   return /^(?:(?:i |we )?wait|(?:я )?(?:выжидаю|жду))(?!\p{L})/u.test(s) && !declaresTravel(s);
 }
 
+/** A named waiver belongs to this decision only. Silence, quoted speech, time
+ * skips, conditions and questions are not consent to miss a meeting. A short
+ * title is allowed only when it identifies exactly one known appointment. */
+export function waivedAppointment(ctx: Decision, titles: string[]): number {
+  const line = literal(ctx);
+  if (!line || /[?«"“]/u.test(line) || condition.test(line)) return -1;
+  const match = /^(?:(?:i |we )?skip (?:the )?|(?:я |мы )?(?:пропускаю|пропускаем) )(.*?)(?:[.!]|,? (?:and (?:i |we )?wait|и (?:жду|ждем))(?=[ .!]|$)|$)/u.exec(line);
+  const name = match?.[1].trim();
+  if (!name || /^(?:время|день|ночь|time|today|tomorrow)$/u.test(name)) return -1;
+  const matches = titles.flatMap((title, index) => {
+    const key = title.normalize("NFC").toLowerCase().replaceAll("ё", "е").replaceAll("’", "'").replace(/\s+/gu, " ").trim();
+    return key === name || (name.length >= 4 && key.startsWith(name + " ")) ? [index] : [];
+  });
+  return matches.length === 1 ? matches[0] : -1;
+}
+
+/** A request to skip routine time is still a wait for personal commitments. */
+export function timeSkip(ctx: Decision) {
+  return /(?:\b(?:skip (?:the )?(?:time|routine)|fast[- ]forward|pass the time)\b|(?<!\p{L})(?:пропуст(?:ить|им)|пропускаю|промотать|проматываю) (?:это )?время(?!\p{L}))/u.test(literal(ctx).replace(spoken, " "));
+}
+
+function appointmentNotice(receipts: readonly DmLoopReceipt[]): string | null {
+  for (const r of receipts) {
+    if (r.call.name !== "advance_time" || !r.result.ok) continue;
+    const pause = r.result.value.pause;
+    if (pause && typeof pause === "object" && !Array.isArray(pause) && typeof pause.appointment === "string")
+      return pause.appointment;
+  }
+  return null;
+}
+
 function conditionalTravel(s: string) {
   if (!condition.test(s)) return false;
   return !s.split(/[.!;]/u).some(part => {
@@ -76,7 +107,9 @@ function conditionalTravel(s: string) {
 // "Ten minutes including the walk" is one shared allowance across the whole operation.
 export function guardTime(shadow: ShadowState, ctx: Decision, tool: string, minutes: number) {
   const line = literal(ctx);
-  if (!line || !minutes) return;
+  if (!minutes) return;
+  if (appointmentNotice(ctx.receipts)) refuse("The player must choose what to do about this appointment first. Do not move or spend more time.");
+  if (!line) return;
   const s = line.replace(spoken, " ").trim();
   const walking = declaresTravel(s);
   if (tool === "move_party") {
@@ -139,6 +172,8 @@ export function guardCommitment(ctx: Decision, kind: string) {
 /** Show a correction only when a refusal and the already streamed story conflict.
  * Never quote tool text, hidden claims or unconfirmed amounts. */
 export function agencyNote(receipts: DmLoopReceipt[], text: string, ru: boolean) {
+  const appointment = appointmentNotice(receipts);
+  if (appointment) return appointment;
   const refused = new Set(receipts.filter(r => !r.result.ok && playerChoice(r.result.reason)).map(r => r.call.name));
   if (!refused.size) return null;
   const accepted = (name: string) => receipts.some(r => r.call.name === name && r.result.ok);

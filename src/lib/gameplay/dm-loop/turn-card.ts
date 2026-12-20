@@ -196,12 +196,13 @@ export function varietyHint(source: Pick<RuntimeSource, "runtime" | "snapshot">,
   let streak = 0;
   for (let i = recent.length - 1; i >= 0 && recent[i].includes(last); i--) streak++;
   if (streak < VARIETY_STREAK) return null;
-  const all = ["combat", "conversation", "mystery", "exploration", "quiet", "humor", "trade", "travel"];
-  const seen = new Set(recent.flat());
-  const missing = all.filter((kind) => !seen.has(kind));
+  // A run of similar scenes is a reason to check for repetition, never a
+  // reason to inject a missing genre, force an encounter or hurry a pause.
+  if (last === "quiet" || last === "combat") return null;
   const ru = source.snapshot.campaign.language === "ru";
-  return { key: "variety", tier: 4, line: ru ? `Разнообразие: ${streak} сцен(ы) «${last}» подряд — подумай о другом роде${missing.length ? `; давно не было: ${missing.join(", ")}` : ""} (подсказка, не норма).`
-    : `Variety: ${streak} ${last} scenes in a row — consider another kind${missing.length ? `; not seen lately: ${missing.join(", ")}` : ""} (a hint, not a quota).` };
+  return { key: "variety", tier: 4, line: ru
+    ? "Если игрок увлечён, не перебивай. При повторе дай последствие или закончи на достигнутом."
+    : "Stay with an engaged player. If the scene repeats, show a consequence or end on what changed." };
 }
 
 /** The oldest off-screen plan that has come due by the clock. */

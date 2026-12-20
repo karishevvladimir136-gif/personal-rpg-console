@@ -141,3 +141,34 @@ export function firstInterruption(privateState: JsonObject, at: string | null, n
   }
   return earliest === null ? null : { elapsed: earliest - now, warnings };
 }
+
+/** Player-known commitments are independent of hidden plans. A local warning
+ * stays local. An explicit rendezvous can be remembered anywhere. Crossing
+ * (now, then] once instead of mutating a "seen" flag makes rewind and retry
+ * deterministic. No one travels, changes allegiance or learns a fact here. */
+export function meetingWindows(shadow: ShadowState, minutes: number) {
+  const now = shadow.worldMinutes;
+  return shadow.snapshot.quests.flatMap(quest => {
+    if (quest.campaign_id !== shadow.campaignId || quest.status !== "open" || quest.kind !== "promise") return [];
+    const { dueWorldMinutes: due, appointmentLeadMinutes: lead, locationIds, counterpartId } = quest.detail ?? {};
+    if (typeof lead !== "number" || !Number.isSafeInteger(lead) || lead < 0 || lead > 1440 ||
+      typeof due !== "number" || !Number.isSafeInteger(due) || !Array.isArray(locationIds) ||
+      !counterpartId || !shadow.entity(counterpartId)) return [];
+    const place = shadow.location(locationIds[0])?.name;
+    const elapsed = due - lead - now;
+    if (!place || elapsed <= 0 || elapsed > minutes) return [];
+    return [{ elapsed, title: quest.title, place, lead }];
+  }).sort((a, b) => a.elapsed - b.elapsed || a.title.localeCompare(b.title));
+}
+
+export function meetingNotice(windows: ReturnType<typeof meetingWindows>, waived: number, ru: boolean) {
+  const pending = windows.filter((_, index) => index !== waived);
+  if (!pending.length) return null;
+  const elapsed = pending[0].elapsed;
+  const lines = pending.filter(w => w.elapsed === elapsed).slice(0, 3).map(w => {
+    const when = ru ? (w.lead ? "через " + w.lead + " мин" : "сейчас") : (w.lead ? "in " + w.lead + " min" : "now");
+    return w.title + " · " + w.place + " · " + when;
+  });
+  const question = ru ? "Время остановлено. Пойти на встречу или пропустить её?" : "Time paused. Keep the appointment or skip it?";
+  return { elapsed, text: lines.join(" / ") + ". " + question };
+}
