@@ -14,6 +14,7 @@ import type {
 import type { NewHeroResult, PublicWorld } from "../../lib/adventures/contracts";
 import { heroBlockedReason, heroReviewForCommit, heroLimits, initialHeroReview, parseHeroReview } from "../../lib/adventures/hero-draft";
 import { capitalizedName } from "../../lib/adventures/wizard-text";
+import { ebbKey, ebbWorld } from "../../lib/adventures/ebb-key";
 import { companionLine, companionOf, withCompanionLine, type WizardCompanion } from "../../lib/adventures/wizard-companion";
 import { guardEnter } from "../../lib/ui/enter-guard";
 import r from "../registry/registry.module.css";
@@ -60,6 +61,8 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
   useEffect(() => { onWords?.({ title, name, description, language: chosenLanguage, companion }); }, [title, name, description, chosenLanguage, companion, onWords]);
   // The interface language until the owner picks another (the interface may settle its language after the first render).
   const campaignLanguage: Lang = chosenLanguage ?? language;
+  const preset = ebbKey[campaignLanguage];
+  const built = ebbWorld(world, campaignLanguage) && name.trim() === preset.name && description.trim() === preset.description && !companion.name.trim();
   const draft = workflow.draft?.kind === "creation" ? workflow.draft : null;
   const heroProposal: HeroProposal | null = draft && draft.proposal.schemaVersion === 3 ? draft.proposal : null;
   const hero = draft && heroProposal ? { draftId: draft.draftId, input: draft.input, proposal: heroProposal } : null;
@@ -144,12 +147,15 @@ export function HeroStep({ language, world, persistPending = true, transport, pr
             </select></label>
         </div>
       </fieldset>
-      <p className={w.help}>{ru ? `${dmLabel} соберёт весь лист за один раз — характеристики, умения, заклинания, вещи на кукле, деньги. Обычно минута-две; это платный запрос к модели. Потом всё можно поправить.`
+      <p className={w.help}>{built ? (ru
+        ? "Лист Левена готов. Его можно проверить и изменить без запроса к модели. Оставь поле спутника пустым, чтобы получить троих спутников на первом игровом ходу."
+        : "Leven’s ready sheet can be reviewed and edited without a model call. Leave the companion field empty for the three companions on the first game turn.")
+        : ru ? `${dmLabel} соберёт весь лист за один раз — характеристики, умения, заклинания, вещи на кукле, деньги. Обычно минута-две; это платный запрос к модели. Потом всё можно поправить.`
         : `${dmLabel} builds the whole sheet in one pass — scores, skills, spells, things on the doll, money. Usually a minute or two; it is a paid model request. You can change everything afterwards.`}</p>
       <div className={w.footer}>
         <button type="submit" className={r.btnMain} disabled={frozen || !world || !name.trim() || !description.trim()}>{hero ? (ru ? "Собрать заново" : "Build again") : ru ? "Собрать героя" : "Build the hero"}</button>
         {hero && rereading && <button type="button" className={r.btnGhost} onClick={() => setRereading(false)}>{ru ? "К листу героя →" : "Back to the sheet →"}</button>}
-        {hero && rereading && <span className={w.help}>{ru ? "Лист, который собрал ведущий, сохранён; «Собрать заново» — новый платный запрос." : "The sheet the DM built is kept; «Build again» is a new paid request."}</span>}
+        {hero && rereading && !built && <span className={w.help}>{ru ? "Лист, который собрал ведущий, сохранён; «Собрать заново» — новый платный запрос." : "The sheet the DM built is kept; «Build again» is a new paid request."}</span>}
         {!world && <span className={w.help}>{ru ? "Сначала выбери мир." : "Pick a world first."}</span>}
       </div>
       {onBack && <div className={w.footer}><button type="button" className={w.link} onClick={onBack}>{ru ? "← Мир" : "← World"}</button></div>}

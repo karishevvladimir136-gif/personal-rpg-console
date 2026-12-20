@@ -1,3 +1,4 @@
+import { ebbDraft } from "./ebb-key-draft.ts";
 import type {
   BootstrapCommand,
   BootstrapDraft,
@@ -144,7 +145,7 @@ export function createBootstrapService(
           ? (input as CreationInput).requestId
           : (input as StartCommand).input.requestId;
         try {
-          const result = await provider(pinned);
+          const result = ebbDraft(pinned) ?? await provider(pinned);
           const draft = projection(pinned, result);
           await rpc(`${kind}.result`, campaignId, { draftId, result });
           return draft;

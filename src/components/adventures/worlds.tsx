@@ -15,6 +15,7 @@ import {
   type AdventureTransport,
 } from "../../lib/adventures/client";
 import { parseWorldCatalog } from "../../lib/adventures/validation";
+import { ebbKey, ebbWorld } from "../../lib/adventures/ebb-key";
 import { adventureText } from "./text";
 import { usePending } from "./use-pending";
 import { worldListView } from "../bootstrap/world-list";
@@ -26,6 +27,7 @@ export function WorldPicker({
   worldId,
   disabled,
   onSelect,
+  onEbbKey,
   onCatalog,
   onBusy,
   onDirty,
@@ -40,6 +42,7 @@ export function WorldPicker({
   worldId: string;
   disabled: boolean;
   onSelect: (id: string) => void;
+  onEbbKey?: (id: string) => void;
   onCatalog: (catalog: WorldCatalog) => void;
   onBusy: (busy: boolean) => void;
   onDirty: (dirty: boolean) => void;
@@ -63,6 +66,7 @@ export function WorldPicker({
   const [loading, setLoading] = useState(!initial),
     [error, setError] = useState(false),
     [creating, setCreating] = useState(false);
+  const [offer, setOffer] = useState(false);
   const [creatingBusy, setCreatingBusy] = useState(false);
   const [justCreated, setJustCreated] = useState<string | null>(null);
   // MERGE_PLAY_2 a13: a list given after the picker mounted is used, and the read cancelled for it never holds
@@ -200,6 +204,7 @@ export function WorldPicker({
           {starter && <p className={styles.muted}>{c.simpleWorldHelp}</p>}
           {creating ? (
             <WorldCreator
+              offer={offer}
               language={language}
               catalog={catalog}
               disabled={disabled}
@@ -210,7 +215,8 @@ export function WorldPicker({
               wizard={wizard}
               onCreated={(world) => {
                 setCatalog((old) => mergeCreatedWorld(old ?? catalog, world));
-                onSelect(world.id);
+                if (offer && onEbbKey && ebbWorld(world, language)) onEbbKey(world.id);
+                else onSelect(world.id);
                 setJustCreated(world.id);
                 setCreating(false);
               }}
@@ -224,10 +230,23 @@ export function WorldPicker({
               <button
                 type="button"
                 disabled={disabled || waiting}
-                onClick={() => setCreating(true)}
+                onClick={() => { setOffer(false); setCreating(true); }}
               >
                 {chosen ? (ru ? "Ещё один мир…" : "Another world…") : c.worldCreate}
               </button>
+              {wizard && onEbbKey && <div>
+                <button type="button" data-testid="ebb-key" disabled={disabled || waiting}
+                  onClick={() => {
+                    const existing = catalog.worlds.find(row => ebbWorld(row, language));
+                    if (existing) onEbbKey(existing.id);
+                    else { setOffer(true); setCreating(true); }
+                  }}>
+                  {ru ? "Готовая партия" : "Ready party"} · {ebbKey[language].title} · D&D 5e
+                </button>
+                <p className={styles.muted}>{ru
+                  ? "Ты воин третьего уровня. С тобой вор, маг и клерик. Найдите ключ под монетным двором до прихода баржи. Все поля можно изменить."
+                  : "Play a level 3 fighter with a thief, wizard and cleric. Find the key under the mint before the barge arrives. You can edit every field."}</p>
+              </div>}
             </div>
           )}
         </>
@@ -236,6 +255,7 @@ export function WorldPicker({
   );
 }
 function WorldCreator({
+  offer,
   language,
   catalog,
   disabled,
@@ -249,6 +269,7 @@ function WorldCreator({
 }: {
   wizard?: boolean;
   language: "en" | "ru";
+  offer: boolean;
   catalog: WorldCatalog;
   disabled: boolean;
   transport: AdventureTransport;
@@ -269,8 +290,8 @@ function WorldCreator({
       restore,
       persistPending,
     );
-  const [title, setTitle] = useState(""),
-    [premise, setPremise] = useState(""),
+  const [title, setTitle] = useState<string>(offer ? ebbKey[language].world.title : ""),
+    [premise, setPremise] = useState<string>(offer ? ebbKey[language].world.premise : ""),
     [packs, setPacks] = useState<string[]>([]);
   const [reviewing, setReviewing] = useState(false),
     [busy, setBusy] = useState(false),

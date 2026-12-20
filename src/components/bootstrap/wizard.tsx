@@ -22,6 +22,7 @@ import { DEFAULT_DEPTH_RANGE, EFFORT_ORDER, type DepthRange } from "../../lib/ga
 import { loadCampaign, readJson } from "../../lib/persistence/client";
 import { effortLabel } from "../../lib/ui/effort";
 import { detectRulesSystem } from "../../lib/rulesets/rules-system";
+import { ebbKey } from "../../lib/adventures/ebb-key";
 import { WorldPicker } from "../adventures/worlds";
 import { adventureText } from "../adventures/text";
 import { Plate, Segmented, registry as r } from "../registry/primitives";
@@ -37,7 +38,7 @@ import w from "./wizard.module.css";
 type Lang = "en" | "ru";
 type VoiceMode = DmSettings["voiceMode"];
 const PROGRESS_KEY = "rpg:wizard:progress";
-type Progress = { campaignId: string; hero: HeroCreated; worldTitle: string; adventureId: string | null; dmSaved: boolean };
+type Progress = { ebb?: Lang; campaignId: string; hero: HeroCreated; worldTitle: string; adventureId: string | null; dmSaved: boolean };
 const readProgress = (): Progress | null => {
   try {
     const value = JSON.parse(sessionStorage.getItem(PROGRESS_KEY) ?? "null");
@@ -77,6 +78,10 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
   const [step, setStep] = useState(Math.max(0, Math.min(4, initialStep)));
   const [catalogWorlds, setCatalogWorlds] = useState<WorldCatalog | null>(worlds);
   const [worldId, setWorldId] = useState(() => (preview && (initialStep > 0 || preview.createdWorld) ? worlds?.worlds[0]?.id ?? "" : ""));
+  // A new world may not yet be in the library list. Hand the picker the latest
+  // snapshot when returning from the hero step, never its own live onCatalog stream.
+  const [returnWorlds, setReturnWorlds] = useState<WorldCatalog | null>(null);
+  const [ebb, setEbb] = useState<Lang | undefined>();
   const [worldBusy, setWorldBusy] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [created, setCreated] = useState<HeroCreated | null>(preview?.created ?? null);
@@ -113,6 +118,10 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
     if (!saved) return;
     queueMicrotask(() => {
       setCreated(saved.hero);
+      if (saved.ebb === "en" || saved.ebb === "ru") {
+        setEbb(saved.ebb);
+        if (!saved.adventureId) setAdventureDraft(ebbAdventure(saved.ebb));
+      }
       setLook(readLookDraft(saved.campaignId));
       setAdventureId(saved.adventureId);
       setDmSaved(saved.dmSaved);
@@ -166,8 +175,25 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
           {step === 0 && !created && (
             <div className={w.stack}>
               <h2 className={r.h2}>{ru ? "Где будет история?" : "Where does the story happen?"}</h2>
-              <WorldPicker language={language} wizard worldId={worldId} disabled={false} onSelect={setWorldId} onCatalog={setCatalogWorlds}
-                onBusy={setWorldBusy} onDirty={setDirty} initial={worlds ?? undefined} transport={transport} persistPending={!preview}
+              <WorldPicker language={language} wizard worldId={worldId} disabled={false} onCatalog={setCatalogWorlds}
+                onSelect={id => {
+                  setWorldId(id);
+                  if (ebb && id !== worldId) {
+                    const p = ebbKey[ebb];
+                    if (heroWords?.name === p.name && heroWords.description === p.description && !heroWords.companion?.name) setHeroWords(null);
+                    setAdventureDraft(null);
+                    setEbb(undefined);
+                  }
+                }}
+                onEbbKey={id => {
+                  const p = ebbKey[language];
+                  setWorldId(id);
+                  if (ebb === language && worldId === id) return;
+                  setEbb(language);
+                  setHeroWords({ title: p.title, name: p.name, description: p.description, language });
+                  setAdventureDraft(ebbAdventure(language));
+                }}
+                onBusy={setWorldBusy} onDirty={setDirty} initial={returnWorlds ?? worlds ?? undefined} transport={transport} persistPending={!preview}
                 previewCreated={preview?.createdWorld ?? false} />
               <div className={w.footer}>
                 <button type="button" className={r.btnMain} disabled={!world || worldBusy} onClick={() => setStep(1)}>{ru ? "Дальше →" : "Next →"}</button>
@@ -196,10 +222,10 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
             <div className={w.stack}>
               <h2 className={r.h2}>{ru ? "Кто твой герой?" : "Who is your hero?"}</h2>
               <HeroStep language={language} world={world} persistPending={!preview} transport={bootstrapTransport} preview={preview?.heroDraft ? { draft: preview.heroDraft, openItem: preview.openItem ?? null } : null}
-                dmLabel={dmTurnModels[0].label} onDirty={setDirty} words={heroWords} onWords={setHeroWords} onBack={() => setStep(0)}
+                dmLabel={dmTurnModels[0].label} onDirty={setDirty} words={heroWords} onWords={setHeroWords} onBack={() => { setReturnWorlds(catalogWorlds); setStep(0); }}
                 onCreated={async (hero) => {
                   setCreated(hero);
-                  if (!preview) writeProgress({ campaignId: hero.campaignId, hero, worldTitle: world?.title ?? "", adventureId: null, dmSaved: false });
+                  if (!preview) writeProgress({ campaignId: hero.campaignId, hero, worldTitle: world?.title ?? "", adventureId: null, dmSaved: false, ebb });
                   setStep(2);
                   await onCreated();
                 }} />
@@ -320,7 +346,10 @@ export function CampaignWizard({ language, worlds, onClose, onCreated, preview, 
                       setError(ru ? "Не удалось подготовить начало: приключение не найдено. Вернись на шаг «Приключение»." : "The opening could not be prepared: the adventure is missing. Go back to “Adventure”.");
                     } finally { setBusy(false); }
                   })()}>{ru ? "Предложить первую сцену" : "Propose the first scene"}</button>
-                  <span className={w.help}>{ru ? "Это платный запрос к модели ведущего, обычно меньше минуты." : "A paid request to the DM's model, usually under a minute."}</span>
+                  <span className={w.help}>{ebb
+                    ? (ru ? "У «Ключа отлива» есть готовая сцена. Изменение завязки или состава группы, подготовка мира и игровые ходы могут потребовать платных запросов."
+                      : "The Ebb Key has a prepared opening. Changes to the premise or party, world preparation and gameplay can incur model charges.")
+                    : ru ? "Это платный запрос к модели ведущего, обычно меньше минуты." : "A paid request to the DM's model, usually under a minute."}</span>
                 </div>
               )}
               {/* WIZARD_POLISH_1 item 2: «←» on the last step too, the proposed opening kept (it stays in this tab's draft). */}
@@ -361,6 +390,11 @@ const PACES: AdventurePacing["kind"][] = ["quick", "evening", "mini_arc", "open"
 // Fix S3-accept Ж1: `wishes` — «Пожелания к приключению», owner-only; saved to the DM-only store, never into the adventure.
 type AdventureDraft = { title: string; premise: string; companions: string; pace: AdventurePacing["kind"]; custom: string; wishes: string };
 // WIZARD_POLISH_1 item 2: «← Hero», and the fields are kept as they are typed (item 1: no second title, wizard-text.ts).
+function ebbAdventure(language: Lang): AdventureDraft {
+  const { title, premise, companions, wishes } = ebbKey[language];
+  return { title, premise, companions, wishes, pace: "evening", custom: "" };
+}
+
 function AdventureStep({ language, initial, busy, hasPrepared, onSave, campaignTitle, onDraft, onBack }: {
   language: Lang; initial: AdventureDraft | null; busy: boolean; hasPrepared: boolean;
   onSave: (setup: { title: string; premise: string; pacing: AdventurePacing }, draft: AdventureDraft) => Promise<void>;
@@ -389,6 +423,9 @@ function AdventureStep({ language, initial, busy, hasPrepared, onSave, campaignT
     }}>
       <h2 className={r.h2}>{ru ? "Во что играем?" : "What do we play?"}</h2>
       <p className={w.help} data-adventure-title="">{ru ? `Первое приключение кампании «${title}».` : `The first adventure of “${title}”.`}</p>
+      {initial?.premise === ebbKey[language].premise && <p className={w.help}>{ru
+        ? "Оставь завязку и список спутников без изменений для готовой сцены и трёх листов спутников. Пожелания можно менять свободно."
+        : "Keep the premise and companions as written for the prepared opening and three companion sheets. Edit wishes freely."}</p>}
       {!hasPrepared && !premise && !wishes && <div>
         <button type="button" className={r.btnGhost} disabled={busy}
           onClick={() => { setPremise(secondShift[language].premise); setWishes(secondShift[language].wishes); }}>
