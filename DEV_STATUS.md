@@ -1,3 +1,13 @@
+# Play 9 · 200 live turns in City of Two Voices
+
+[Walkthrough, price, blind ratings and limits](docs/runs/play-9.md) · [Live application](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/51e9ae09850f40380e63e14c4ddb5a051984b501) · [Offline follow-up](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/9b914d14ec3abb0b95232d91abc2a20daf927daa) · 19 December 2026 PST
+
+One scripted Russian player completed 198 decisions and two check responses with Astra Compact. All 467 provider prices matched stored usage. USD 55.9944076 for the game and USD 56.0699836 including the interrupted opening and diagnostic. Every committed stream matched its saved text. Three AI readers preferred the early personal exchange. The three late sampled scenes had weaker prose scores. The hearing retained a worker's lost earnings and left the cause unresolved. A missed appointment and an early travel sentence still need coverage.
+
+The candidate separates settled plans, asks privately about a known NPC seen after travel and filters the exact leaked direction from decision 123. The 93-test batch, two short return evaluations, both smoke runs, type checking, lint and build passed. See the report for the first-pass UUID collision, skips, split-fixture correction and the boundary between live and offline evidence. No new migration or installation change. Next check the breakfast skip and compare smaller late contexts on the same saves.
+
+---
+
 # Play 8 · Coming home after ninety decisions
 
 [Walkthrough, commands, evidence and limits](docs/runs/play-8.md) · [Tested application](https://github.com/karishevvladimir136-gif/personal-rpg-console/tree/e2d4c18f667dc3459715454309255381b6ee79c4) · 19 December 2026 PST
