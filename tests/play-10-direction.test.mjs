@@ -18,6 +18,9 @@ function table() {
 
 test("A real outcome can breathe, a clash can be signaled and an explicit pause or goodbye stands", () => {
   const { say, append, source } = table();
+  assert.equal(say("Я не прощаюсь.", true), "");
+  assert.equal(say("I don’t say goodbye."), "");
+  assert.equal(say("I do not stay silent."), "");
   append({ nextTension: "tense" });
   append({ nextTension: "calm" });
   assert.match(say("Look around."), /outcome land/);

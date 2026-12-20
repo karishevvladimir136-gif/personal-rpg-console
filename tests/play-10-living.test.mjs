@@ -82,6 +82,16 @@ test("An open plan belongs to its actor, a deadline is no proof of success and w
   assert.equal(cue(line), "");
 });
 
+test("An allied companion does not erase the sole hero’s relationship or borrow it", () => {
+  const { second, source, cue } = scene();
+  second.actor.kind = "companion";
+  source.runtime.configuration.controlledEntityIds.push(second.actor.id);
+  assert.match(cue("Mara, I offer help."), /guarded/);
+  assert.equal(cue("Olin, I offer help."), "");
+  second.actor.kind = "player";
+  assert.doesNotMatch(cue("Mara, I offer help."), /guarded/);
+});
+
 test("A cue requires real presence and does not commandeer controlled characters or specialist modes", () => {
   for (const mutate of [
     (a, c) => { c.presentEntityIds = c.presentEntityIds.filter(id => id !== a.id); },

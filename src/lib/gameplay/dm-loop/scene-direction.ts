@@ -7,8 +7,8 @@ import { parseDmOptions } from "./options.ts";
 import { localTraces } from "./plans.ts";
 import { directSpeaker } from "./speaker-view.ts";
 
-const quiet = /(?<!\p{L})(?:молчу|помолчим|молча сижу|в тишине|посидеть рядом|перевожу дух|даю (?:ей|ему|им) время|слушаю (?:город|море|дождь|тишину)|sit (?:quietly|in silence)|say nothing|stay silent|let the silence|catch my breath|give (?:her|him|them) (?:a moment|time))(?!\p{L})/u;
-const depart = /(?<!\p{L})(?:прощаюсь|на этом все|заканчиваю разговор|меня это устраивает|отказываюсь от (?:дела|задания|предложения)|say goodbye|end the conversation|that is all|that's all|decline the job|turn down the offer)(?!\p{L})/u;
+const quiet = /(?<!\p{L})(?<!не |не буду |не хочу |don't |do not |won't |not |never )(?:молчу|помолчим|молча сижу|в тишине|посидеть рядом|перевожу дух|даю (?:ей|ему|им) время|слушаю (?:город|море|дождь|тишину)|sit (?:quietly|in silence)|say nothing|stay silent|let the silence|catch my breath|give (?:her|him|them) (?:a moment|time))(?!\p{L})/u;
+const depart = /(?<!\p{L})(?<!не |не буду |не хочу |don't |do not |won't |not |never )(?:прощаюсь|на этом все|заканчиваю разговор|меня это устраивает|отказываюсь от (?:дела|задания|предложения)|say goodbye|end the conversation|that is all|that's all|decline the job|turn down the offer)(?!\p{L})/u;
 const meet = /(?<!\p{L})(?:позавтрак\p{L}*|завтрак\p{L}*|встретимся|договорились|назначаю встречу|жду до|пропускаю время|проматываю|breakfast|see you (?:at|tomorrow)|let's meet|meet (?:you|me) at|wait until|skip ahead|fast forward)(?!\p{L})/u;
 const dispute = /(?<!\p{L})(?:возраз\p{L}*|против (?:этого|меня)|чью сторону|на чьей стороне|выбор между|посредник\p{L}*|уступк\p{L}*|условия|кто заплатит|обе стороны|примир\p{L}*|рассудить|who pays|argue against|both sides|whose side|mediate|broker|negotiate|their terms|choose between|compromise|challenge my)(?!\p{L})/u;
 const trust = /(?<!\p{L})(?:преда(?:ть|ст|л[аи]?|тель\p{L}*)|довер\p{L}*|подкуп\p{L}*|верност\p{L}*|измен[ауе]|выдать (?:его|ее|их)|betray\p{L}*|bribe|loyalt\p{L}*|trust|sell \w+ out|double.cross)(?!\p{L})/u;

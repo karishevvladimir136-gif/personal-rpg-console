@@ -22,7 +22,7 @@ You can play two ways:
 ## Play free on the stand-in game master
 
 ```sh
-git clone --branch claude/play-2 https://github.com/karishevvladimir136-gif/personal-rpg-console.git
+git clone --branch astra/second-shift https://github.com/karishevvladimir136-gif/personal-rpg-console.git
 cd personal-rpg-console
 pnpm install
 node scripts/sandbox-start.mjs --fake
@@ -32,7 +32,11 @@ The first start downloads Docker images and takes a few minutes; later starts ta
 prints `The sandbox is open at http://127.0.0.1:3100/campaigns`, the browser opens there and you are already
 signed in. (If no browser opens, open that address yourself.)
 
-Then, in the browser:
+For the prepared D&D 5e party, choose **New campaign → Ready party · The Ebb Key** on the World step. Create Windharbor if asked, continue, build and approve Leven, and keep the prepared adventure and companions. Leave the optional single companion blank. Review the DM and opening, then enter play. The three companions receive their sheets on the first game turn. The unedited hero and opening drafts use no model. Background preparation and play can cost money with real credentials. The free stand-in checks the controls and records only.
+
+For a live Astra Compact trial on one campaign, set `RPG_DM_ASTRA_COMPACT_CAMPAIGN` to the UUID from that campaign's URL in the local `.env.local` and restart the sandbox with your own `OPENROUTER_API_KEY`. Use a single DM. A split configuration keeps its writer and recorder. The selector affects foreground play only. Preparation and other background tasks keep their existing provider configuration. Remove the selector and restart to return to your saved DM setting. Fake mode always clears the selector and paid keys.
+
+For a custom campaign, in the browser:
 
 1. **New campaign.** Step *World*: **Create World**, give it a name and a few lines of description, **Create World**,
    then **Next →**. Step *Hero*: a name and a few words about the hero, **Build the hero**, then **Approve the hero**.

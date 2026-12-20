@@ -71,13 +71,14 @@ test("--prod builds and serves as production and is the only way the sandbox own
 test("PLAY_PACKAGE_1 decision 8: the app environment is an allowlist; APP_* and other tools' secrets never pass", () => {
   const status = parseStatusEnv('API_URL="http://127.0.0.1:44321"\nANON_KEY="sandbox-anon"\nSERVICE_ROLE_KEY="sandbox-service"\n');
   const owner = { id: "11111111-1111-4111-8111-111111111111", email: "owner@sandbox.local", password: "pw" };
-  const shell = { PATH: "/bin", HOME: "/home/x", HTTPS_PROXY: "http://proxy:1", NODE_EXTRA_CA_CERTS: "/ca.pem",
+  const shell = { RPG_DM_ASTRA_COMPACT_CAMPAIGN: "11111111-1111-4111-8111-111111111111", PATH: "/bin", HOME: "/home/x", HTTPS_PROXY: "http://proxy:1", NODE_EXTRA_CA_CERTS: "/ca.pem",
     APP_OPENROUTER_API_KEY: "app-or", APP_ANTHROPIC_API_KEY: "app-an", AWS_SECRET_ACCESS_KEY: "aws", GH_TOKEN: "gh",
     OPENROUTER_API_KEY: "shell-or", ANTHROPIC_PROVIDER: "openrouter", RPG_DM_FAKE_MODEL: "1" };
   const dotEnv = new Map([["ANTHROPIC_API_KEY", "file-an"], ["APP_FAL_KEY", "app-fal"], ["SUPABASE_URL", "http://real"], ["SOMETHING", "x"]]);
   const env = appEnvironment(shell, dotEnv, status, owner, { fake: false });
   for (const key of ["PATH", "HOME", "HTTPS_PROXY", "NODE_EXTRA_CA_CERTS"]) assert.equal(env[key], shell[key], key);
   assert.equal(env.OPENROUTER_API_KEY, "shell-or");
+  assert.equal(env.RPG_DM_ASTRA_COMPACT_CAMPAIGN, shell.RPG_DM_ASTRA_COMPACT_CAMPAIGN);
   assert.equal(env.ANTHROPIC_PROVIDER, "openrouter");
   assert.equal(env.ANTHROPIC_API_KEY, "file-an");
   assert.equal(env.RPG_DM_FAKE_MODEL, undefined);
@@ -93,6 +94,7 @@ test("PLAY_PACKAGE_1 decision 8: the app environment is an allowlist; APP_* and 
   const fake = appEnvironment(shell, dotEnv, status, owner, { fake: true });
   for (const key of ["ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "FAL_KEY"]) assert.equal(fake[key], "", key);
   assert.equal(fake.RPG_DM_FAKE_MODEL, "1");
+  assert.equal(fake.RPG_DM_ASTRA_COMPACT_CAMPAIGN, "");
 });
 
 test("PLAY_PACKAGE_1 decision 8: --help and unknown flags print usage and never start", () => {

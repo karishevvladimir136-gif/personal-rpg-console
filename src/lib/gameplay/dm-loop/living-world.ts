@@ -32,7 +32,7 @@ export function livingWorldCue(source: RuntimeSource, input: TurnInput, models: 
     (e.kind === "npc" || e.kind === "companion") && named(e.name));
   const plans = allPlans(source.privateState).filter(p => p.status === "open" && p.setAtWorldMinutes <= runtime.worldMinutes &&
     p.setAtWorldMinutes < p.dueWorldMinutes && p.goal.trim());
-  const players = snapshot.entities.filter(e => e.campaign_id === input.campaignId && config.controlledEntityIds.includes(e.id));
+  const players = snapshot.entities.filter(e => e.campaign_id === input.campaignId && e.kind === "player" && config.controlledEntityIds.includes(e.id));
   const candidates = snapshot.entities.flatMap(actor => {
     if (actor.campaign_id !== input.campaignId || actor.public_profile?.unmet || (actor.kind !== "npc" && actor.kind !== "companion") ||
         !config.presentEntityIds.includes(actor.id) || config.controlledEntityIds.includes(actor.id) ||
@@ -50,7 +50,7 @@ export function livingWorldCue(source: RuntimeSource, input: TurnInput, models: 
     const due = !!plan && plan.dueWorldMinutes <= runtime.worldMinutes;
     // An ordinary line, the passage of turns or mere proximity cannot force a scene.
     if (!choice && !offer && !grounded && !(due && namedHere)) return [];
-    const relationship = players.length === 1 && players[0].kind === "player"
+    const relationship = players.length === 1
       ? model.relationships.find(r => r.actorId === players[0].id) : undefined;
     const stake = current.obligation && current.obligation !== aim ? { duty: current.obligation }
       : identity.boundaries[0] ? { boundary: identity.boundaries[0] }

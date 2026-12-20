@@ -71,7 +71,7 @@ const SYSTEM_NAMES = new Set([
 const PAID_KEYS = ["ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "OPENROUTER_API_KEY", "OPENAI_API_KEY", "FAL_KEY"];
 export const APP_NAMES = new Set([
   "ANTHROPIC_PROVIDER", "ANTHROPIC_API_KEY", "BEDROCK_API_KEY", "AWS_REGION", "OPENROUTER_API_KEY", "OPENAI_API_KEY",
-  "OPENAI_DM_MODEL", "OPENAI_DM_REASONING", "RPG_ASTRA_PRIMARY_P1", "FAL_KEY", "RPG_MEDIA_BUDGET_ID",
+  "OPENAI_DM_MODEL", "OPENAI_DM_REASONING", "RPG_ASTRA_PRIMARY_P1", "RPG_DM_ASTRA_COMPACT_CAMPAIGN", "FAL_KEY", "RPG_MEDIA_BUDGET_ID",
   "RPG_FRAME_ENABLED", "RPG_FRAME_MODEL", "RPG_FRAME_VERIFY_MODEL", "RPG_FRAME_VERIFY_REASONING", "RPG_VIDEO_ENABLED", "RPG_VIDEO_MODEL",
 ]);
 
@@ -136,7 +136,10 @@ export function appEnvironment(base, dotEnvLocal, status, owner, options) {
   });
   // A production server signs the sandbox owner in only through this opt-in (src/lib/server/trusted-local-owner.ts).
   if (options.prod) env.APP_SANDBOX_TRUSTED_OWNER = "1";
-  if (options.fake) env.RPG_DM_FAKE_MODEL = "1";
+  if (options.fake) {
+    env.RPG_DM_FAKE_MODEL = "1";
+    env.RPG_DM_ASTRA_COMPACT_CAMPAIGN = "";
+  }
   // --fake pays nothing: no provider or picture key reaches the app, even one in .env.local.
   if (options.fake) for (const key of PAID_KEYS) env[key] = "";
   // Next loads .env.local by itself, but never over a name already set: every other name there is set to ""
